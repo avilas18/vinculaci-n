@@ -41,16 +41,6 @@
             <!-- Sidebar Menu -->
             <nav class="mt-2">
                 <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
-                    <!-- Enlace al Dashboard -->
-                    <li class="nav-item">
-                        <a href="/" class="nav-link">
-                            <i class="nav-icon fas fa-tachometer-alt"></i>
-                            <p>
-                                Dashboard
-                            </p>
-                        </a>
-                    </li>
-
                     <!-- Sección de Formularios -->
                     <li class="nav-header">FORMULARIOS</li>
 
@@ -311,7 +301,35 @@
                         </ul>
                     </li>
 
+                    <li class="nav-item ">
+                        <a href="#" class="nav-link ">
+                            <i class="nav-icon fas fa-edit"></i>
+                            <p>
+                                Proveedor
+                                <i class="right fas fa-angle-left"></i>
+                            </p>
+                        </a>
 
+                        <ul class="nav nav-treeview">
+                            <li class="nav-item">
+                                <a th:href="@{/proveedor/formProveedor}" class="nav-link">
+                                    <i class="nav-icon fas fa-user"></i>
+                                    <p>
+                                        Formulacio Proveedor
+                                    </p>
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a th:href="@{/proveedor/listProveedor}" class="nav-link">
+                                    <i class="nav-icon fas fa-user"></i>
+                                    <p>
+                                        Lista de Proveedor
+                                    </p>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
 
 
                     <!-- Formulario Producto -->
@@ -334,14 +352,7 @@
                         </a>
                     </li>
 
-                    <li class="nav-item">
-                        <a th:href="@{/proveedor/formProveedor}" class="nav-link">
-                            <i class="nav-icon fas fa-user"></i>
-                            <p>
-                                Proveedor
-                            </p>
-                        </a>
-                    </li>
+
 
 
 
