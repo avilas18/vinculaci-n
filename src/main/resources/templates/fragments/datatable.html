@@ -15,7 +15,10 @@
         <tbody>
         <!-- Filas dinámicas -->
         <tr th:each="item : ${items}">
-          <td th:each="value : ${item}" th:text="${value}"></td>
+          <td th:text="${item.id}"></td>
+          <td th:text="${item.primerNombre}"></td>
+          <td th:text="${item.segundoApellido}"></td>
+          <td th:text="${item.correoElectronico}"></td>
         </tr>
         </tbody>
       </table>

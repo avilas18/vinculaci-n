@@ -31,35 +31,35 @@ public class DashboardController {
 
 
 
-    @GetMapping("/personas/list")
-    public String listarPersonas(Model model) {
-        // Cabeceras de la tabla
-        model.addAttribute("tipo", "personalist");
-        model.addAttribute("title", "Persoan");
-        model.addAttribute("headerTitle", "Consultar Persona");
-        List<String> headers = List.of("ID", "Nombre", "Apellido", "Email");
-
-        // Filas de datos
-        List<List<String>> rows = List.of(
-                List.of("1", "Juan", "Pérez", "juan.perez@example.com"),
-                List.of("2", "María", "López", "maria.lopez@example.com"),
-                List.of("3", "Carlos", "García", "carlos.garcia@example.com"),
-                List.of("4", "Juan1", "Pérez", "juan1.perez@example.com"),
-                List.of("5", "María1", "López", "maria1.lopez@example.com"),
-                List.of("6", "Carlos1", "García", "carlos1.garcia@example.com"),
-                List.of("7", "Juan2", "Pérez", "juan2.perez@example.com"),
-                List.of("8", "María2", "López", "maria2.lopez@example.com"),
-                List.of("9", "Carlos2", "García", "carlos2.garcia@example.com"),
-                List.of("10", "Juan3", "Pérez", "juan3.perez@example.com"),
-                List.of("11", "María3", "López", "maria3.lopez@example.com"),
-                List.of("12", "Carlos3", "García", "carlos3.garcia@example.com")
-        );
-
-        model.addAttribute("headers", headers);
-        model.addAttribute("rows", rows);
-
-        return "layout";
-    }
+//    @GetMapping("/personas/list")
+//    public String listarPersonas(Model model) {
+//        // Cabeceras de la tabla
+//        model.addAttribute("tipo", "personalist");
+//        model.addAttribute("title", "Persoan");
+//        model.addAttribute("headerTitle", "Consultar Persona");
+//        List<String> headers = List.of("ID", "Nombre", "Apellido", "Email");
+//
+//        // Filas de datos
+//        List<List<String>> rows = List.of(
+//                List.of("1", "Juan", "Pérez", "juan.perez@example.com"),
+//                List.of("2", "María", "López", "maria.lopez@example.com"),
+//                List.of("3", "Carlos", "García", "carlos.garcia@example.com"),
+//                List.of("4", "Juan1", "Pérez", "juan1.perez@example.com"),
+//                List.of("5", "María1", "López", "maria1.lopez@example.com"),
+//                List.of("6", "Carlos1", "García", "carlos1.garcia@example.com"),
+//                List.of("7", "Juan2", "Pérez", "juan2.perez@example.com"),
+//                List.of("8", "María2", "López", "maria2.lopez@example.com"),
+//                List.of("9", "Carlos2", "García", "carlos2.garcia@example.com"),
+//                List.of("10", "Juan3", "Pérez", "juan3.perez@example.com"),
+//                List.of("11", "María3", "López", "maria3.lopez@example.com"),
+//                List.of("12", "Carlos3", "García", "carlos3.garcia@example.com")
+//        );
+//
+//        model.addAttribute("headers", headers);
+//        model.addAttribute("rows", rows);
+//
+//        return "layout";
+//    }
 
     @GetMapping("/establecimiento/listEstablecimiento")
     public String listarEstablecimientos(Model model) {
