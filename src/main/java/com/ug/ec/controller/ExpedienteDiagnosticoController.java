@@ -1,7 +1,7 @@
 package com.ug.ec.controller;
 
 import com.ug.ec.dto.ExpedienteDiagnosticoDto;
-import com.ug.ec.servicio.ExpedienteDiagnosticoService;
+import com.ug.ec.service.ExpedienteDiagnosticoService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

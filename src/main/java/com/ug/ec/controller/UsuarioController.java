@@ -1,8 +1,8 @@
 package com.ug.ec.controller;
 
-import com.ug.ec.dto.usuarios.UsuarioDto;
-import com.ug.ec.dto.usuarios.UsuarioSaveDto;
-import com.ug.ec.servicio.UsuarioService;
+import com.ug.ec.dto.usuario.UsuarioDto;
+import com.ug.ec.dto.usuario.UsuarioSaveDto;
+import com.ug.ec.service.UsuarioService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

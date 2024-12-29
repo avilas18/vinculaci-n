@@ -2,7 +2,7 @@ package com.ug.ec.controller;
 
 import com.ug.ec.dto.medico.MedicoDto;
 import com.ug.ec.dto.medico.MedicoSaveDto;
-import com.ug.ec.servicio.MedicoService;
+import com.ug.ec.service.MedicoService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

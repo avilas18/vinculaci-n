@@ -1,7 +1,7 @@
 package com.ug.ec.controller;
 
 import com.ug.ec.dto.PuebloDto;
-import com.ug.ec.servicio.PuebloService;
+import com.ug.ec.service.PuebloService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

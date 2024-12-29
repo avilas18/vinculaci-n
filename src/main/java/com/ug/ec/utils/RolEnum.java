@@ -1,4 +1,4 @@
-package com.ug.ec.util;
+package com.ug.ec.utils;
 
 public enum RolEnum {
     ADMIN,

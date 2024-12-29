@@ -63,19 +63,27 @@ public class SecurityConfig {
 
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+//        return http
+//                .addFilter(new JwtAuthenticationFilter(authenticationManager()))
+//                .addFilter(new JwtValidationFilter(authenticationManager()))
+//                .csrf(AbstractHttpConfigurer::disable)
+//                .cors(cors -> cors.configurationSource(corsConfigurationSource()))
+//                .httpBasic(Customizer.withDefaults())
+//                .sessionManagement(sesion -> sesion.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+//                .authorizeHttpRequests(authorize -> authorize
+//                        .requestMatchers(HttpMethod.GET, "/api/**").hasRole("ADMIN")
+//                        .requestMatchers(HttpMethod.POST,"/api/**").hasRole("ADMIN")
+//                        .requestMatchers(HttpMethod.PUT,"/api/**").hasRole("ADMIN")
+//                        .requestMatchers(HttpMethod.DELETE,"/api/**").hasRole("ADMIN")
+//                        .anyRequest().denyAll()
+//                ).build();
+
+        // APLICAR SOLO PARA PRUEBAS YA QUE NO SOLICITA AUTENTICACION NI AUTORIZACION
         return http
-                .addFilter(new JwtAuthenticationFilter(authenticationManager()))
-                .addFilter(new JwtValidationFilter(authenticationManager()))
-                .csrf(AbstractHttpConfigurer::disable)
-                .cors(cors -> cors.configurationSource(corsConfigurationSource()))
-                .httpBasic(Customizer.withDefaults())
-                .sessionManagement(sesion -> sesion.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .csrf(AbstractHttpConfigurer::disable) // Deshabilitar CSRF
+                .cors(cors -> cors.configurationSource(corsConfigurationSource())) // Mantener CORS si es necesario
                 .authorizeHttpRequests(authorize -> authorize
-                        .requestMatchers(HttpMethod.GET, "/api/**").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.POST,"/api/**").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.PUT,"/api/**").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.DELETE,"/api/**").hasRole("ADMIN")
-                        .anyRequest().denyAll()
+                        .anyRequest().permitAll() // Permitir todas las solicitudes sin restricciones
                 ).build();
     }
 
