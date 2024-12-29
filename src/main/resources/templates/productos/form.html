@@ -1,0 +1,15 @@
+<!-- src/main/resources/templates/productos/form.html -->
+<div th:fragment="producto">
+  <h2>Formulario de Producto</h2>
+  <form th:action="@{/productos/guardar}" method="post">
+    <div class="form-group">
+      <label>Nombre del Producto</label>
+      <input type="text" class="form-control" name="nombre" placeholder="Producto">
+    </div>
+    <div class="form-group">
+      <label>Precio</label>
+      <input type="number" class="form-control" name="precio" placeholder="Precio">
+    </div>
+    <button type="submit" class="btn btn-primary">Guardar</button>
+  </form>
+</div>

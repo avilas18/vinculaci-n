@@ -1,0 +1,15 @@
+<!-- src/main/resources/templates/personas/form.html -->
+<div th:fragment="persona">
+  <h2>Formulario de Persona</h2>
+  <form th:action="@{/personas/guardar}" method="post">
+    <div class="form-group">
+      <label>Nombre</label>
+      <input type="text" class="form-control" name="nombre" placeholder="Nombre">
+    </div>
+    <div class="form-group">
+      <label>Apellido</label>
+      <input type="text" class="form-control" name="apellido" placeholder="Apellido">
+    </div>
+    <button type="submit" class="btn btn-primary">Guardar</button>
+  </form>
+</div>

@@ -1,0 +1,11 @@
+<div th:fragment="listRol">
+
+
+    <!-- Incluir fragmento DataTable -->
+    <div th:insert="fragments/datatable :: datatable(
+                        'Listado de Roles',
+                        ${headers},
+                        ${rows})">
+    </div>
+
+</div>

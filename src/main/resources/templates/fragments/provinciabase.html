@@ -1,0 +1,65 @@
+<div th:fragment="provinciabase">
+    <div class="card card-info">
+        <div class="card-header">
+            <h3 class="card-title">Información de Provincias</h3>
+            <div class="card-tools">
+                <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                    <i class="fas fa-minus"></i>
+                </button>
+            </div>
+        </div>
+        <!-- /.card-header -->
+        <div class="card-body">
+            <div class="row">
+                <div class="col-12 col-md-6">
+                    <div class="form-group">
+                        <label for="nombreProvincia" class="col-sm-3 col-form-label">Provincia</label>
+                        <select class="form-control select2" id="nombreProvincia" style="width: 100%;">
+                            <option value="" disabled selected>Seleccione una provincia</option>
+                            <option value="Guayas">Guayas</option>
+                            <option value="Azuay">Azuay</option>
+                            <option value="Bolívar">Bolívar</option>
+                            <option value="Cañar">Cañar</option>
+                            <option value="Carchi">Carchi</option>
+                            <option value="Cotopaxi">Cotopaxi</option>
+                            <option value="Chimborazo">Chimborazo</option>
+                            <option value="El Oro">El Oro</option>
+                            <option value="Esmeraldas">Esmeraldas</option>
+                            <option value="Imbabura">Imbabura</option>
+                            <option value="Loja">Loja</option>
+                            <option value="Los Ríos">Los Ríos</option>
+                            <option value="Manabí">Manabí</option>
+                            <option value="Morona Santiago">Morona Santiago</option>
+                            <option value="Napo">Napo</option>
+                            <option value="Pastaza">Pastaza</option>
+                            <option value="Pichincha">Pichincha</option>
+                            <option value="Tungurahua">Tungurahua</option>
+                            <option value="Zamora Chinchipe">Zamora Chinchipe</option>
+                            <option value="Galápagos">Galápagos</option>
+                            <option value="Sucumbíos">Sucumbíos</option>
+                            <option value="Orellana">Orellana</option>
+                            <option value="Santo Domingo De Los Tsáchilas">Santo Domingo De Los Tsáchilas</option>
+                            <option value="Santa Elena">Santa Elena</option>
+                            <option value="Zona No Delimitada">Zona No Delimitada</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <!-- Estado Switch -->
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <div class="custom-control custom-switch">
+                            <input type="checkbox" class="custom-control-input" id="estado">
+                            <label class="custom-control-label" for="estado">Estado</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- /.card-body -->
+        <div class="card-footer">
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,62 @@
+<div th:fragment="estableform">
+
+<div class="card card-info">
+  <div class="card-header">
+    <h3 class="card-title">Datos del establecimiento</h3>
+  </div>
+  <!-- /.card-header -->
+  <!-- form start -->
+  <form id="quickForm" class="p-4" >
+    <div class="form-row" >
+      <div class="form-group col-md-6">
+        <label for="nombreProveedor">Nombre del proveedor</label>
+        <input type="email" class="form-control" id="nombreProveedor" placeholder="Nombre...">
+      </div>
+      <div class="form-group col-md-6">
+        <label for="Telefono"> Telefono del vendedor </label>
+        <input type="number" class="form-control col-md-5" id="Telefono" placeholder="Telefono...">
+      </div>
+    </div>
+
+    <div class="form-row" >
+      <div class="form-group col-md-6">
+        <label for="direccion">Direccion</label>
+        <input type="text" class="form-control" id="direccion" placeholder="Direccion...">
+      </div>
+      <div class="form-group col-md-6">
+        <label for="ciudad"> Ciudad </label>
+        <input type="text" class="form-control col-md-6" id="ciudad" placeholder="Ciudad...">
+      </div>
+    </div>
+
+    <div class="form-row" >
+
+      <div class="form-group col-md-6">
+        <label for="correo"> Correo electronico</label>
+        <input type="email" class="form-control " id="correo" placeholder="Correo...">
+      </div>
+      <div class="form-group col-md-6">
+        <label for="celular">Celular</label>
+        <input type="number" class="form-control col-md-5" id="celular" placeholder="Celular...">
+      </div>
+
+    </div>
+
+    <div class="form-row" >
+      <div class="form-group col-md-6">
+        <label for="ruc">Ruc</label>
+        <input type="text" class="form-control" id="ruc" placeholder="Ruc...">
+      </div>
+      <div class="form-group col-md-6">
+        <label for="condicionesEntrega"> Descripcion de las condiciones de entrega </label>
+        <input type="text" class="form-control" id="condicionesEntrega" placeholder="Condiciones...">
+      </div>
+    </div>
+
+    <div class="card-footer">
+      <button type="submit" class="btn btn-info">Grabar</button>
+      <button type="reset" class="btn btn-default float-right">Cancelar</button>
+    </div>
+  </form>
+</div>
+</div>
