@@ -1,4 +1,4 @@
-package com.ug.ec.controller;
+package com.ug.ec.controller.apis;
 
 import com.ug.ec.dto.MedicamentoDto;
 import com.ug.ec.service.MedicamentoService;

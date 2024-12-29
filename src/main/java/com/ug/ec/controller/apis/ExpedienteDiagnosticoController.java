@@ -1,4 +1,4 @@
-package com.ug.ec.controller;
+package com.ug.ec.controller.apis;
 
 import com.ug.ec.dto.ExpedienteDiagnosticoDto;
 import com.ug.ec.service.ExpedienteDiagnosticoService;

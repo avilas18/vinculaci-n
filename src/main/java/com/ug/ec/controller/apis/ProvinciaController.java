@@ -1,4 +1,4 @@
-package com.ug.ec.controller;
+package com.ug.ec.controller.apis;
 
 import com.ug.ec.dto.ProvinciaDto;
 import com.ug.ec.service.ProvinciaService;

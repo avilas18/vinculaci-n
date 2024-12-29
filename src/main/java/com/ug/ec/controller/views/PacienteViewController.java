@@ -1,4 +1,4 @@
-package com.ug.ec.controller.thymeleaf;
+package com.ug.ec.controller.views;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
 @RequestMapping("/paciente")
-public class PacienteThController {
+public class PacienteViewController {
 
     @GetMapping("/list")
     public String showPacienteList() {
