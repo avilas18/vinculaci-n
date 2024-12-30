@@ -1,7 +1,7 @@
 <div th:fragment="listProvincia">
 
     <!-- Incluir fragmento DataTable -->
-    <div th:insert="fragments/datatable :: datatable(
+    <div th:insert="fragments/datatableProvincia :: datatableProvincia(
                         'Listado de Provincias',
                         ${headers},
                         ${rows})">

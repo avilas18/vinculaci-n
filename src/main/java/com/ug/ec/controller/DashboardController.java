@@ -153,35 +153,38 @@ public class DashboardController {
         return "layout";
     }
 
-    @GetMapping("/roles/list")
-    public String listarRoles(Model model) {
-        // Cabeceras de la tabla
-        model.addAttribute("tipo", "roleslist");
-        model.addAttribute("title", "Roles");
-        model.addAttribute("headerTitle", "Consultar Roles");
-        List<String> headers = List.of("ID", "Nombre del Rol", "Descripción", "Fecha de Creación", "Fecha de Modificación");
 
-        // Filas de datos (roles para médicos y empleados)
-        List<List<String>> rows = List.of(
-                // Roles para médicos
-                List.of("1", "Cardiólogo", "Especialista en enfermedades del corazón y vasos sanguíneos", "2024-01-15 09:00", "2024-02-20 14:30"),
-                List.of("2", "Pediatra", "Especialista en salud infantil", "2024-01-18 10:15", "2024-03-10 11:45"),
-                List.of("3", "Dermatólogo", "Especialista en enfermedades de la piel", "2024-02-05 08:00", "2024-03-05 16:00"),
-                List.of("4", "Neurólogo", "Especialista en el sistema nervioso", "2024-02-10 13:30", "2024-02-25 17:00"),
-                List.of("5", "Ginecólogo", "Especialista en salud femenina", "2024-01-22 11:30", "2024-03-01 09:30"),
-                // Roles para empleados
-                List.of("6", "Recepcionista", "Encargado de atender a los pacientes y gestionar citas", "2024-01-10 07:45", "2024-03-10 12:30"),
-                List.of("7", "Enfermero", "Brinda asistencia médica básica a los pacientes", "2024-01-12 09:30", "2024-02-25 15:00"),
-                List.of("8", "Técnico de Laboratorio", "Realiza análisis clínicos y pruebas de laboratorio", "2024-01-20 08:45", "2024-02-28 10:15"),
-                List.of("9", "Administrador", "Supervisa y organiza las operaciones del hospital", "2024-02-15 10:00", "2024-03-01 14:00"),
-                List.of("10", "Auxiliar de Limpieza", "Mantiene las instalaciones limpias y seguras", "2024-01-25 07:30", "2024-03-10 16:45")
-        );
 
-        model.addAttribute("headers", headers);
-        model.addAttribute("rows", rows);
+//    @GetMapping("/roles/list")
+//    public String listarRoles(Model model) {
+//        // Cabeceras de la tabla
+//        model.addAttribute("tipo", "roleslist");
+//        model.addAttribute("title", "Roles");
+//        model.addAttribute("headerTitle", "Consultar Roles");
+//        List<String> headers = List.of("ID", "Nombre del Rol", "Descripción", "Fecha de Creación", "Fecha de Modificación");
+//
+//        // Filas de datos (roles para médicos y empleados)
+//        List<List<String>> rows = List.of(
+//                // Roles para médicos
+//                List.of("1", "Cardiólogo", "Especialista en enfermedades del corazón y vasos sanguíneos", "2024-01-15 09:00", "2024-02-20 14:30"),
+//                List.of("2", "Pediatra", "Especialista en salud infantil", "2024-01-18 10:15", "2024-03-10 11:45"),
+//                List.of("3", "Dermatólogo", "Especialista en enfermedades de la piel", "2024-02-05 08:00", "2024-03-05 16:00"),
+//                List.of("4", "Neurólogo", "Especialista en el sistema nervioso", "2024-02-10 13:30", "2024-02-25 17:00"),
+//                List.of("5", "Ginecólogo", "Especialista en salud femenina", "2024-01-22 11:30", "2024-03-01 09:30"),
+//                // Roles para empleados
+//                List.of("6", "Recepcionista", "Encargado de atender a los pacientes y gestionar citas", "2024-01-10 07:45", "2024-03-10 12:30"),
+//                List.of("7", "Enfermero", "Brinda asistencia médica básica a los pacientes", "2024-01-12 09:30", "2024-02-25 15:00"),
+//                List.of("8", "Técnico de Laboratorio", "Realiza análisis clínicos y pruebas de laboratorio", "2024-01-20 08:45", "2024-02-28 10:15"),
+//                List.of("9", "Administrador", "Supervisa y organiza las operaciones del hospital", "2024-02-15 10:00", "2024-03-01 14:00"),
+//                List.of("10", "Auxiliar de Limpieza", "Mantiene las instalaciones limpias y seguras", "2024-01-25 07:30", "2024-03-10 16:45")
+//        );
+//
+//        model.addAttribute("headers", headers);
+//        model.addAttribute("rows", rows);
+//
+//        return "layout";
+//    }
 
-        return "layout";
-    }
 
     @GetMapping("/provincia/formProvincia")
     public String formProvincia(Model model) {
@@ -192,31 +195,31 @@ public class DashboardController {
         return "layout";
     }
 
-    @GetMapping("/provincias/list")
-    public String listarProvincias(Model model) {
-        // Cabeceras de la tabla
-        model.addAttribute("tipo", "provinciaslist");
-        model.addAttribute("title", "Provincias");
-        model.addAttribute("headerTitle", "Consultar Provincias");
-
-        // Filas de datos (provincias ejemplo)
-        List<String> headers = List.of("ID", "Nombre de la Provincia", "Estado");
-        List<List<String>> rows = List.of(
-                List.of("1", "Pichincha", "Activo"),
-                List.of("2", "Azuay", "Inactivo"),
-                List.of("3", "Guayas", "Activo"),
-                List.of("4", "Loja", "Activo"),
-                List.of("5", "Manabí", "Inactivo"),
-                List.of("6", "El Oro", "Activo"),
-                List.of("7", "Imbabura", "Activo"),
-                List.of("8", "Carchi", "Inactivo")
-        );
-
-        model.addAttribute("headers", headers);
-        model.addAttribute("rows", rows);
-
-        return "layout";
-    }
+//    @GetMapping("/provincias/list")
+//    public String listarProvincias(Model model) {
+//        // Cabeceras de la tabla
+//        model.addAttribute("tipo", "provinciaslist");
+//        model.addAttribute("title", "Provincias");
+//        model.addAttribute("headerTitle", "Consultar Provincias");
+//
+//        // Filas de datos (provincias ejemplo)
+//        List<String> headers = List.of("ID", "Nombre de la Provincia", "Estado");
+//        List<List<String>> rows = List.of(
+//                List.of("1", "Pichincha", "Activo"),
+//                List.of("2", "Azuay", "Inactivo"),
+//                List.of("3", "Guayas", "Activo"),
+//                List.of("4", "Loja", "Activo"),
+//                List.of("5", "Manabí", "Inactivo"),
+//                List.of("6", "El Oro", "Activo"),
+//                List.of("7", "Imbabura", "Activo"),
+//                List.of("8", "Carchi", "Inactivo")
+//        );
+//
+//        model.addAttribute("headers", headers);
+//        model.addAttribute("rows", rows);
+//
+//        return "layout";
+//    }
 
     @GetMapping("/pueblo/formPueblo")
     public String formPueblo(Model model) {
@@ -227,35 +230,35 @@ public class DashboardController {
         return "layout";
     }
 
-    @GetMapping("/pueblos/list")
-    public String listarPueblos(Model model) {
-        // Cabeceras de la tabla
-        model.addAttribute("tipo", "puebloslist");
-        model.addAttribute("title", "Pueblos");
-        model.addAttribute("headerTitle", "Consultar Pueblos");
-
-        // Filas de datos (pueblos ejemplo)
-        List<String> headers = List.of("ID", "Nombre del Pueblo");
-        List<List<String>> rows = List.of(
-                List.of("1", "Chibuleo"),
-                List.of("2", "Huancavilca"),
-                List.of("3", "Karanki"),
-                List.of("4", "Kañari"),
-                List.of("5", "Kayambi"),
-                List.of("6", "Kisapincha"),
-                List.of("7", "Kitukara"),
-                List.of("8", "Manta"),
-                List.of("9", "Natabuela"),
-                List.of("10", "Otavalo"),
-                List.of("11", "Paltas"),
-                List.of("12", "Panzaleo")
-        );
-
-        model.addAttribute("headers", headers);
-        model.addAttribute("rows", rows);
-
-        return "layout";
-    }
+//    @GetMapping("/pueblos/list")
+//    public String listarPueblos(Model model) {
+//        // Cabeceras de la tabla
+//        model.addAttribute("tipo", "puebloslist");
+//        model.addAttribute("title", "Pueblos");
+//        model.addAttribute("headerTitle", "Consultar Pueblos");
+//
+//        // Filas de datos (pueblos ejemplo)
+//        List<String> headers = List.of("ID", "Nombre del Pueblo");
+//        List<List<String>> rows = List.of(
+//                List.of("1", "Chibuleo"),
+//                List.of("2", "Huancavilca"),
+//                List.of("3", "Karanki"),
+//                List.of("4", "Kañari"),
+//                List.of("5", "Kayambi"),
+//                List.of("6", "Kisapincha"),
+//                List.of("7", "Kitukara"),
+//                List.of("8", "Manta"),
+//                List.of("9", "Natabuela"),
+//                List.of("10", "Otavalo"),
+//                List.of("11", "Paltas"),
+//                List.of("12", "Panzaleo")
+//        );
+//
+//        model.addAttribute("headers", headers);
+//        model.addAttribute("rows", rows);
+//
+//        return "layout";
+//    }
 
     @GetMapping("/proveedor/formProveedor")
     public String formProveedor(Model model) {
