@@ -6,10 +6,10 @@
 </head>
 <body>
         <!-- Incluir fragmento DataTable -->
-        <div th:insert="fragments/datatable :: datatable(
+        <div th:insert="fragments/datatableMedic :: datatablemedic(
                                 'Listado de Medicos',
-                                ${headersmedic},
-                                ${rowsmedic})">
+                                ${headers},
+                                ${rows})">
         </div>
 
 

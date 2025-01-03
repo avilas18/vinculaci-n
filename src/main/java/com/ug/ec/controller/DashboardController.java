@@ -84,28 +84,28 @@ public class DashboardController {
 //        return "layout";
 //    }
 
-    @GetMapping("/medico/listMedico")
-    public String listarMedicos(Model model) {
-        // Cabeceras de la tabla de Medicos
-        model.addAttribute("tipo", "medicolist");
-        model.addAttribute("title", "Medicos");
-        model.addAttribute("headerTitle", "Consultar Medicos");
-        List<String> headers = List.of("ID", "Especialidad", "Fecha creación","Fecha modificación", "firma", "Sello");
-
-        // Filas de datos de Medico
-        List<List<String>> rows = List.of(
-                List.of("1", "Cardiología", "2024-01-01", "2024-06-15", "Dr. Juan Pérez", "Sello A"),
-                List.of("2", "Pediatría", "2024-02-10", "2024-07-20", "Dra. María López", "Sello B"),
-                List.of("3", "Neurología", "2024-03-05", "2024-08-12", "Dr. Carlos García", "Sello C"),
-                List.of("4", "Dermatología", "2024-04-22", "2024-09-30", "Dra. Ana Martínez", "Sello D"),
-                List.of("5", "Oftalmología", "2024-05-18", "2024-10-25", "Dr. Luis Rodríguez", "Sello E")
-        );
-
-        model.addAttribute("headersmedic", headers);
-        model.addAttribute("rowsmedic", rows);
-
-        return "layout";
-    }
+//    @GetMapping("/medico/listMedico")
+//    public String listarMedicos(Model model) {
+//        // Cabeceras de la tabla de Medicos
+//        model.addAttribute("tipo", "medicolist");
+//        model.addAttribute("title", "Medicos");
+//        model.addAttribute("headerTitle", "Consultar Medicos");
+//        List<String> headers = List.of("ID", "Especialidad", "Fecha creación","Fecha modificación", "firma", "Sello");
+//
+//        // Filas de datos de Medico
+//        List<List<String>> rows = List.of(
+//                List.of("1", "Cardiología", "2024-01-01", "2024-06-15", "Dr. Juan Pérez", "Sello A"),
+//                List.of("2", "Pediatría", "2024-02-10", "2024-07-20", "Dra. María López", "Sello B"),
+//                List.of("3", "Neurología", "2024-03-05", "2024-08-12", "Dr. Carlos García", "Sello C"),
+//                List.of("4", "Dermatología", "2024-04-22", "2024-09-30", "Dra. Ana Martínez", "Sello D"),
+//                List.of("5", "Oftalmología", "2024-05-18", "2024-10-25", "Dr. Luis Rodríguez", "Sello E")
+//        );
+//
+//        model.addAttribute("headersmedic", headers);
+//        model.addAttribute("rowsmedic", rows);
+//
+//        return "layout";
+//    }
 
     @GetMapping("/productos/form")
     public String productoForm(Model model) {
