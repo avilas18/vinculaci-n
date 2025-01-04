@@ -15,14 +15,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Controller
-@RequestMapping("/catalogos")
+@RequestMapping("/catalogo")
 public class CatalogoViewController {
     @Autowired
     private CatalogoController catalogoController;
 
 
-    @GetMapping("/list")
-    public String getAll(Model model) {
+    @GetMapping("/listCatalago")
+    public String getAllCatalogo(Model model) {
         // Cabeceras de la tabla catalogo
         model.addAttribute("tipo", "catalagolist");
         model.addAttribute("title", "Catalogos");
@@ -30,7 +30,7 @@ public class CatalogoViewController {
         List<String> headers = List.of("ID", "Nombre", "Fecha creación", "Fecha modificación");
 
 
-        ResponseEntity<List<CatalogoDto>> response = catalogoController.getAll();
+        ResponseEntity<List<CatalogoDto>> response = catalogoController.getAllCatalogo();
         List<CatalogoDto> catalogos = response.getBody();
         List<CatalogoDto> personasValue = new ArrayList<>();
 
