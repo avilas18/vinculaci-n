@@ -26,6 +26,9 @@
     <link rel="stylesheet" th:href="@{plugins/overlayScrollbars/css/OverlayScrollbars.min.css}">
 
 
+    <link rel="stylesheet" th:href="@{/plugins/datatables-bs4/css/dataTables.bootstrap4.min.css}">
+    <script th:src="@{/plugins/datatables/jquery.dataTables.min.js}"></script>
+    <script th:src="@{/plugins/datatables-bs4/js/dataTables.bootstrap4.min.js}"></script>
 
 
 
@@ -75,7 +78,10 @@
 
   <!-- Contenido Principal -->
   <div class="content-wrapper">
+
+
     <section class="content">
+
 
       <div class="container-fluid">
 
@@ -149,8 +155,8 @@
                   <div th:insert="catalogo/formCatalogo :: formcatalogo"></div>
               </i>
 
-              <i th:case="catalogolist" >
-                  <div th:insert="/catalogo/listCatalago :: catalogolist"></div>
+              <i th:case="catalagolist" >
+                  <div th:insert="/catalogo/listCatalago :: listCatalago"></div>
               </i>
 
               <!-- despues de :: va el nombre del fragmento del formulario-->
@@ -172,27 +178,16 @@
 
 
 
-
             </span>
-
-
-
-
      </div>
 
    </section>
 
  </div>
 
-
-
  <!-- Footer -->
   <div th:insert="fragments/footer :: footer"></div>
 </div>
-
-
-
-
 <!-- JavaScript -->
 <script th:src="@{/plugins/jquery/jquery.min.js}"></script>
 <script th:src="@{/plugins/bootstrap/js/bootstrap.bundle.min.js}"></script>
@@ -448,6 +443,10 @@
       myDropzone.removeAllFiles(true)
     }
     // DropzoneJS Demo Code End
+
+
+
+
 </script>
 
 

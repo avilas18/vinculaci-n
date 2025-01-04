@@ -264,10 +264,9 @@ public class DashboardController {
     public String formProveedor(Model model) {
         model.addAttribute("tipo", "formProveedor");
         model.addAttribute("title", "Formulario Proveedor");
-        model.addAttribute("headerTitle", "Gestionar Proveedor");
-        model.addAttribute("content", "pueblo/formProveedor :: content");
-        return "layout";
+        return "layout"; // Se renderiza el layout principal
     }
+
 
     @GetMapping("/proveedor/listProveedor")
     public String listarProveedores(Model model) {
@@ -305,28 +304,28 @@ public class DashboardController {
     }
 
     //controlador de lista de catalogo.
-    @GetMapping("/catalogo/listCatalogo")
-    public String listarCatalogos(Model model) {
+    //@GetMapping("/catalogo/listCatalogo")
+    //public String listarCatalogos(Model model) {
         // Cabeceras de la tabla de Medicos
-        model.addAttribute("tipo", "catalogolist");
-        model.addAttribute("title", "Catalogos");
-        model.addAttribute("headerTitle", "Consultar Catalogos");
-        List<String> headers = List.of("ID", "NombreCatalogo", "Fecha creación","Fecha modificación");
+      //  model.addAttribute("tipo", "catalogolist");
+        //model.addAttribute("title", "Catalogos");
+        //model.addAttribute("headerTitle", "Consultar Catalogos");
+        //List<String> headers = List.of("ID", "NombreCatalogo", "Fecha creación","Fecha modificación");
 
         // Filas de datos de Catalogo
-        List<List<String>> rows = List.of(
-                List.of("1", "Cardiología", "2024-01-01", "2024-06-15"),
-                List.of("2", "Pediatría", "2024-02-10", "2024-07-20"),
-                List.of("3", "Neurología", "2024-03-05", "2024-08-12"),
-                List.of("4", "Dermatología", "2024-04-22", "2024-09-30"),
-                List.of("5", "Oftalmología", "2024-05-18", "2024-10-25")
-        );
+        //List<List<String>> rows = List.of(
+                //List.of("1", "Cardiología", "2024-01-01", "2024-06-15"),
+                //List.of("2", "Pediatría", "2024-02-10", "2024-07-20"),
+                //List.of("3", "Neurología", "2024-03-05", "2024-08-12"),
+                //List.of("4", "Dermatología", "2024-04-22", "2024-09-30"),
+                //List.of("5", "Oftalmología", "2024-05-18", "2024-10-25")
+        //);
 
-        model.addAttribute("headers", headers);
-        model.addAttribute("rows", rows);
+        //model.addAttribute("headers", headers);
+        //model.addAttribute("rows", rows);
 
-        return "layout";
-    }
+        //return "layout";
+    //}
 
     //controlador de Cita medica
     @GetMapping("/citaMedica/formCitaMedica")

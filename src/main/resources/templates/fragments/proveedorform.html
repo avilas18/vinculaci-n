@@ -1,55 +1,58 @@
 <div th:fragment="proveedorform">
-  <div class="card card-info" >
-    <div class="card-header">
-      <h3 class="card-title">Datos del Proveedor</h3>
-    </div>
-    <!-- /.card-header -->
-    <!-- form start -->
-    <form class="form-horizontal">
 
-      <div class="card-body">
-
-        <div class="form-group" >
-          <div class="form-group">
-            <label for="institucionDelSistema">Nombre Institución</label>
-            <input type="tEXT" class="form-control" id="institucionDelSistema" placeholder="Institución">
+      <section>
+        <div class="card card-info" >
+          <div class="card-header">
+            <h3 class="card-title">Datos del Proveedor</h3>
           </div>
-        </div>
+          <!-- /.card-header -->
+          <!-- form start -->
+          <form class="form-horizontal">
 
-        <div class="form-group" >
-          <label for="establecimientoDeSalud">Establecimiento de salud</label>
-          <input type="text" class="form-control" id="establecimientoDeSalud" placeholder="Descripcion">
-        </div>
+            <div class="card-body">
 
-        <div class="form-row">
-          <div class="form-group col-md-6">
-            <label for="fechaCreacion">Fecha de Creación</label>
-            <div class="input-group date" id="fechaCreacion" data-target-input="nearest">
-              <input type="text" class="form-control datetimepicker-input" data-target="#reservationdate"/>
-              <div class="input-group-append" data-target="#reservationdate" data-toggle="datetimepicker">
-                <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+              <div class="form-group" >
+                <div class="form-group">
+                  <label for="institucionDelSistema">Nombre Institución</label>
+                  <input type="tEXT" class="form-control" id="institucionDelSistema" placeholder="Institución">
+                </div>
+              </div>
+
+              <div class="form-group" >
+                <label for="establecimientoDeSalud">Establecimiento de salud</label>
+                <input type="text" class="form-control" id="establecimientoDeSalud" placeholder="Descripcion">
+              </div>
+
+              <div class="form-row">
+                <div class="form-group col-md-6">
+                  <label for="fechaCreacion">Fecha de Creación</label>
+                  <div class="input-group date" id="fechaCreacion" data-target-input="nearest">
+                    <input type="text" class="form-control datetimepicker-input" data-target="#reservationdate"/>
+                    <div class="input-group-append" data-target="#reservationdate" data-toggle="datetimepicker">
+                      <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group col-md-2">
+                  <label for="uncodigo">Código único</label>
+                  <input type="number" class="form-control" id="uncodigo">
+                </div>
+              </div>
+
+              <div class="form-group mb-3">
+                <div class="custom-control custom-checkbox">
+                  <input type="checkbox" name="terms" class="custom-control-input" id="estado">
+                  <label class="custom-control-label" for="estado">Estado.</label>
+                </div>
+              </div>
+
+              <div class="card-footer">
+                <button type="submit" class="btn btn-info">Guardar</button>
+                <button type="reset" class="btn btn-default float-right">Cancelar</button>
+
               </div>
             </div>
-          </div>
-          <div class="form-group col-md-2">
-            <label for="uncodigo">Código único</label>
-            <input type="number" class="form-control" id="uncodigo">
-          </div>
+          </form>
         </div>
-
-        <div class="form-group mb-3">
-          <div class="custom-control custom-checkbox">
-            <input type="checkbox" name="terms" class="custom-control-input" id="estado">
-            <label class="custom-control-label" for="estado">Estado.</label>
-          </div>
-        </div>
-
-        <div class="card-footer">
-          <button type="submit" class="btn btn-info">Guardar</button>
-          <button type="reset" class="btn btn-default float-right">Cancelar</button>
-
-        </div>
-      </div>
-    </form>
-  </div>
+      </section>
 </div>

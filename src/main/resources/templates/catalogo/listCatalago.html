@@ -5,12 +5,14 @@
     <title>Title</title>
 </head>
 <body>
-            <!-- Incluir fragmento DataTable -->
-            <div th:insert="fragments/datatable :: datatable(
-                                            'Listado de Catalogo',
-                                            ${headers},
-                                            ${rows})">
-            </div>
+        <!-- Incluir fragmento DataTable -->
+        <div th:insert="fragments/datatable/datatablecatalogo :: datatablecatalogo(
+                                    'Listado de Catalogos',
+                                    ${headers},
+                                    ${rows})">
+        </div>
+
+
 
 </body>
 </html>
