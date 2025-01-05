@@ -397,4 +397,33 @@ public class DashboardController {
         return "layout";
     }
 
+    @GetMapping("/expediente/formExpedientes")
+    public String ExpedienteForm(Model model) {
+        model.addAttribute("tipo", "formexpediente");
+        model.addAttribute("title", "Formulario Expediente");
+        model.addAttribute("headerTitle", "Gestionar Expediente");
+        model.addAttribute("content", "expediente/formExpedientes :: content");
+        return "layout";
+    }
+
+    @GetMapping("/expedienteDiagnostico/formExpedienteDiagnostico")
+    public String ExpedienteDiagnosticoForm(Model model) {
+        model.addAttribute("tipo", "formexpedienteDiagnostico");
+        model.addAttribute("title", "Formulario Expediente Diagnóstico");
+        model.addAttribute("headerTitle", "Gestionar Expediente Diagnóstico");
+        model.addAttribute("content", "expedienteDiagnostico/formExpedienteDiagnostico :: content");
+        return "layout";
+    }
+
+    @GetMapping("/agendamientoCita/formAgendamientoCita")
+    public String AgendamientoCitaForm(Model model) {
+        model.addAttribute("tipo", "formagendamientoCita");
+        model.addAttribute("title", "Formulario Agendamiento Cita");
+        model.addAttribute("headerTitle", "Gestionar Agendamientos de Citas");
+        model.addAttribute("content", "agendamientoCita/formAgendamientoCita :: content");
+        return "layout";
+    }
+
+
+
 }

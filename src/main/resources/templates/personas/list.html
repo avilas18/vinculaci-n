@@ -1,11 +1,12 @@
 <div th:fragment="personalist">
 
-                <!-- Incluir fragmento DataTable -->
-                <div th:insert="fragments/datatable/datatable :: datatable(
+
+    <!-- Incluir fragmento DataTable -->
+    <div th:insert="fragments/datatable/datatablePersona :: datatablePersona(
                         'Listado de Personas',
                         ${headers},
                         ${rows})">
-                </div>
+    </div>
 
 </div>
 

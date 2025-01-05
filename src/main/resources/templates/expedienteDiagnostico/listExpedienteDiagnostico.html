@@ -1,0 +1,8 @@
+<div th:fragment="listExpedienteDiagnostico">
+  <!-- Incluir fragmento DataTable -->
+  <div th:insert="fragments/datatable/datatableExpedienteDiagnostico :: datatableExpedienteDiagnostico(
+                        'Listado de Expedientes Diagnósticos',
+                        ${headers},
+                        ${rows})">
+  </div>
+</div>

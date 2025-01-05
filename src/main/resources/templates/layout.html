@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
-  <meta charset="UTF-8">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AdminLTE Dashboard</title>
-  <link rel="stylesheet" th:href="@{/dist/css/adminlte.min.css}">
+    <title>AdminLTE Dashboard</title>
+    <link rel="stylesheet" th:href="@{/dist/css/adminlte.min.css}">
     <!-- -->
     <!-- Google Font: Source Sans Pro -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
@@ -70,47 +70,51 @@
 </head>
 <body class="hold-transition sidebar-mini">
 <div class="wrapper">
-  <!-- Header -->
-  <div th:insert="fragments/header :: header"></div>
+    <!-- Header -->
+    <div th:insert="fragments/header :: header"></div>
 
-  <!-- Sidebar -->
-  <div th:insert="fragments/sidebar :: sidebar"></div>
+    <!-- Sidebar -->
+    <div th:insert="fragments/sidebar :: sidebar"></div>
 
-  <!-- Contenido Principal -->
-  <div class="content-wrapper">
-
-
-    <section class="content">
+    <!-- Contenido Principal -->
+    <div class="content-wrapper">
 
 
-      <div class="container-fluid">
-
-          <h1 th:text="${headerTitle}">Título de la Página</h1>
-
-          <!--
+        <section class="content">
 
 
-               <div th:insert="${content}"></div>
+            <div class="container-fluid">
+
+                <h1 th:text="${headerTitle}">Título de la Página</h1>
+
+                <!--
 
 
-               <div th:insert="dashboard :: content"></div>
-          -->
+                     <div th:insert="${content}"></div>
 
-            <span th:switch="${tipo}">
+
+                     <div th:insert="dashboard :: content"></div>
+                -->
+
+                <span th:switch="${tipo}">
               <i th:case="dashboard" class="fas fa-check red-text">
                   <div th:insert="dashboard :: content"></div>
               </i>
-              <i th:case="personas" class="fas fa-times orange-text">
+              <i th:case="personas" >
                    <div th:insert="personas/form :: persona"></div>
               </i>
-              <i th:case="productos" class="fas fa-times yellow-text">
-                  <div th:insert="productos/form :: producto"></div>
-              </i>
-              <i th:case="personalist" >
+                    <!--              <i th:case="productos" class="fas fa-times yellow-text">-->
+                    <!--                  <div th:insert="productos/form :: producto"></div>-->
+                    <!--              </i>-->
+              <i th:case="personaslist" >
                   <div th:insert="personas/list :: personalist"></div>
               </i>
               <i th:case="formpaciente" >
                   <div th:insert="pacientes/formPacientes :: formPacientes"></div>
+              </i>
+
+              <i th:case="pacienteslist" >
+                  <div th:insert="pacientes/listPacientes :: listPacientes"></div>
               </i>
               <i th:case="formrol" >
                   <div th:insert="rol/formRoles :: formRoles"></div>
@@ -151,10 +155,6 @@
                   <div th:insert="proveedor/formProveedor :: formProveedor"></div>
               </i>
 
-                <i th:case="proveedorlist" >
-                  <div th:insert="proveedor/listProveedor:: proveedorlist"></div>
-              </i>
-
               <i th:case="formcatalogo" >
                   <div th:insert="catalogo/formCatalogo :: formcatalogo"></div>
               </i>
@@ -163,13 +163,13 @@
                   <div th:insert="catalogo/listCatalogo :: listCatalogo"></div>
               </i>
 
-              <!-- despues de :: va el nombre del fragmento del formulario-->
+                    <!-- despues de :: va el nombre del fragmento del formulario-->
               <i th:case="formcita" >
                   <div th:insert="citaMedica/formCitaMedica :: formcita"></div>
               </i>
 
-              <i th:case="citamedicalist" >
-                  <div th:insert="citaMedica/listCitaMedica :: citamedicalist"></div>
+              <i th:case="citalist" >
+                  <div th:insert="/citaMedica/listCitaMedica :: citalist"></div>
               </i>
 
               <i th:case="formreceta" >
@@ -184,15 +184,37 @@
                   <div th:insert="medicamento/listMedicamento :: listMedicamento"></div>
               </i>
 
+              <i th:case="formagendamientoCita">
+                  <div th:insert="agendamientoCita/formAgendamientoCita :: formAgendamientoCita"></div>
+              </i>
+              <i th:case="agendamientolist">
+                  <div th:insert="agendamientoCita/listAgendamientoCita :: listAgendamientoCita"></div>
+              </i>
+
+              <i th:case="formexpediente">
+                <div th:insert="expediente/formExpedientes :: formExpedientes"></div>
+              </i>
+              <i th:case="expedienteslist">
+                 <div th:insert="expediente/listExpediente :: listExpediente"></div>
+              </i>
+
+              <i th:case="formexpedienteDiagnostico">
+                 <div th:insert="expedienteDiagnostico/formExpedienteDiagnostico :: formExpedienteDiagnostico"></div>
+              </i>
+              <i th:case="expedientediagnosticolist">
+                 <div th:insert="expedienteDiagnostico/listExpedienteDiagnostico :: listExpedienteDiagnostico"></div>
+              </i>
+
+
             </span>
-     </div>
+            </div>
 
-   </section>
+        </section>
 
- </div>
+    </div>
 
- <!-- Footer -->
-  <div th:insert="fragments/footer :: footer"></div>
+    <!-- Footer -->
+    <div th:insert="fragments/footer :: footer"></div>
 </div>
 <!-- JavaScript -->
 <script th:src="@{/plugins/jquery/jquery.min.js}"></script>
@@ -342,6 +364,51 @@
         }
       })
 
+      // Date picker para fechaAgendamiento
+        $('#fechaAgendamiento').datetimepicker({
+            format: 'L' // Solo fecha (formato largo)
+        });
+
+        // Date and time picker para fechaAgendamiento
+        $('#fechaAgendamientoDatetime').datetimepicker({
+            icons: { time: 'far fa-clock' } // Íconos de reloj para la selección de hora
+        });
+
+        // Date range picker para fechaAgendamiento
+        $('#fechaAgendamientoRange').daterangepicker();
+
+        // Date range picker con tiempo para fechaAgendamiento
+        $('#fechaAgendamientoRangeTime').daterangepicker({
+            timePicker: true,
+            timePickerIncrement: 30,
+            locale: {
+                format: 'MM/DD/YYYY hh:mm A' // Formato con hora y minutos
+            }
+        });
+
+        // Date picker para fechaCita
+        $('#fechaCita').datetimepicker({
+            format: 'L' // Solo fecha (formato largo)
+        });
+
+        // Date and time picker para fechaCita
+        $('#fechaCitaDatetime').datetimepicker({
+            icons: { time: 'far fa-clock' } // Íconos de reloj para la selección de hora
+        });
+
+        // Date range picker para fechaCita
+        $('#fechaCitaRange').daterangepicker();
+
+        // Date range picker con tiempo para fechaCita
+        $('#fechaCitaRangeTime').daterangepicker({
+            timePicker: true,
+            timePickerIncrement: 30,
+            locale: {
+                format: 'MM/DD/YYYY hh:mm A' // Formato con hora y minutos
+            }
+        });
+
+
 
 
 
@@ -421,6 +488,11 @@
       // Hookup the start button
       file.previewElement.querySelector(".start").onclick = function() { myDropzone.enqueueFile(file) }
     })
+
+    $(document).ready(function() {
+    $('.card').cardWidget();
+    });
+
 
     // Update the total progress bar
     myDropzone.on("totaluploadprogress", function(progress) {
