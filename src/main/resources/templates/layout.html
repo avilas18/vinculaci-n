@@ -180,6 +180,9 @@
                   <div th:insert="/receta/listReceta :: recetalist"></div>
               </i>
 
+              <i th:case="medicamentolist" >
+                  <div th:insert="medicamento/listMedicamento :: listMedicamento"></div>
+              </i>
 
             </span>
      </div>
