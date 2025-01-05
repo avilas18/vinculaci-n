@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" th:fragment="citalist">
+<html lang="en" th:fragment="citamedicalist">
 <head>
     <meta charset="UTF-8">
     <title>Title</title>
 </head>
 <body>
             <!-- Incluir fragmento DataTable -->
-            <div th:insert="fragments/datatable :: datatable(
-                                                        'Listado de Citas Medicas',
-                                                        ${headers},
-                                                        ${rows})">
+            <div th:insert="fragments/datatable/datatableCitamedica :: datatableCitamedica(
+                            'Listado de Citas Medicas',
+                             ${headers},
+                             ${rows})">
             </div>
 
 </body>

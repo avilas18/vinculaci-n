@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/catalogo")
+@RequestMapping("/api/citamedicas")
 public class CatalogoController {
     @Autowired
     private CatalogoService catalogoService;
