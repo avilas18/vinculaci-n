@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.ArrayList;
 
 @Controller
-@RequestMapping("/expediente_diagnostico")
+@RequestMapping("/expedientes_diagnosticos")
 public class ExpedienteDiagnosticoViewController {
 
     @Autowired
@@ -31,11 +31,11 @@ public class ExpedienteDiagnosticoViewController {
 
         // Obtener datos del API
         ResponseEntity<List<ExpedienteDiagnosticoDto>> response = expedienteDiagnosticoController.getAll();
-        List<ExpedienteDiagnosticoDto> expedientesDiagnosticos = response.getBody();
+        List<ExpedienteDiagnosticoDto> expedientes_diagnosticos = response.getBody();
         List<ExpedienteDiagnosticoDto> expedientesDiagnosticosValue = new ArrayList<>();
 
         model.addAttribute("headers", headers);
-        model.addAttribute("rows", expedientesDiagnosticos);
+        model.addAttribute("rows", expedientes_diagnosticos);
 
         return "layout";
     }

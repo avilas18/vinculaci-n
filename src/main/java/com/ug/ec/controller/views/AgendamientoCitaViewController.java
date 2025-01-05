@@ -31,11 +31,11 @@ public class AgendamientoCitaViewController {
 
         // Obtener datos del API
         ResponseEntity<List<AgendamientoCitaDto>> response = agendamientoCitaController.getAllAgendaCitas();
-        List<AgendamientoCitaDto> agendamientos = response.getBody();
+        List<AgendamientoCitaDto> agendamiento_citas = response.getBody();
         List<AgendamientoCitaDto> agendamientosValue = new ArrayList<>();
 
         model.addAttribute("headers", headers);
-        model.addAttribute("rows", agendamientos);
+        model.addAttribute("rows", agendamiento_citas);
 
         return "layout";
     }
