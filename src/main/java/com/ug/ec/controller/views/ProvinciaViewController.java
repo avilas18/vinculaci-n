@@ -19,7 +19,7 @@ public class ProvinciaViewController {
     @Autowired
     private ProvinciaController provinciaController;
 
-    @GetMapping("/list")
+    @GetMapping("/listprovincia")
     public String getAllProvincias(Model model) {
         // Configuración de la vista
         model.addAttribute("tipo", "provinciaslist");

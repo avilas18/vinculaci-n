@@ -15,7 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Controller
-@RequestMapping("/medico")
+@RequestMapping("/medicos")
 public class MedicoViewController {
     @Autowired
     private MedicoController medicoController;

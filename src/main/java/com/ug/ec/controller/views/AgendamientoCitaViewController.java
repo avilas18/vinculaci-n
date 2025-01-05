@@ -19,7 +19,7 @@ public class AgendamientoCitaViewController {
     @Autowired
     private AgendamientoCitaController agendamientoCitaController;
 
-    @GetMapping("/list")
+    @GetMapping("/listagendamientocita")
     public String getAllAgendamientos(Model model) {
         // Configuración de la vista
         model.addAttribute("tipo", "agendamientolist");

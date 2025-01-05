@@ -17,13 +17,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Controller
-@RequestMapping("/establecimiento")
+@RequestMapping("/establecimientos")
 public class EstablecimientoViewController {
     @Autowired
     private EstablecimientoController establecimientoController;
 
-
-    @GetMapping("/listEstablecimiento")
+    @GetMapping("/listestablecimiento")
     public String getAll(Model model) {
         // Cabeceras de la tabla establecimiento
         model.addAttribute("tipo", "establecimientolist");
