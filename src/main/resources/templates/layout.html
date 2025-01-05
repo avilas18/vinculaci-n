@@ -100,17 +100,21 @@
               <i th:case="dashboard" class="fas fa-check red-text">
                   <div th:insert="dashboard :: content"></div>
               </i>
-              <i th:case="personas" class="fas fa-times orange-text">
+              <i th:case="personas" >
                    <div th:insert="personas/form :: persona"></div>
               </i>
-              <i th:case="productos" class="fas fa-times yellow-text">
-                  <div th:insert="productos/form :: producto"></div>
-              </i>
-              <i th:case="personalist" >
+<!--              <i th:case="productos" class="fas fa-times yellow-text">-->
+<!--                  <div th:insert="productos/form :: producto"></div>-->
+<!--              </i>-->
+              <i th:case="personaslist" >
                   <div th:insert="personas/list :: personalist"></div>
               </i>
               <i th:case="formpaciente" >
                   <div th:insert="pacientes/formPacientes :: formPacientes"></div>
+              </i>
+
+              <i th:case="pacienteslist" >
+                  <div th:insert="pacientes/listPacientes :: listPacientes"></div>
               </i>
               <i th:case="formrol" >
                   <div th:insert="rol/formRoles :: formRoles"></div>
