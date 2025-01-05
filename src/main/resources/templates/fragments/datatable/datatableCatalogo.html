@@ -1,6 +1,5 @@
 <!-- src/main/resources/templates/fragments/datatable.html -->
-<div th:fragment="datatablecatalogo(title, headers, items)">
-
+<div th:fragment="datatableCatalogo(title, headers, items)">
   <div class="card">
     <div class="card-header">
       <h3 class="card-title" th:text="${title}"></h3>
@@ -18,6 +17,7 @@
         <tr th:each="item : ${items}">
           <td th:text="${item.id}"></td>
           <td th:text="${item.nombreCatalogo}"></td>
+          <td th:text="${item.estado}"></td>
           <td th:text="${item.fechaCreacion}"></td>
           <td th:text="${item.fechaModificacion}"></td>
         </tr>

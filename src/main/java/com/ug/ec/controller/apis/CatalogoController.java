@@ -12,44 +12,38 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/catalogos")
 public class CatalogoController {
-
     @Autowired
     private CatalogoService catalogoService;
 
     @GetMapping
-    public ResponseEntity<List<CatalogoDto>> getAll() {
+    public ResponseEntity<List<CatalogoDto>> getAllCatalogos() {
         List<CatalogoDto> catalogos = catalogoService.getAll();
         return new ResponseEntity<>(catalogos, HttpStatus.OK);
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<CatalogoDto> getById(@PathVariable Long id) {
+    public ResponseEntity<CatalogoDto> getCatalogoById(@PathVariable Long id) {
         CatalogoDto catalogo = catalogoService.getById(id);
-        if (catalogo != null) {
-            return new ResponseEntity<>(catalogo, HttpStatus.OK);
-        } else {
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-        }
+        return new ResponseEntity<>(catalogo, HttpStatus.OK);
     }
 
     @PostMapping
-    public ResponseEntity<CatalogoDto> create(@RequestBody CatalogoDto catalogoDto) {
-        CatalogoDto newCatologo = catalogoService.create(catalogoDto);
-        return new ResponseEntity<>(newCatologo, HttpStatus.CREATED);
+    public ResponseEntity<CatalogoDto> createCatalogo(@RequestBody CatalogoDto catalogoDto) {
+        CatalogoDto createdCatalogo = catalogoService.create(catalogoDto);
+        return new ResponseEntity<>(createdCatalogo, HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<CatalogoDto> update(@PathVariable Long id, @RequestBody CatalogoDto catalogoDto) {
+    public ResponseEntity<CatalogoDto> updateCatalogo(
+            @PathVariable Long id,
+            @RequestBody CatalogoDto catalogoDto
+    ) {
         CatalogoDto updatedCatalogo = catalogoService.update(id, catalogoDto);
-        if (updatedCatalogo != null) {
-            return new ResponseEntity<>(updatedCatalogo, HttpStatus.OK);
-        } else {
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-        }
+        return new ResponseEntity<>(updatedCatalogo, HttpStatus.OK);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable Long id) {
+    public ResponseEntity<Void> deleteCatalogo(@PathVariable Long id) {
         catalogoService.delete(id);
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }

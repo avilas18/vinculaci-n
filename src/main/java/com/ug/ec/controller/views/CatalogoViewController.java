@@ -7,38 +7,36 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
-import java.util.ArrayList;
 import java.util.List;
+import java.util.ArrayList;
 
 @Controller
 @RequestMapping("/catalogos")
 public class CatalogoViewController {
+
     @Autowired
     private CatalogoController catalogoController;
 
-
     @GetMapping("/list")
-    public String getAll(Model model) {
-        // Cabeceras de la tabla catalogo
-        model.addAttribute("tipo", "catalagolist");
+    public String getAllCatalogos(Model model) {
+        // Configuración de la vista
+        model.addAttribute("tipo", "catalogolist");
         model.addAttribute("title", "Catalogos");
-        model.addAttribute("headerTitle", "Consultar Catalogo");
-        List<String> headers = List.of("ID", "Nombre", "Fecha creación", "Fecha modificación");
+        model.addAttribute("headerTitle", "Consultar Catalogos");
 
+        // Cabeceras de la tabla
+        List<String> headers = List.of("ID", "Nombre del Catálogo", "Estado", "Fecha de Creación", "Fecha de Modificación");
 
-        ResponseEntity<List<CatalogoDto>> response = catalogoController.getAll();
+        // Obtener datos del API
+        ResponseEntity<List<CatalogoDto>> response = catalogoController.getAllCatalogos();
         List<CatalogoDto> catalogos = response.getBody();
-        List<CatalogoDto> personasValue = new ArrayList<>();
-
+        List<CatalogoDto> catalogosValue = new ArrayList<>();
 
         model.addAttribute("headers", headers);
         model.addAttribute("rows", catalogos);
 
         return "layout";
-
     }
 }
