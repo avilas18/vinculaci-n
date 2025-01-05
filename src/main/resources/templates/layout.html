@@ -361,6 +361,51 @@
         }
       })
 
+      // Date picker para fechaAgendamiento
+        $('#fechaAgendamiento').datetimepicker({
+            format: 'L' // Solo fecha (formato largo)
+        });
+
+        // Date and time picker para fechaAgendamiento
+        $('#fechaAgendamientoDatetime').datetimepicker({
+            icons: { time: 'far fa-clock' } // Íconos de reloj para la selección de hora
+        });
+
+        // Date range picker para fechaAgendamiento
+        $('#fechaAgendamientoRange').daterangepicker();
+
+        // Date range picker con tiempo para fechaAgendamiento
+        $('#fechaAgendamientoRangeTime').daterangepicker({
+            timePicker: true,
+            timePickerIncrement: 30,
+            locale: {
+                format: 'MM/DD/YYYY hh:mm A' // Formato con hora y minutos
+            }
+        });
+
+        // Date picker para fechaCita
+        $('#fechaCita').datetimepicker({
+            format: 'L' // Solo fecha (formato largo)
+        });
+
+        // Date and time picker para fechaCita
+        $('#fechaCitaDatetime').datetimepicker({
+            icons: { time: 'far fa-clock' } // Íconos de reloj para la selección de hora
+        });
+
+        // Date range picker para fechaCita
+        $('#fechaCitaRange').daterangepicker();
+
+        // Date range picker con tiempo para fechaCita
+        $('#fechaCitaRangeTime').daterangepicker({
+            timePicker: true,
+            timePickerIncrement: 30,
+            locale: {
+                format: 'MM/DD/YYYY hh:mm A' // Formato con hora y minutos
+            }
+        });
+
+
 
 
 
@@ -440,6 +485,11 @@
       // Hookup the start button
       file.previewElement.querySelector(".start").onclick = function() { myDropzone.enqueueFile(file) }
     })
+
+    $(document).ready(function() {
+    $('.card').cardWidget();
+    });
+
 
     // Update the total progress bar
     myDropzone.on("totaluploadprogress", function(progress) {
