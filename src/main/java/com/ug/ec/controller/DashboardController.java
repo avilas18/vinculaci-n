@@ -263,34 +263,36 @@ public class DashboardController {
     @GetMapping("/proveedor/formProveedor")
     public String formProveedor(Model model) {
         model.addAttribute("tipo", "formProveedor");
-        model.addAttribute("title", "Formulario Proveedor");
+        model.addAttribute("title", "Proveedor");
+        model.addAttribute("headerTitle", "Formulario Proveedores");
+
         return "layout"; // Se renderiza el layout principal
     }
 
 
-    @GetMapping("/proveedor/listProveedor")
-    public String listarProveedores(Model model) {
+    //@GetMapping("/proveedor/listProveedor")
+    //public String listarProveedores(Model model) {
         // Cabeceras de la tabla de Proveedores
-        model.addAttribute("tipo", "proveedorList");
-        model.addAttribute("title", "Proveedor");
-        model.addAttribute("headerTitle", "Consultar Proveedores");
-        List<String> headers = List.of("ID", "NombreProveedor", "RUC", "Dirección", "Celular", "Ciudad", "Correo", "Teléfono Vendedor", "Condiciones Entrega", "Fecha Creación", "Fecha Modificación");
+        //model.addAttribute("tipo", "proveedorList");
+        //model.addAttribute("title", "Proveedor");
+        //model.addAttribute("headerTitle", "Consultar Proveedores");
+       // List<String> headers = List.of("ID", "NombreProveedor", "RUC", "Dirección", "Celular", "Ciudad", "Correo", "Teléfono Vendedor", "Condiciones Entrega", "Fecha Creación", "Fecha Modificación");
 
         // Filas de datos de Proveedores (ejemplos ficticios)
-        List<List<String>> rows = List.of(
-                List.of("1", "Proveedor A", "1234567890", "Av. Ejemplo 123", "987654321", "Ciudad A", "proveedorA@email.com", "123456789", "Entrega inmediata", "2024-01-01T10:00", "2024-06-15T15:30"),
-                List.of("2", "Proveedor B", "0987654321", "Av. Ficticia 456", "912345678", "Ciudad B", "proveedorB@email.com", "234567890", "Entrega 7 días", "2024-02-10T09:00", "2024-07-20T16:45"),
-                List.of("3", "Proveedor C", "5678901234", "Calle Real 789", "921234567", "Ciudad C", "proveedorC@email.com", "345678901", "Entrega 5 días", "2024-03-05T11:00", "2024-08-12T17:20"),
-                List.of("4", "Proveedor D", "6789012345", "Calle Ficticia 101", "932345678", "Ciudad D", "proveedorD@email.com", "456789012", "Entrega 10 días", "2024-04-22T14:00", "2024-09-30T18:50"),
-                List.of("5", "Proveedor E", "7890123456", "Av. Imaginaria 202", "943456789", "Ciudad E", "proveedorE@email.com", "567890123", "Entrega inmediata", "2024-05-18T12:30", "2024-10-25T19:40"),
-                List.of("6", "Proveedor F", "8901234567", "Calle Inventada 303", "954567890", "Ciudad F", "proveedorF@email.com", "678901234", "Entrega 3 días", "2024-06-10T08:00", "2024-11-12T20:15")
-        );
+        //List<List<String>> rows = List.of(
+                //List.of("1", "Proveedor A", "1234567890", "Av. Ejemplo 123", "987654321", "Ciudad A", "proveedorA@email.com", "123456789", "Entrega inmediata", "2024-01-01T10:00", "2024-06-15T15:30"),
+                //List.of("2", "Proveedor B", "0987654321", "Av. Ficticia 456", "912345678", "Ciudad B", "proveedorB@email.com", "234567890", "Entrega 7 días", "2024-02-10T09:00", "2024-07-20T16:45"),
+               // List.of("3", "Proveedor C", "5678901234", "Calle Real 789", "921234567", "Ciudad C", "proveedorC@email.com", "345678901", "Entrega 5 días", "2024-03-05T11:00", "2024-08-12T17:20"),
+               // List.of("4", "Proveedor D", "6789012345", "Calle Ficticia 101", "932345678", "Ciudad D", "proveedorD@email.com", "456789012", "Entrega 10 días", "2024-04-22T14:00", "2024-09-30T18:50"),
+               // List.of("5", "Proveedor E", "7890123456", "Av. Imaginaria 202", "943456789", "Ciudad E", "proveedorE@email.com", "567890123", "Entrega inmediata", "2024-05-18T12:30", "2024-10-25T19:40"),
+                //List.of("6", "Proveedor F", "8901234567", "Calle Inventada 303", "954567890", "Ciudad F", "proveedorF@email.com", "678901234", "Entrega 3 días", "2024-06-10T08:00", "2024-11-12T20:15")
+       // );
 
-        model.addAttribute("headers", headers);
-        model.addAttribute("rows", rows);
+        //model.addAttribute("headers", headers);
+        //model.addAttribute("rows", rows);
 
-        return "layout";
-    }
+       //return "layout";
+   // }
 
 
     //controlador de Catalogo
