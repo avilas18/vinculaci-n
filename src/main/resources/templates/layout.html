@@ -151,6 +151,10 @@
                   <div th:insert="proveedor/formProveedor :: formProveedor"></div>
               </i>
 
+                <i th:case="proveedorlist" >
+                  <div th:insert="proveedor/listProveedor:: proveedorlist"></div>
+              </i>
+
               <i th:case="formcatalogo" >
                   <div th:insert="catalogo/formCatalogo :: formcatalogo"></div>
               </i>
@@ -164,8 +168,8 @@
                   <div th:insert="citaMedica/formCitaMedica :: formcita"></div>
               </i>
 
-              <i th:case="citalist" >
-                  <div th:insert="/citaMedica/listCitaMedica :: citalist"></div>
+              <i th:case="citamedicalist" >
+                  <div th:insert="citaMedica/listCitaMedica :: citamedicalist"></div>
               </i>
 
               <i th:case="formreceta" >
@@ -176,7 +180,6 @@
                   <div th:insert="/receta/listReceta :: recetalist"></div>
               </i>
 
-               // System.out.println("Hello, World!");
 
             </span>
      </div>
