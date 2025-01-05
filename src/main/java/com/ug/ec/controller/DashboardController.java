@@ -340,28 +340,28 @@ public class DashboardController {
     }
 
     //controlador de lista de citas
-    @GetMapping("/citaMedica/listCitaMedica")
-    public String listarCitasMedicas(Model model) {
+    //@GetMapping("/citaMedica/listCitaMedica")
+    //public String listarCitasMedicas(Model model) {
         // Cabeceras de la tabla de Medicos
-        model.addAttribute("tipo", "citalist");
-        model.addAttribute("title", "Citas Medicas");
-        model.addAttribute("headerTitle", "Consultar Citas medicas");
-        List<String> headers = List.of("ID","Fecha cita","Motivo consulta");
+      //  model.addAttribute("tipo", "citalist");
+        //model.addAttribute("title", "Citas Medicas");
+        //model.addAttribute("headerTitle", "Consultar Citas medicas");
+        //List<String> headers = List.of("ID","Fecha cita","Motivo consulta");
 
         // Filas de datos de citas medicas
-        List<List<String>> rows = List.of(
-                List.of("1", "2024-01-15", "Chequeo general"),
-                List.of("2", "2024-02-20", "Dolor de cabeza persistente"),
-                List.of("3", "2024-03-05", "Consulta de seguimiento"),
-                List.of("4", "2024-04-10", "Evaluación dermatológica"),
-                List.of("5", "2024-05-25", "Revisión oftalmológica")
-        );
+        //List<List<String>> rows = List.of(
+          //      List.of("1", "2024-01-15", "Chequeo general"),
+            //    List.of("2", "2024-02-20", "Dolor de cabeza persistente"),
+              //  List.of("3", "2024-03-05", "Consulta de seguimiento"),
+                //List.of("4", "2024-04-10", "Evaluación dermatológica"),
+                //List.of("5", "2024-05-25", "Revisión oftalmológica")
+        //);
 
-        model.addAttribute("headers", headers);
-        model.addAttribute("rows", rows);
+        //model.addAttribute("headers", headers);
+        //model.addAttribute("rows", rows);
 
-        return "layout";
-    }
+        //return "layout";
+    //}
 
     //controlador de Receta
     @GetMapping("/receta/formReceta")
