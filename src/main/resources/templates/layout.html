@@ -209,6 +209,10 @@
                  <div th:insert="expedienteDiagnostico/listExpedienteDiagnostico :: listExpedienteDiagnostico"></div>
               </i>
 
+              <i th:case="medicamentostocklist">
+                 <div th:insert="StockMedi/listStockMedicamento :: listStockMedicamento"></div>
+              </i>
+
 
             </span>
             </div>
