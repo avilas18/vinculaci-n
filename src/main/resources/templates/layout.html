@@ -151,16 +151,12 @@
                   <div th:insert="proveedor/formProveedor :: formProveedor"></div>
               </i>
 
-                <i th:case="proveedorlist" >
-                  <div th:insert="proveedor/listProveedor.html:: proveedorlist"></div>
-              </i>
-
               <i th:case="formcatalogo" >
                   <div th:insert="catalogo/formCatalogo :: formcatalogo"></div>
               </i>
 
               <i th:case="catalogolist" >
-                  <div th:insert="catalogo/listCatalago :: listCatalago"></div>
+                  <div th:insert="catalogo/listCatalogo :: listCatalogo"></div>
               </i>
 
               <!-- despues de :: va el nombre del fragmento del formulario-->
@@ -168,8 +164,8 @@
                   <div th:insert="citaMedica/formCitaMedica :: formcita"></div>
               </i>
 
-              <i th:case="citamedicalist" >
-                  <div th:insert="citaMedica/listCitaMedica :: citamedicalist"></div>
+              <i th:case="citalist" >
+                  <div th:insert="/citaMedica/listCitaMedica :: citalist"></div>
               </i>
 
               <i th:case="formreceta" >
