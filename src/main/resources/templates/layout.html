@@ -140,7 +140,7 @@
               </i>
 
                 <i th:case="establecimientolist" >
-                  <div th:insert="establecimiento/listEstablecimiento :: establecimientolist"></div>
+                  <div th:insert="establecimiento/listEstablecimiento :: listEstablecimiento"></div>
               </i>
 
                 <i th:case="formmedico" >
@@ -153,6 +153,10 @@
 
               <i th:case="formProveedor" >
                   <div th:insert="proveedor/formProveedor :: formProveedor"></div>
+              </i>
+
+              <i th:case="proveedorlist" >
+                  <div th:insert="proveedor/listProveedor :: listProveedor"></div>
               </i>
 
               <i th:case="formcatalogo" >
@@ -169,7 +173,7 @@
               </i>
 
               <i th:case="citalist" >
-                  <div th:insert="/citaMedica/listCitaMedica :: citalist"></div>
+                  <div th:insert="/citaMedica/listCitaMedica :: listCitaMedica"></div>
               </i>
 
               <i th:case="formreceta" >
@@ -203,10 +207,6 @@
               </i>
               <i th:case="expedientediagnosticolist">
                  <div th:insert="expedienteDiagnostico/listExpedienteDiagnostico :: listExpedienteDiagnostico"></div>
-              </i>
-
-              <i th:case="medicamentostocklist">
-                 <div th:insert="StockMedi/listStockMedicamento :: listStockMedicamento"></div>
               </i>
 
 
