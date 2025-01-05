@@ -424,6 +424,33 @@ public class DashboardController {
         return "layout";
     }
 
+    @GetMapping("/medicamento/formMedicamento")
+    public String MedicamentoForm(Model model) {
+        model.addAttribute("tipo", "formmedicamento");
+        model.addAttribute("title", "Formulario de medicamentos");
+        model.addAttribute("headerTitle", "Gestionar Medicamentos");
+        model.addAttribute("content", "medicamento/formMedicamento :: content");
+        return "layout";
+    }
+
+    @GetMapping("/StockMedi/formStockMedicamento")
+    public String StockMedicamentoForm(Model model) {
+        model.addAttribute("tipo", "formstockmedicamento");
+        model.addAttribute("title", "Formulario Stock Medicamento");
+        model.addAttribute("headerTitle", "Gestionar Stock Medicamento");
+        model.addAttribute("content", "StockMedi/formStockMedicamento :: content");
+        return "layout";
+    }
+
+    @GetMapping("/Nacionalidades/formNacionalidades")
+    public String NacionalidadesForm(Model model) {
+        model.addAttribute("tipo", "formnacionalidades");
+        model.addAttribute("title", "Formulario Nacionalidades etnicas");
+        model.addAttribute("headerTitle", "Gestionar Nacionalidades etnicas");
+        model.addAttribute("content", "Nacionalidades/formNacionalidades :: content");
+        return "layout";
+    }
+
 
 
 }

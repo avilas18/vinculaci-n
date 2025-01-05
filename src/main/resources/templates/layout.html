@@ -217,6 +217,19 @@
                  <div th:insert="Nacionalidades/listNacionalidades:: listNacionalidades"></div>
               </i>
 
+              <!--3 ultimos-->
+              <i th:case="formmedicamento">
+                <div th:insert="medicamento/formMedicamento :: formMedicamiento"></div>
+              </i>
+
+              <i th:case="formstockmedicamento">
+                <div th:insert="StockMedi/formStockMedicamento :: formStockMedicamento"></div>
+              </i>
+
+              <i th:case="formnacionalidades">
+                <div th:insert="Nacionalidades/formNacionalidades :: formNacionalidades"></div>
+              </i>
+
 
             </span>
             </div>
