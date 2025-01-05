@@ -176,6 +176,32 @@
                   <div th:insert="/receta/listReceta :: recetalist"></div>
               </i>
 
+
+              <i th:case="formagendamientoCita">
+                  <div th:insert="agendamientoCita/formAgendamientoCita :: formAgendamientoCita"></div>
+              </i>
+              <i th:case="agendamientolist">
+                  <div th:insert="agendamientoCita/listAgendamientoCita :: listAgendamientoCita"></div>
+              </i>
+
+              <i th:case="formexpediente">
+                <div th:insert="expediente/formExpedientes :: formExpedientes"></div>
+              </i>
+              <i th:case="expedienteslist">
+                 <div th:insert="expediente/listExpediente :: listExpediente"></div>
+              </i>
+
+              <i th:case="formexpedienteDiagnostico">
+                 <div th:insert="expedienteDiagnostico/formExpedienteDiagnostico :: formExpedienteDiagnostico"></div>
+              </i>
+              <i th:case="expedientediagnosticolist">
+                 <div th:insert="expedienteDiagnostico/listExpedienteDiagnostico :: listExpedienteDiagnostico"></div>
+              </i>
+
+
+
+
+
                // System.out.println("Hello, World!");
 
             </span>
