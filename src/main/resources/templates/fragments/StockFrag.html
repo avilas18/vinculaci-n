@@ -1,0 +1,128 @@
+
+<div th:fragment="StockFrag">
+  <div class="card card-info">
+    <div class="card-header">
+      <h3 class="card-title">Informacion de Consultas</h3>
+    </div>
+    <!-- /.card-header -->
+    <!-- form start -->
+    <form class="form-horizontal">
+      <div class="card-body p-4">
+        <!-- Primera fila -->
+        <div class="form-row">
+          <div class="form-group col-md-6">
+            <label for="nombre">Nombre</label>
+            <input type="text" class="form-control" id="nombre" placeholder="Nombre">
+          </div>
+          <div class="form-group col-md-6">
+            <label for="presentacion">Presentación</label>
+            <input type="text" class="form-control" id="presentacion" placeholder="Presentación">
+          </div>
+        </div>
+
+        <!-- Segunda fila -->
+        <div class="form-row">
+          <div class="form-group col-md-6">
+            <label for="concentracion">Concentración</label>
+            <input type="text" class="form-control" id="concentracion" placeholder="Concentración">
+          </div>
+          <div class="form-group col-md-6">
+            <label for="laboratorioFabricante">Laboratorio Fabricante</label>
+            <input type="text" class="form-control" id="laboratorioFabricante" placeholder="Laboratorio Fabricante">
+          </div>
+        </div>
+
+        <!-- Tercera fila -->
+        <div class="form-row">
+          <div class="form-group col-md-6">
+            <label for="fechaFabricacion">Fecha de Fabricación</label>
+            <input type="date" class="form-control" id="fechaFabricacion">
+          </div>
+          <div class="form-group col-md-6">
+            <label for="fechaCaducidad">Fecha de Caducidad</label>
+            <input type="date" class="form-control" id="fechaCaducidad">
+          </div>
+        </div>
+
+        <!-- Cuarta fila -->
+        <div class="form-row">
+          <div class="form-group col-md-6">
+            <label for="lote">Lote</label>
+            <input type="text" class="form-control" id="lote" placeholder="Lote">
+          </div>
+          <div class="form-group col-md-6">
+            <label for="registroSanitario">Registro Sanitario</label>
+            <input type="text" class="form-control" id="registroSanitario" placeholder="Registro Sanitario">
+          </div>
+        </div>
+
+        <!-- Quinta fila -->
+        <div class="form-row">
+          <div class="form-group col-md-6">
+            <label for="informacionExtra">Información Extra</label>
+            <input type="text" class="form-control" id="informacionExtra" placeholder="Información Extra">
+          </div>
+          <div class="form-group col-md-6">
+            <label for="codigoBarras">Código de Barras</label>
+            <input type="text" class="form-control" id="codigoBarras" placeholder="Código de Barras">
+          </div>
+        </div>
+
+        <!-- Sexta fila -->
+        <div class="form-row">
+          <div class="form-group col-md-6">
+            <label for="stokInicial">Stock Inicial</label>
+            <input type="number" class="form-control" id="stokInicial" placeholder="Stock Inicial">
+          </div>
+          <div class="form-group col-md-6">
+            <label for="stokActual">Stock Actual</label>
+            <input type="number" class="form-control" id="stokActual" placeholder="Stock Actual">
+          </div>
+        </div>
+
+        <!-- Séptima fila -->
+        <div class="form-row">
+          <div class="form-group col-md-6">
+            <label for="ubicacionAlmacen">Ubicación en Almacén</label>
+            <input type="text" class="form-control" id="ubicacionAlmacen" placeholder="Ubicación en Almacén">
+          </div>
+          <div class="form-group col-md-6">
+            <label for="observaciones">Observaciones</label>
+            <textarea class="form-control" id="observaciones" rows="3"></textarea>
+          </div>
+        </div>
+
+        <!-- Octava fila -->
+        <div class="form-row">
+          <div class="form-group col-md-6">
+            <label for="fechaUltimaObservacion">Fecha de Última Observación</label>
+            <input type="date" class="form-control" id="fechaUltimaObservacion">
+          </div>
+          <div class="form-group col-md-6">
+            <label for="fechaProximaObservacion">Fecha de Próxima Observación</label>
+            <input type="date" class="form-control" id="fechaProximaObservacion">
+          </div>
+        </div>
+
+        <!-- Novena fila -->
+        <div class="form-row">
+          <div class="form-group col-md-6">
+            <label for="responsableIngreso">Responsable del Ingreso</label>
+            <input type="text" class="form-control" id="responsableIngreso" placeholder="Responsable del Ingreso">
+          </div>
+          <div class="form-group col-md-6">
+            <label for="idMedicamento">ID Medicamento</label>
+            <input type="number" class="form-control" id="idMedicamento" placeholder="ID Medicamento">
+          </div>
+        </div>
+      </div>
+
+      <!-- Botones -->
+      <div class="card-footer">
+        <button type="submit" class="btn btn-info">Guardar</button>
+        <button type="reset" class="btn btn-default float-right">Cancelar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
