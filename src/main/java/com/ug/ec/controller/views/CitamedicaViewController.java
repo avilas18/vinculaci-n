@@ -19,7 +19,7 @@ public class CitamedicaViewController {
     private CitamedicaController citamedicaController;
 
 
-    @GetMapping("/list")
+    @GetMapping("/listcitamedica")
     public String getAllCitamedica(Model model) {
         // Cabeceras de la tabla establecimiento
         model.addAttribute("tipo", "citamedicalist");

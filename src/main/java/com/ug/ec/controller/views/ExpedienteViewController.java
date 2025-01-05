@@ -19,7 +19,7 @@ public class ExpedienteViewController {
     @Autowired
     private ExpedienteController expedienteController;
 
-    @GetMapping("/list")
+    @GetMapping("/listexpediente")
     public String getAllExpedientes(Model model) {
         // Configuración de la vista
         model.addAttribute("tipo", "expedienteslist");

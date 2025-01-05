@@ -13,13 +13,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Controller
-@RequestMapping("/proveedor")
+@RequestMapping("/proveedores")
 public class ProveedorViewController {
     @Autowired
     private ProveedorController proveedorController;
 
 
-    @GetMapping("/listProveedor")
+    @GetMapping("/listproveedor")
     public String getAllProveedores(Model model) {
         // Cabeceras de la tabla establecimiento
         model.addAttribute("tipo", "proveedorlist");

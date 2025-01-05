@@ -19,7 +19,7 @@ public class CatalogoViewController {
     @Autowired
     private CatalogoController catalogoController;
 
-    @GetMapping("/list")
+    @GetMapping("/listcatalogo")
     public String getAllCatalogos(Model model) {
         // Configuración de la vista
         model.addAttribute("tipo", "catalogolist");

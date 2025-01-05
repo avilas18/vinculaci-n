@@ -19,7 +19,7 @@ public class PersonaViewController {
     @Autowired
     private PersonaController personaController;
 
-    @GetMapping("/list")
+    @GetMapping("/listpersona")
     public String getAllPersonas(Model model) {
         // Configuración de la vista
         model.addAttribute("tipo", "personaslist");

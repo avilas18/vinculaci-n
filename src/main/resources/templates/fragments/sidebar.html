@@ -66,7 +66,7 @@
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a th:href="@{/personas/list}" class="nav-link">
+                                <a th:href="@{/personas/listpersona}" class="nav-link">
                                     <i class="nav-icon fas fa-user"></i>
                                     <p>
                                         Lista Persona
@@ -96,7 +96,7 @@
                             </li>
 
                             <li class="nav-item">
-                                <a th:href="@{/establecimiento/listEstablecimiento}" class="nav-link">
+                                <a th:href="@{/establecimientos/listestablecimiento}" class="nav-link">
                                     <i class="nav-icon fas fa-user"></i>
                                     <p>
                                         Lista Establecimiento
@@ -121,7 +121,7 @@
                                 <a th:href="@{/medico/formMedico}" class="nav-link">
                                     <i class="nav-icon fas fa-box"></i>
                                     <p>
-                                        Formulario Médico
+                                        Médico
                                     </p>
                                 </a>
                             </li>
@@ -152,14 +152,14 @@
                                 <a th:href="@{/rol/formRoles}" class="nav-link">
                                     <i class="nav-icon fas fa-box"></i>
                                     <p>
-                                        Formulario de Rol
+                                        Rol
                                     </p>
                                 </a>
                             </li>
 
                             <!---->
                             <li class="nav-item">
-                                <a th:href="@{/roles/list}" class="nav-link">
+                                <a th:href="@{/roles/listrol}" class="nav-link">
                                     <i class="nav-icon fas fa-user"></i>
                                     <p>
                                         Lista Roles
@@ -191,7 +191,7 @@
 
 
                             <li class="nav-item">
-                                <a th:href="@{/provincias/list}" class="nav-link">
+                                <a th:href="@{/provincias/listprovincia}" class="nav-link">
                                     <i class="nav-icon fas fa-user"></i>
                                     <p>
                                         Lista de Provincias
@@ -200,7 +200,7 @@
                             </li>
 
                             <li class="nav-item">
-                                <a th:href="@{/pueblos/list}" class="nav-link">
+                                <a th:href="@{/pueblos/listpueblo}" class="nav-link">
                                     <i class="nav-icon fas fa-user"></i>
                                     <p>
                                         Lista de Pueblos
@@ -231,7 +231,7 @@
                             </li>
 
                             <li class="nav-item">
-                                <a th:href="@{/catalogos/list}" class="nav-link">
+                                <a th:href="@{/catalogos/listcatalogo}" class="nav-link">
                                     <i class="nav-icon fas fa-user"></i>
                                     <p>
                                         Lista de Catalogos
@@ -262,7 +262,7 @@
                             </li>
 
                             <li class="nav-item">
-                                <a th:href="@{/citas_medicas/list}" class="nav-link">
+                                <a th:href="@{/citas_medicas/listcitamedica}" class="nav-link">
                                     <i class="nav-icon fas fa-user"></i>
                                     <p>
                                         Lista de Citas
@@ -321,7 +321,7 @@
                             </li>
 
                             <li class="nav-item">
-                                <a th:href="@{/proveedor/listProveedor}" class="nav-link">
+                                <a th:href="@{/proveedores/listproveedor}" class="nav-link">
                                     <i class="nav-icon fas fa-user"></i>
                                     <p>
                                         Lista de Proveedor
@@ -332,16 +332,33 @@
                     </li>
 
 
-<!--                    &lt;!&ndash; Formulario Producto &ndash;&gt;-->
-<!--                    <li class="nav-item">-->
-<!--                        <a th:href="@{/productos/form}" class="nav-link">-->
-<!--                            <i class="nav-icon fas fa-box"></i>-->
-<!--                            <p>-->
-<!--                                Producto-->
-<!--                            </p>-->
-<!--                        </a>-->
-<!--                    </li>-->
+                    <li class="nav-item ">
+                        <a href="#" class="nav-link ">
+                            <i class="nav-icon fas fa-edit"></i>
+                            <p>
+                                Parroquia
+                                <i class="right fas fa-angle-left"></i>
+                            </p>
+                        </a>
 
+                        <ul class="nav nav-treeview">
+                            <li class="nav-item">
+                                <a th:href="@{/parroquia/formParroquia}" class="nav-link">
+                                    <i class="nav-icon fas fa-user"></i>
+                                    <p>Formulario Parroquia</p>
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a th:href="@{/parroquias/listparroquia}" class="nav-link">
+                                    <i class="nav-icon fas fa-user"></i>
+                                    <p>
+                                        Lista de Parroquias
+                                    </p>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
 
                     <li class="nav-item ">
                         <a href="#" class="nav-link ">
@@ -399,7 +416,7 @@
 
                             <!---->
                             <li class="nav-item">
-                                <a th:href="@{/agendamiento_citas/list}" class="nav-link">
+                                <a th:href="@{/agendamiento_citas/listagendamientocita}" class="nav-link">
                                     <i class="nav-icon fas fa-user"></i>
                                     <p>
                                         Listado de Agendamientos de citas
@@ -430,7 +447,7 @@
 
                             <!---->
                             <li class="nav-item">
-                                <a th:href="@{/expedientes/list}" class="nav-link">
+                                <a th:href="@{/expedientes/listexpediente}" class="nav-link">
                                     <i class="nav-icon fas fa-user"></i>
                                     <p>
                                         Listado de Expedientes
@@ -462,7 +479,7 @@
 
                             <!---->
                             <li class="nav-item">
-                                <a th:href="@{/expediente_diagnostico/list}" class="nav-link">
+                                <a th:href="@{/expediente_diagnostico/listexpedientediagnostico}" class="nav-link">
                                     <i class="nav-icon fas fa-user"></i>
                                     <p>
                                         Listado de Expedientes Diagnostico
@@ -500,6 +517,38 @@
                             </li>
                         </ul>
                     </li>
+
+                    <li class="nav-item ">
+                        <a href="#" class="nav-link ">
+                            <i class="nav-icon fas fa-edit"></i>
+                            <p>
+                                Expedientes Diagnostico
+                                <i class="right fas fa-angle-left"></i>
+                            </p>
+                        </a>
+
+                        <ul class="nav nav-treeview">
+                            <li class="nav-item">
+                                <a th:href="@{/expedienteDiagnostico/formExpedienteDiagnostico}" class="nav-link">
+                                    <i class="nav-icon fas fa-box"></i>
+                                    <p>
+                                        Formulario de Expedientes Diagnostico
+                                    </p>
+                                </a>
+                            </li>
+
+                            <!---->
+                            <li class="nav-item">
+                                <a th:href="@{/expediente_diagnostico/listexpedientediagnostico}" class="nav-link">
+                                    <i class="nav-icon fas fa-user"></i>
+                                    <p>
+                                        Listado de Expedientes Diagnostico
+                                    </p>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+
 
 
                 </ul>

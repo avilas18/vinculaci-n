@@ -19,7 +19,7 @@ public class PuebloViewController {
     @Autowired
     private PuebloController puebloController;
 
-    @GetMapping("/list")
+    @GetMapping("/listpueblo")
     public String getAllPueblos(Model model) {
         // Configuración de la vista
         model.addAttribute("tipo", "puebloslist");

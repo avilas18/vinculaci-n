@@ -19,7 +19,7 @@ public class RolViewController {
     @Autowired
     private RolController rolController;
 
-    @GetMapping("/list")
+    @GetMapping("/listrol")
     public String getAllRoles(Model model) {
         // Configuración de la vista
         model.addAttribute("tipo", "roleslist");
