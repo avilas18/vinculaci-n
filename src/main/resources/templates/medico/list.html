@@ -1,0 +1,47 @@
+<!-- src/main/resources/templates/list.html -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Listado de Elementos</title>
+  <!-- Estilos de AdminLTE -->
+  <link rel="stylesheet" th:href="@{/plugins/fontawesome-free/css/all.min.css}">
+  <link rel="stylesheet" th:href="@{/dist/css/adminlte.min.css}">
+</head>
+<body>
+<div class="container mt-4">
+  <h1>Listado de Elementos</h1>
+
+  <!-- Botones de acciones generales -->
+  <div>
+    <div th:insert="fragments/button-crud2 :: crud-buttons2('/crear')">
+    </div>
+  </div>
+
+  <!-- Tabla con datos -->
+  <table class="table table-bordered table-striped">
+    <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="item : ${items}">
+      <td th:text="${item.id}"></td>
+      <td th:text="${item.primerNombre}"></td>
+      <td>
+        <div th:insert="fragments/button-crud :: crud-buttons('/editar/' + ${item.id}, '/eliminar/' + ${item.id}, '/ver/' + ${item.id})">
+        </div>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Scripts -->
+<script th:src="@{/plugins/jquery/jquery.min.js}"></script>
+<script th:src="@{/plugins/bootstrap/js/bootstrap.bundle.min.js}"></script>
+<script th:src="@{/dist/js/adminlte.min.js}"></script>
+</body>
+</html>
