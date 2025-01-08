@@ -1,0 +1,72 @@
+<div th:fragment="parroquiaform">
+
+  <section>
+    <div class="card card-info" >
+      <div class="card-header">
+        <h3 class="card-title">Datos del Proveedor</h3>
+      </div>
+      <!-- /.card-header -->
+      <!-- form start -->
+      <form class="form-horizontal">
+
+        <div class="card-body">
+
+          <div class="form-group" >
+            <div class="form-group">
+              <label for="institucionDelSistema">Nombre de la Parroquia</label>
+              <input type="tEXT" class="form-control" id="institucionDelSistema" placeholder="Institución">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="canton">Canton</label>
+            <select class="form-control" id="canton" name="canton">
+              <option value="" disabled selected>Seleccione un cantón</option>
+              <!-- Aquí deberías agregar las opciones dinámicamente con Thymeleaf -->
+              <option value="1">Durán</option>
+              <option value="2">Guayaquil</option>
+              <option value="3">El Empalme</option>
+              <option value="4">Balzar</option>
+              <option value="5">Colimes</option>
+              <option value="6">Palestina</option>
+              <option value="7">Santa Lucía</option>
+              <option value="8">Pedro carbo</option>
+              <option value="9">Isidro Ayora</option>
+              <option value="10">Lomas de Sargentillo</option>
+              <option value="11">Nobol</option>
+              <option value="12">Daule</option>
+              <option value="13">Salitre</option>
+              <option value="14">Samborondón</option>
+              <option value="15">San Jacinto de Yaguachi</option>
+              <option value="16">Alfredo Baquerizo Moreno</option>
+              <option value="17">Milagro</option>
+              <option value="18">Bolivar</option>
+              <option value="19">Naranjito</option>
+              <option value="20">General Antonio Elizalde</option>
+              <option value="21">Coronel Marcelino Maridueña</option>
+              <option value="22">El Triunfo</option>
+              <option value="23">Playas</option>
+              <option value="24">Naranjal</option>
+              <option value="25">Balao</option>
+
+              <!-- Se pueden agregar más opciones según la lista de cantones que tengas -->
+            </select>
+          </div>
+          <div class="form-group mb-3">
+            <div class="custom-control custom-checkbox">
+              <input type="checkbox" name="terms" class="custom-control-input" id="estado">
+              <label class="custom-control-label" for="estado">Estado.</label>
+            </div>
+          </div>
+
+
+          <div class="card-footer">
+            <button type="submit" class="btn btn-info">Guardar</button>
+            <button type="reset" class="btn btn-default float-right">Cancelar</button>
+
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+</div>

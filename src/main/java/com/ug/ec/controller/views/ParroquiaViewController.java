@@ -22,8 +22,8 @@ public class ParroquiaViewController {
     @GetMapping("/listparroquia")
     public String parroquiaController(Model model) {
         // Cabeceras de la tabla establecimiento
-        model.addAttribute("tipo", "citamedicalist");
-        model.addAttribute("title", "Cita Medica");
+        model.addAttribute("tipo", "parroquialist");
+        model.addAttribute("title", "Parroquia");
         model.addAttribute("headerTitle", "Consultar Parroquia");
         List<String> headers = List.of("ID", "Nombre", "Canton");
 

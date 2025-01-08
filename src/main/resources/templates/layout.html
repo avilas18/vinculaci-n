@@ -230,6 +230,13 @@
                 <div th:insert="Nacionalidades/formNacionalidades:: formNacionalidades"></div>
               </i>
 
+              <i th:case="formparroquia">
+                <div th:insert="parroquia/formParroquia :: formParroquia"></div>
+              </i>
+
+              <i th:case="parroquialist">
+                 <div th:insert="parroquia/listParroquia:: listParroquia"></div>
+              </i>
 
             </span>
             </div>
