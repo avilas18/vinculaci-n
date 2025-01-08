@@ -374,7 +374,7 @@ public class DashboardController {
     }
 
     //controlador de lista de Recetas
-    @GetMapping("/receta/listReceta")
+    /*@GetMapping("/receta/listReceta")
     public String listarRecetas(Model model) {
         // Cabeceras de la tabla de Medicos
         model.addAttribute("tipo", "recetalist");
@@ -396,7 +396,7 @@ public class DashboardController {
 
         return "layout";
     }
-
+*/
     @GetMapping("/expediente/formExpedientes")
     public String ExpedienteForm(Model model) {
         model.addAttribute("tipo", "formexpediente");

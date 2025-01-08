@@ -20,7 +20,7 @@ public class ParroquiaViewController {
 
 
     @GetMapping("/listparroquia")
-    public String parroquiaController(Model model) {
+    public String getAllParroquias(Model model) {
         // Cabeceras de la tabla establecimiento
         model.addAttribute("tipo", "parroquialist");
         model.addAttribute("title", "Parroquia");
