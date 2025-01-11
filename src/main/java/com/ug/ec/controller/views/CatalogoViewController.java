@@ -39,4 +39,13 @@ public class CatalogoViewController {
 
         return "layout";
     }
+    @GetMapping("/create")
+    public String showCreateForm(Model model) {
+        model.addAttribute("tipo", "catalogoform");
+        model.addAttribute("title", "Crear Catálogo");
+        model.addAttribute("headerTitle", "Crear Nuevo Catálogo");
+        model.addAttribute("catalogo", new CatalogoDto()); // Se pasa un objeto vacío para binding
+        return "layout"; // Asegúrate de que "layout" pueda renderizar fragmentos dinámicos
+    }
+
 }
