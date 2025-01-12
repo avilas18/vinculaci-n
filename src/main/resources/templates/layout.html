@@ -172,7 +172,7 @@
                   <div th:insert="citaMedica/formCitaMedica :: formcita"></div>
               </i>
 
-              <i th:case="citalist" >
+              <i th:case="citamedicalist" >
                   <div th:insert="/citaMedica/listCitaMedica :: listCitaMedica"></div>
               </i>
 
@@ -236,6 +236,14 @@
 
               <i th:case="parroquialist">
                  <div th:insert="parroquia/listParroquia:: listParroquia"></div>
+              </i>
+
+              <i th:case="formregistroadmision">
+                <div th:insert="/registroAdmision/formRegistroadmision :: formregistroadmision"></div>
+              </i>
+
+              <i th:case="registroadmisionlist">
+                 <div th:insert="registroAdmision/listRegistroadmsion :: listRegistroadmsion"></div>
               </i>
 
             </span>
@@ -377,6 +385,44 @@
         }
       })
 
+        //Date picker
+      $('#fechaAdmision').datetimepicker({
+          format: 'L'
+      });
+
+      //Date and time picker
+      $('#fechaAdmisiondatatime').datetimepicker({ icons: { time: 'far fa-clock' } });
+
+      //Date range picker
+      $('#fechaAdmi').daterangepicker()
+      //Date range picker with time picker
+      $('#fechaAdmisiontime').daterangepicker({
+        timePicker: true,
+        timePickerIncrement: 30,
+        locale: {
+          format: 'MM/DD/YYYY hh:mm A'
+        }
+      })
+
+      //Date picker
+      $('#fechaCita').datetimepicker({
+          format: 'L'
+      });
+
+      //Date and time picker
+      $('#fechaCitadatatime').datetimepicker({ icons: { time: 'far fa-clock' } });
+
+      //Date range picker
+      $('#fechaCit').daterangepicker()
+      //Date range picker with time picker
+      $('#fechaCitatime').daterangepicker({
+        timePicker: true,
+        timePickerIncrement: 30,
+        locale: {
+          format: 'MM/DD/YYYY hh:mm A'
+        }
+      })
+
       //Date picker
       $('#fechaModificacion').datetimepicker({
           format: 'L'
@@ -395,6 +441,12 @@
           format: 'MM/DD/YYYY hh:mm A'
         }
       })
+
+
+
+
+
+
 
       // Date picker para fechaAgendamiento
         $('#fechaAgendamiento').datetimepicker({

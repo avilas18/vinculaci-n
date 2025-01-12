@@ -1,0 +1,40 @@
+<div th:fragment="Fragregistroadmision">
+  <div class="card card-info">
+    <div class="card-header">
+      <h3 class="card-title">Informacion de Registro de Admision</h3>
+    </div>
+    <!-- /.card-header -->
+    <!-- form start -->
+    <form class="form-horizontal">
+
+      <div class="card-body">
+
+        <div class="form-row">
+          <div class="form-group col-md-6">
+            <label for="observaciones">Observaciones</label>
+            <textarea class="form-control" id="observaciones" rows="3"></textarea>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group col-md-6">
+            <label for="fechaAdmision">Fecha de Admision</label>
+            <div class="input-group date" id="fechaAdmision" data-target-input="nearest">
+              <input type="text" class="form-control datetimepicker-input" data-target="#reservationdate"/>
+              <div class="input-group-append" data-target="#fechaAdmision" data-toggle="datetimepicker">
+                <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- /.card-body -->
+      <div class="card-footer">
+        <button type="submit" class="btn btn-info">Grabar</button>
+        <button type="submit" class="btn btn-default float-right">Cancelar</button>
+      </div>
+      <!-- /.card-footer -->
+    </form>
+  </div>
+</div>
+
