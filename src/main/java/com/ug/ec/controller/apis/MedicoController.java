@@ -2,6 +2,7 @@ package com.ug.ec.controller.apis;
 
 import com.ug.ec.dto.medico.MedicoDto;
 import com.ug.ec.dto.medico.MedicoSaveDto;
+import com.ug.ec.service.MedicoService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -16,7 +17,7 @@ public class MedicoController {
     private MedicoService medicoService;
 
     @GetMapping(value = "/users")
-    private ResponseEntity<List<MedicoDto>> getAllMedicos() {
+    public ResponseEntity<List<MedicoDto>> getAllMedicos() {
         return new ResponseEntity<>(
                 medicoService.getAll(),
                 HttpStatus.OK
@@ -24,7 +25,7 @@ public class MedicoController {
     }
 
     @GetMapping(value = "/users/{id}")
-    private ResponseEntity<MedicoDto> getByIdMedico(@PathVariable Long id) {
+    public ResponseEntity<MedicoDto> getByIdMedico(@PathVariable Long id) {
         return new ResponseEntity<>(
                 medicoService.getById(id),
                 HttpStatus.OK
@@ -32,7 +33,7 @@ public class MedicoController {
     }
 
     @PostMapping(value = "/users")
-    private ResponseEntity<MedicoDto> createMedico(@RequestBody MedicoSaveDto medicoSaveDto) {
+    public ResponseEntity<MedicoDto> createMedico(@RequestBody MedicoSaveDto medicoSaveDto) {
         return new ResponseEntity<>(
                 medicoService.create(medicoSaveDto),
                 HttpStatus.CREATED
@@ -40,7 +41,7 @@ public class MedicoController {
     }
 
     @PutMapping(value = "/users")
-    private ResponseEntity<MedicoDto> updateMedico(@RequestBody MedicoSaveDto medicoSaveDto) {
+    public ResponseEntity<MedicoDto> updateMedico(@RequestBody MedicoSaveDto medicoSaveDto) {
         return new ResponseEntity<>(
                 medicoService.update(medicoSaveDto),
                 HttpStatus.OK
@@ -48,7 +49,7 @@ public class MedicoController {
     }
 
     @DeleteMapping(value = "/users/{id}")
-    private ResponseEntity<String> deleteMedico(@PathVariable Long id) {
+    public ResponseEntity<String> deleteMedico(@PathVariable Long id) {
         medicoService.delete(id);
 
         return new ResponseEntity<>(

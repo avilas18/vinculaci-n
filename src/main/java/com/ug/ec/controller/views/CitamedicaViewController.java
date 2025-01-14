@@ -1,6 +1,8 @@
 package com.ug.ec.controller.views;
 
+import com.ug.ec.controller.apis.CitaMedicaController;
 import com.ug.ec.dto.CitaMedicaDto;
+import com.ug.ec.dto.cita_medica.CitaMedicaDto;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -15,7 +17,7 @@ import java.util.List;
 @RequestMapping("/citas_medicas")
 public class CitamedicaViewController {
     @Autowired
-    private CitamedicaController citamedicaController;
+    private CitaMedicaController citamedicaController;
 
 
     @GetMapping("/listcitamedica")
@@ -26,7 +28,7 @@ public class CitamedicaViewController {
         model.addAttribute("headerTitle", "Consultar Cita medicas");
         List<String> headers = List.of("ID", "Fecha de cita", "Motivo de Consulta");
 
-        ResponseEntity<List<CitaMedicaDto>> response = citamedicaController.getAllCitamedica();
+        ResponseEntity<List<CitaMedicaDto>> response = citamedicaController.getAllCitasMedicas();
         List<CitaMedicaDto> citas_medicas = response.getBody();
         List<CitaMedicaDto> citamedicaValue = new ArrayList<>();
 

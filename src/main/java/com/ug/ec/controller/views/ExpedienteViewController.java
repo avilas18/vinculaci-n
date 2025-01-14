@@ -1,5 +1,6 @@
 package com.ug.ec.controller.views;
 
+import com.ug.ec.controller.apis.ExpedienteController;
 import com.ug.ec.dto.ExpedienteDto;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
