@@ -1,7 +1,6 @@
 package com.ug.ec.controller.views;
 
 import com.ug.ec.controller.apis.CitaMedicaController;
-import com.ug.ec.dto.CitaMedicaDto;
 import com.ug.ec.dto.cita_medica.CitaMedicaDto;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;

@@ -1,6 +1,7 @@
 package com.ug.ec.security.filter;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.ug.ec.domain.Usuario;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import jakarta.servlet.FilterChain;
@@ -43,7 +44,7 @@ public class JwtAuthenticationFilter extends UsernamePasswordAuthenticationFilte
         Usuario user = new ObjectMapper().readValue(request.getInputStream(), Usuario.class);
 
         UsernamePasswordAuthenticationToken authenticationToken = new UsernamePasswordAuthenticationToken(
-                user.getNombreUsuario(), user.getContrasena()
+                user.getUsername(), user.getPassword()
         );
 
         return authenticationManager.authenticate(authenticationToken);
