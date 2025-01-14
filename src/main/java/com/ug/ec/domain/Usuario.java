@@ -19,11 +19,12 @@ public class Usuario {
     @Column(name = "id_usuario")
     private Long id;
 
-    @Column(name = "nombre_usuario", length = 80, nullable = false)
-    private String nombreUsuario;
+    @Column(name = "nombre_usuario", unique = true, length = 80, nullable = false)
+    private String username;
 
-    @Column(name = "contrasena", length = 16, nullable = false)
-    private String contrasena;
+    // SE ESTABLECE LONGITUD DE 100 POR LA ENCRIPTACION DE LA CONTRASENA
+    @Column(name = "contrasena", length = 100, nullable = false)
+    private String password;
 
     @Column(name = "activo")
     private boolean isEnabled;

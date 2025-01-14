@@ -11,7 +11,7 @@ public class Canton {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_canton")
-    private Long canton;
+    private Long id;
 
     @Column(length = 100)
     private String nombreCanton;

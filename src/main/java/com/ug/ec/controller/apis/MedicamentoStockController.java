@@ -1,7 +1,6 @@
 package com.ug.ec.controller.apis;
 
 import com.ug.ec.dto.MedicamentoStockDto;
-import com.ug.ec.service.MedicamentoStockService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

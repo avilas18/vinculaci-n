@@ -8,6 +8,6 @@ public interface IBarrio {
     List<BarrioDto> getAll();
     BarrioDto getById(Long id);
     BarrioDto create(BarrioDto barrioDto);
-    BarrioDto update(Long id, BarrioDto barrioDto);
+    BarrioDto update(BarrioDto barrioDto);
     void delete(Long id);
 }

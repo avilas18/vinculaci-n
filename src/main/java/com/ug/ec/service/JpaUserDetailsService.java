@@ -21,7 +21,7 @@ public class JpaUserDetailsService implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        Optional<Usuario> userOptional = usuarioDao.findByNombreUsuario(username);
+        Optional<Usuario> userOptional = usuarioDao.findByUsername(username);
 
         Usuario user = userOptional.orElseThrow(
                 () -> new UsernameNotFoundException(String.format("El usuario %s no existe", username))
@@ -37,8 +37,8 @@ public class JpaUserDetailsService implements UserDetailsService {
                 .forEach(permiso -> authorities.add(new SimpleGrantedAuthority(permiso.getName())));
 
         return new org.springframework.security.core.userdetails.User(
-                user.getNombreUsuario(),
-                user.getContrasena(),
+                user.getUsername(),
+                user.getPassword(),
                 user.isEnabled(),
                 user.isAccountNoExpired(),
                 user.isCredentialNoExpired(),

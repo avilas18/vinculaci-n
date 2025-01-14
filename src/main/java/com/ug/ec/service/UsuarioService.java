@@ -1,8 +1,10 @@
 package com.ug.ec.service;
 
 import com.ug.ec.dao.EstablecimientoDao;
+import com.ug.ec.dao.RolDao;
 import com.ug.ec.dao.UsuarioDao;
 import com.ug.ec.domain.Establecimiento;
+import com.ug.ec.domain.Rol;
 import com.ug.ec.domain.Usuario;
 import com.ug.ec.dto.EstablecimientoDto;
 import com.ug.ec.dto.usuario.UsuarioDto;
@@ -11,21 +13,25 @@ import com.ug.ec.interfaces.IUsuario;
 import com.ug.ec.mapper.EstablecimientoMapper;
 import com.ug.ec.mapper.UsuarioMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.HashSet;
 import java.util.List;
-import java.util.Optional;
+import java.util.Set;
 
 @Service
 public class UsuarioService implements IUsuario {
     @Autowired
     private UsuarioDao usuarioDao;
     @Autowired
+    private RolDao rolDao;
+    @Autowired
     private EstablecimientoDao establecimientoDao;
 
-//    @Autowired
-//    private PasswordEncoder passwordEncoder;
+    @Autowired
+    private PasswordEncoder passwordEncoder;
 
     @Autowired
     private UsuarioMapper usuarioMapper;
@@ -54,7 +60,13 @@ public class UsuarioService implements IUsuario {
     @Override
     @Transactional
     public UsuarioDto create(UsuarioSaveDto usuarioSaveDto) {
-        // BUSCAMOS LAS RELACIONES
+        Set<Rol> roles = new HashSet<>();
+
+        // BUSCAMOS LAS RELACIONES ESTABLECIMIENTO - ROLES
+        usuarioSaveDto.getRoles().forEach(
+                rol -> roles.add(rolDao.findByName(rol.getName()).orElse(null))
+        );
+
         Establecimiento establecimiento = establecimientoDao.findById(
                 usuarioSaveDto.getEstablecimiento().getId()
         ).orElse(null);
@@ -63,10 +75,19 @@ public class UsuarioService implements IUsuario {
         Usuario usuario = usuarioMapper.toUsuario(usuarioSaveDto);
 
         // SETEAMOS LA CONTRASENA ENCRIPTADA
-//        usuario.setContrasena(passwordEncoder.encode(usuario.getContrasena()));
+        usuario.setPassword(passwordEncoder.encode(usuario.getPassword()));
+
+        // SETEAMOS LOS ROLES
+        usuario.setRoles(roles);
 
         // SETEAMOS LAS RELACIONES ESTABLECIMIENTO
         usuario.setEstablecimiento(establecimiento);
+
+        // SETEAMOS CONFIGURACIONES POR DEFECTO
+        usuario.setEnabled(true);
+        usuario.setAccountNoExpired(true);
+        usuario.setAccountNoLocked(true);
+        usuario.setCredentialNoExpired(true);
 
         // GUARDAMOS EL NUEVO USUARIO
         Usuario newUsuario = usuarioDao.save(usuario);
@@ -78,6 +99,7 @@ public class UsuarioService implements IUsuario {
     @Override
     @Transactional
     public UsuarioDto update(UsuarioSaveDto usuarioSaveDto) {
+        Set<Rol> roles = new HashSet<>();
         boolean isPresent = usuarioDao.findById(usuarioSaveDto.getId()).isPresent();
 
         if(!isPresent) return null;
@@ -85,12 +107,18 @@ public class UsuarioService implements IUsuario {
         Usuario usuario = usuarioMapper.toUsuario(usuarioSaveDto);
 
         // SETEAMOS LA CONTRASENA ENCRIPTADA
-//        usuario.setContrasena(passwordEncoder.encode(usuario.getContrasena()));
+        usuario.setPassword(passwordEncoder.encode(usuario.getPassword()));
 
         // BUSCAMOS RELACIONES
         Establecimiento establecimiento = establecimientoDao.findById(
                 usuarioSaveDto.getEstablecimiento().getId()
         ).orElse(null);
+
+        usuario.setRoles(roles);
+
+        usuarioSaveDto.getRoles().forEach(
+                rol -> roles.add(rolDao.findByName(rol.getName()).orElse(null))
+        );
 
         // ASIGNAMOS RELACIONES SI ESTAN PRESENTES
         if (establecimiento != null) {
@@ -113,22 +141,35 @@ public class UsuarioService implements IUsuario {
     }
 
     @Override
-    public Optional<Usuario> getByUsername(String username) {
-        return Optional.empty();
+    public UsuarioDto getByUsername(String username) {
+        Usuario usuario = usuarioDao.findByUsername(username)
+                .orElse(null);
+
+        if(usuario == null) return null;
+
+        return usuarioMapper.toUsuarioDto(usuario);
+
     }
 
     @Override
-    public Optional<Usuario> getByUsernameAndPassword(String username, String password) {
-        return Optional.empty();
+    public UsuarioDto getByUsernameAndPassword(String username, String password) {
+        Usuario usuario = usuarioDao.findByUsernameAndPassword(username, password)
+                .orElse(null);
+
+        if(usuario == null) return null;
+
+        return usuarioMapper.toUsuarioDto(usuario);
+
     }
 
     @Override
     public Boolean isValidatedByUsernameAndPassword(String username, String password) {
-        return null;
+        return usuarioDao.findByUsernameAndPassword(username, password)
+                .isPresent();
     }
 
     @Override
     public Boolean existsByUsername(String username) {
-        return null;
+        return usuarioDao.existsByUsername(username);
     }
 }

@@ -16,7 +16,7 @@ public class MedicoDto implements Serializable {
     private String estado;
 
     // DATOS PRINCIPALES DE ENTIDAD USUARIO
-    private String nombreUsuario;
+    private String username;
 
     // DATOS PRINCIPALES DE ENTIDAD MEDICO
     private String especialidad;

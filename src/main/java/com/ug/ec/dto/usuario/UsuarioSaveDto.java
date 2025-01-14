@@ -9,8 +9,8 @@ import java.util.Set;
 @Data
 public class UsuarioSaveDto {
     private Long id;
-    private String nombreUsuario;
-    private String contrasena;
+    private String username;
+    private String password;
     private Set<RolDto> roles;
     private EstablecimientoDto establecimiento;
 }

@@ -8,6 +8,6 @@ public interface IRol {
     List<RolDto> getAll();
     RolDto getById(Long id);
     RolDto create(RolDto rolDto);
-    RolDto update(Long id, RolDto rolDto);
+    RolDto update(RolDto rolDto);
     void delete(Long id);
 }

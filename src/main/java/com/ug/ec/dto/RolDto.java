@@ -4,13 +4,11 @@ import com.ug.ec.utils.RolEnum;
 import lombok.Data;
 
 import java.io.Serializable;
-import java.time.LocalDateTime;
+import java.util.Set;
 
 @Data
 public class RolDto implements Serializable {
     private Long id;
-    private RolEnum nombreRol;
-    private String descripcion;
-    private LocalDateTime fechaCreacion;
-    private LocalDateTime fechaModificacion;
+    private RolEnum name;
+    private Set<PermisoDto> permisos;
 }

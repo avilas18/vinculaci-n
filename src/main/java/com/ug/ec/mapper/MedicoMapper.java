@@ -26,7 +26,7 @@ public class MedicoMapper {
                 map(source.getPersona().getCedula(), destination.getCedula());
                 map(source.getPersona().getEstado(), destination.getEstado());
                 // Mapear Usuario (ya está funcionando correctamente)
-                map(source.getUsuario().getNombreUsuario(), destination.getNombreUsuario());
+                map(source.getUsuario().getUsername(), destination.getUsername());
                 // Mapear otros campos
                 map(source.getEspecialidad(), destination.getEspecialidad());
             }

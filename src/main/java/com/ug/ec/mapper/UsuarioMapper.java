@@ -19,12 +19,14 @@ public class UsuarioMapper {
         mapper.addMappings(new PropertyMap<Usuario, UsuarioDto>() {
             @Override
             protected void configure() {
-                // Mapear datos de Usuario a los campos de UsuarioDto
+                // Mapear campos de Establecimiento
                 map(source.getEstablecimiento().getEstablecimientoSalud(), destination.getEstablecimientoSalud());
                 map(source.getEstablecimiento().getInstitucionSistema(), destination.getInstitucionSistema());
-                // Mapear otros campos
-                map(source.getNombreUsuario(), destination.getNombreUsuario());
-                map(source.getContrasena(), destination.getContrasena());
+                // Mapear campos de Usuario
+                map(source.getUsername(), destination.getUsername());
+                map(source.getPassword(), destination.getPassword());
+                // Mapear campos de Rol
+                map(source.getRoles(), destination.getRoles());
             }
         });
     }

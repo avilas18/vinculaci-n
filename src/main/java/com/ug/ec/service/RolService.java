@@ -1,6 +1,8 @@
 package com.ug.ec.service;
 
+import com.ug.ec.dao.PermisoDao;
 import com.ug.ec.dao.RolDao;
+import com.ug.ec.domain.Permiso;
 import com.ug.ec.domain.Rol;
 import com.ug.ec.dto.RolDto;
 import com.ug.ec.interfaces.IRol;
@@ -8,12 +10,16 @@ import com.ug.ec.mapper.RolMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 @Service
 public class RolService implements IRol {
     @Autowired
     private RolDao rolDao;
+    @Autowired
+    private PermisoDao permisoDao;
 
     @Autowired
     private RolMapper rolMapper;
@@ -33,22 +39,37 @@ public class RolService implements IRol {
 
     @Override
     public RolDto create(RolDto rolDto) {
+        Set<Permiso> permisos = new HashSet<>();
+
+        rolDto.getPermisos().forEach(
+                permiso -> permisos.add(permisoDao.findById(permiso.getId()).orElse(null))
+        );
+
         Rol rol = rolMapper.toRol(rolDto);
-        Rol newRol = rolDao.save(rol);
-        return rolMapper.toRolDto(newRol);
+        rol.setPermisos(permisos);
+        Rol rolNew = rolDao.save(rol);
+
+        return rolMapper.toRolDto(rolNew);
     }
 
     @Override
-    public RolDto update(Long id, RolDto rolDto) {
-        Rol rol = rolDao.findById(id)
-                .orElseThrow(() -> new RuntimeException("Id del rol no encontrado"));
+    public RolDto update(RolDto rolDto) {
+        Set<Permiso> permisos = new HashSet<>();
 
-        rol.setName(rolDto.getNombreRol());
-//        rol.set(rolDto.getDescripcion());
+        boolean isPresent = rolDao.findById(rolDto.getId()).isPresent();
 
-        Rol updatedRol = rolDao.save(rol);
+        if(!isPresent) return null;
 
-        return rolMapper.toRolDto(updatedRol);
+        rolDto.getPermisos().forEach(
+                permiso -> permisos.add(permisoDao.findById(permiso.getId()).orElse(null))
+        );
+
+        Rol rol = rolMapper.toRol(rolDto);
+        rol.setPermisos(permisos);
+
+        Rol rolUpdate = rolDao.save(rol);
+
+        return rolMapper.toRolDto(rolUpdate);
     }
 
     @Override

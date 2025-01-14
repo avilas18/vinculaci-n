@@ -1,4 +1,4 @@
-package com.ug.ec.dto;
+package com.ug.ec.dto.cita_medica;
 
 import lombok.Data;
 

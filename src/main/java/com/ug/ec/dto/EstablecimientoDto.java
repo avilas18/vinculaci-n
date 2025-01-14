@@ -3,14 +3,14 @@ package com.ug.ec.dto;
 import lombok.Data;
 
 import java.io.Serializable;
-import java.util.Date;
+import java.time.LocalDateTime;
 
 @Data
 public class EstablecimientoDto implements Serializable {
     private Long id;
-    private String institucionDelSistema;
-    private String establecimientoDeSalud;
-    private int uncodigo;
-    private Date fechaCreacion;
+    private String institucionSistema;
+    private String establecimientoSalud;
+    private int unicodigo;
+    private LocalDateTime fechaCreacion;
     private char estado;
 }

@@ -58,6 +58,10 @@ public class PersonaService implements IPersona {
 
     @Override
     public void delete(Long id) {
+        Persona persona = personaDao.findById(id).orElse(null);
 
+        if (persona == null) return;
+
+        personaDao.delete(persona);
     }
 }

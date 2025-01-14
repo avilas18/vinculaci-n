@@ -42,7 +42,7 @@ public class Medico {
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     Set<AgendamientoCita> agendamientoCitas = new HashSet<>();
 
-    @OneToOne(cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+    @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_user")
     private Usuario usuario;
 

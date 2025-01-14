@@ -1,28 +1,34 @@
 package com.ug.ec.service;
 
 import com.ug.ec.dao.CantonDao;
+import com.ug.ec.dao.ProvinciaDao;
 import com.ug.ec.domain.Canton;
+import com.ug.ec.domain.Provincia;
 import com.ug.ec.dto.CantonDto;
+import com.ug.ec.dto.ProvinciaDto;
+import com.ug.ec.interfaces.ICanton;
 import com.ug.ec.mapper.CantonMapper;
+import com.ug.ec.mapper.ProvinciaMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
 @Service
-public class CantonService {
+public class CantonService implements ICanton {
 
     @Autowired
     private CantonDao cantonDao;
+    @Autowired
+    private ProvinciaDao provinciaDao;
 
     @Autowired
     private CantonMapper cantonMapper;
+    @Autowired
+    private ProvinciaMapper provinciaMapper;
 
-    /**
-     * Obtiene todos los cantones.
-     *
-     * @return Lista de CantonDto o null si no hay datos.
-     */
+    @Override
     public List<CantonDto> getAll() {
         List<Canton> cantones = cantonDao.findAll();
 
@@ -33,12 +39,7 @@ public class CantonService {
         return cantonMapper.toCantonDtos(cantones);
     }
 
-    /**
-     * Obtiene un cantón por ID.
-     *
-     * @param id Identificador del cantón.
-     * @return CantonDto o null si no se encuentra.
-     */
+    @Override
     public CantonDto getById(Long id) {
         Canton canton = cantonDao.findById(id).orElse(null);
 
@@ -49,42 +50,52 @@ public class CantonService {
         return cantonMapper.toCantonDto(canton);
     }
 
-    /**
-     * Crea un nuevo cantón.
-     *
-     * @param cantonDto Datos del cantón.
-     * @return CantonDto creado.
-     */
+    @Override
+    @Transactional
     public CantonDto create(CantonDto cantonDto) {
+        // BUSCAMOS LA RELACION CON PROVINCIA
+        Provincia provincia = provinciaDao.findById(
+                cantonDto.getProvincia().getId()
+        ).orElse(null);
+
+        // MAPEAMOS CANTONDTO CON CANTON
         Canton canton = cantonMapper.toCanton(cantonDto);
+
+        // SETEAMOS LAS RELACIONES
+        canton.setProvincia(provincia);
+
+        // GUARDAMOS EL NUEVO CANTON
         Canton newCanton = cantonDao.save(canton);
+
+        // RETORNAMOS EL CANTON MAPEADO
         return cantonMapper.toCantonDto(newCanton);
     }
 
-    /**
-     * Actualiza un cantón existente.
-     *
-     * @param id        Identificador del cantón a actualizar.
-     * @param cantonDto Datos del cantón actualizado.
-     * @return CantonDto actualizado o null si no se encuentra.
-     */
-    public CantonDto update(Long id, CantonDto cantonDto) {
-        if (!cantonDao.existsById(id)) {
-            return null;
-        }
+    @Override
+    @Transactional
+    public CantonDto update(CantonDto cantonDto) {
+        boolean isPresent = cantonDao.findById(cantonDto.getId()).isPresent();
+
+        if (!isPresent) return null;
 
         Canton canton = cantonMapper.toCanton(cantonDto);
-      //  canton.setId(id); // Aseguramos que el ID sea el correcto
-        Canton updatedCanton = cantonDao.save(canton);
 
-        return cantonMapper.toCantonDto(updatedCanton);
+        // BUSCAMOS RELACIONES
+        Provincia provincia = provinciaDao.findById(
+                cantonDto.getProvincia().getId()
+        ).orElse(null);
+
+        if(provincia != null) {
+            ProvinciaDto provinciaDto = cantonDto.getProvincia();
+            canton.setProvincia(provinciaMapper.toProvincia(provinciaDto));
+        }
+
+        Canton cantonUpdate = cantonDao.save(canton);
+
+        return cantonMapper.toCantonDto(cantonUpdate);
     }
 
-    /**
-     * Elimina un cantón por ID.
-     *
-     * @param id Identificador del cantón a eliminar.
-     */
+    @Override
     public void delete(Long id) {
         if (cantonDao.existsById(id)) {
             cantonDao.deleteById(id);

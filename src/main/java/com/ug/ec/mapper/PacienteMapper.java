@@ -46,6 +46,10 @@ public class PacienteMapper {
         return mapper.map(pacienteSaveDto, Paciente.class);
     }
 
+    public Paciente toPaciente(PacienteDto pacienteDto) {
+        return mapper.map(pacienteDto, Paciente.class);
+    }
+
     public PacienteDto toPacienteDto(Paciente paciente) {
         return mapper.map(paciente, PacienteDto.class);
     }

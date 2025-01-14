@@ -1,7 +1,6 @@
 package com.ug.ec.security.filter;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.ug.ec.domain.Usuario;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import jakarta.servlet.FilterChain;

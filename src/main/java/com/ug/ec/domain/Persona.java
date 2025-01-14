@@ -24,12 +24,12 @@ public class Persona {
     @Column(length = 80, nullable = false)
     private String segundoNombre;
 
-    @Column(length = 10, nullable = false)
+    @Column(length = 10, unique = true, nullable = false)
     private String cedula;
 
     private char estado;
 
-    @Column(length = 10, nullable = false)
+    @Column(length = 10, unique = true, nullable = false)
     private String telefono;
 
     @Column(length = 80, nullable = false)

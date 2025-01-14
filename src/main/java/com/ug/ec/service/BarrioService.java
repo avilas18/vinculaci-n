@@ -1,28 +1,34 @@
 package com.ug.ec.service;
 
 import com.ug.ec.dao.BarrioDao;
+import com.ug.ec.dao.ParroquiaDao;
 import com.ug.ec.domain.Barrio;
+import com.ug.ec.domain.Parroquia;
 import com.ug.ec.dto.BarrioDto;
+import com.ug.ec.dto.ParroquiaDto;
+import com.ug.ec.interfaces.IBarrio;
 import com.ug.ec.mapper.BarrioMapper;
+import com.ug.ec.mapper.ParroquiaMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
 @Service
-public class BarrioService {
+public class BarrioService implements IBarrio {
 
     @Autowired
     private BarrioDao barrioDao;
+    @Autowired
+    private ParroquiaDao parroquiaDao;
 
     @Autowired
     private BarrioMapper barrioMapper;
+    @Autowired
+    private ParroquiaMapper parroquiaMapper;
 
-    /**
-     * Obtiene todos los barrios.
-     *
-     * @return Lista de BarrioDto o null si no hay datos.
-     */
+    @Override
     public List<BarrioDto> getAll() {
         List<Barrio> barrios = barrioDao.findAll();
 
@@ -33,58 +39,54 @@ public class BarrioService {
         return barrioMapper.toBarrioDtos(barrios);
     }
 
-    /**
-     * Obtiene un barrio por ID.
-     *
-     * @param id Identificador del barrio.
-     * @return BarrioDto o null si no se encuentra.
-     */
+    @Override
     public BarrioDto getById(Long id) {
         Barrio barrio = barrioDao.findById(id).orElse(null);
 
-        if (barrio == null) {
-            return null;
-        }
+        if (barrio == null) return null;
 
         return barrioMapper.toBarrioDto(barrio);
     }
 
-    /**
-     * Crea un nuevo barrio.
-     *
-     * @param barrioDto Datos del barrio.
-     * @return BarrioDto creado.
-     */
+    @Override
+    @Transactional
     public BarrioDto create(BarrioDto barrioDto) {
+        Parroquia parroquia = parroquiaDao.findById(
+                barrioDto.getParroquia().getId()
+        ).orElse(null);
+
         Barrio barrio = barrioMapper.toBarrio(barrioDto);
+
+        barrio.setParroquia(parroquia);
+
         Barrio newBarrio = barrioDao.save(barrio);
         return barrioMapper.toBarrioDto(newBarrio);
     }
 
-    /**
-     * Actualiza un barrio existente.
-     *
-     * @param id        Identificador del barrio a actualizar.
-     * @param barrioDto Datos del barrio actualizado.
-     * @return BarrioDto actualizado o null si no se encuentra.
-     */
-    public BarrioDto update(Long id, BarrioDto barrioDto) {
-        if (!barrioDao.existsById(id)) {
-            return null;
-        }
+    @Override
+    @Transactional
+    public BarrioDto update(BarrioDto barrioDto) {
+        boolean isPresent = barrioDao.findById(barrioDto.getId()).isPresent();
+
+        if (!isPresent) return null;
 
         Barrio barrio = barrioMapper.toBarrio(barrioDto);
-        //barrio.setId(id); // Aseguramos que el ID sea el correcto
-        Barrio updatedBarrio = barrioDao.save(barrio);
 
-        return barrioMapper.toBarrioDto(updatedBarrio);
+        Parroquia parroquia = parroquiaDao.findById(
+                barrioDto.getParroquia().getId()
+        ).orElse(null);
+
+        if(parroquia != null) {
+            ParroquiaDto parroquiaDto = barrioDto.getParroquia();
+            barrio.setParroquia(parroquiaMapper.toParroquia(parroquiaDto));
+        }
+
+        Barrio barrioUpdate = barrioDao.save(barrio);
+
+        return barrioMapper.toBarrioDto(barrioUpdate);
     }
 
-    /**
-     * Elimina un barrio por ID.
-     *
-     * @param id Identificador del barrio a eliminar.
-     */
+    @Override
     public void delete(Long id) {
         if (barrioDao.existsById(id)) {
             barrioDao.deleteById(id);
