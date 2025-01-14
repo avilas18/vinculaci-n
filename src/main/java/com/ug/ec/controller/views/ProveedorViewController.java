@@ -1,6 +1,5 @@
 package com.ug.ec.controller.views;
 
-import com.ug.ec.controller.apis.ProveedorController;
 import com.ug.ec.dto.ProveedorDto;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;

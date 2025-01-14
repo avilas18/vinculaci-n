@@ -1,8 +1,5 @@
 package com.ug.ec.controller.views;
 
-import com.ug.ec.controller.apis.EstablecimientoController;
-import com.ug.ec.controller.apis.MedicoController;
-import com.ug.ec.dto.EstablecimientoDto;
 import com.ug.ec.dto.medico.MedicoDto;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;

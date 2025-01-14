@@ -1,16 +1,11 @@
 package com.ug.ec.controller.views;
 
-import com.ug.ec.controller.apis.EstablecimientoController;
-import com.ug.ec.controller.apis.PersonaController;
 import com.ug.ec.dto.EstablecimientoDto;
-import com.ug.ec.dto.PersonaDto;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import java.util.ArrayList;

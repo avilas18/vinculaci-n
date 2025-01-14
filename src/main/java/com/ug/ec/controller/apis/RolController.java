@@ -45,7 +45,7 @@ public class RolController {
             @PathVariable Long id, @RequestBody RolDto rolDto) {
 
         return new ResponseEntity<RolDto>(
-                rolService.update(id, rolDto),
+                rolService.update(rolDto),
                 HttpStatus.OK
         );
     }

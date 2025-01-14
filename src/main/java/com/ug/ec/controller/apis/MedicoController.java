@@ -17,7 +17,7 @@ public class MedicoController {
     private MedicoService medicoService;
 
     @GetMapping(value = "/users")
-    public ResponseEntity<List<MedicoDto>> getAllMedicos() {
+    private ResponseEntity<List<MedicoDto>> getAllMedicos() {
         return new ResponseEntity<>(
                 medicoService.getAll(),
                 HttpStatus.OK
@@ -25,7 +25,7 @@ public class MedicoController {
     }
 
     @GetMapping(value = "/users/{id}")
-    public ResponseEntity<MedicoDto> getByIdMedico(@PathVariable Long id) {
+    private ResponseEntity<MedicoDto> getByIdMedico(@PathVariable Long id) {
         return new ResponseEntity<>(
                 medicoService.getById(id),
                 HttpStatus.OK
@@ -33,7 +33,7 @@ public class MedicoController {
     }
 
     @PostMapping(value = "/users")
-    public ResponseEntity<MedicoDto> createMedico(@RequestBody MedicoSaveDto medicoSaveDto) {
+    private ResponseEntity<MedicoDto> createMedico(@RequestBody MedicoSaveDto medicoSaveDto) {
         return new ResponseEntity<>(
                 medicoService.create(medicoSaveDto),
                 HttpStatus.CREATED
@@ -41,7 +41,7 @@ public class MedicoController {
     }
 
     @PutMapping(value = "/users")
-    public ResponseEntity<MedicoDto> updateMedico(@RequestBody MedicoSaveDto medicoSaveDto) {
+    private ResponseEntity<MedicoDto> updateMedico(@RequestBody MedicoSaveDto medicoSaveDto) {
         return new ResponseEntity<>(
                 medicoService.update(medicoSaveDto),
                 HttpStatus.OK
@@ -49,7 +49,7 @@ public class MedicoController {
     }
 
     @DeleteMapping(value = "/users/{id}")
-    public ResponseEntity<String> deleteMedico(@PathVariable Long id) {
+    private ResponseEntity<String> deleteMedico(@PathVariable Long id) {
         medicoService.delete(id);
 
         return new ResponseEntity<>(

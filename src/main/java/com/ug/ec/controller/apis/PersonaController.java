@@ -16,7 +16,7 @@ public class PersonaController {
     private PersonaService personaService;
 
     @GetMapping(value = "/users")
-    public ResponseEntity<List<PersonaDto>> getAllPersonas() {
+    private ResponseEntity<List<PersonaDto>> getAllPersonas() {
         return new ResponseEntity<List<PersonaDto>>(
                 personaService.getAll(),
                 HttpStatus.OK
@@ -24,7 +24,7 @@ public class PersonaController {
     }
 
     @GetMapping(value = "/users/{id}")
-    public ResponseEntity<PersonaDto> getByIdPersona(@PathVariable Long id) {
+    private ResponseEntity<PersonaDto> getByIdPersona(@PathVariable Long id) {
         return new ResponseEntity<>(
                 personaService.getById(id),
                 HttpStatus.OK
@@ -32,7 +32,7 @@ public class PersonaController {
     }
 
     @PostMapping(value = "/users")
-    public ResponseEntity<PersonaDto> createPersona(@RequestBody PersonaDto personaDto) {
+    private ResponseEntity<PersonaDto> createPersona(@RequestBody PersonaDto personaDto) {
         return new ResponseEntity<PersonaDto>(
                 personaService.create(personaDto),
                 HttpStatus.CREATED
