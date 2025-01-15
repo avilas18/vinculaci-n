@@ -2,7 +2,7 @@ package com.ug.ec.service;
 
 import com.ug.ec.dao.CitaMedicaDao;
 import com.ug.ec.domain.CitaMedica;
-import com.ug.ec.dto.cita_medica.CitaMedicaDto;
+import com.ug.ec.dto.CitaMedicaDto;
 import com.ug.ec.interfaces.ICitaMedica;
 import com.ug.ec.mapper.CitaMedicaMapper;
 import org.springframework.beans.factory.annotation.Autowired;

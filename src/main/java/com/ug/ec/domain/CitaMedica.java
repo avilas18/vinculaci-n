@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.Data;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Objects;
@@ -18,7 +19,7 @@ public class CitaMedica {
     @Column(name = "id_cita_medica")
     private long id;
 
-    private LocalDateTime fechaCita;
+    private LocalDate fechaCita;
 
     @Column(length = 120, nullable = false)
     private String motivoConsulta;

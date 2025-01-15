@@ -366,25 +366,11 @@
         }
       })
 
+    $('#fechaCreacion').datetimepicker({
+    format: 'MM/DD/YYYY', // Formato compatible con LocalDate
+    icons: { time: 'far fa-clock'}
+    })
 
-      //Date picker
-      $('#fechaCreacion').datetimepicker({
-          format: 'L'
-      });
-
-      //Date and time picker
-      $('#fechaCreaciondatatime').datetimepicker({ icons: { time: 'far fa-clock' } });
-
-      //Date range picker
-      $('#fechaCrea').daterangepicker()
-      //Date range picker with time picker
-      $('#fechaCreaciontime').daterangepicker({
-        timePicker: true,
-        timePickerIncrement: 30,
-        locale: {
-          format: 'MM/DD/YYYY hh:mm A'
-        }
-      })
 
         //Date picker
       $('#fechaAdmision').datetimepicker({
@@ -405,24 +391,10 @@
         }
       })
 
-      //Date picker
       $('#fechaCita').datetimepicker({
-          format: 'L'
-      });
-
-      //Date and time picker
-      $('#fechaCitadatatime').datetimepicker({ icons: { time: 'far fa-clock' } });
-
-      //Date range picker
-      $('#fechaCit').daterangepicker()
-      //Date range picker with time picker
-      $('#fechaCitatime').daterangepicker({
-        timePicker: true,
-        timePickerIncrement: 30,
-        locale: {
-          format: 'MM/DD/YYYY hh:mm A'
-        }
-      })
+    format: 'MM/DD/YYYY', // Formato compatible con LocalDate
+    icons: { time: 'far fa-clock' }
+    })
 
       //Date picker
       $('#fechaModificacion').datetimepicker({
