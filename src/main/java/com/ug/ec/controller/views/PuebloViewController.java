@@ -7,6 +7,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import java.util.List;
@@ -27,6 +29,12 @@ public class PuebloViewController {
         model.addAttribute("content", "pueblo/formPueblo :: content");
         return "layout";
     }
+    @PostMapping("/guardar")
+    public String createPueblo(@ModelAttribute PuebloDto puebloDto) {
+        puebloController.createPueblo(puebloDto);
+        return "redirect:/pueblos/listpueblo";
+    }
+
 
     @GetMapping("/listpueblo")
     public String getAllPueblos(Model model) {

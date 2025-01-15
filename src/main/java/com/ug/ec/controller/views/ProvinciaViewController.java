@@ -7,6 +7,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import java.util.List;
@@ -28,6 +30,13 @@ public class ProvinciaViewController {
         return "layout";
     }
 
+    @PostMapping("/guardar")
+    public String createProvincia(@ModelAttribute ProvinciaDto provinciaDto) {
+        provinciaController.createProvincia(provinciaDto);
+        return "redirect:/provincias/listprovincia";
+    }
+
+
     @GetMapping("/listprovincia")
     public String getAllProvincias(Model model) {
         // Configuración de la vista
@@ -36,7 +45,7 @@ public class ProvinciaViewController {
         model.addAttribute("headerTitle", "Consultar Provincias");
 
         // Cabeceras de la tabla
-        List<String> headers = List.of("ID", "Nombre de la Provincia", "Estado");
+        List<String> headers = List.of("ID", "Nombre de la Provincia");
 
         // Obtener datos del API
         ResponseEntity<List<ProvinciaDto>> response = provinciaController.getAllProvincias();
