@@ -19,6 +19,15 @@ public class ExpedienteDiagnosticoViewController {
     @Autowired
     private ExpedienteDiagnosticoController expedienteDiagnosticoController;
 
+    @GetMapping("/formExpedienteDiagnostico")
+    public String ExpedienteDiagnosticoForm(Model model) {
+        model.addAttribute("tipo", "formexpedienteDiagnostico");
+        model.addAttribute("title", "Formulario Expediente Diagnóstico");
+        model.addAttribute("headerTitle", "Gestionar Expediente Diagnóstico");
+        model.addAttribute("content", "expedienteDiagnostico/formExpedienteDiagnostico :: content");
+        return "layout";
+    }
+
     @GetMapping("/listexpedientediagnostico")
     public String getAllExpedientes(Model model) {
         // Configuración de la vista

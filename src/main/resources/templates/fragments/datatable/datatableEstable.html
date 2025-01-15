@@ -16,9 +16,9 @@
         <!-- Filas dinámicas -->
         <tr th:each="item : ${items}">
           <td th:text="${item.id}"></td>
-          <td th:text="${item.institucionDelSistema}"></td>
-          <td th:text="${item.establecimientoDeSalud}"></td>
-          <td th:text="${item.uncodigo}"></td>
+          <td th:text="${item.institucionSistema}"></td>
+          <td th:text="${item.establecimientoSalud}"></td>
+          <td th:text="${item.unicodigo}"></td>
           <td th:text="${item.fechaCreacion}"></td>
         </tr>
         </tbody>

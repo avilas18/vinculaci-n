@@ -18,6 +18,14 @@ public class MedicamentoStockViewController {
     @Autowired
     private MedicamentoStockController medicamentoStockController;
 
+    @GetMapping("/formStockMedicamento")
+    public String StockMedicamentoForm(Model model) {
+        model.addAttribute("tipo", "formstockmedicamento");
+        model.addAttribute("title", "Formulario Stock Medicamento");
+        model.addAttribute("headerTitle", "Gestionar Stock Medicamento");
+        model.addAttribute("content", "StockMedi/formStockMedicamento :: content");
+        return "layout";
+    }
 
     @GetMapping("/listmedicamentostock")
     public String getAllMedicamentosStocks(Model model) {

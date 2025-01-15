@@ -18,6 +18,15 @@ public class EstablecimientoViewController {
     @Autowired
     private EstablecimientoController establecimientoController;
 
+    @GetMapping("/formEstablecimiento")
+    public String formEstablecimiento(Model model) {
+        model.addAttribute("tipo", "formestablecimiento");
+        model.addAttribute("title", "Formulario Establecimiento");
+        model.addAttribute("headerTitle", "Gestionar Establecimiento");
+        model.addAttribute("content", "establecimiento/formEstablecimiento :: content");
+        return "layout";
+    }
+
     @GetMapping("/listestablecimiento")
     public String getAll(Model model) {
         // Cabeceras de la tabla establecimiento

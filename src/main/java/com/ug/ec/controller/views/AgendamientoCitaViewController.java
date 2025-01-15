@@ -2,6 +2,7 @@ package com.ug.ec.controller.views;
 
 import com.ug.ec.controller.apis.AgendamientoCitaController;
 import com.ug.ec.dto.AgendamientoCitaDto;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -18,6 +19,15 @@ public class AgendamientoCitaViewController {
 
     @Autowired
     private AgendamientoCitaController agendamientoCitaController;
+
+    @GetMapping("/formAgendamientoCita")
+    public String AgendamientoCitaForm(Model model) {
+        model.addAttribute("tipo", "formagendamientoCita");
+        model.addAttribute("title", "Formulario Agendamiento Cita");
+        model.addAttribute("headerTitle", "Gestionar Agendamientos de Citas");
+        model.addAttribute("content", "agendamientoCita/formAgendamientoCita :: content");
+        return "layout";
+    }
 
     @GetMapping("/listagendamientocita")
     public String getAllAgendamientos(Model model) {
@@ -39,4 +49,8 @@ public class AgendamientoCitaViewController {
 
         return "layout";
     }
+
+
+
+
 }

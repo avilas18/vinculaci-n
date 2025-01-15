@@ -18,6 +18,14 @@ public class MedicamentoViewController {
     @Autowired
     private MedicamentoController medicamentoController;
 
+    @GetMapping("/formMedicamento")
+    public String MedicamentoForm(Model model) {
+        model.addAttribute("tipo", "formmedicamento");
+        model.addAttribute("title", "Formulario de medicamentos");
+        model.addAttribute("headerTitle", "Gestionar Medicamentos");
+        model.addAttribute("content", "medicamento/formMedicamento :: content");
+        return "layout";
+    }
 
     @GetMapping("/listmedicamento")
     public String getAll(Model model) {

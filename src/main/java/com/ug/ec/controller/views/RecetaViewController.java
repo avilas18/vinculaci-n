@@ -19,6 +19,15 @@ public class RecetaViewController {
     @Autowired
     private RecetaController recetaController;
 
+    @GetMapping("/formReceta")
+    public String formReceta(Model model) {
+        model.addAttribute("tipo", "formreceta");
+        model.addAttribute("title", "Formulario de Recetas");
+        model.addAttribute("headerTitle", "Gestionar Recetas");
+        model.addAttribute("content", "/receta/formReceta :: content");
+        return "layout";
+    }
+
     @GetMapping("/listreceta")
     public String getAllRecetas(Model model) {
         // Configuración de la vista

@@ -18,6 +18,14 @@ public class MedicoViewController {
     @Autowired
     private MedicoController medicoController;
 
+    @GetMapping("/formMedico")
+    public String formMedico(Model model) {
+        model.addAttribute("tipo", "formmedico");
+        model.addAttribute("title", "Formulario de Medicos");
+        model.addAttribute("headerTitle", "Gestionar Medicos");
+        model.addAttribute("content", "medico/formMedico :: content");
+        return "layout";
+    }
 
     @GetMapping("/listMedico")
     public String getAllMedicos(Model model) {

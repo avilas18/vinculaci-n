@@ -18,6 +18,15 @@ public class NacionalidadEtnicaViewController {
     @Autowired
     private NacionalidadEtnicaController nacionalidadEtnicaController;
 
+    @GetMapping("/formNacionalidades")
+    public String NacionalidadesForm(Model model) {
+        model.addAttribute("tipo", "formnacionalidades");
+        model.addAttribute("title", "Formulario Nacionalidades etnicas");
+        model.addAttribute("headerTitle", "Gestionar Nacionalidades etnicas");
+        model.addAttribute("content", "Nacionalidades/formNacionalidades :: content");
+        return "layout";
+    }
+
     @GetMapping("/listnacionalidades")
     public String getAllNacionalidadesEtnicas(Model model) {
         // Cabeceras de la tabla establecimiento

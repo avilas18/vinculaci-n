@@ -18,6 +18,14 @@ public class ParroquiaViewController {
     @Autowired
     private ParroquiaController parroquiaController;
 
+    @GetMapping("/formParroquia")
+    public String ParroquiaForm(Model model) {
+        model.addAttribute("tipo", "formparroquia");
+        model.addAttribute("title", "Formulario Parroquia");
+        model.addAttribute("headerTitle", "Gestionar Parroquias");
+        model.addAttribute("content", "parroquia/formParroquia :: content");
+        return "layout";
+    }
 
     @GetMapping("/listparroquia")
     public String getAllParroquias(Model model) {

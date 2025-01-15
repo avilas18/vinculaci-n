@@ -18,6 +18,15 @@ public class ProveedorViewController {
     @Autowired
     private ProveedorController proveedorController;
 
+    @GetMapping("/formProveedor")
+    public String formProveedor(Model model) {
+        model.addAttribute("tipo", "formProveedor");
+        model.addAttribute("title", "Proveedor");
+        model.addAttribute("headerTitle", "Formulario Proveedores");
+
+        return "layout"; // Se renderiza el layout principal
+    }
+
 
     @GetMapping("/listproveedor")
     public String getAllProveedores(Model model) {

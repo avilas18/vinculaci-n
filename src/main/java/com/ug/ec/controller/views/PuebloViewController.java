@@ -19,6 +19,15 @@ public class PuebloViewController {
     @Autowired
     private PuebloController puebloController;
 
+    @GetMapping("/formPueblo")
+    public String formPueblo(Model model) {
+        model.addAttribute("tipo", "formpueblo");
+        model.addAttribute("title", "Formulario Pueblo");
+        model.addAttribute("headerTitle", "Gestionar Pueblo");
+        model.addAttribute("content", "pueblo/formPueblo :: content");
+        return "layout";
+    }
+
     @GetMapping("/listpueblo")
     public String getAllPueblos(Model model) {
         // Configuración de la vista

@@ -19,6 +19,15 @@ public class RolViewController {
     @Autowired
     private RolController rolController;
 
+    @GetMapping("/formRoles")
+    public String RolForm (Model model) {
+        model.addAttribute("tipo", "formrol");
+        model.addAttribute("title", "Formulario Rol");
+        model.addAttribute("headerTitle", "Gestionar Rol");
+        model.addAttribute("content", "rol/formRoles :: content");
+        return "layout";
+    }
+
     @GetMapping("/listrol")
     public String getAllRoles(Model model) {
         // Configuración de la vista

@@ -19,6 +19,15 @@ public class RegistroadmisionViewController {
     @Autowired
     private RegistroAdmisionController registroAdmisionController;
 
+    @GetMapping("/formRegistroadmision")
+    public String formReceta(Model model) {
+        model.addAttribute("tipo", "formregistroadmision");
+        model.addAttribute("title", "Formulario de Registro Admision");
+        model.addAttribute("headerTitle", "Gestionar Registro Admision");
+        model.addAttribute("content", "/registroAdmision/formRegistroadmision:: content");
+        return "layout";
+    }
+
     @GetMapping("/listregistroadmision")
     public String getAllRegistros(Model model) {
         // Configuración de la vista
