@@ -19,6 +19,15 @@ public class ExpedienteViewController {
     @Autowired
     private ExpedienteController expedienteController;
 
+    @GetMapping("/formExpedientes")
+    public String ExpedienteForm(Model model) {
+        model.addAttribute("tipo", "formexpediente");
+        model.addAttribute("title", "Formulario Expediente");
+        model.addAttribute("headerTitle", "Gestionar Expediente");
+        model.addAttribute("content", "expediente/formExpedientes :: content");
+        return "layout";
+    }
+
     @GetMapping("/listexpediente")
     public String getAllExpedientes(Model model) {
         // Configuración de la vista

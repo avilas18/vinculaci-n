@@ -7,6 +7,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import java.util.List;
@@ -18,6 +20,21 @@ public class PersonaViewController {
 
     @Autowired
     private PersonaController personaController;
+
+    @GetMapping("/form")
+    public String personaForm(Model model) {
+        model.addAttribute("tipo", "personas");
+        model.addAttribute("title", "Formulario Persona");
+        model.addAttribute("headerTitle", "Gestionar Persona");
+        model.addAttribute("content", "personas/form :: content");
+        return "layout";
+    }
+
+    @PostMapping("/guardar")
+    public String createPersona(@ModelAttribute PersonaDto personaDto) {
+        personaController.createPersona(personaDto);
+        return "redirect:/personas/listpersona";
+    }
 
     @GetMapping("/listpersona")
     public String getAllPersonas(Model model) {

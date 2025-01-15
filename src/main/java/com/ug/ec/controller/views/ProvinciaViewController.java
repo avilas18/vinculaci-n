@@ -19,6 +19,15 @@ public class ProvinciaViewController {
     @Autowired
     private ProvinciaController provinciaController;
 
+    @GetMapping("/formProvincia")
+    public String formProvincia(Model model) {
+        model.addAttribute("tipo", "formprovincia");
+        model.addAttribute("title", "Formulario Provincia");
+        model.addAttribute("headerTitle", "Gestionar Localidad");
+        model.addAttribute("content", "provincia/formProvincia :: content");
+        return "layout";
+    }
+
     @GetMapping("/listprovincia")
     public String getAllProvincias(Model model) {
         // Configuración de la vista

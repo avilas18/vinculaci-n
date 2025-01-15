@@ -19,6 +19,16 @@ public class PacienteViewController {
     @Autowired
     private PacienteController pacienteController;
 
+    @GetMapping("/formPacientes")
+    public String personaPacienteForm(Model model) {
+        model.addAttribute("tipo", "formpaciente");
+        model.addAttribute("title", "Formulario Paciente");
+        model.addAttribute("headerTitle", "Gestionar Paciente");
+        model.addAttribute("content", "pacientes/formPacientes :: content");
+
+        return "layout";
+    }
+
     @GetMapping("/list")
     public String getAllPacientes(Model model) {
         // Configuración de la vista
