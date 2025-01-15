@@ -45,7 +45,7 @@ public class PersonaViewController {
 
         // Cabeceras de la tabla
         List<String> headers = List.of("ID", "Primer Apellido", "Segundo Apellido", "Primer Nombre", "Segundo Nombre",
-                "Cédula", "Estado", "Teléfono", "Dirección", "Correo Electrónico");
+                "Cédula", "Teléfono", "Dirección", "Correo Electrónico");
 
         // Obtener datos del API
         ResponseEntity<List<PersonaDto>> response = personaController.getAllPersonas();
