@@ -1,6 +1,6 @@
 package com.ug.ec.controller.apis;
 
-import com.ug.ec.dto.cita_medica.CitaMedicaDto;
+import com.ug.ec.dto.CitaMedicaDto;
 import com.ug.ec.service.CitaMedicaService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;

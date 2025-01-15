@@ -1,6 +1,6 @@
 package com.ug.ec.interfaces;
 
-import com.ug.ec.dto.cita_medica.CitaMedicaDto;
+import com.ug.ec.dto.CitaMedicaDto;
 
 import java.util.List;
 

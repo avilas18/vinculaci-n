@@ -1,12 +1,15 @@
 package com.ug.ec.controller.views;
 
 import com.ug.ec.controller.apis.CitaMedicaController;
-import com.ug.ec.dto.cita_medica.CitaMedicaDto;
+import com.ug.ec.dto.PersonaDto;
+import com.ug.ec.dto.CitaMedicaDto;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import java.util.ArrayList;
@@ -26,13 +29,19 @@ public class CitamedicaViewController {
         return "layout";
     }
 
+    @PostMapping("/guardar")
+    public String createCitaMedica(@ModelAttribute CitaMedicaDto citaMedicaDto) {
+        citamedicaController.createCitaMedica(citaMedicaDto);
+        return "redirect:/citas_medicas/listcitamedica";
+    }
+
     @GetMapping("/listcitamedica")
     public String getAllCitamedica(Model model) {
         // Cabeceras de la tabla establecimiento
         model.addAttribute("tipo", "citamedicalist");
         model.addAttribute("title", "Cita medica");
         model.addAttribute("headerTitle", "Consultar Cita medicas");
-        List<String> headers = List.of("ID", "Fecha de cita", "Motivo de Consulta");
+        List<String> headers = List.of("ID", "Fecha de cita", "Motivo de Consulta","Estado");
 
         ResponseEntity<List<CitaMedicaDto>> response = citamedicaController.getAllCitasMedicas();
         List<CitaMedicaDto> citas_medicas = response.getBody();

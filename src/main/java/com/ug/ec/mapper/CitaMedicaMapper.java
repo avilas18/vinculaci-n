@@ -1,7 +1,7 @@
 package com.ug.ec.mapper;
 
 import com.ug.ec.domain.CitaMedica;
-import com.ug.ec.dto.cita_medica.CitaMedicaDto;
+import com.ug.ec.dto.CitaMedicaDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Component;
 
