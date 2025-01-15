@@ -1,59 +1,67 @@
 <div th:fragment="estableform">
-  <div class="card card-info">
-    <div class="card-header">
-      <h3 class="card-title">Informacion del Establecimiento</h3>
-    </div>
-    <!-- /.card-header -->
-    <!-- form start -->
-    <form class="form-horizontal">
+  <form th:action="@{/establecimientos/guardar}" method="POST">
 
-      <div class="card-body">
-
-        <div class="form-group" >
-          <div class="form-group">
-            <label for="institucionSistema">Nombre Institución</label>
-            <input type="tEXT" class="form-control" id="institucionSistema" placeholder="Institución">
-          </div>
+    <div class="card card-info">
+        <div class="card-header">
+          <h3 class="card-title">Informacion del Establecimiento</h3>
         </div>
+        <!-- /.card-header -->
+        <!-- form start -->
+        <form class="form-horizontal">
 
-        <div class="form-group" >
-          <label for="establecimientoSalud">Establecimiento de salud</label>
-          <input type="text" class="form-control" id="establecimientoSalud">
-        </div>
+          <div class="card-body">
 
-        <div class="form-row">
-          <div class="form-group col-md-6">
-            <label>Fecha de Creación:</label>
-            <div class="input-group date" id="fechaCreacion" data-target-input="nearest">
-              <input type="text" class="form-control datetimepicker-input" data-target="#reservationdate"/>
-              <div class="input-group-append" data-target="#fechaCreacion" data-toggle="datetimepicker">
-                <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+            <div class="form-group" >
+              <div class="form-group">
+                <label for="institucionSistema">Nombre Institución</label>
+                <input type="tEXT" name="institucionSistema" class="form-control" id="institucionSistema" placeholder="Institución" required>
+              </div>
+            </div>
+
+            <div class="form-group" >
+              <label for="establecimientoSalud">Establecimiento de salud</label>
+              <input type="text" name="establecimientoSalud" class="form-control" id="establecimientoSalud" required>
+            </div>
+
+            <div class="form-row">
+
+              <div class="form-group col-md-6">
+                <label>Fecha de Creación:</label>
+                <div class="input-group date" id="fechaCreacion" data-target-input="nearest">
+                  <input type="text" name="fechaCreacion" class="form-control datetimepicker-input" data-target="#fechaCreacion" placeholder="dd/MM/yyyy" required>
+                  <div class="input-group-append" data-target="#fechaCreacion" data-toggle="datetimepicker">
+                    <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                  </div>
+                </div>
+              </div>
+
+
+              <div class="form-group col-md-2">
+                <label for="unicodigo">Código único</label>
+                <input type="number" name="unicodigo" class="form-control" id="unicodigo">
+              </div>
+            </div>
+
+            <!-- Estado Switch -->
+            <div class="form-row">
+              <div class="form-group mb-3">
+                <label for="estado">Estado</label>
+                <select class="form-control" id="estado" name="estado">
+                  <option value="" disabled selected>Seleccione un estado</option>
+                  <option value="A">Activo</option>
+                  <option value="P">Pendiente</option>
+                  <option value="C">Culminado</option>
+                </select>
               </div>
             </div>
           </div>
-
-          <div class="form-group col-md-2">
-            <label for="unicodigo">Código único</label>
-            <input type="number" class="form-control" id="unicodigo">
+          <!-- /.card-body -->
+          <div class="card-footer">
+            <button type="submit" class="btn btn-info">Grabar</button>
+            <button type="submit" class="btn btn-default float-right">Cancelar</button>
           </div>
-        </div>
-
-        <!-- Estado Switch -->
-        <div class="form-group row">
-          <div class="col-12 col-md-6">
-            <div class="custom-control custom-switch">
-              <input type="checkbox" class="custom-control-input" id="customSwitch1">
-              <label class="custom-control-label" for="customSwitch1">Estado</label>
-            </div>
-          </div>
-        </div>
+          <!-- /.card-footer -->
+        </form>
       </div>
-      <!-- /.card-body -->
-      <div class="card-footer">
-        <button type="submit" class="btn btn-info">Grabar</button>
-        <button type="submit" class="btn btn-default float-right">Cancelar</button>
-      </div>
-      <!-- /.card-footer -->
-    </form>
-  </div>
+  </form>
 </div>

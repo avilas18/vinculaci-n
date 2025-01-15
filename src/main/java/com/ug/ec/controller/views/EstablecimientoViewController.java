@@ -7,6 +7,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import java.util.ArrayList;
@@ -27,13 +29,19 @@ public class EstablecimientoViewController {
         return "layout";
     }
 
+    @PostMapping("/guardar")
+    public String create(@ModelAttribute EstablecimientoDto establecimientoDto) {
+        establecimientoController.create(establecimientoDto);
+        return "redirect:/establecimientos/listestablecimiento";
+    }
+
     @GetMapping("/listestablecimiento")
     public String getAll(Model model) {
         // Cabeceras de la tabla establecimiento
         model.addAttribute("tipo", "establecimientolist");
         model.addAttribute("title", "Establecimiento");
         model.addAttribute("headerTitle", "Consultar Establecimiento");
-        List<String> headers = List.of("ID", "Institución", "Establecimiento","Código único", "fecha creación");
+        List<String> headers = List.of("ID", "Institución", "Establecimiento","Código único", "fecha creación", "estado");
 
         ResponseEntity<List<EstablecimientoDto>> response = establecimientoController.getAll();
         List<EstablecimientoDto> establecimientos = response.getBody();
