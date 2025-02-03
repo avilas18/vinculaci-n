@@ -1,0 +1,22 @@
+<!-- src/main/resources/templates/fragments/button-crud.html -->
+<div th:fragment="crud-buttons (updateUrl, deleteUrl, viewUrl)">
+  <!-- Botón de Crear -->
+
+
+  <!-- Botón de Ver -->
+  <a th:href="${viewUrl}" class="btn btn-info">
+    <i class="fas fa-eye"></i> Ver
+  </a>
+
+  <!-- Botón de Editar -->
+  <a th:href="${updateUrl}" class="btn btn-warning">
+    <i class="fas fa-edit"></i> Editar
+  </a>
+
+  <!-- Botón de Eliminar -->
+  <form th:action="${deleteUrl}" method="post" style="display: inline;">
+    <button type="submit" class="btn btn-danger" onclick="return confirm('¿Está seguro de eliminar este elemento?');">
+      <i class="fas fa-trash"></i> Eliminar
+    </button>
+  </form>
+</div>

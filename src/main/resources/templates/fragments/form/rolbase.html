@@ -1,0 +1,78 @@
+<div th:fragment="rolbase">
+
+    <section class="content-header">
+
+    </section>
+      <div class="card card-info">
+        <div class="card-header">
+          <h3 class="card-title">Informacion de Roles</h3>
+        </div>
+        <!-- /.card-header -->
+        <!-- form start -->
+        <form class="form-horizontal">
+
+          <div class="card-body">
+            <div class="row">
+
+              <!-- Columna 1 -->
+              <div class="col-12 col-md-6">
+                <div class="form-group">
+                  <label>Nombre del Rol:</label>
+                  <input type="text" class="form-control" id="nombreRol" name="nombreRol" placeholder="Ingrese el nombre del rol">
+                </div>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <div class="form-group">
+                  <label for="descripcion">Descripción</label>
+                  <textarea class="form-control" id="descripcion" name="descripcion" rows="3" maxlength="200" placeholder="Ingrese la descripción"></textarea>
+                  <small class="text-muted" id="contadorCaracteres">0/200 caracteres</small>
+                </div>
+              </div>
+
+              <!-- Columna 2 -->
+              <div class="col-12 col-md-6">
+                <div class="form-group">
+                  <label>Fecha de Creación:</label>
+                  <div class="input-group date" id="fechaCreacion" data-target-input="nearest">
+                    <input type="text" class="form-control datetimepicker-input" data-target="#reservationdate"/>
+                    <div class="input-group-append" data-target="#fechaCreacion" data-toggle="datetimepicker">
+                      <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <div class="form-group">
+                  <label>Fecha de Modificacion:</label>
+                  <div class="input-group date" id="fechaModificacion" data-target-input="nearest">
+                    <input type="text" class="form-control datetimepicker-input" data-target="#reservationdate"/>
+                    <div class="input-group-append" data-target="#fechaModificacion" data-toggle="datetimepicker">
+                      <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Estado Switch -->
+            <div class="form-group row">
+              <div class="col-12 col-md-6">
+                <div class="custom-control custom-switch">
+                  <input type="checkbox" class="custom-control-input" id="customSwitch1">
+                  <label class="custom-control-label" for="customSwitch1">Estado</label>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <!-- /.card-body -->
+          <div class="card-footer">
+            <button type="submit" class="btn btn-info">Grabar</button>
+            <button type="submit" class="btn btn-default float-right">Cancelar</button>
+          </div>
+          <!-- /.card-footer -->
+        </form>
+      </div>
+</div>

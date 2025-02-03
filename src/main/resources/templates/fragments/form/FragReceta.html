@@ -1,0 +1,64 @@
+<div th:fragment="Fragreceta">
+  <div class="card card-info">
+    <div class="card-header">
+      <h3 class="card-title">Informacion de catalogos</h3>
+    </div>
+    <!-- /.card-header -->
+    <!-- form start -->
+    <form class="form-horizontal">
+
+      <div class="card-body">
+        <div class="form-row">
+          <div class="form-group col-md-6">
+            <label for="fechaCreacion">Fecha de Creación</label>
+            <div class="input-group date" id="fechaCreacion" data-target-input="nearest">
+              <input type="text" class="form-control datetimepicker-input" data-target="#reservationdate"/>
+              <div class="input-group-append" data-target="#fechaCreacion" data-toggle="datetimepicker">
+                <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group col-md-6">
+            <label for="fechaModificacion">Fecha de Modificación</label>
+            <div class="input-group date" id="fechaModificacion" data-target-input="nearest">
+              <input type="text" class="form-control datetimepicker-input" data-target="#reservationdate"/>
+              <div class="input-group-append" data-target="#fechaModificacion" data-toggle="datetimepicker">
+                <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="form-row">
+          <div class="form-group col-md-6">
+            <label for="observaciones">Observaciones</label>
+            <textarea class="form-control" id="observaciones" rows="3"></textarea>
+          </div>
+          <div class="form-group col-md-6">
+            <label for="indicaciones">Indicaciones</label>
+            <textarea class="form-control" id="indicaciones" rows="3"></textarea>
+          </div>
+        </div>
+
+        <!-- Estado Switch -->
+        <div class="form-group row">
+          <div class="col-12 col-md-6">
+            <div class="custom-control custom-switch">
+              <input type="checkbox" class="custom-control-input" id="customSwitch1">
+              <label class="custom-control-label" for="customSwitch1">Estado</label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- /.card-body -->
+      <div class="card-footer">
+        <button type="submit" class="btn btn-info">Grabar</button>
+        <button type="submit" class="btn btn-default float-right">Cancelar</button>
+      </div>
+      <!-- /.card-footer -->
+    </form>
+  </div>
+</div>
+

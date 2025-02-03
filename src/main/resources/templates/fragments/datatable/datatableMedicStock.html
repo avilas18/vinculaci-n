@@ -1,0 +1,42 @@
+<!-- src/main/resources/templates/fragments/datatable.html -->
+<div th:fragment="datatablemedicstock(title, headers, items)">
+  <div class="card">
+    <div class="card-header">
+      <h3 class="card-title" th:text="${title}"></h3>
+    </div>
+    <div class="card-body">
+      <table id="example" class="table table-bordered table-striped">
+        <thead>
+        <tr>
+          <!-- Cabeceras dinámicas -->
+          <th th:each="header : ${headers}" th:text="${header}"></th>
+        </tr>
+        </thead>
+        <tbody>
+        <!-- Filas dinámicas -->
+        <tr th:each="item : ${items}">
+          <td th:text="${item.id}"></td>
+          <td th:text="${item.nombre}"></td>
+          <td th:text="${item.presentacion}"></td>
+          <td th:text="${item.concentracion}"></td>
+          <td th:text="${item.laboratorioFabricante}"></td>
+          <td th:text="${item.fechaFabricacion}"></td>
+          <td th:text="${item.fechaCaducidad}"></td>
+          <td th:text="${item.lote}"></td>
+          <td th:text="${item.registroSanitario}"></td>
+          <td th:text="${item.informacionExtra}"></td>
+          <td th:text="${item.codigoBarras}"></td>
+          <td th:text="${item.stokInicial}"></td>
+          <td th:text="${item.stokActual}"></td>
+          <td th:text="${item.ubicacionAlamacen}"></td>
+          <td th:text="${item.observaciones}"></td>
+          <td th:text="${item.fechaUltimaObservacion}"></td>
+          <td th:text="${item.fechaProximaObservacion}"></td>
+          <td th:text="${item.responsableIngreso}"></td>
+          <td th:text="${item.idMedicamento}"></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

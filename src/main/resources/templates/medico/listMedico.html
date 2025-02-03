@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en" th:fragment="medicolist">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+        <!-- Incluir fragmento DataTable -->
+        <div th:insert="fragments/datatable/datatableMedic :: datatablemedic(
+                                'Listado de Medicos',
+                                ${headers},
+                                ${rows})">
+        </div>
+
+
+</body>
+</html>
