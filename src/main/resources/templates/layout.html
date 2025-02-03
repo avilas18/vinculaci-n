@@ -177,11 +177,6 @@
                   <div th:insert="/citaMedica/listCitaMedica :: listCitaMedica"></div>
               </i>
 
-              <i th:case="calcita" >
-                  <div th:insert="/citaMedica/calCitamedica :: calcita"></div>
-              </i>
-
-
               <i th:case="formreceta" >
                   <div th:insert="receta/formReceta :: formreceta"></div>
               </i>
@@ -273,8 +268,6 @@
 <script th:src="@{../../plugins/bootstrap4-duallistbox/jquery.bootstrap-duallistbox.min.js}"></script>
 <!-- InputMask -->
 <script th:src="@{../../plugins/moment/moment.min.js}"></script>
-<script th:src="@{../plugins/fullcalendar/main.js}"></script>
-
 <script th:src="@{../../plugins/inputmask/jquery.inputmask.min.js}"></script>
 <!-- date-range-picker -->
 <script th:src="@{../../plugins/daterangepicker/daterangepicker.js}"></script>

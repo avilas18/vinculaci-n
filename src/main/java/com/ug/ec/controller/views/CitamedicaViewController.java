@@ -29,16 +29,6 @@ public class CitamedicaViewController {
         return "layout";
     }
 
-    @GetMapping("/calCitamedica")
-    public String calendarioCitaMedica(Model model) {
-        model.addAttribute("tipo", "calcita");
-        model.addAttribute("title", "Calendario de Citas Médicas");
-        model.addAttribute("headerTitle", "Gestionar Citas en el Calendario");
-        model.addAttribute("content", "/citaMedica/calCitamedica :: content");
-        return "layout";
-    }
-
-
     @PostMapping("/guardar")
     public String createCitaMedica(@ModelAttribute CitaMedicaDto citaMedicaDto) {
         citamedicaController.createCitaMedica(citaMedicaDto);
