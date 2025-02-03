@@ -2,7 +2,6 @@ package com.ug.ec.controller.views;
 
 import com.ug.ec.controller.apis.ParroquiaController;
 import com.ug.ec.dto.ParroquiaDto;
-import com.ug.ec.dto.PersonaDto;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -36,14 +35,13 @@ public class ParroquiaViewController {
         return "redirect:/parroquias/listparroquia";
     }
 
-
     @GetMapping("/listparroquia")
     public String getAllParroquias(Model model) {
         // Cabeceras de la tabla establecimiento
         model.addAttribute("tipo", "parroquialist");
         model.addAttribute("title", "Parroquia");
         model.addAttribute("headerTitle", "Consultar Parroquia");
-        List<String> headers = List.of("ID", "Nombre", "Estado");
+        List<String> headers = List.of("ID", "Nombre", "Canton");
 
         ResponseEntity<List<ParroquiaDto>> response = parroquiaController.getAllParroquias();
         List<ParroquiaDto> parroquias = response.getBody();
