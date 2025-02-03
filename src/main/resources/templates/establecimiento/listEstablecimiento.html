@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en" th:fragment="listEstablecimiento">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+        <!-- Incluir fragmento DataTable -->
+        <div th:insert="fragments/datatable/datatableEstable :: datatableestable(
+                                'Listado de Establecimientos',
+                                ${headers},
+                                ${rows})">
+        </div>
+
+
+</body>
+</html>

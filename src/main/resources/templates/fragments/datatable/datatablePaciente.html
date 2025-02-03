@@ -1,0 +1,34 @@
+<!-- src/main/resources/templates/fragments/datatable.html -->
+<div th:fragment="datatablePaciente(title, headers, items)">
+  <div class="card">
+    <div class="card-header">
+      <h3 class="card-title" th:text="${title}"></h3>
+    </div>
+    <div class="card-body">
+      <table id="example" class="table table-bordered table-striped">
+        <thead>
+        <tr>
+          <!-- Cabeceras dinámicas -->
+          <th th:each="header : ${headers}" th:text="${header}"></th>
+        </tr>
+        </thead>
+        <tbody>
+        <!-- Filas dinámicas -->
+        <tr th:each="item : ${items}">
+          <td th:text="${item.id}"></td>
+          <td th:text="${item.primerApellido}"></td>
+          <td th:text="${item.segundoApellido}"></td>
+          <td th:text="${item.primerNombre}"></td>
+          <td th:text="${item.cedula}"></td>
+          <td th:text="${item.nombreBarrio}"></td>
+          <td th:text="${item.nombreNacionalidadEtnica}"></td>
+          <td th:text="${item.condicionEdad}"></td>
+          <td th:text="${item.callePrincipal}"></td>
+          <td th:text="${item.calleSecundaria}"></td>
+          <td th:text="${item.referenciaLugar}"></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
