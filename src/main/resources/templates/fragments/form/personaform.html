@@ -1,5 +1,5 @@
 <div th:fragment="personaform">
-    <form th:action="@{/personas/guardar}" method="POST">
+    <form th:action="@{/personas/guardar}" method="POST" id="personaForm">
         <div class="card card-info">
             <div class="card-header">
                 <h3 class="card-title">INFORMACION GENERAL</h3>
@@ -33,27 +33,28 @@
                                role="button" aria-pressed="true">Crear nacionalidad
                             </a>
                         </div>
-                        <div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
-                            <div class="modal-dialog modal-dialog-centered" role="document">
-                                <div class="modal-content">
-                                    <div class="modal-header">
-                                        <h5 class="modal-title" id="exampleModalLongTitle">Modal title</h5>
-                                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                            <span aria-hidden="true">&times;</span>
-                                        </button>
-                                    </div>
-                                    <div class="modal-body">
-                                        ...
-                                    </div>
-                                    <div class="modal-footer">
-                                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                                        <button type="button" class="btn btn-primary">Save changes</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+<!--                        <div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">-->
+<!--                            <div class="modal-dialog modal-dialog-centered" role="document">-->
+<!--                                <div class="modal-content">-->
+<!--                                    <div class="modal-header">-->
+<!--                                        <h5 class="modal-title" id="exampleModalLongTitle">Agregar Información de Nacionalidad Étnica</h5>-->
+<!--                                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">-->
+<!--                                            <span aria-hidden="true">&times;</span>-->
+<!--                                        </button>-->
+<!--                                    </div>-->
+<!--                                    <div class="modal-body">-->
+<!--                                        &lt;!&ndash; Incluir el fragmento aquí &ndash;&gt;-->
+<!--                                        <div th:insert="fragments/form/NacionalidadFrag :: NacionalidadFrag"></div>-->
+<!--                                    </div>-->
+<!--                                    <div class="modal-footer">-->
+<!--                                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>-->
+<!--                                        <button type="button" class="btn btn-primary" id="saveNacionalidadButton">Guardar cambios</button>-->
+<!--                                    </div>-->
+<!--                                </div>-->
+<!--                            </div>-->
+<!--                        </div>-->
                     </div>
-                    <div class="col-md-6 border" >
+                    <div class="col-md-6" >
                         <div class="form-group">
                             <label for="primerNombre">Primer Nombre</label>
                             <input id="primerNombre" name="primerNombre" class="form-control" type="text" placeholder="Ingresar primer nombre" required>
@@ -106,4 +107,122 @@
             </div>
         </div>
     </form>
+
+    <!----------------------------------------segunda tabla-------------------------------------------------------->
+    <form th:action="@{/personas/guardar}" method="POST" id="personaForm">
+        <div class="card card-info">
+            <div class="card-header">
+                <h3 class="card-title">INFORMACION GENERAL</h3>
+                <div class="card-tools">
+                    <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                        <i class="fas fa-minus"></i>
+                    </button>
+                </div>
+            </div>
+            <!-- /.card-header -->
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="cedula">Cédula de Identidad</label>
+                            <input id="cedula" name="cedula" class="form-control" type="text" placeholder="Ingresar cédula" required>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label><strong>Nacionalidad Étnica</strong></label>
+                        <div class="input-group" >
+                            <select class="form-control me-2" style="width: 50%;">
+                                <option value="" disabled selected>Seleccione</option>
+                                <option>Indígena</option>
+                                <option>Afroecuatoriano</option>
+                                <option>Mestizo</option>
+                                <option>Montubio</option>
+                                <option>Blanco</option>
+                            </select>
+                            <a th:href="@{/nacionalidades_etnicas/formNacionalidades}" class="btn btn-primary ms-2"
+                               role="button" aria-pressed="true">Crear nacionalidad
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-6" >
+                        <div class="form-group">
+                            <label for="primerNombre">Primer Nombre</label>
+                            <input id="primerNombre" name="primerNombre" class="form-control" type="text" placeholder="Ingresar primer nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="primerApellido">Apellido Paterno</label>
+                            <input id="primerApellido" name="primerApellido" class="form-control" type="text" placeholder="Ingresar apellido paterno" required>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="segundoNombre">Segundo Nombre</label>
+                            <input id="segundoNombre" name="segundoNombre" class="form-control" type="text" placeholder="Ingresar segundo nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="segundoApellido">Apellido Materno</label>
+                            <input id="segundoApellido" name="segundoApellido" class="form-control" type="text" placeholder="Ingresar apellido materno" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-12 col-sm-6">
+                        <div class="form-group">
+                            <label for="correoElectronico">Email address</label>
+                            <input id="correoElectronico" name="correoElectronico" type="email" class="form-control" placeholder="Enter email" required>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                        <div class="form-group">
+                            <label for="telefono">Telefono</label>
+                            <input id="telefono" name="telefono" class="form-control" type="text" placeholder="Ingresar telefono" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label for="direccion">Dirección General</label>
+                            <input id="direccion" name="direccion" class="form-control" type="text" placeholder="Ingresar dirección" required>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-footer">
+                <button type="submit" class="btn btn-info">Guardar</button>
+                <button type="reset" class="btn btn-default float-right">Cancelar</button>
+            </div>
+        </div>
+    </form>
+
 </div>
+
+<!--<script>-->
+<!--    // Cuando el botón "Guardar cambios" se haga clic, solo se guardan los datos del modal (nacionalidad)-->
+<!--    document.getElementById('saveNacionalidadButton').addEventListener('click', function() {-->
+<!--        var nombreNacionalidadEtnica = document.getElementById('nombreNacionalidadEtnica').value;-->
+<!--        var pueblo = document.getElementById('pueblo').value;-->
+<!--        var estado = document.getElementById('customSwitch1').checked;-->
+
+<!--        // Validar si los campos del modal están completos-->
+<!--        if (nombreNacionalidadEtnica && pueblo) {-->
+<!--            // Guardar la nacionalidad (este es un ejemplo, puedes hacer la llamada AJAX o el envío que necesites)-->
+<!--            alert('Nacionalidad guardada correctamente!');-->
+<!--            $('#exampleModalCenter').modal('hide');  // Cerrar el modal-->
+<!--        } else {-->
+<!--            alert('Por favor, complete los campos de nacionalidad.');-->
+<!--        }-->
+<!--    });-->
+
+<!--    // Evitar que el formulario de persona se envíe si el modal está abierto-->
+<!--    document.getElementById('personaForm').addEventListener('submit', function(event) {-->
+<!--        // Verificar si el modal está visible antes de enviar el formulario de persona-->
+<!--        if ($('#exampleModalCenter').hasClass('show')) {-->
+<!--            event.preventDefault();  // Prevenir el envío del formulario de persona si el modal está visible-->
+<!--            alert('Primero complete los datos de la nacionalidad.');-->
+<!--        }-->
+<!--    });-->
+<!--</script>-->
