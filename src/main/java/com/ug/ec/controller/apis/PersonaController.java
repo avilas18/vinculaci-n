@@ -21,7 +21,7 @@ public class PersonaController {
     private PersonaService personaService;
 
     @GetMapping
-    private ResponseEntity<List<PersonaDto>> getAllPersonas() {
+    public ResponseEntity<List<PersonaDto>> getAllPersonas() {
         return new ResponseEntity<List<PersonaDto>>(
                 personaService.getAll(),
                 HttpStatus.OK
@@ -37,8 +37,9 @@ public class PersonaController {
     }
 
     @PostMapping
-    private ResponseEntity<PersonaDto> createPersona(
-            @Valid @RequestBody PersonaDto dto, BindingResult result
+    public ResponseEntity<PersonaDto> createPersona(
+            @Valid @RequestBody PersonaDto dto,
+            BindingResult result
     ) throws CustomException {
 
         if(result.hasFieldErrors()) {

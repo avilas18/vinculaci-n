@@ -18,7 +18,7 @@ import java.util.List;
 @RequestMapping("/medicamentos")
 public class MedicamentoViewController {
     @Autowired
-    private MedicamentoService medicamentoService;
+    private MedicamentoController medicamentoController;
 
     @GetMapping("/formMedicamento")
     public String MedicamentoForm(Model model) {
@@ -37,9 +37,9 @@ public class MedicamentoViewController {
         model.addAttribute("headerTitle", "Consultar Medicamentos");
         List<String> headers = List.of("ID", "NOMBRE", "DESCRIPCIÓN","PRECIO", "ID_PROVEEDOR");
 
-        List<MedicamentoDto> medicamentos = medicamentoService.getAll();
-
-        List<MedicamentoDto> personasValue = new ArrayList<>();
+        // Obtener datos del API de provincias
+        ResponseEntity<List<MedicamentoDto>> responseEntity = medicamentoController.getAllMedicamentos();
+        List<MedicamentoDto> medicamentos = responseEntity.getBody();
 
         model.addAttribute("headers", headers);
         model.addAttribute("rows", medicamentos);

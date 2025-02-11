@@ -19,7 +19,7 @@ import java.util.ArrayList;
 public class ExpedienteDiagnosticoViewController {
 
     @Autowired
-    private ExpedienteDiagnosticoService expedienteDiagnosticoService;
+    private ExpedienteDiagnosticoController expedienteDiagnosticoController;
 
     @GetMapping("/formExpedienteDiagnostico")
     public String ExpedienteDiagnosticoForm(Model model) {
@@ -41,11 +41,9 @@ public class ExpedienteDiagnosticoViewController {
         List<String> headers = List.of("ID Expediente", "ID Médico", "Edad", "Peso", "Altura", "Presión Arterial", "Fecha de Creación");
 
         // Obtener datos del API
-        List<ExpedienteDiagnosticoDto> expedientes_diagnosticos = expedienteDiagnosticoService.getAll();
+        ResponseEntity<List<ExpedienteDiagnosticoDto>> responseEntity = expedienteDiagnosticoController.getAllExpedienteDiagnosticos();
+        List<ExpedienteDiagnosticoDto> expedientes_diagnosticos = responseEntity.getBody();
 
-
-
-        List<ExpedienteDiagnosticoDto> expedientesDiagnosticosValue = new ArrayList<>();
 
         model.addAttribute("headers", headers);
         model.addAttribute("rows", expedientes_diagnosticos);

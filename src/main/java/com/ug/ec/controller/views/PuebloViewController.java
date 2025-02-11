@@ -2,12 +2,14 @@ package com.ug.ec.controller.views;
 
 import com.ug.ec.controller.apis.PuebloController;
 import com.ug.ec.dto.provincia.ProvinciaDto;
+import com.ug.ec.exception.CustomException;
 import com.ug.ec.service.PuebloService;
 import com.ug.ec.dto.pueblo.PuebloDto;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BeanPropertyBindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -21,7 +23,7 @@ import java.util.ArrayList;
 public class PuebloViewController {
 
     @Autowired
-    private PuebloService puebloService;
+    private PuebloController puebloController;
 
     @GetMapping("/formPueblo")
     public String formPueblo(Model model) {
@@ -32,8 +34,8 @@ public class PuebloViewController {
         return "layout";
     }
     @PostMapping("/guardar")
-    public String createPueblo(@ModelAttribute PuebloDto puebloDto) {
-        puebloService.create(puebloDto);
+    public String createPueblo(@ModelAttribute PuebloDto puebloDto) throws CustomException {
+        puebloController.createPueblo(puebloDto, new BeanPropertyBindingResult(puebloDto, "puebloDto"));
         return "redirect:/pueblos/listpueblo";
     }
 
@@ -48,12 +50,10 @@ public class PuebloViewController {
         // Cabeceras de la tabla
         List<String> headers = List.of("ID", "Nombre del Pueblo");
 
-        // Obtener datos del API
-        List<PuebloDto> pueblos = puebloService.getAll();
+        // Obtener datos del API de provincias
+        ResponseEntity<List<PuebloDto>> responseEntity = puebloController.getAllPueblos();
+        List<PuebloDto> pueblos = responseEntity.getBody();
 
-
-
-        List<PuebloDto> pueblosValue = new ArrayList<>();
 
         model.addAttribute("headers", headers);
         model.addAttribute("rows", pueblos);
