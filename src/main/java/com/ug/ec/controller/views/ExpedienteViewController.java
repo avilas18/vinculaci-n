@@ -1,7 +1,9 @@
 package com.ug.ec.controller.views;
 
 import com.ug.ec.controller.apis.ExpedienteController;
-import com.ug.ec.dto.ExpedienteDto;
+import com.ug.ec.dto.expediente.ExpedienteDto;
+import com.ug.ec.dto.provincia.ProvinciaDto;
+import com.ug.ec.service.ExpedienteService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -17,7 +19,7 @@ import java.util.ArrayList;
 public class ExpedienteViewController {
 
     @Autowired
-    private ExpedienteController expedienteController;
+    private ExpedienteService expedienteService;
 
     @GetMapping("/formExpedientes")
     public String ExpedienteForm(Model model) {
@@ -39,8 +41,9 @@ public class ExpedienteViewController {
         List<String> headers = List.of("ID", "Observaciones", "Estado", "Fecha de Creación", "Fecha de Modificación", "ID del Paciente");
 
         // Obtener datos del API
-        ResponseEntity<List<ExpedienteDto>> response = expedienteController.getAll();
-        List<ExpedienteDto> expedientes = response.getBody();
+        List<ExpedienteDto> expedientes =  expedienteService.getAll();
+
+
         List<ExpedienteDto> expedientesValue = new ArrayList<>(expedientes);
 
         model.addAttribute("headers", headers);

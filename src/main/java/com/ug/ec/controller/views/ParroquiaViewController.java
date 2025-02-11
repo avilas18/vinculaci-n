@@ -1,7 +1,7 @@
 package com.ug.ec.controller.views;
 
 import com.ug.ec.controller.apis.ParroquiaController;
-import com.ug.ec.dto.ParroquiaDto;
+import com.ug.ec.dto.parroquia.ParroquiaDto;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;

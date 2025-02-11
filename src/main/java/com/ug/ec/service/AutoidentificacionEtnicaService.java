@@ -4,99 +4,151 @@ import com.ug.ec.dao.AutoidentificacionEtnicaDao;
 import com.ug.ec.dao.PacienteDao;
 import com.ug.ec.domain.AutoidentificacionEtnica;
 import com.ug.ec.domain.Paciente;
-import com.ug.ec.dto.AutoidentificacionEtnicaDto;
-import com.ug.ec.dto.paciente.PacienteDto;
+import com.ug.ec.dto.autoidentificacion_etnica.IdentidadEtnicaCreateDto;
+import com.ug.ec.dto.autoidentificacion_etnica.IdentidadEtnicaDto;
+import com.ug.ec.dto.autoidentificacion_etnica.IdentidadEtnicaSearchDto;
+import com.ug.ec.dto.autoidentificacion_etnica.IdentidadEtnicaUpdateDto;
+import com.ug.ec.exception.CustomRuntimeException;
 import com.ug.ec.interfaces.IAutoidentificacionEtnica;
 import com.ug.ec.mapper.AutoidentificacionEtnicaMapper;
-import com.ug.ec.mapper.PacienteMapper;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class AutoidentificacionEtnicaService implements IAutoidentificacionEtnica {
 
     @Autowired
-    private AutoidentificacionEtnicaDao autoidentificacionEtnicaDao;
+    private AutoidentificacionEtnicaDao identidadEtnicaDao;
     @Autowired
     private PacienteDao pacienteDao;
 
     @Autowired
-    private AutoidentificacionEtnicaMapper autoidentificacionEtnicaMapper;
-    @Autowired
-    private PacienteMapper pacienteMapper;
+    private AutoidentificacionEtnicaMapper identidadEtnicaMapper;
 
     @Override
-    public List<AutoidentificacionEtnicaDto> getAll() {
-        List<AutoidentificacionEtnica> autoidentificaciones = autoidentificacionEtnicaDao.findAll();
+    public List<IdentidadEtnicaDto> getAll() {
+        try {
+            List<AutoidentificacionEtnica> autoidentificaciones = identidadEtnicaDao.findAll();
 
-        if (autoidentificaciones.isEmpty()) return null;
+            return identidadEtnicaMapper.toDtos(autoidentificaciones);
 
-        return autoidentificacionEtnicaMapper.toAutoidentificacionEtnicaDtos(autoidentificaciones);
+        } catch (RuntimeException e) {
+            throw new CustomRuntimeException(
+                    e.getMessage(),
+                    HttpStatus.INTERNAL_SERVER_ERROR,
+                    "500"
+            );
+        }
+
     }
 
     @Override
-    public AutoidentificacionEtnicaDto getById(Long id) {
-        AutoidentificacionEtnica autoidentificacionEtnica = autoidentificacionEtnicaDao.findById(id)
-                .orElse(null);
+    public IdentidadEtnicaSearchDto getById(Long id) {
+        AutoidentificacionEtnica autoidentificacionEtnica = identidadEtnicaDao
+                .findById(id)
+                .orElseThrow(
+                        () -> new CustomRuntimeException(
+                                "Registro no encontrado",
+                                HttpStatus.NOT_FOUND,
+                                "404"
+                        )
+                );
 
-        if (autoidentificacionEtnica == null) return null;
-
-        return autoidentificacionEtnicaMapper.toAutoidentificacionEtnicaDto(autoidentificacionEtnica);
+        return identidadEtnicaMapper
+                .toSearchDto(autoidentificacionEtnica);
     }
 
     @Override
     @Transactional
-    public AutoidentificacionEtnicaDto create(AutoidentificacionEtnicaDto autoidentificacionEtnicaDto) {
+    public IdentidadEtnicaDto create(IdentidadEtnicaCreateDto dto) {
         Paciente paciente = pacienteDao.findById(
-                autoidentificacionEtnicaDto.getPaciente().getId()
-        ).orElse(null);
-
-        AutoidentificacionEtnica autoidentificacionEtnica = autoidentificacionEtnicaMapper.toAutoidentificacionEtnica(
-                autoidentificacionEtnicaDto
+                dto.getPaciente()
+        ).orElseThrow(
+                () -> new CustomRuntimeException(
+                        "El paciente ingresado no existe",
+                        HttpStatus.NOT_FOUND,
+                        "404"
+                )
         );
+
+        AutoidentificacionEtnica autoidentificacionEtnica = identidadEtnicaMapper
+                .toEntity(dto);
 
         autoidentificacionEtnica.setPaciente(paciente);
 
-        AutoidentificacionEtnica newAutoidentificacionEtnica = autoidentificacionEtnicaDao.save(
-                autoidentificacionEtnica
-        );
-        return autoidentificacionEtnicaMapper.toAutoidentificacionEtnicaDto(newAutoidentificacionEtnica);
+        AutoidentificacionEtnica newAutoidentificacionEtnica = identidadEtnicaDao
+                .save(autoidentificacionEtnica);
+        return identidadEtnicaMapper
+                .toDto(newAutoidentificacionEtnica);
     }
 
     @Override
     @Transactional
-    public AutoidentificacionEtnicaDto update(AutoidentificacionEtnicaDto autoidentificacionEtnicaDto) {
-        boolean isPresent = autoidentificacionEtnicaDao.findById(autoidentificacionEtnicaDto.getId()).isPresent();
+    public IdentidadEtnicaDto update(IdentidadEtnicaUpdateDto dto) {
+        AutoidentificacionEtnica identidadEtnicaSearch = identidadEtnicaDao
+                .findById(dto.getId())
+                .orElseThrow(
+                        () -> new CustomRuntimeException(
+                                "Registro no encontrado",
+                                HttpStatus.NOT_FOUND,
+                                "404"
+                        )
+                );
 
-        if (!isPresent) return null;
+        AutoidentificacionEtnica beforeUpdate = new AutoidentificacionEtnica();
+        BeanUtils.copyProperties(identidadEtnicaSearch, beforeUpdate);
 
-        AutoidentificacionEtnica autoidentificacionEtnica = autoidentificacionEtnicaMapper.toAutoidentificacionEtnica(
-                autoidentificacionEtnicaDto
-        );
+        fieldsUpdate(identidadEtnicaSearch, dto);
 
-        Paciente paciente = pacienteDao.findById(
-                autoidentificacionEtnicaDto.getPaciente().getId()
-        ).orElse(null);
+        if(!identidadEtnicaSearch.equals(beforeUpdate)) {
+            AutoidentificacionEtnica identidadEtnicaUpdate = identidadEtnicaDao
+                    .save(identidadEtnicaSearch);
 
-        if(paciente != null) {
-            PacienteDto pacienteDto = autoidentificacionEtnicaDto.getPaciente();
-            autoidentificacionEtnica.setPaciente(pacienteMapper.toPaciente(pacienteDto));
+            return identidadEtnicaMapper.toDto(identidadEtnicaUpdate);
         }
 
-        AutoidentificacionEtnica autoidentificacionEtnicaUpdate = autoidentificacionEtnicaDao.save(
-                autoidentificacionEtnica
-        );
+        return identidadEtnicaMapper.toDto(identidadEtnicaSearch);
+    }
 
-        return autoidentificacionEtnicaMapper.toAutoidentificacionEtnicaDto(autoidentificacionEtnicaUpdate);
+    @Override
+    public void fieldsUpdate(
+            AutoidentificacionEtnica destino,
+            IdentidadEtnicaUpdateDto origen
+    ) {
+        Optional.ofNullable(origen.getNombreIdentidadEtnica())
+                .ifPresent(destino::setNombreIdentidadEtnica);
+        Optional.ofNullable(origen.getEstado()).ifPresent(destino::setEstado);
+        Optional.ofNullable(origen.getPaciente()).ifPresent(id -> {
+            destino.setPaciente(
+                    pacienteDao.findById(id).orElseThrow(() -> new CustomRuntimeException(
+                            "El paciente ingresado no existe",
+                            HttpStatus.NOT_FOUND,
+                            "404"
+                            )
+                    )
+            );
+        });
+
     }
 
     @Override
     public void delete(Long id) {
-        if (autoidentificacionEtnicaDao.existsById(id)) {
-            autoidentificacionEtnicaDao.deleteById(id);
-        }
+        AutoidentificacionEtnica identidadEtnica = identidadEtnicaDao
+                .findById(id)
+                .orElseThrow(
+                        () -> new CustomRuntimeException(
+                                "Registro no encontrado",
+                                HttpStatus.NOT_FOUND,
+                                "404"
+                        )
+                );
+
+        identidadEtnicaDao.delete(identidadEtnica);
     }
 }

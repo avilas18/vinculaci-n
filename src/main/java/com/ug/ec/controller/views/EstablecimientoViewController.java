@@ -1,7 +1,9 @@
 package com.ug.ec.controller.views;
 
 import com.ug.ec.controller.apis.EstablecimientoController;
-import com.ug.ec.dto.EstablecimientoDto;
+import com.ug.ec.dto.establecimiento.EstablecimientoDto;
+import com.ug.ec.dto.provincia.ProvinciaDto;
+import com.ug.ec.service.EstablecimientoService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -18,7 +20,7 @@ import java.util.List;
 @RequestMapping("/establecimientos")
 public class EstablecimientoViewController {
     @Autowired
-    private EstablecimientoController establecimientoController;
+    private EstablecimientoService establecimientoService;
 
     @GetMapping("/formEstablecimiento")
     public String formEstablecimiento(Model model) {
@@ -31,7 +33,7 @@ public class EstablecimientoViewController {
 
     @PostMapping("/guardar")
     public String create(@ModelAttribute EstablecimientoDto establecimientoDto) {
-        establecimientoController.create(establecimientoDto);
+        establecimientoService.create(establecimientoDto);
         return "redirect:/establecimientos/listestablecimiento";
     }
 
@@ -41,10 +43,10 @@ public class EstablecimientoViewController {
         model.addAttribute("tipo", "establecimientolist");
         model.addAttribute("title", "Establecimiento");
         model.addAttribute("headerTitle", "Consultar Establecimiento");
-        List<String> headers = List.of("ID", "Institución", "Establecimiento","Código único", "fecha creación", "estado");
+        List<String> headers = List.of("ID", "Institución", "Establecimiento","Código único", "estado");
 
-        ResponseEntity<List<EstablecimientoDto>> response = establecimientoController.getAll();
-        List<EstablecimientoDto> establecimientos = response.getBody();
+        List<EstablecimientoDto> establecimientos = establecimientoService.getAll();
+
         List<EstablecimientoDto> personasValue = new ArrayList<>();
 
 

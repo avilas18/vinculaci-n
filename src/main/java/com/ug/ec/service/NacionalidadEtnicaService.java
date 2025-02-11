@@ -1,62 +1,139 @@
 package com.ug.ec.service;
 
 import com.ug.ec.dao.NacionalidadEtnicaDao;
+import com.ug.ec.dao.PuebloDao;
 import com.ug.ec.domain.NacionalidadEtnica;
-import com.ug.ec.dto.NacionalidadEtnicaDto;
+import com.ug.ec.domain.Pueblo;
+import com.ug.ec.dto.nacionalidad_etnica.NacionalidadEtnicaCreateDto;
+import com.ug.ec.dto.nacionalidad_etnica.NacionalidadEtnicaDto;
+import com.ug.ec.dto.nacionalidad_etnica.NacionalidadEtnicaSearchDto;
+import com.ug.ec.dto.nacionalidad_etnica.NacionalidadEtnicaUpdateDto;
+import com.ug.ec.dto.pueblo.PuebloDto;
+import com.ug.ec.exception.CustomRuntimeException;
 import com.ug.ec.interfaces.INacionalidadEtnica;
 import com.ug.ec.mapper.NacionalidadEtnicaMapper;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class NacionalidadEtnicaService implements INacionalidadEtnica {
     @Autowired
     private NacionalidadEtnicaDao nacionalidadEtnicaDao;
+    @Autowired
+    private PuebloDao puebloDao;
 
     @Autowired
     private NacionalidadEtnicaMapper nacionalidadEtnicaMapper;
 
+
     @Override
     public List<NacionalidadEtnicaDto> getAll() {
-        List<NacionalidadEtnica> nacionalidadesEtnicas = nacionalidadEtnicaDao.findAll();
-        return nacionalidadEtnicaMapper.toNacionalidadesEtnicasDtos(nacionalidadesEtnicas);
+        try {
+            List<NacionalidadEtnica> nacionalidadesEtnicas = nacionalidadEtnicaDao.findAll();
+            return nacionalidadEtnicaMapper.toDtos(nacionalidadesEtnicas);
+
+        } catch (RuntimeException e) {
+            throw new CustomRuntimeException(
+                    e.getMessage(),
+                    HttpStatus.INTERNAL_SERVER_ERROR,
+                    "500"
+            );
+        }
     }
 
     @Override
-    public NacionalidadEtnicaDto getById(Long id) {
+    public NacionalidadEtnicaSearchDto getById(Long id) {
         NacionalidadEtnica nacionalidadEtnica = nacionalidadEtnicaDao.findById(id)
-                .orElseThrow(() -> new RuntimeException("Id de la nacionalidad etnica no encontrado"));
-        return nacionalidadEtnicaMapper.toNacionalidadEtnicaDto(nacionalidadEtnica);
+                .orElseThrow(() ->
+                        new CustomRuntimeException(
+                                "Registro no encontrado",
+                                HttpStatus.NOT_FOUND,
+                                "404"
+                        )
+                );
+
+        return nacionalidadEtnicaMapper.toSearchDto(nacionalidadEtnica);
     }
 
     @Override
-    public NacionalidadEtnicaDto create(NacionalidadEtnicaDto nacionalidadEtnicaDto) {
-        NacionalidadEtnica nacionalidadEtnica = nacionalidadEtnicaMapper.toNacionalidadEtnica(nacionalidadEtnicaDto);
+    @Transactional
+    public NacionalidadEtnicaDto create(NacionalidadEtnicaCreateDto dto) {
+        Pueblo pueblo = puebloDao.findById(dto.getPueblo())
+                .orElseThrow(() ->
+                        new CustomRuntimeException(
+                                "El pueblo ingresado no existe",
+                                HttpStatus.NOT_FOUND,
+                                "404"
+                        )
+                );
+
+        NacionalidadEtnica nacionalidadEtnica = nacionalidadEtnicaMapper.toEntity(dto);
+        nacionalidadEtnica.setPueblo(pueblo);
+
         NacionalidadEtnica newNacionalidadEtnica = nacionalidadEtnicaDao.save(nacionalidadEtnica);
-        return nacionalidadEtnicaMapper.toNacionalidadEtnicaDto(newNacionalidadEtnica);
+        return nacionalidadEtnicaMapper.toDto(newNacionalidadEtnica);
     }
 
     @Override
-    public NacionalidadEtnicaDto update(Long id, NacionalidadEtnicaDto nacionalidadEtnicaDto) {
-        NacionalidadEtnica nacionalidadEtnica = nacionalidadEtnicaDao.findById(id)
-                .orElseThrow(() -> new RuntimeException("Id de la nacionalidad etnica no encontrado"));
+    @Transactional
+    public NacionalidadEtnicaDto update(NacionalidadEtnicaUpdateDto dto) {
+        NacionalidadEtnica nacionalidadEtnicaSearch = nacionalidadEtnicaDao.findById(dto.getId())
+                .orElseThrow(() ->
+                        new CustomRuntimeException(
+                                "Registro no encontrado",
+                                HttpStatus.NOT_FOUND,
+                                "404"
+                        )
+                );
 
-        nacionalidadEtnica.setNombreNacionalidadEtnica(nacionalidadEtnicaDto.getNombreNacionalidadEtnica());
-        nacionalidadEtnica.setEstado(nacionalidadEtnicaDto.getEstado());
+        NacionalidadEtnica beforeUpdate = new NacionalidadEtnica();
+        BeanUtils.copyProperties(nacionalidadEtnicaSearch, beforeUpdate);
 
-        NacionalidadEtnica updatedNacionalidadEtnica = nacionalidadEtnicaDao.save(nacionalidadEtnica);
+        fieldsUpdate(nacionalidadEtnicaSearch, dto);
 
-        return nacionalidadEtnicaMapper.toNacionalidadEtnicaDto(updatedNacionalidadEtnica);
+        if(!nacionalidadEtnicaSearch.equals(beforeUpdate)) {
+            NacionalidadEtnica nacionalidadEtnicaUpdate = nacionalidadEtnicaDao.save(nacionalidadEtnicaSearch);
+            return nacionalidadEtnicaMapper.toDto(nacionalidadEtnicaUpdate);
+        }
+
+        return nacionalidadEtnicaMapper.toDto(nacionalidadEtnicaSearch);
+
+    }
+
+    @Override
+    public void fieldsUpdate(NacionalidadEtnica destino, NacionalidadEtnicaUpdateDto origen) {
+        Optional.ofNullable(origen.getPueblo()).ifPresent(id -> {
+            destino.setPueblo(
+                    puebloDao.findById(id).orElseThrow(() -> new CustomRuntimeException(
+                                    "El pueblo ingresado no existe",
+                                    HttpStatus.NOT_FOUND,
+                                    "404"
+                            )
+                    )
+            );
+        });
+
+        Optional.ofNullable(origen.getNombreNacionalidadEtnica()).ifPresent(destino::setNombreNacionalidadEtnica);
+        Optional.ofNullable(origen.getEstado()).ifPresent(destino::setEstado);
     }
 
     @Override
     public void delete(Long id) {
-        if (nacionalidadEtnicaDao.existsById(id)) {
-            nacionalidadEtnicaDao.deleteById(id);
-        } else {
-            throw new RuntimeException("Id de la nacionalidad etnica encontrado");
-        }
+        NacionalidadEtnica nacionalidadEtnica = nacionalidadEtnicaDao.findById(id)
+                .orElseThrow(() ->
+                        new CustomRuntimeException(
+                                "Registro no encontrado",
+                                HttpStatus.NOT_FOUND,
+                                "404"
+                        )
+                );
+
+        nacionalidadEtnicaDao.delete(nacionalidadEtnica);
     }
 }

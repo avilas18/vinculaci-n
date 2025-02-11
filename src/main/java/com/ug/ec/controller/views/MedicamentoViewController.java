@@ -1,7 +1,9 @@
 package com.ug.ec.controller.views;
 
 import com.ug.ec.controller.apis.MedicamentoController;
-import com.ug.ec.dto.MedicamentoDto;
+import com.ug.ec.dto.medicamento.MedicamentoDto;
+import com.ug.ec.dto.provincia.ProvinciaDto;
+import com.ug.ec.service.MedicamentoService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -16,7 +18,7 @@ import java.util.List;
 @RequestMapping("/medicamentos")
 public class MedicamentoViewController {
     @Autowired
-    private MedicamentoController medicamentoController;
+    private MedicamentoService medicamentoService;
 
     @GetMapping("/formMedicamento")
     public String MedicamentoForm(Model model) {
@@ -35,8 +37,8 @@ public class MedicamentoViewController {
         model.addAttribute("headerTitle", "Consultar Medicamentos");
         List<String> headers = List.of("ID", "NOMBRE", "DESCRIPCIÓN","PRECIO", "ID_PROVEEDOR");
 
-        ResponseEntity<List<MedicamentoDto>> response = medicamentoController.getAll();
-        List<MedicamentoDto> medicamentos = response.getBody();
+        List<MedicamentoDto> medicamentos = medicamentoService.getAll();
+
         List<MedicamentoDto> personasValue = new ArrayList<>();
 
         model.addAttribute("headers", headers);

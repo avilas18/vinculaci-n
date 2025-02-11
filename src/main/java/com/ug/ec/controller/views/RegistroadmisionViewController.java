@@ -1,7 +1,7 @@
 package com.ug.ec.controller.views;
 
 import com.ug.ec.controller.apis.RegistroAdmisionController;
-import com.ug.ec.dto.RegistroAdmisionDto;
+import com.ug.ec.dto.registro_admision.RegistroAdmisionDto;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;

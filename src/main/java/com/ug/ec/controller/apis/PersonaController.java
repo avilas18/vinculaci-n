@@ -1,41 +1,85 @@
 package com.ug.ec.controller.apis;
 
-import com.ug.ec.dto.PersonaDto;
+import com.ug.ec.dto.persona.PersonaDto;
+import com.ug.ec.dto.persona.PersonaSearchDto;
+import com.ug.ec.exception.CustomException;
 import com.ug.ec.service.PersonaService;
+import com.ug.ec.utils.ValidationBindingResult;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/persona")
+@RequestMapping("/api/personas")
 public class PersonaController {
     @Autowired
     private PersonaService personaService;
 
-    @GetMapping(value = "/users")
-    public ResponseEntity<List<PersonaDto>> getAllPersonas() {
+    @GetMapping
+    private ResponseEntity<List<PersonaDto>> getAllPersonas() {
         return new ResponseEntity<List<PersonaDto>>(
                 personaService.getAll(),
                 HttpStatus.OK
         );
     }
 
-    @GetMapping(value = "/users/{id}")
-    public ResponseEntity<PersonaDto> getByIdPersona(@PathVariable Long id) {
+    @GetMapping("/{id}")
+    private ResponseEntity<PersonaSearchDto> getByIdPersona(@PathVariable Long id) {
         return new ResponseEntity<>(
                 personaService.getById(id),
                 HttpStatus.OK
         );
     }
 
-    @PostMapping(value = "/users")
-    public ResponseEntity<PersonaDto> createPersona(@RequestBody PersonaDto personaDto) {
-        return new ResponseEntity<PersonaDto>(
-                personaService.create(personaDto),
+    @PostMapping
+    private ResponseEntity<PersonaDto> createPersona(
+            @Valid @RequestBody PersonaDto dto, BindingResult result
+    ) throws CustomException {
+
+        if(result.hasFieldErrors()) {
+            throw new CustomException(
+                    "Error de campos",
+                    ValidationBindingResult.getValidationErrors(result),
+                    HttpStatus.BAD_REQUEST,
+                    "400"
+            );
+        }
+
+        return new ResponseEntity<>(
+                personaService.create(dto),
                 HttpStatus.CREATED
         );
+    }
+
+    @PutMapping
+    private ResponseEntity<PersonaDto> updatePersona(
+            @Valid @RequestBody PersonaDto dto, BindingResult result
+    ) throws CustomException {
+
+        if(result.hasFieldErrors()) {
+            throw new CustomException(
+                    "Error de campos",
+                    ValidationBindingResult.getValidationErrors(result),
+                    HttpStatus.BAD_REQUEST,
+                    "400"
+            );
+        }
+
+        return new ResponseEntity<>(
+                personaService.update(dto),
+                HttpStatus.OK
+        );
+    }
+
+    @DeleteMapping("/{id}")
+    private ResponseEntity<String> updatePersona(@PathVariable Long id) {
+        personaService.delete(id);
+
+        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 }

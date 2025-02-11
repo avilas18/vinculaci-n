@@ -1,6 +1,7 @@
 package com.ug.ec.dto.usuario;
 
-import com.ug.ec.dto.RolDto;
+import com.ug.ec.dto.establecimiento.EstablecimientoDto;
+import com.ug.ec.dto.rol.RolDto;
 import lombok.Data;
 
 import java.io.Serializable;
@@ -15,8 +16,7 @@ public class UsuarioDto implements Serializable {
     private String password;
 
     // DATOS PRINCIPALES ENTIDAD ESTABLECIMIENTO
-    private String institucionSistema;
-    private String establecimientoSalud;
+    private EstablecimientoDto establecimiento;
 
     // DATOS DEL ROL
     private Set<RolDto> roles;

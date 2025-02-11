@@ -2,7 +2,7 @@ package com.ug.ec.service;
 
 import com.ug.ec.dao.RegistroCambioDao;
 import com.ug.ec.domain.RegistroCambio;
-import com.ug.ec.dto.RegistroCambioDto;
+import com.ug.ec.dto.registro_cambio.RegistroCambioDto;
 import com.ug.ec.interfaces.IRegistroCambio;
 import com.ug.ec.mapper.RegistroCambioMapper;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -38,8 +38,10 @@ public class RegistroCambioService implements IRegistroCambio {
     }
 
     @Override
-    public RegistroCambioDto update(Long id, RegistroCambioDto registroCambioDto) {
-        RegistroCambio registroExistente = registroCambioDao.findById(id).orElse(null);
+    public RegistroCambioDto update(RegistroCambioDto registroCambioDto) {
+        RegistroCambio registroExistente = registroCambioDao.findById(
+                registroCambioDto.getId()
+        ).orElse(null);
         if (registroExistente != null) {
             registroExistente.setFechaRegistro(registroCambioDto.getFechaRegistro());
             registroExistente.setTelefono(registroCambioDto.getTelefono());

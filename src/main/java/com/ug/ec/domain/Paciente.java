@@ -1,11 +1,14 @@
 package com.ug.ec.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.HashSet;
@@ -20,12 +23,12 @@ public class Paciente {
     @Column(name = "id_paciente")
     private Long id;
 
-    private Date fechaNacimiento;
+    private LocalDate fechaNacimiento;
 
     @Column(length = 80)
     private String lugarNacimiento;
 
-    private char condicionEdad;
+    private Character condicionEdad;
 
     @Column(length = 80)
     private String callePrincipal;

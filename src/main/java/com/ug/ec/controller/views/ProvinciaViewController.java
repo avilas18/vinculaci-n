@@ -1,7 +1,8 @@
 package com.ug.ec.controller.views;
 
 import com.ug.ec.controller.apis.ProvinciaController;
-import com.ug.ec.dto.ProvinciaDto;
+import com.ug.ec.dto.provincia.ProvinciaDto;
+import com.ug.ec.service.ProvinciaService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -19,7 +20,7 @@ import java.util.ArrayList;
 public class ProvinciaViewController {
 
     @Autowired
-    private ProvinciaController provinciaController;
+    private ProvinciaService provinciaService;
 
     @GetMapping("/formProvincia")
     public String formProvincia(Model model) {
@@ -32,7 +33,7 @@ public class ProvinciaViewController {
 
     @PostMapping("/guardar")
     public String createProvincia(@ModelAttribute ProvinciaDto provinciaDto) {
-        provinciaController.createProvincia(provinciaDto);
+        provinciaService.create(provinciaDto);
         return "redirect:/provincias/listprovincia";
     }
 
@@ -48,8 +49,9 @@ public class ProvinciaViewController {
         List<String> headers = List.of("ID", "Nombre de la Provincia");
 
         // Obtener datos del API
-        ResponseEntity<List<ProvinciaDto>> response = provinciaController.getAllProvincias();
-        List<ProvinciaDto> provincias = response.getBody();
+        List<ProvinciaDto> provincias = provinciaService.getAll();
+
+
         List<ProvinciaDto> provinciasValue = new ArrayList<>();
 
         model.addAttribute("headers", headers);

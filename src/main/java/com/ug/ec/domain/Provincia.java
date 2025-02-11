@@ -15,5 +15,5 @@ public class Provincia {
     @Column(length = 100)
     private String nombreProvincia;
 
-    private char estado;
+    private Character estado;
 }

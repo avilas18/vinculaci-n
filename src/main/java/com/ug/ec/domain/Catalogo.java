@@ -2,6 +2,8 @@ package com.ug.ec.domain;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDateTime;
 
@@ -18,11 +20,12 @@ public class Catalogo {
     private String nombreCatalogo;
 
     @Column(nullable = false)
-    private char estado;
+    private Character estado;
 
-    @Column(nullable = false)
+    @CreationTimestamp
+    @Column(name = "fecha_creacion", updatable = false)
     private LocalDateTime fechaCreacion;
 
-    @Column(nullable = false)
+    @UpdateTimestamp
     private LocalDateTime fechaModificacion;
 }

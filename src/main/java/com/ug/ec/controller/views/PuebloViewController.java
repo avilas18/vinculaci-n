@@ -1,7 +1,9 @@
 package com.ug.ec.controller.views;
 
 import com.ug.ec.controller.apis.PuebloController;
-import com.ug.ec.dto.PuebloDto;
+import com.ug.ec.dto.provincia.ProvinciaDto;
+import com.ug.ec.service.PuebloService;
+import com.ug.ec.dto.pueblo.PuebloDto;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -19,7 +21,7 @@ import java.util.ArrayList;
 public class PuebloViewController {
 
     @Autowired
-    private PuebloController puebloController;
+    private PuebloService puebloService;
 
     @GetMapping("/formPueblo")
     public String formPueblo(Model model) {
@@ -31,7 +33,7 @@ public class PuebloViewController {
     }
     @PostMapping("/guardar")
     public String createPueblo(@ModelAttribute PuebloDto puebloDto) {
-        puebloController.createPueblo(puebloDto);
+        puebloService.create(puebloDto);
         return "redirect:/pueblos/listpueblo";
     }
 
@@ -47,8 +49,10 @@ public class PuebloViewController {
         List<String> headers = List.of("ID", "Nombre del Pueblo");
 
         // Obtener datos del API
-        ResponseEntity<List<PuebloDto>> response = puebloController.getAllPueblos();
-        List<PuebloDto> pueblos = response.getBody();
+        List<PuebloDto> pueblos = puebloService.getAll();
+
+
+
         List<PuebloDto> pueblosValue = new ArrayList<>();
 
         model.addAttribute("headers", headers);

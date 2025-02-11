@@ -1,12 +1,17 @@
 package com.ug.ec.controller.apis;
 
-import com.ug.ec.dto.PuebloDto;
+import com.ug.ec.dto.pueblo.PuebloDto;
+import com.ug.ec.exception.CustomException;
 import com.ug.ec.service.PuebloService;
+import com.ug.ec.utils.ValidationBindingResult;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
+import javax.naming.Binding;
 import java.util.List;
 
 @RestController
@@ -22,31 +27,46 @@ public class PuebloController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<PuebloDto> getPuebloById(@PathVariable Long id) {
-        PuebloDto pueblo = puebloService.getById(id);
-        if (pueblo != null) {
-            return new ResponseEntity<>(pueblo, HttpStatus.OK);
-        } else {
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-        }
+    public ResponseEntity<PuebloDto> getByIdPueblo(@PathVariable Long id) {
+
+        return new ResponseEntity<>(puebloService.getById(id), HttpStatus.OK);
     }
 
     @PostMapping
-    public ResponseEntity<PuebloDto> createPueblo(@RequestBody PuebloDto puebloDto) {
-        PuebloDto createdPueblo = puebloService.create(puebloDto);
-        return new ResponseEntity<>(createdPueblo, HttpStatus.CREATED);
+    public ResponseEntity<PuebloDto> createPueblo(
+            @Valid @RequestBody PuebloDto dto,
+            BindingResult result
+    ) throws CustomException {
+
+        if(result.hasFieldErrors()) {
+            throw new CustomException(
+                    "Error de campos",
+                    ValidationBindingResult.getValidationErrors(result),
+                    HttpStatus.BAD_REQUEST,
+                    "400"
+            );
+        }
+
+        return new ResponseEntity<>(puebloService.create(dto), HttpStatus.CREATED);
     }
 
-    @PutMapping("/{id}")
+    @PutMapping
     public ResponseEntity<PuebloDto> updatePueblo(
-            @PathVariable Long id,
-            @RequestBody PuebloDto puebloDto) {
-        PuebloDto updatedPueblo = puebloService.update(id, puebloDto);
-        if (updatedPueblo != null) {
-            return new ResponseEntity<>(updatedPueblo, HttpStatus.OK);
-        } else {
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+            @Valid @RequestBody PuebloDto dto,
+            BindingResult result
+    ) throws CustomException {
+
+        if(result.hasFieldErrors()) {
+            throw new CustomException(
+                    "Error de campos",
+                    ValidationBindingResult.getValidationErrors(result),
+                    HttpStatus.BAD_REQUEST,
+                    "400"
+            );
         }
+
+        return new ResponseEntity<>(puebloService.update(dto), HttpStatus.OK);
+
     }
 
     @DeleteMapping("/{id}")

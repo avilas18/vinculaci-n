@@ -1,8 +1,7 @@
 package com.ug.ec.controller.views;
 
 import com.ug.ec.controller.apis.AgendamientoCitaController;
-import com.ug.ec.dto.AgendamientoCitaDto;
-import lombok.extern.slf4j.Slf4j;
+import com.ug.ec.dto.agendamiento_cita.AgendamientoCitaDto;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;

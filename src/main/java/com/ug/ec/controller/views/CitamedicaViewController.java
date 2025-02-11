@@ -1,8 +1,9 @@
 package com.ug.ec.controller.views;
 
 import com.ug.ec.controller.apis.CitaMedicaController;
-import com.ug.ec.dto.PersonaDto;
-import com.ug.ec.dto.CitaMedicaDto;
+import com.ug.ec.dto.persona.PersonaDto;
+import com.ug.ec.dto.cita_medica.CitaMedicaDto;
+import com.ug.ec.service.CitaMedicaService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -19,7 +20,7 @@ import java.util.List;
 @RequestMapping("/citas_medicas")
 public class CitamedicaViewController {
     @Autowired
-    private CitaMedicaController citamedicaController;
+    private CitaMedicaService citaMedicaService;
     @GetMapping("/formCitaMedica")
     public String formCitaMedica(Model model) {
         model.addAttribute("tipo", "formcita");
@@ -31,7 +32,7 @@ public class CitamedicaViewController {
 
     @PostMapping("/guardar")
     public String createCitaMedica(@ModelAttribute CitaMedicaDto citaMedicaDto) {
-        citamedicaController.createCitaMedica(citaMedicaDto);
+        citaMedicaService.create(citaMedicaDto);
         return "redirect:/citas_medicas/listcitamedica";
     }
 
@@ -43,8 +44,8 @@ public class CitamedicaViewController {
         model.addAttribute("headerTitle", "Consultar Cita medicas");
         List<String> headers = List.of("ID", "Fecha de cita", "Motivo de Consulta","Estado");
 
-        ResponseEntity<List<CitaMedicaDto>> response = citamedicaController.getAllCitasMedicas();
-        List<CitaMedicaDto> citas_medicas = response.getBody();
+        List<CitaMedicaDto> citas_medicas =  citaMedicaService.getAll();
+
         List<CitaMedicaDto> citamedicaValue = new ArrayList<>();
 
 

@@ -13,12 +13,11 @@ import java.util.Set;
 @Data
 @Entity
 @Table(name = "proveedores")
-  
 public class Proveedor {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_proveedor")
-    private long id;
+    private Long id;
 
     @Column(length = 120, nullable = false)
     private String nombreProveedor;

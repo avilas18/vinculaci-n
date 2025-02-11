@@ -1,7 +1,8 @@
 package com.ug.ec.controller.apis;
 
 import com.ug.ec.dto.usuario.UsuarioDto;
-import com.ug.ec.dto.usuario.UsuarioSaveDto;
+import com.ug.ec.dto.usuario.UsuarioCreateDto;
+import com.ug.ec.dto.usuario.UsuarioUpdateDto;
 import com.ug.ec.service.UsuarioService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -33,17 +34,17 @@ public class UsuarioController {
     }
 
     @PostMapping(value = "/users")
-    private ResponseEntity<UsuarioDto> createUsuario(@RequestBody UsuarioSaveDto usuarioSaveDto) {
+    private ResponseEntity<UsuarioDto> createUsuario(@RequestBody UsuarioCreateDto usuarioCreateDto) {
         return new ResponseEntity<>(
-                usuarioService.create(usuarioSaveDto),
+                usuarioService.create(usuarioCreateDto),
                 HttpStatus.CREATED
         );
     }
 
     @PutMapping(value = "/users")
-    private ResponseEntity<UsuarioDto> updateUsuario(@RequestBody UsuarioSaveDto usuarioSaveDto) {
+    private ResponseEntity<UsuarioDto> updateUsuario(@RequestBody UsuarioUpdateDto usuarioCreateDto) {
         return new ResponseEntity<>(
-                usuarioService.update(usuarioSaveDto),
+                usuarioService.update(usuarioCreateDto),
                 HttpStatus.OK
         );
     }

@@ -14,9 +14,9 @@ public class AutoidentificacionEtnica {
     private Long id;
 
     @Column(length = 100)
-    private String nombreAutoidentificacionEtnica;
+    private String nombreIdentidadEtnica;
 
-    private char estado;
+    private Character estado;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "id_paciente")

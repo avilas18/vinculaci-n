@@ -27,7 +27,7 @@ public class Persona {
     @Column(length = 10, unique = true, nullable = false)
     private String cedula;
 
-    private char estado;
+    private Character estado;
 
     @Column(length = 10, unique = true, nullable = false)
     private String telefono;

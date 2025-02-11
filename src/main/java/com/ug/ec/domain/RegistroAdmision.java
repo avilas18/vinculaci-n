@@ -1,5 +1,6 @@
 package com.ug.ec.domain;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -19,5 +20,13 @@ public class RegistroAdmision {
     @Column(length = 80)
     private String observacion;
 
-    // TODO - RELACION ESTABLECIMIENTO, USUARIO
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "id_establecimiento")
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    private Establecimiento establecimiento;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "id_usuario")
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    private Usuario usuario;
 }

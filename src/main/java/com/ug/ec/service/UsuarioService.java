@@ -6,9 +6,10 @@ import com.ug.ec.dao.UsuarioDao;
 import com.ug.ec.domain.Establecimiento;
 import com.ug.ec.domain.Rol;
 import com.ug.ec.domain.Usuario;
-import com.ug.ec.dto.EstablecimientoDto;
+import com.ug.ec.dto.establecimiento.EstablecimientoDto;
 import com.ug.ec.dto.usuario.UsuarioDto;
-import com.ug.ec.dto.usuario.UsuarioSaveDto;
+import com.ug.ec.dto.usuario.UsuarioCreateDto;
+import com.ug.ec.dto.usuario.UsuarioUpdateDto;
 import com.ug.ec.interfaces.IUsuario;
 import com.ug.ec.mapper.EstablecimientoMapper;
 import com.ug.ec.mapper.UsuarioMapper;
@@ -59,20 +60,20 @@ public class UsuarioService implements IUsuario {
 
     @Override
     @Transactional
-    public UsuarioDto create(UsuarioSaveDto usuarioSaveDto) {
+    public UsuarioDto create(UsuarioCreateDto usuarioCreateDto) {
         Set<Rol> roles = new HashSet<>();
 
         // BUSCAMOS LAS RELACIONES ESTABLECIMIENTO - ROLES
-        usuarioSaveDto.getRoles().forEach(
-                rol -> roles.add(rolDao.findByName(rol.getName()).orElse(null))
+        usuarioCreateDto.getRoles().forEach(
+                rol -> roles.add(rolDao.findById(rol).orElse(null))
         );
 
         Establecimiento establecimiento = establecimientoDao.findById(
-                usuarioSaveDto.getEstablecimiento().getId()
+                usuarioCreateDto.getEstablecimiento()
         ).orElse(null);
 
         // MAPEAMOS USUARIO SAVE DTO A ENTIDAD USUARIO
-        Usuario usuario = usuarioMapper.toUsuario(usuarioSaveDto);
+        Usuario usuario = usuarioMapper.toUsuario(usuarioCreateDto);
 
         // SETEAMOS LA CONTRASENA ENCRIPTADA
         usuario.setPassword(passwordEncoder.encode(usuario.getPassword()));
@@ -98,37 +99,38 @@ public class UsuarioService implements IUsuario {
 
     @Override
     @Transactional
-    public UsuarioDto update(UsuarioSaveDto usuarioSaveDto) {
-        Set<Rol> roles = new HashSet<>();
-        boolean isPresent = usuarioDao.findById(usuarioSaveDto.getId()).isPresent();
-
-        if(!isPresent) return null;
-
-        Usuario usuario = usuarioMapper.toUsuario(usuarioSaveDto);
-
-        // SETEAMOS LA CONTRASENA ENCRIPTADA
-        usuario.setPassword(passwordEncoder.encode(usuario.getPassword()));
-
-        // BUSCAMOS RELACIONES
-        Establecimiento establecimiento = establecimientoDao.findById(
-                usuarioSaveDto.getEstablecimiento().getId()
-        ).orElse(null);
-
-        usuario.setRoles(roles);
-
-        usuarioSaveDto.getRoles().forEach(
-                rol -> roles.add(rolDao.findByName(rol.getName()).orElse(null))
-        );
-
-        // ASIGNAMOS RELACIONES SI ESTAN PRESENTES
-        if (establecimiento != null) {
-            EstablecimientoDto establecimientoDto = usuarioSaveDto.getEstablecimiento();
-            usuario.setEstablecimiento(establecimientoMapper.toEstablecimiento(establecimientoDto));
-        }
-
-        Usuario usuarioUpdate = usuarioDao.save(usuario);
-
-        return usuarioMapper.toUsuarioDto(usuarioUpdate);
+    public UsuarioDto update(UsuarioUpdateDto dto) {
+//        Set<Rol> roles = new HashSet<>();
+//        boolean isPresent = usuarioDao.findById(usuarioCreateDto.getId()).isPresent();
+//
+//        if(!isPresent) return null;
+//
+//        Usuario usuario = usuarioMapper.toUsuario(usuarioCreateDto);
+//
+//        // SETEAMOS LA CONTRASENA ENCRIPTADA
+//        usuario.setPassword(passwordEncoder.encode(usuario.getPassword()));
+//
+//        // BUSCAMOS RELACIONES
+//        Establecimiento establecimiento = establecimientoDao.findById(
+//                usuarioCreateDto.getEstablecimiento()
+//        ).orElse(null);
+//
+//        usuario.setRoles(roles);
+//
+//        usuarioCreateDto.getRoles().forEach(
+//                rol -> roles.add(rolDao.findById(rol).orElse(null))
+//        );
+//
+//        // ASIGNAMOS RELACIONES SI ESTAN PRESENTES
+//        if (establecimiento != null) {
+////            EstablecimientoDto establecimientoDto = usuarioCreateDto.getEstablecimiento();
+////            usuario.setEstablecimiento(establecimientoMapper.toEntity(establecimiento));
+//        }
+//
+//        Usuario usuarioUpdate = usuarioDao.save(usuario);
+//
+//        return usuarioMapper.toUsuarioDto(usuarioUpdate);
+        return null;
     }
 
     @Override

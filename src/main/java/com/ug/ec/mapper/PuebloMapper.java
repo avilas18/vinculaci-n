@@ -1,7 +1,7 @@
 package com.ug.ec.mapper;
 
 import com.ug.ec.domain.Pueblo;
-import com.ug.ec.dto.PuebloDto;
+import com.ug.ec.dto.pueblo.PuebloDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Component;
 
@@ -12,17 +12,17 @@ import java.util.stream.Collectors;
 public class PuebloMapper {
     private final ModelMapper mapper = new ModelMapper();
 
-    public List<PuebloDto> toPuebloDtos(List<Pueblo> pueblos) {
+    public List<PuebloDto> toDtos(List<Pueblo> pueblos) {
         return pueblos.stream()
                 .map(pueblo -> mapper.map(pueblo, PuebloDto.class))
                 .collect(Collectors.toList());
     }
 
-    public Pueblo toPueblo(PuebloDto puebloDto) {
+    public Pueblo toEntity(PuebloDto puebloDto) {
         return mapper.map(puebloDto, Pueblo.class);
     }
 
-    public PuebloDto toPuebloDto(Pueblo pueblo) {
+    public PuebloDto toDto(Pueblo pueblo) {
         return mapper.map(pueblo, PuebloDto.class);
     }
 }

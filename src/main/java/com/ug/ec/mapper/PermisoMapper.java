@@ -1,7 +1,8 @@
 package com.ug.ec.mapper;
 
 import com.ug.ec.domain.Permiso;
-import com.ug.ec.dto.PermisoDto;
+import com.ug.ec.dto.permiso.PermisoDto;
+import com.ug.ec.dto.permiso.PermisoNameDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Component;
 
@@ -18,11 +19,15 @@ public class PermisoMapper {
                 .collect(Collectors.toList());
     }
 
-    public Permiso toPermiso(PermisoDto permisoDto) {
-        return mapper.map(permisoDto, Permiso.class);
+    public Permiso toEntity(PermisoDto dto) {
+        return mapper.map(dto, Permiso.class);
     }
 
-    public PermisoDto toPermisoDto(Permiso permiso) {
+    public PermisoDto toDto(Permiso permiso) {
         return mapper.map(permiso, PermisoDto.class);
+    }
+
+    public PermisoNameDto toSearchDto(Permiso permiso) {
+        return mapper.map(permiso, PermisoNameDto.class);
     }
 }

@@ -22,7 +22,7 @@ public class Receta {
     @Column(length = 250)
     private String observaciones;
 
-    private char estado;
+    private Character estado;
 
     @Column(length = 250)
     private String indicaciones;

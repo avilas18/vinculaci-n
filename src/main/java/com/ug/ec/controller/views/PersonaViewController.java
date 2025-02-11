@@ -1,7 +1,10 @@
 package com.ug.ec.controller.views;
 
 import com.ug.ec.controller.apis.PersonaController;
-import com.ug.ec.dto.PersonaDto;
+import com.ug.ec.dto.persona.PersonaDto;
+import com.ug.ec.dto.provincia.ProvinciaDto;
+import com.ug.ec.exception.CustomException;
+import com.ug.ec.service.PersonaService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -19,7 +22,7 @@ import java.util.ArrayList;
 public class PersonaViewController {
 
     @Autowired
-    private PersonaController personaController;
+    private PersonaService personaService;
 
     @GetMapping("/form")
     public String personaForm(Model model) {
@@ -31,8 +34,8 @@ public class PersonaViewController {
     }
 
     @PostMapping("/guardar")
-    public String createPersona(@ModelAttribute PersonaDto personaDto) {
-        personaController.createPersona(personaDto);
+    public String createPersona(@ModelAttribute PersonaDto personaDto) throws CustomException {
+        personaService.create(personaDto);
         return "redirect:/personas/listpersona";
     }
 
@@ -48,8 +51,8 @@ public class PersonaViewController {
                 "Cédula", "Teléfono", "Dirección", "Correo Electrónico");
 
         // Obtener datos del API
-        ResponseEntity<List<PersonaDto>> response = personaController.getAllPersonas();
-        List<PersonaDto> personas = response.getBody();
+        List<PersonaDto> personas = personaService.getAll();
+
         List<PersonaDto> personasValue = new ArrayList<>();
 
         model.addAttribute("headers", headers);

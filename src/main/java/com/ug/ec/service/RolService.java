@@ -4,7 +4,7 @@ import com.ug.ec.dao.PermisoDao;
 import com.ug.ec.dao.RolDao;
 import com.ug.ec.domain.Permiso;
 import com.ug.ec.domain.Rol;
-import com.ug.ec.dto.RolDto;
+import com.ug.ec.dto.rol.RolDto;
 import com.ug.ec.interfaces.IRol;
 import com.ug.ec.mapper.RolMapper;
 import org.springframework.beans.factory.annotation.Autowired;

@@ -1,16 +1,22 @@
 package com.ug.ec.controller.apis;
 
-import com.ug.ec.dto.CantonDto;
+import com.ug.ec.dto.canton.CantonCreateDto;
+import com.ug.ec.dto.canton.CantonDto;
+import com.ug.ec.dto.canton.CantonUpdateDto;
+import com.ug.ec.exception.CustomException;
 import com.ug.ec.service.CantonService;
+import com.ug.ec.utils.ValidationBindingResult;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/canton")
+@RequestMapping("/api/cantones")
 public class CantonController {
     @Autowired
     private CantonService cantonService;
@@ -32,28 +38,51 @@ public class CantonController {
     }
 
     @PostMapping
-    public ResponseEntity<CantonDto> createCanton(@RequestBody CantonDto cantonDto) {
+    public ResponseEntity<CantonDto> createCanton(
+            @Valid @RequestBody CantonCreateDto dto,
+            BindingResult result
+    ) throws CustomException {
+
+        if(result.hasFieldErrors()) {
+            throw new CustomException(
+                    "Error de campos",
+                    ValidationBindingResult.getValidationErrors(result),
+                    HttpStatus.BAD_REQUEST,
+                    "400"
+            );
+        }
+
         return new ResponseEntity<>(
-                cantonService.create(cantonDto),
+                cantonService.create(dto),
                 HttpStatus.CREATED
         );
     }
 
     @PutMapping
-    public ResponseEntity<CantonDto> updateCanton(@RequestBody CantonDto cantonDto) {
+    public ResponseEntity<CantonDto> updateCanton(
+            @Valid @RequestBody CantonUpdateDto dto,
+            BindingResult result
+    ) throws CustomException {
+
+        if(result.hasFieldErrors()) {
+            throw new CustomException(
+                    "Error de campos",
+                    ValidationBindingResult.getValidationErrors(result),
+                    HttpStatus.BAD_REQUEST,
+                    "400"
+            );
+        }
+
         return new ResponseEntity<>(
-                cantonService.update(cantonDto),
+                cantonService.update(dto),
                 HttpStatus.OK
         );
     }
 
     @DeleteMapping(value = "/{id}")
-    public ResponseEntity<String> deleteCanton(@PathVariable Long id) {
+    public ResponseEntity<Void> deleteCanton(@PathVariable Long id) {
         cantonService.delete(id);
-        return new ResponseEntity<>(
-                "Registro eliminado",
-                HttpStatus.OK
-        );
+        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 
 }

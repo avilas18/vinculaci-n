@@ -1,7 +1,7 @@
 package com.ug.ec.mapper;
 
 import com.ug.ec.domain.Rol;
-import com.ug.ec.dto.RolDto;
+import com.ug.ec.dto.rol.RolDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Component;
 

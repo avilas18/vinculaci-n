@@ -1,6 +1,6 @@
 package com.ug.ec.interfaces;
 
-import com.ug.ec.dto.RolDto;
+import com.ug.ec.dto.rol.RolDto;
 
 import java.util.List;
 

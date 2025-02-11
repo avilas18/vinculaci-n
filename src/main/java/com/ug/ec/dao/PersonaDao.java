@@ -9,4 +9,9 @@ import java.util.Optional;
 @Repository
 public interface PersonaDao extends JpaRepository<Persona, Long> {
     Optional<Persona> findByCedula(String cedula);
+    boolean existsByCedulaAndIdNot(String cedula, Long id);
+    boolean existsByTelefonoAndIdNot(String telefono, Long id);
+
+    boolean existsByCedula(String cedula);
+    boolean existsByTelefono(String telefono);
 }

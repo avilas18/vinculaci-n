@@ -20,7 +20,7 @@ public class Expediente {
     @Column(length = 250)
     private String observaciones;
 
-    private char estado;
+    private Character estado;
 
     @CreationTimestamp
     @Column(name = "fecha_creacion", updatable = false)

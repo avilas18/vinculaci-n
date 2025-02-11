@@ -1,10 +1,17 @@
 package com.ug.ec.controller.apis;
 
-import com.ug.ec.dto.NacionalidadEtnicaDto;
+import com.ug.ec.dto.nacionalidad_etnica.NacionalidadEtnicaCreateDto;
+import com.ug.ec.dto.nacionalidad_etnica.NacionalidadEtnicaDto;
+import com.ug.ec.dto.nacionalidad_etnica.NacionalidadEtnicaSearchDto;
+import com.ug.ec.dto.nacionalidad_etnica.NacionalidadEtnicaUpdateDto;
+import com.ug.ec.exception.CustomException;
 import com.ug.ec.service.NacionalidadEtnicaService;
+import com.ug.ec.utils.ValidationBindingResult;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -25,27 +32,51 @@ public class NacionalidadEtnicaController {
     }
 
     @GetMapping(value = "/{id}")
-    public ResponseEntity<NacionalidadEtnicaDto> getNacionalidadEtnicaById(@PathVariable Long id) {
-        return new ResponseEntity<NacionalidadEtnicaDto>(
+    public ResponseEntity<NacionalidadEtnicaSearchDto> getNacionalidadEtnicaById(@PathVariable Long id) {
+        return new ResponseEntity<>(
                 nacionalidadEtnicaService.getById(id),
                 HttpStatus.OK
         );
     }
 
     @PostMapping
-    public ResponseEntity<NacionalidadEtnicaDto> createNacionalidadEtnica(@RequestBody NacionalidadEtnicaDto nacionalidadEtnicaDto) {
-        return new ResponseEntity<NacionalidadEtnicaDto>(
-                nacionalidadEtnicaService.create(nacionalidadEtnicaDto),
+    public ResponseEntity<NacionalidadEtnicaDto> createNacionalidadEtnica(
+            @Valid @RequestBody NacionalidadEtnicaCreateDto dto,
+            BindingResult result
+    ) throws CustomException {
+
+        if(result.hasFieldErrors()) {
+            throw new CustomException(
+                    "Error de campos",
+                    ValidationBindingResult.getValidationErrors(result),
+                    HttpStatus.BAD_REQUEST,
+                    "400"
+            );
+        }
+
+        return new ResponseEntity<>(
+                nacionalidadEtnicaService.create(dto),
                 HttpStatus.CREATED
         );
     }
 
-    @PutMapping(value = "/{id}")
+    @PutMapping
     public ResponseEntity<NacionalidadEtnicaDto> updateNacionalidadEtnica(
-            @PathVariable Long id, @RequestBody NacionalidadEtnicaDto nacionalidadEtnicaDto) {
+            @RequestBody NacionalidadEtnicaUpdateDto dto,
+            BindingResult result
+    ) throws CustomException {
 
-        return new ResponseEntity<NacionalidadEtnicaDto>(
-                nacionalidadEtnicaService.update(id, nacionalidadEtnicaDto),
+        if(result.hasFieldErrors()) {
+            throw new CustomException(
+                    "Error de campos",
+                    ValidationBindingResult.getValidationErrors(result),
+                    HttpStatus.BAD_REQUEST,
+                    "400"
+            );
+        }
+
+        return new ResponseEntity<>(
+                nacionalidadEtnicaService.update(dto),
                 HttpStatus.OK
         );
     }
@@ -53,6 +84,6 @@ public class NacionalidadEtnicaController {
     @DeleteMapping(value = "/{id}")
     public ResponseEntity<Void> deleteNacionalidadEtnica(@PathVariable Long id) {
         nacionalidadEtnicaService.delete(id);
-        return new ResponseEntity<Void>(HttpStatus.NO_CONTENT);
+        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 }
