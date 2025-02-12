@@ -28,11 +28,10 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.client.RestTemplate;
 
-import java.net.URI;
 
 @Controller
 @RequestMapping("/localidades")
-public class LocalidadViewController {
+public class  LocalidadViewController {
 
     @Autowired
     private ProvinciaController provinciaController; // Usar controlador en vez de servicio
