@@ -1,28 +1,22 @@
 package com.ug.ec.controller.views;
 
-import com.ug.ec.controller.apis.EstablecimientoController;
 import com.ug.ec.dto.establecimiento.EstablecimientoDto;
-import com.ug.ec.dto.provincia.ProvinciaDto;
-import com.ug.ec.exception.CustomException;
 import com.ug.ec.service.EstablecimientoService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.validation.BeanPropertyBindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Controller
 @RequestMapping("/establecimientos")
 public class EstablecimientoViewController {
     @Autowired
-    private EstablecimientoController establecimientoController;
+    private EstablecimientoService establecimientoService;
 
     @GetMapping("/formEstablecimiento")
     public String formEstablecimiento(Model model) {
@@ -34,8 +28,8 @@ public class EstablecimientoViewController {
     }
 
     @PostMapping("/guardar")
-    public String create(@ModelAttribute EstablecimientoDto establecimientoDto) throws CustomException {
-        establecimientoController.createEstablecimiento(establecimientoDto, new BeanPropertyBindingResult(establecimientoDto, "establecimientoDto"));
+    public String create(@ModelAttribute EstablecimientoDto establecimientoDto)   {
+        establecimientoService.create(establecimientoDto);
         return "redirect:/establecimientos/listestablecimiento";
     }
 
@@ -48,8 +42,7 @@ public class EstablecimientoViewController {
 
         List<String> headers = List.of("ID", "Institución", "Establecimiento","Código único", "estado");
 
-        ResponseEntity<List<EstablecimientoDto>> responseEntity = establecimientoController.getAllEstablecimientos();
-        List<EstablecimientoDto> establecimientos = responseEntity.getBody();
+        List<EstablecimientoDto> establecimientos = establecimientoService.getAll();
 
         model.addAttribute("headers", headers);
         model.addAttribute("rows", establecimientos);

@@ -11,6 +11,7 @@ import com.ug.ec.dto.expediente.ExpedienteUpdateDto;
 import com.ug.ec.exception.CustomRuntimeException;
 import com.ug.ec.interfaces.IExpediente;
 import com.ug.ec.mapper.ExpedienteMapper;
+import com.ug.ec.config.ApiUrlsConfig; // Importando la configuración de las URLs
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -30,6 +31,8 @@ public class ExpedienteService implements IExpediente {
 
     @Autowired
     private ExpedienteMapper expedienteMapper;
+
+    private static final String API_EXPEDIENTE_URL = ApiUrlsConfig.API_EXPEDIENTE_URL;  // Usando la base URL configurada
 
     @Override
     public List<ExpedienteDto> getAll() {
@@ -119,7 +122,6 @@ public class ExpedienteService implements IExpediente {
         });
         Optional.ofNullable(origen.getObservaciones()).ifPresent(destino::setObservaciones);
         Optional.ofNullable(origen.getEstado()).ifPresent(destino::setEstado);
-
     }
 
     @Override

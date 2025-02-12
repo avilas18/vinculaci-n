@@ -26,4 +26,5 @@ public class CustomException extends Exception {
         this.status = status;
         this.code = code;
     }
+
 }

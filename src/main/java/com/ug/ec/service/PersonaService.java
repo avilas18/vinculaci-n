@@ -8,29 +8,33 @@ import com.ug.ec.exception.CustomException;
 import com.ug.ec.exception.CustomRuntimeException;
 import com.ug.ec.interfaces.IPersona;
 import com.ug.ec.mapper.PersonaMapper;
+import com.ug.ec.config.ApiUrlsConfig;  // Inyecta la clase de configuración
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
 
 import java.util.List;
 import java.util.Optional;
 
 @Service
 public class PersonaService implements IPersona {
+
     @Autowired
     private PersonaDao personaDao;
 
     @Autowired
     private PersonaMapper personaMapper;
 
+    @Autowired
+    private RestTemplate restTemplate;  // Asegúrate de tener RestTemplate configurado
+
     @Override
     public List<PersonaDto> getAll() {
         try {
             List<Persona> personas = personaDao.findAll();
-
             return personaMapper.toDtos(personas);
-
         } catch (RuntimeException e) {
             throw new CustomRuntimeException(
                     e.getMessage(),
@@ -77,7 +81,6 @@ public class PersonaService implements IPersona {
         Persona newPersona = personaDao.save(persona);
 
         return personaMapper.toDto(newPersona);
-
     }
 
     @Override
@@ -132,7 +135,6 @@ public class PersonaService implements IPersona {
         Optional.ofNullable(origen.getSegundoNombre()).ifPresent(destino::setSegundoNombre);
         Optional.ofNullable(origen.getCorreoElectronico()).ifPresent(destino::setCorreoElectronico);
         Optional.ofNullable(origen.getTelefono()).ifPresent(destino::setTelefono);
-
     }
 
     @Override
@@ -145,5 +147,19 @@ public class PersonaService implements IPersona {
                 ));
 
         personaDao.delete(persona);
+    }
+
+    // Nuevo método que obtiene los datos desde la API externa
+    public List<PersonaDto> getPersonasFromApi() {
+        try {
+            String url = ApiUrlsConfig.API_PERSONAS_URL;  // Accedemos a la URL de provincias
+            return restTemplate.getForObject(url, List.class);
+        } catch (Exception e) {
+            throw new CustomRuntimeException(
+                    "Error al obtener las personas desde la API externa",
+                    HttpStatus.INTERNAL_SERVER_ERROR,
+                    "500"
+            );
+        }
     }
 }

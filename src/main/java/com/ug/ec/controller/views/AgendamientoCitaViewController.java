@@ -1,7 +1,7 @@
 package com.ug.ec.controller.views;
 
-import com.ug.ec.controller.apis.AgendamientoCitaController;
 import com.ug.ec.dto.agendamiento_cita.AgendamientoCitaDto;
+import com.ug.ec.service.AgendamientoCitaService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -17,7 +17,7 @@ import java.util.ArrayList;
 public class AgendamientoCitaViewController {
 
     @Autowired
-    private AgendamientoCitaController agendamientoCitaController;
+    private AgendamientoCitaService agendamientoCitaService;
 
     @GetMapping("/formAgendamientoCita")
     public String AgendamientoCitaForm(Model model) {
@@ -39,9 +39,7 @@ public class AgendamientoCitaViewController {
         List<String> headers = List.of("ID", "ID Cita Médica", "ID Médico", "ID Paciente", "Fecha de Agendamiento", "Fecha de Cita", "Hora");
 
         // Obtener datos del API
-        ResponseEntity<List<AgendamientoCitaDto>> response = agendamientoCitaController.getAllAgendaCitas();
-        List<AgendamientoCitaDto> agendamiento_citas = response.getBody();
-        List<AgendamientoCitaDto> agendamientosValue = new ArrayList<>();
+        List<AgendamientoCitaDto> agendamiento_citas = agendamientoCitaService.getAll();
 
         model.addAttribute("headers", headers);
         model.addAttribute("rows", agendamiento_citas);

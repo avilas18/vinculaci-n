@@ -1,5 +1,6 @@
 package com.ug.ec.service;
 
+import com.ug.ec.config.ApiUrlsConfig;
 import com.ug.ec.dao.PuebloDao;
 import com.ug.ec.domain.Pueblo;
 import com.ug.ec.dto.pueblo.PuebloDto;
@@ -11,6 +12,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.client.RestTemplate;
 
 import java.util.List;
 import java.util.Optional;
@@ -23,15 +25,35 @@ public class PuebloService implements IPueblo {
     @Autowired
     private PuebloMapper puebloMapper;
 
+    @Autowired
+    private RestTemplate restTemplate;  // Inyectar RestTemplate
+
     @Override
     public List<PuebloDto> getAll() {
         try {
             List<Pueblo> pueblos = puebloDao.findAll();
+            if (pueblos.isEmpty()) {
+                // Si no hay pueblos en la base de datos, obtenemos desde la API externa
+                return getPueblosFromApi();
+            }
             return puebloMapper.toDtos(pueblos);
-
         } catch (RuntimeException e) {
             throw new CustomRuntimeException(
                     e.getMessage(),
+                    HttpStatus.INTERNAL_SERVER_ERROR,
+                    "500"
+            );
+        }
+    }
+
+    private List<PuebloDto> getPueblosFromApi() {
+        try {
+            // Usamos la URL estática de la clase ApiUrlsConfig
+            String url = ApiUrlsConfig.API_PUEBLOS_URL;  // Accedemos a la URL de pueblos
+            return restTemplate.getForObject(url, List.class);
+        } catch (Exception e) {
+            throw new CustomRuntimeException(
+                    "Error al obtener los pueblos desde la API externa",
                     HttpStatus.INTERNAL_SERVER_ERROR,
                     "500"
             );
@@ -56,7 +78,6 @@ public class PuebloService implements IPueblo {
             Pueblo pueblo = puebloMapper.toEntity(dto);
             Pueblo savedPueblo = puebloDao.save(pueblo);
             return puebloMapper.toDto(savedPueblo);
-
         } catch (RuntimeException e) {
             throw new CustomRuntimeException(
                     e.getMessage(),
@@ -64,7 +85,6 @@ public class PuebloService implements IPueblo {
                     "500"
             );
         }
-
     }
 
     @Override

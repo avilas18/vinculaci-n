@@ -1,8 +1,8 @@
 package com.ug.ec.controller.views;
 
 
-import com.ug.ec.controller.apis.CantonController;
 import com.ug.ec.dto.canton.CantonDto;
+import com.ug.ec.service.CantonService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -17,7 +17,7 @@ import java.util.List;
 public class CantonViewController {
 
     @Autowired
-    private CantonController cantonController;
+    private CantonService cantonService;
 
     @GetMapping("/formCanton")
     public String cantonForm(Model model) {
@@ -36,8 +36,7 @@ public class CantonViewController {
         model.addAttribute("headerTitle", "Consultar Cantón");
         List<String> headers = List.of("ID", "Nombre del Cantón", "Estado", "Provincia");
 
-        ResponseEntity<List<CantonDto>> response = cantonController.getAllCantones();
-        List<CantonDto> cantones = response.getBody();
+        List<CantonDto> cantones = cantonService.getAll();
 
         model.addAttribute("headers", headers);
         model.addAttribute("rows", cantones);
