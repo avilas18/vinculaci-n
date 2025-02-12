@@ -1,23 +1,21 @@
 package com.ug.ec.controller.views;
 
-import com.ug.ec.controller.apis.RegistroAdmisionController;
 import com.ug.ec.dto.registro_admision.RegistroAdmisionDto;
+import com.ug.ec.service.RegistroAdmisionService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import java.util.List;
-import java.util.ArrayList;
 
 @Controller
 @RequestMapping("/registros_admision")
 public class RegistroadmisionViewController {
 
     @Autowired
-    private RegistroAdmisionController registroAdmisionController;
+    private RegistroAdmisionService registroAdmisionService;
 
     @GetMapping("/formRegistroadmision")
     public String formReceta(Model model) {
@@ -39,9 +37,7 @@ public class RegistroadmisionViewController {
         List<String> headers = List.of("ID", "ID Usuario", "ID Establecimiento","Fecha Admision", "Observaciones");
 
         // Obtener datos del API
-        ResponseEntity<List<RegistroAdmisionDto>> response = registroAdmisionController.getAllRegistros();
-        List<RegistroAdmisionDto> registros_admision = response.getBody();
-        List<RegistroAdmisionDto> registros_admisionValue = new ArrayList<>();
+        List<RegistroAdmisionDto> registros_admision = registroAdmisionService.getAll();
 
         model.addAttribute("headers", headers);
         model.addAttribute("rows", registros_admision);

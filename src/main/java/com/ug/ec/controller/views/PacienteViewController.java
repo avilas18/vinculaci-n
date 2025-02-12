@@ -1,23 +1,21 @@
 package com.ug.ec.controller.views;
 
-import com.ug.ec.controller.apis.PacienteController;
 import com.ug.ec.dto.paciente.PacienteDto;
+import com.ug.ec.service.PacienteService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import java.util.List;
-import java.util.ArrayList;
 
 @Controller
 @RequestMapping("/pacientes")
 public class PacienteViewController {
 
     @Autowired
-    private PacienteController pacienteController;
+    private PacienteService pacienteService;
 
     @GetMapping("/formPacientes")
     public String personaPacienteForm(Model model) {
@@ -41,9 +39,7 @@ public class PacienteViewController {
                 "Nacionalidad Étnica", "Condición Edad", "Calle Principal", "Calle Secundaria", "Referencia");
 
         // Obtener datos del API
-        ResponseEntity<List<PacienteDto>> response = pacienteController.getAllPacientes();
-        List<PacienteDto> pacientes = response.getBody();
-        List<PacienteDto> pacientesValue = new ArrayList<>();
+        List<PacienteDto> pacientes = pacienteService.getAll();
 
         // Agregar los datos al modelo
         model.addAttribute("headers", headers);

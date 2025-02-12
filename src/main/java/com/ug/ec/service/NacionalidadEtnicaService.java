@@ -12,11 +12,13 @@ import com.ug.ec.dto.pueblo.PuebloDto;
 import com.ug.ec.exception.CustomRuntimeException;
 import com.ug.ec.interfaces.INacionalidadEtnica;
 import com.ug.ec.mapper.NacionalidadEtnicaMapper;
+import com.ug.ec.config.ApiUrlsConfig;  // Importar la clase de configuración
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.client.RestTemplate;
 
 import java.util.List;
 import java.util.Optional;
@@ -31,13 +33,14 @@ public class NacionalidadEtnicaService implements INacionalidadEtnica {
     @Autowired
     private NacionalidadEtnicaMapper nacionalidadEtnicaMapper;
 
+    @Autowired
+    private RestTemplate restTemplate;  // Asegúrate de tener RestTemplate configurado
 
     @Override
     public List<NacionalidadEtnicaDto> getAll() {
         try {
             List<NacionalidadEtnica> nacionalidadesEtnicas = nacionalidadEtnicaDao.findAll();
             return nacionalidadEtnicaMapper.toDtos(nacionalidadesEtnicas);
-
         } catch (RuntimeException e) {
             throw new CustomRuntimeException(
                     e.getMessage(),
@@ -50,13 +53,11 @@ public class NacionalidadEtnicaService implements INacionalidadEtnica {
     @Override
     public NacionalidadEtnicaSearchDto getById(Long id) {
         NacionalidadEtnica nacionalidadEtnica = nacionalidadEtnicaDao.findById(id)
-                .orElseThrow(() ->
-                        new CustomRuntimeException(
-                                "Registro no encontrado",
-                                HttpStatus.NOT_FOUND,
-                                "404"
-                        )
-                );
+                .orElseThrow(() -> new CustomRuntimeException(
+                        "Registro no encontrado",
+                        HttpStatus.NOT_FOUND,
+                        "404"
+                ));
 
         return nacionalidadEtnicaMapper.toSearchDto(nacionalidadEtnica);
     }
@@ -65,13 +66,11 @@ public class NacionalidadEtnicaService implements INacionalidadEtnica {
     @Transactional
     public NacionalidadEtnicaDto create(NacionalidadEtnicaCreateDto dto) {
         Pueblo pueblo = puebloDao.findById(dto.getPueblo())
-                .orElseThrow(() ->
-                        new CustomRuntimeException(
-                                "El pueblo ingresado no existe",
-                                HttpStatus.NOT_FOUND,
-                                "404"
-                        )
-                );
+                .orElseThrow(() -> new CustomRuntimeException(
+                        "El pueblo ingresado no existe",
+                        HttpStatus.NOT_FOUND,
+                        "404"
+                ));
 
         NacionalidadEtnica nacionalidadEtnica = nacionalidadEtnicaMapper.toEntity(dto);
         nacionalidadEtnica.setPueblo(pueblo);
@@ -84,26 +83,23 @@ public class NacionalidadEtnicaService implements INacionalidadEtnica {
     @Transactional
     public NacionalidadEtnicaDto update(NacionalidadEtnicaUpdateDto dto) {
         NacionalidadEtnica nacionalidadEtnicaSearch = nacionalidadEtnicaDao.findById(dto.getId())
-                .orElseThrow(() ->
-                        new CustomRuntimeException(
-                                "Registro no encontrado",
-                                HttpStatus.NOT_FOUND,
-                                "404"
-                        )
-                );
+                .orElseThrow(() -> new CustomRuntimeException(
+                        "Registro no encontrado",
+                        HttpStatus.NOT_FOUND,
+                        "404"
+                ));
 
         NacionalidadEtnica beforeUpdate = new NacionalidadEtnica();
         BeanUtils.copyProperties(nacionalidadEtnicaSearch, beforeUpdate);
 
         fieldsUpdate(nacionalidadEtnicaSearch, dto);
 
-        if(!nacionalidadEtnicaSearch.equals(beforeUpdate)) {
+        if (!nacionalidadEtnicaSearch.equals(beforeUpdate)) {
             NacionalidadEtnica nacionalidadEtnicaUpdate = nacionalidadEtnicaDao.save(nacionalidadEtnicaSearch);
             return nacionalidadEtnicaMapper.toDto(nacionalidadEtnicaUpdate);
         }
 
         return nacionalidadEtnicaMapper.toDto(nacionalidadEtnicaSearch);
-
     }
 
     @Override
@@ -111,11 +107,10 @@ public class NacionalidadEtnicaService implements INacionalidadEtnica {
         Optional.ofNullable(origen.getPueblo()).ifPresent(id -> {
             destino.setPueblo(
                     puebloDao.findById(id).orElseThrow(() -> new CustomRuntimeException(
-                                    "El pueblo ingresado no existe",
-                                    HttpStatus.NOT_FOUND,
-                                    "404"
-                            )
-                    )
+                            "El pueblo ingresado no existe",
+                            HttpStatus.NOT_FOUND,
+                            "404"
+                    ))
             );
         });
 
@@ -126,14 +121,26 @@ public class NacionalidadEtnicaService implements INacionalidadEtnica {
     @Override
     public void delete(Long id) {
         NacionalidadEtnica nacionalidadEtnica = nacionalidadEtnicaDao.findById(id)
-                .orElseThrow(() ->
-                        new CustomRuntimeException(
-                                "Registro no encontrado",
-                                HttpStatus.NOT_FOUND,
-                                "404"
-                        )
-                );
+                .orElseThrow(() -> new CustomRuntimeException(
+                        "Registro no encontrado",
+                        HttpStatus.NOT_FOUND,
+                        "404"
+                ));
 
         nacionalidadEtnicaDao.delete(nacionalidadEtnica);
+    }
+
+    // Nuevo método que obtiene los datos desde la API externa
+    public List<NacionalidadEtnicaDto> getNacionalidadesFromApi() {
+        try {
+            String url = ApiUrlsConfig.API_NACIONALIDADES_ETNICAS_URL;  // Accedemos a la URL de nacionalidades
+            return restTemplate.getForObject(url, List.class);
+        } catch (Exception e) {
+            throw new CustomRuntimeException(
+                    "Error al obtener las nacionalidades desde la API externa",
+                    HttpStatus.INTERNAL_SERVER_ERROR,
+                    "500"
+            );
+        }
     }
 }

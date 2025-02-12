@@ -1,7 +1,7 @@
 package com.ug.ec.controller.views;
 
-import com.ug.ec.controller.apis.RolController;
 import com.ug.ec.dto.rol.RolDto;
+import com.ug.ec.service.RolService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -17,7 +17,7 @@ import java.util.ArrayList;
 public class RolViewController {
 
     @Autowired
-    private RolController rolController;
+    private RolService rolService;
 
     @GetMapping("/formRoles")
     public String RolForm (Model model) {
@@ -39,9 +39,7 @@ public class RolViewController {
         List<String> headers = List.of("ID", "Nombre del Rol", "Descripción", "Fecha de Creación", "Fecha de Modificación");
 
         // Obtener datos del API
-        ResponseEntity<List<RolDto>> response = rolController.getAllRoles();
-        List<RolDto> roles = response.getBody();
-        List<RolDto> rolesValue = new ArrayList<>();
+        List<RolDto> roles = rolService.getAll();
 
         model.addAttribute("headers", headers);
         model.addAttribute("rows", roles);

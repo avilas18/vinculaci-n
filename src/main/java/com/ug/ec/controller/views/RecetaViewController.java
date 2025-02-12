@@ -1,23 +1,21 @@
 package com.ug.ec.controller.views;
 
-import com.ug.ec.controller.apis.RecetaController;
 import com.ug.ec.dto.receta.RecetaDto;
+import com.ug.ec.service.RecetaService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import java.util.List;
-import java.util.ArrayList;
 
 @Controller
 @RequestMapping("/recetas")
 public class RecetaViewController {
 
     @Autowired
-    private RecetaController recetaController;
+    private RecetaService recetaService;
 
     @GetMapping("/formReceta")
     public String formReceta(Model model) {
@@ -39,9 +37,7 @@ public class RecetaViewController {
         List<String> headers = List.of("ID","ID Paciente", "Observaciones", "Indicaciones", "Fecha de Creación", "Fecha de Modificación");
 
         // Obtener datos del API
-        ResponseEntity<List<RecetaDto>> response = recetaController.getAllRecetas();
-        List<RecetaDto> recetas = response.getBody();
-        List<RecetaDto> recetasValue = new ArrayList<>();
+        List<RecetaDto> recetas = recetaService.getAll();
 
         model.addAttribute("headers", headers);
         model.addAttribute("rows", recetas);

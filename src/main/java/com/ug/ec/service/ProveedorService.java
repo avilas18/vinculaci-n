@@ -10,11 +10,13 @@ import com.ug.ec.dto.proveedor.ProveedorNameDto;
 import com.ug.ec.exception.CustomRuntimeException;
 import com.ug.ec.interfaces.IProveedor;
 import com.ug.ec.mapper.ProveedorMapper;
+import com.ug.ec.config.ApiUrlsConfig;  // Importar la clase de configuración
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.client.RestTemplate;
 
 @Service
 public class ProveedorService implements IProveedor {
@@ -23,6 +25,9 @@ public class ProveedorService implements IProveedor {
 
 	@Autowired
 	private ProveedorMapper proveedorMapper;
+
+	@Autowired
+	private RestTemplate restTemplate;  // Inyección de RestTemplate
 
 	@Override
 	public List<ProveedorDto> getAll() {
@@ -74,13 +79,12 @@ public class ProveedorService implements IProveedor {
 
 		fieldsUpdate(proveedorSearch, dto);
 
-		if(!proveedorSearch.equals(beforeUpdate)) {
+		if (!proveedorSearch.equals(beforeUpdate)) {
 			Proveedor proveedorUpdate = proveedorDao.save(proveedorSearch);
 			return proveedorMapper.toDto(proveedorUpdate);
 		}
 
 		return proveedorMapper.toDto(proveedorSearch);
-
 	}
 
 	@Override
@@ -104,5 +108,19 @@ public class ProveedorService implements IProveedor {
 				));
 
 		proveedorDao.delete(proveedor);
+	}
+
+	// Nuevo método para obtener los proveedores desde una API externa
+	public List<ProveedorDto> getProveedoresFromApi() {
+		try {
+			String url = ApiUrlsConfig.API_PROVEEDORES_URL;  // Acceder a la URL desde la configuración
+			return restTemplate.getForObject(url, List.class);
+		} catch (Exception e) {
+			throw new CustomRuntimeException(
+					"Error al obtener los proveedores desde la API externa",
+					HttpStatus.INTERNAL_SERVER_ERROR,
+					"500"
+			);
+		}
 	}
 }

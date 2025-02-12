@@ -1,22 +1,20 @@
 package com.ug.ec.controller.views;
 
-import com.ug.ec.controller.apis.NacionalidadEtnicaController;
 import com.ug.ec.dto.nacionalidad_etnica.NacionalidadEtnicaDto;
+import com.ug.ec.service.NacionalidadEtnicaService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Controller
 @RequestMapping("/nacionalidades_etnicas")
 public class NacionalidadEtnicaViewController {
     @Autowired
-    private NacionalidadEtnicaController nacionalidadEtnicaController;
+    private NacionalidadEtnicaService nacionalidadEtnicaService;
 
     @GetMapping("/formNacionalidades")
     public String NacionalidadesForm(Model model) {
@@ -35,11 +33,7 @@ public class NacionalidadEtnicaViewController {
         model.addAttribute("headerTitle", "Consultar Nacionalidades Etnicas");
         List<String> headers = List.of("ID", "nombreNacionalidadEtnica", "Estado","pueblo");
 
-        ResponseEntity<List<NacionalidadEtnicaDto>> response = nacionalidadEtnicaController.getAllNacionalidadesEtnicas();
-        List<NacionalidadEtnicaDto> nacionalidades_etnicas = response.getBody();
-        List<NacionalidadEtnicaDto> personasValue = new ArrayList<>();
-
-
+        List<NacionalidadEtnicaDto> nacionalidades_etnicas = nacionalidadEtnicaService.getAll();
 
         model.addAttribute("headers", headers);
         model.addAttribute("rows", nacionalidades_etnicas);

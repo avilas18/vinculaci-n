@@ -13,11 +13,13 @@ import com.ug.ec.dto.registro_admision.RegistroAdmisionUpdateDto;
 import com.ug.ec.exception.CustomRuntimeException;
 import com.ug.ec.interfaces.IRegistroAdmision;
 import com.ug.ec.mapper.RegistroAdmisionMapper;
+import com.ug.ec.config.ApiUrlsConfig;  // Importar la clase de configuración
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.client.RestTemplate;
 
 import java.util.List;
 import java.util.Optional;
@@ -35,6 +37,9 @@ public class RegistroAdmisionService implements IRegistroAdmision {
 
     @Autowired
     private RegistroAdmisionMapper registroAdmisionMapper;
+
+    @Autowired
+    private RestTemplate restTemplate;  // Inyección de RestTemplate
 
     @Override
     public List<RegistroAdmisionDto> getAll() {
@@ -103,7 +108,7 @@ public class RegistroAdmisionService implements IRegistroAdmision {
 
         fieldsUpdate(registroAdmisionSearch, dto);
 
-        if(!registroAdmisionSearch.equals(beforeUpdate)) {
+        if (!registroAdmisionSearch.equals(beforeUpdate)) {
             RegistroAdmision registroAdmisionUpdate = registroAdmisionDao.save(registroAdmisionSearch);
             return registroAdmisionMapper.toDto(registroAdmisionUpdate);
         }
@@ -116,22 +121,20 @@ public class RegistroAdmisionService implements IRegistroAdmision {
         Optional.ofNullable(origen.getEstablecimiento()).ifPresent(id -> {
             destino.setEstablecimiento(
                     establecimientoDao.findById(id).orElseThrow(() -> new CustomRuntimeException(
-                                    "El establecimiento ingresado no existe",
-                                    HttpStatus.NOT_FOUND,
-                                    "404"
-                            )
-                    )
+                            "El establecimiento ingresado no existe",
+                            HttpStatus.NOT_FOUND,
+                            "404"
+                    ))
             );
         });
 
         Optional.ofNullable(origen.getUsuario()).ifPresent(id -> {
             destino.setUsuario(
                     usuarioDao.findById(id).orElseThrow(() -> new CustomRuntimeException(
-                                    "El usuario ingresado no existe",
-                                    HttpStatus.NOT_FOUND,
-                                    "404"
-                            )
-                    )
+                            "El usuario ingresado no existe",
+                            HttpStatus.NOT_FOUND,
+                            "404"
+                    ))
             );
         });
 
@@ -149,5 +152,19 @@ public class RegistroAdmisionService implements IRegistroAdmision {
                 ));
 
         registroAdmisionDao.delete(registro);
+    }
+
+    // Nuevo método para obtener los registros de admisión desde una API externa
+    public List<RegistroAdmisionDto> getRegistrosFromApi() {
+        try {
+            String url = ApiUrlsConfig.API_REGISTROS_ADMISION_URL;  // Acceder a la URL desde la configuración
+            return restTemplate.getForObject(url, List.class);
+        } catch (Exception e) {
+            throw new CustomRuntimeException(
+                    "Error al obtener los registros desde la API externa",
+                    HttpStatus.INTERNAL_SERVER_ERROR,
+                    "500"
+            );
+        }
     }
 }

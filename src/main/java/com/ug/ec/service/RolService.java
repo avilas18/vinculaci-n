@@ -7,8 +7,10 @@ import com.ug.ec.domain.Rol;
 import com.ug.ec.dto.rol.RolDto;
 import com.ug.ec.interfaces.IRol;
 import com.ug.ec.mapper.RolMapper;
+import com.ug.ec.config.ApiUrlsConfig;  // Importar la clase de configuración
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
 
 import java.util.HashSet;
 import java.util.List;
@@ -23,6 +25,9 @@ public class RolService implements IRol {
 
     @Autowired
     private RolMapper rolMapper;
+
+    @Autowired
+    private RestTemplate restTemplate;  // Inyección de RestTemplate
 
     @Override
     public List<RolDto> getAll() {
@@ -58,7 +63,7 @@ public class RolService implements IRol {
 
         boolean isPresent = rolDao.findById(rolDto.getId()).isPresent();
 
-        if(!isPresent) return null;
+        if (!isPresent) return null;
 
         rolDto.getPermisos().forEach(
                 permiso -> permisos.add(permisoDao.findById(permiso.getId()).orElse(null))
@@ -78,6 +83,19 @@ public class RolService implements IRol {
             rolDao.deleteById(id);
         } else {
             throw new RuntimeException("Id del rol no encontrado");
+        }
+    }
+
+    // Nuevo método para obtener los roles desde una API externa
+    public List<RolDto> getRolesFromApi() {
+        try {
+            String url = ApiUrlsConfig.API_ROLES_URL;  // Acceder a la URL desde la configuración
+            return restTemplate.getForObject(url, List.class);
+        } catch (Exception e) {
+            throw new RuntimeException(
+                    "Error al obtener los roles desde la API externa",
+                    e
+            );
         }
     }
 }

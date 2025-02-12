@@ -18,11 +18,13 @@ import com.ug.ec.dto.paciente.PacienteUpdateDto;
 import com.ug.ec.exception.CustomRuntimeException;
 import com.ug.ec.interfaces.IPaciente;
 import com.ug.ec.mapper.PacienteMapper;
+import com.ug.ec.config.ApiUrlsConfig;  // Importar la clase de configuración
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.client.RestTemplate;
 
 @Service
 public class PacienteService implements IPaciente {
@@ -37,6 +39,9 @@ public class PacienteService implements IPaciente {
 
 	@Autowired
 	private PacienteMapper pacienteMapper;
+
+	@Autowired
+	private RestTemplate restTemplate;  // Inyección de RestTemplate
 
 	@Override
 	public List<PacienteDto> getAll() {
@@ -121,7 +126,7 @@ public class PacienteService implements IPaciente {
 
 		fieldsUpdate(pacienteSearch, dto);
 
-		if(!pacienteSearch.equals(beforeUpdate)) {
+		if (!pacienteSearch.equals(beforeUpdate)) {
 			// ACTUALIZAMOS DATOS
 			Paciente pacienteUpdate = pacienteDao.save(pacienteSearch);
 			return pacienteMapper.toDto(pacienteUpdate);
@@ -135,33 +140,30 @@ public class PacienteService implements IPaciente {
 		Optional.ofNullable(origen.getPersona()).ifPresent(id -> {
 			destino.setPersona(
 					personaDao.findById(id).orElseThrow(() -> new CustomRuntimeException(
-									"La persona ingresada no existe",
-									HttpStatus.NOT_FOUND,
-									"404"
-							)
-					)
+							"La persona ingresada no existe",
+							HttpStatus.NOT_FOUND,
+							"404"
+					))
 			);
 		});
 
-		Optional.ofNullable(origen.getPersona()).ifPresent(id -> {
+		Optional.ofNullable(origen.getBarrio()).ifPresent(id -> {
 			destino.setBarrio(
 					barrioDao.findById(id).orElseThrow(() -> new CustomRuntimeException(
-									"El barrio ingresado no existe",
-									HttpStatus.NOT_FOUND,
-									"404"
-							)
-					)
+							"El barrio ingresado no existe",
+							HttpStatus.NOT_FOUND,
+							"404"
+					))
 			);
 		});
 
-		Optional.ofNullable(origen.getPersona()).ifPresent(id -> {
+		Optional.ofNullable(origen.getNacionalidadEtnica()).ifPresent(id -> {
 			destino.setNacionalidadEtnica(
 					nacionalidadEtnicaDao.findById(id).orElseThrow(() -> new CustomRuntimeException(
-									"La nacionalidad etnica ingresada no existe",
-									HttpStatus.NOT_FOUND,
-									"404"
-							)
-					)
+							"La nacionalidad etnica ingresada no existe",
+							HttpStatus.NOT_FOUND,
+							"404"
+					))
 			);
 		});
 
@@ -184,5 +186,18 @@ public class PacienteService implements IPaciente {
 
 		pacienteDao.delete(paciente);
 	}
-}
 
+	// Nuevo método para obtener los pacientes desde una API externa
+	public List<PacienteDto> getPacientesFromApi() {
+		try {
+			String url = ApiUrlsConfig.API_PACIENTES_URL;  // Acceder a la URL desde la configuración
+			return restTemplate.getForObject(url, List.class);
+		} catch (Exception e) {
+			throw new CustomRuntimeException(
+					"Error al obtener los pacientes desde la API externa",
+					HttpStatus.INTERNAL_SERVER_ERROR,
+					"500"
+			);
+		}
+	}
+}

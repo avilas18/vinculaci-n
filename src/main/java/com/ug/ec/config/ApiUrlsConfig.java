@@ -26,6 +26,14 @@
         public static final String API_EXPEDIENTEDIAGNOSTICO_URL = apiBaseUrl + "/api/expediente-diagnosticos";  // URL de Cantones
         public static final String API_EXPEDIENTE_URL = apiBaseUrl + "/api/expedientes";  // URL de Cantones
         public static final String API_MEDICAMENTOSSOTCK_URL = apiBaseUrl + "/api/stocks-medicamentos";  // URL de Cantones
+        public static final String API_MEDICAMENTOS_URL = apiBaseUrl + "/api/medicamentos";  // URL de Cantones
+        public static final String API_MEDICOS_URL = apiBaseUrl + "/api/medicos";  // URL de Cantones
+        public static final String API_NACIONALIDADES_ETNICAS_URL = apiBaseUrl + "/api/nacionalidades-etnicas";  // URL de Cantones
+        public static final String API_PACIENTES_URL = apiBaseUrl + "/api/pacientes";  // URL de Cantones
+        public static final String API_PROVEEDORES_URL = apiBaseUrl + "/api/proveedores";  // URL de Cantones
+        public static final String API_RECETAS_URL = apiBaseUrl + "/api/recetas";  // URL de Cantones
+        public static final String API_REGISTROS_ADMISION_URL = apiBaseUrl + "/api/registros-admisiones";  // URL de Cantones
+        public static final String API_ROLES_URL = apiBaseUrl + "/api/roles";  // URL de Cantones
 
 
 

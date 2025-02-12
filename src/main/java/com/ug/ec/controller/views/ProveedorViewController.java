@@ -1,22 +1,20 @@
 package com.ug.ec.controller.views;
 
-import com.ug.ec.controller.apis.ProveedorController;
 import com.ug.ec.dto.proveedor.ProveedorDto;
+import com.ug.ec.service.ProveedorService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Controller
 @RequestMapping("/proveedores")
 public class ProveedorViewController {
     @Autowired
-    private ProveedorController proveedorController;
+    private ProveedorService proveedorService;
 
     @GetMapping("/formProveedor")
     public String formProveedor(Model model) {
@@ -36,9 +34,7 @@ public class ProveedorViewController {
         model.addAttribute("headerTitle", "Consultar Proveedor");
         List<String> headers = List.of("ID", "Nombre", "ruc", "Direccion", "Celular", "Telefono", "Condiciones", "Fecha creación", "fecha modificación");
 
-        ResponseEntity<List<ProveedorDto>> response = proveedorController.getAllProveedores();
-        List<ProveedorDto> proveedores = response.getBody();
-        List<ProveedorDto> personasValue = new ArrayList<>();
+        List<ProveedorDto> proveedores = proveedorService.getAll();
 
 
         model.addAttribute("headers", headers);

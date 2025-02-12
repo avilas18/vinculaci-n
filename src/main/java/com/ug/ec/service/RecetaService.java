@@ -13,11 +13,13 @@ import com.ug.ec.dto.receta.RecetaUpdateDto;
 import com.ug.ec.exception.CustomRuntimeException;
 import com.ug.ec.interfaces.IReceta;
 import com.ug.ec.mapper.RecetaMapper;
+import com.ug.ec.config.ApiUrlsConfig;  // Importar la clase de configuración
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.client.RestTemplate;
 
 import java.util.List;
 import java.util.Optional;
@@ -35,6 +37,9 @@ public class RecetaService implements IReceta {
 
     @Autowired
     private RecetaMapper recetaMapper;
+
+    @Autowired
+    private RestTemplate restTemplate;  // Inyección de RestTemplate
 
     @Override
     public List<RecetaDto> getAll() {
@@ -104,13 +109,12 @@ public class RecetaService implements IReceta {
 
         fieldsUpdate(recetaSeach, dto);
 
-        if(!recetaSeach.equals(beforeUpdate)) {
+        if (!recetaSeach.equals(beforeUpdate)) {
             Receta recetaUpdate = recetaDao.save(recetaSeach);
             return recetaMapper.toDto(recetaUpdate);
         }
 
         return recetaMapper.toDto(recetaSeach);
-
     }
 
     @Override
@@ -118,22 +122,20 @@ public class RecetaService implements IReceta {
         Optional.ofNullable(origen.getPaciente()).ifPresent(id -> {
             destino.setPaciente(
                     pacienteDao.findById(id).orElseThrow(() -> new CustomRuntimeException(
-                                    "El paciente ingresado no existe",
-                                    HttpStatus.NOT_FOUND,
-                                    "404"
-                            )
-                    )
+                            "El paciente ingresado no existe",
+                            HttpStatus.NOT_FOUND,
+                            "404"
+                    ))
             );
         });
 
         Optional.ofNullable(origen.getExpedienteDiagnostico()).ifPresent(id -> {
             destino.setExpedienteDiagnostico(
                     expedienteDiagnosticoDao.findById(id).orElseThrow(() -> new CustomRuntimeException(
-                                    "El diagnostico de expediente ingresado no existe",
-                                    HttpStatus.NOT_FOUND,
-                                    "404"
-                            )
-                    )
+                            "El diagnostico de expediente ingresado no existe",
+                            HttpStatus.NOT_FOUND,
+                            "404"
+                    ))
             );
         });
 
@@ -152,5 +154,19 @@ public class RecetaService implements IReceta {
                 ));
 
         recetaDao.delete(receta);
+    }
+
+    // Nuevo método para obtener las recetas desde una API externa
+    public List<RecetaDto> getRecetasFromApi() {
+        try {
+            String url = ApiUrlsConfig.API_RECETAS_URL;  // Acceder a la URL desde la configuración
+            return restTemplate.getForObject(url, List.class);
+        } catch (Exception e) {
+            throw new CustomRuntimeException(
+                    "Error al obtener las recetas desde la API externa",
+                    HttpStatus.INTERNAL_SERVER_ERROR,
+                    "500"
+            );
+        }
     }
 }

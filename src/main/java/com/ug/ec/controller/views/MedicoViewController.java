@@ -1,22 +1,20 @@
 package com.ug.ec.controller.views;
 
-import com.ug.ec.controller.apis.MedicoController;
 import com.ug.ec.dto.medico.MedicoDto;
+import com.ug.ec.service.MedicoService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Controller
 @RequestMapping("/medicos")
 public class MedicoViewController {
     @Autowired
-    private MedicoController medicoController;
+    private MedicoService medicoService;
 
     @GetMapping("/formMedico")
     public String formMedico(Model model) {
@@ -35,9 +33,7 @@ public class MedicoViewController {
         model.addAttribute("headerTitle", "Consultar Medicos");
         List<String> headers = List.of("ID", "Especialidad", "Fecha creación","Fecha modificación", "firma", "Sello");
 
-        ResponseEntity<List<MedicoDto>> response = medicoController.getAllMedicos();
-        List<MedicoDto> medicos = response.getBody();
-        List<MedicoDto> personasValue = new ArrayList<>();
+        List<MedicoDto> medicos = medicoService.getAll();
 
         model.addAttribute("headers", headers);
         model.addAttribute("rows", medicos);
