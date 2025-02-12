@@ -1,25 +1,21 @@
 package com.ug.ec.controller.views;
 
-import com.ug.ec.controller.apis.ExpedienteController;
 import com.ug.ec.dto.expediente.ExpedienteDto;
-import com.ug.ec.dto.provincia.ProvinciaDto;
 import com.ug.ec.service.ExpedienteService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import java.util.List;
-import java.util.ArrayList;
 
 @Controller
 @RequestMapping("/expedientes")
 public class ExpedienteViewController {
 
     @Autowired
-    private ExpedienteController expedienteController;
+    private ExpedienteService expedienteService;
 
     @GetMapping("/formExpedientes")
     public String ExpedienteForm(Model model) {
@@ -41,8 +37,7 @@ public class ExpedienteViewController {
         List<String> headers = List.of("ID", "Observaciones", "Estado", "Fecha de Creación", "Fecha de Modificación", "ID del Paciente");
 
         // Obtener datos del API de provincias
-        ResponseEntity<List<ExpedienteDto>> responseEntity = expedienteController.getAllExpedientes();
-        List<ExpedienteDto> expedientesValue = responseEntity.getBody();
+        List<ExpedienteDto> expedientesValue = expedienteService.getAll();
 
         model.addAttribute("headers", headers);
         model.addAttribute("rows", expedientesValue);

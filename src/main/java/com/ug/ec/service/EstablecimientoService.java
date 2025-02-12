@@ -1,5 +1,6 @@
 package com.ug.ec.service;
 
+import com.ug.ec.config.ApiUrlsConfig;
 import com.ug.ec.dao.EstablecimientoDao;
 import com.ug.ec.domain.Establecimiento;
 import com.ug.ec.dto.establecimiento.EstablecimientoDto;
@@ -12,6 +13,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.client.RestTemplate;
 
 import javax.swing.text.html.Option;
 import java.util.List;
@@ -25,15 +27,36 @@ public class EstablecimientoService implements IEstablecimiento {
     @Autowired
     private EstablecimientoMapper establecimientoMapper;
 
+    @Autowired
+    private RestTemplate restTemplate;  // Inyectar RestTemplate
+
+
     @Override
     public List<EstablecimientoDto> getAll() {
-    	try {
+        try {
             List<Establecimiento> establecimientos = establecimientoDao.findAll();
+            if (establecimientos.isEmpty()) {
+                // Si no hay establecimientos en la base de datos, obtenemos desde la API externa
+                return getEstablecimientosFromApi();
+            }
             return establecimientoMapper.toDtos(establecimientos);
-
         } catch (RuntimeException e) {
             throw new CustomRuntimeException(
                     e.getMessage(),
+                    HttpStatus.INTERNAL_SERVER_ERROR,
+                    "500"
+            );
+        }
+    }
+
+    private List<EstablecimientoDto> getEstablecimientosFromApi() {
+        try {
+            // Usamos la URL estática de la clase ApiUrlsConfig
+            String url = ApiUrlsConfig.API_ESTABLECIMIENTOS_URL;  // Accedemos a la URL de establecimientos
+            return restTemplate.getForObject(url, List.class);
+        } catch (Exception e) {
+            throw new CustomRuntimeException(
+                    "Error al obtener los establecimientos desde la API externa",
                     HttpStatus.INTERNAL_SERVER_ERROR,
                     "500"
             );
@@ -119,6 +142,5 @@ public class EstablecimientoService implements IEstablecimiento {
                 );
 
         establecimientoDao.deleteById(id);
-
     }
 }

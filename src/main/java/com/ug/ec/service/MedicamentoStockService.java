@@ -11,18 +11,20 @@ import com.ug.ec.dto.medicamento_stock.MedicamentoStockUpdateDto;
 import com.ug.ec.exception.CustomRuntimeException;
 import com.ug.ec.interfaces.IMedicamentoStock;
 import com.ug.ec.mapper.MedicamentoStockMapper;
+import com.ug.ec.config.ApiUrlsConfig;  // Inyecta la clase de configuración
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.client.RestTemplate;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.OptionalInt;
 
 @Service
 public class MedicamentoStockService implements IMedicamentoStock {
+
     @Autowired
     private MedicamentoStockDao medicamentoStockDao;
 
@@ -31,6 +33,12 @@ public class MedicamentoStockService implements IMedicamentoStock {
 
     @Autowired
     private MedicamentoStockMapper medicamentoStockMapper;
+
+    @Autowired
+    private RestTemplate restTemplate;  // Asegúrate de tener RestTemplate configurado
+
+    @Autowired
+    private ApiUrlsConfig apiUrlsConfig;  // Inyección de la clase de configuración
 
     @Override
     public List<MedicamentoStockDto> getAll() {
@@ -85,18 +93,18 @@ public class MedicamentoStockService implements IMedicamentoStock {
     public MedicamentoStockDto update(MedicamentoStockUpdateDto dto) {
         MedicamentoStock medicamentoStockSearch = medicamentoStockDao.findById(dto.getId())
                 .orElseThrow(() -> new CustomRuntimeException(
-                        "Registro no encontrado",
-                        HttpStatus.NOT_FOUND,
-                        "404"
-                )
-        );
+                                "Registro no encontrado",
+                                HttpStatus.NOT_FOUND,
+                                "404"
+                        )
+                );
 
         MedicamentoStock beforeUpdate = new MedicamentoStock();
         BeanUtils.copyProperties(medicamentoStockSearch, beforeUpdate);
 
         fieldsUpdate(medicamentoStockSearch, dto);
 
-        if(!medicamentoStockSearch.equals(beforeUpdate)) {
+        if (!medicamentoStockSearch.equals(beforeUpdate)) {
             MedicamentoStock medicamentoStockUpdate = medicamentoStockDao.save(medicamentoStockSearch);
             return medicamentoStockMapper.toDto(medicamentoStockUpdate);
         }
@@ -147,5 +155,19 @@ public class MedicamentoStockService implements IMedicamentoStock {
                 );
 
         medicamentoStockDao.delete(medicamentoStock);
+    }
+
+    // Nuevo método que obtiene los datos desde la API externa
+    public List<MedicamentoStockDto> getMedicamentosStockFromApi() {
+        try {
+            String url = ApiUrlsConfig.API_MEDICAMENTOSSOTCK_URL;  // Accedemos a la URL configurada
+            return restTemplate.getForObject(url, List.class);
+        } catch (Exception e) {
+            throw new CustomRuntimeException(
+                    "Error al obtener los medicamentos stock desde la API externa",
+                    HttpStatus.INTERNAL_SERVER_ERROR,
+                    "500"
+            );
+        }
     }
 }

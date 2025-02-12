@@ -1,5 +1,6 @@
 package com.ug.ec.service;
 
+import com.ug.ec.config.ApiUrlsConfig;
 import com.ug.ec.dao.ProvinciaDao;
 import com.ug.ec.domain.Provincia;
 import com.ug.ec.dto.provincia.ProvinciaDto;
@@ -12,27 +13,49 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
+import org.springframework.web.client.RestTemplate;
 import java.util.List;
 import java.util.Optional;
 
 @Service
 public class ProvinciaService implements IProvincia {
+
     @Autowired
     private ProvinciaDao provinciaDao;
 
     @Autowired
     private ProvinciaMapper provinciaMapper;
 
+    @Autowired
+    private RestTemplate restTemplate;  // Inyectar RestTemplate
+
     @Override
     public List<ProvinciaDto> getAll() {
         try {
+            // Primero intentamos obtener las provincias desde la base de datos
             List<Provincia> provincias = provinciaDao.findAll();
+            if (provincias.isEmpty()) {
+                // Si no hay provincias en la base de datos, las obtenemos desde la API externa
+                return getProvinciasFromApi();
+            }
             return provinciaMapper.toDtos(provincias);
-
         } catch (RuntimeException e) {
             throw new CustomRuntimeException(
                     e.getMessage(),
+                    HttpStatus.INTERNAL_SERVER_ERROR,
+                    "500"
+            );
+        }
+    }
+
+    private List<ProvinciaDto> getProvinciasFromApi() {
+        try {
+            // Usamos la URL estática de la clase ApiUrlsConfig
+            String url = ApiUrlsConfig.API_PROVINCIAS_URL;  // Accedemos a la URL de provincias
+            return restTemplate.getForObject(url, List.class);
+        } catch (Exception e) {
+            throw new CustomRuntimeException(
+                    "Error al obtener las provincias desde la API externa",
                     HttpStatus.INTERNAL_SERVER_ERROR,
                     "500"
             );
@@ -58,7 +81,6 @@ public class ProvinciaService implements IProvincia {
             Provincia provincia = provinciaMapper.toEntity(dto);
             Provincia savedProvincia = provinciaDao.save(provincia);
             return provinciaMapper.toDto(savedProvincia);
-
         } catch (RuntimeException e) {
             throw new CustomRuntimeException(
                     e.getMessage(),
@@ -83,13 +105,12 @@ public class ProvinciaService implements IProvincia {
 
         fieldsUpdate(provinciaSearch, dto);
 
-        if(!provinciaSearch.equals(beforeUpdate)) {
+        if (!provinciaSearch.equals(beforeUpdate)) {
             Provincia provinciaUpdate = provinciaDao.save(provinciaSearch);
             return provinciaMapper.toDto(provinciaUpdate);
         }
 
         return provinciaMapper.toDto(provinciaSearch);
-
     }
 
     @Override

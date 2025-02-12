@@ -15,11 +15,13 @@ import com.ug.ec.dto.agendamiento_cita.AgendamientoCitaUpdateDto;
 import com.ug.ec.exception.CustomRuntimeException;
 import com.ug.ec.interfaces.IAgendamientoCita;
 import com.ug.ec.mapper.AgendamientoCitaMapper;
+import com.ug.ec.config.ApiUrlsConfig;  // Asegúrate de importar ApiUrlsConfig
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.client.RestTemplate;
 
 import java.util.List;
 import java.util.Optional;
@@ -37,17 +39,18 @@ public class AgendamientoCitaService implements IAgendamientoCita {
 
     @Autowired
     private PacienteDao pacienteDao;
-    
+
     @Autowired
     private AgendamientoCitaMapper citaMapper;
+
+    @Autowired
+    private RestTemplate restTemplate;  // Asegúrate de que RestTemplate está inyectado
 
     @Override
     public List<AgendamientoCitaDto> getAll() {
         try {
             List<AgendamientoCita> agendamientoCitas = agendamientoCitaDao.findAll();
-
             return citaMapper.toDtos(agendamientoCitas);
-
         } catch (RuntimeException e) {
             throw new CustomRuntimeException(
                     e.getMessage(),
@@ -157,22 +160,22 @@ public class AgendamientoCitaService implements IAgendamientoCita {
         Optional.ofNullable(origen.getHora()).ifPresent(destino::setHora);
         Optional.ofNullable(origen.getFechaAgendamiento()).ifPresent(destino::setFechaAgendamiento);
         Optional.ofNullable(origen.getCitaMedica()).ifPresent(id -> {
-            destino.setCitaMedica(
-                    citaMedicaDao.findById(id).orElseThrow(() -> new CustomRuntimeException(
-                            "La cita medica ingresada no existe",
-                            HttpStatus.NOT_FOUND,
-                            "404"
+                    destino.setCitaMedica(
+                            citaMedicaDao.findById(id).orElseThrow(() -> new CustomRuntimeException(
+                                            "La cita medica ingresada no existe",
+                                            HttpStatus.NOT_FOUND,
+                                            "404"
+                                    )
                             )
-                    )
-            );
-        }
+                    );
+                }
         );
         Optional.ofNullable(origen.getMedico()).ifPresent(id -> {
             destino.setMedico(
                     medicoDao.findById(id).orElseThrow(() -> new CustomRuntimeException(
-                            "El medico ingresado no existe",
-                            HttpStatus.NOT_FOUND,
-                            "404"
+                                    "El medico ingresado no existe",
+                                    HttpStatus.NOT_FOUND,
+                                    "404"
                             )
                     )
             );
@@ -180,9 +183,9 @@ public class AgendamientoCitaService implements IAgendamientoCita {
         Optional.ofNullable(origen.getPaciente()).ifPresent(id -> {
             destino.setPaciente(
                     pacienteDao.findById(id).orElseThrow(() -> new CustomRuntimeException(
-                            "El paciente ingresado no existe",
-                            HttpStatus.NOT_FOUND,
-                            "404"
+                                    "El paciente ingresado no existe",
+                                    HttpStatus.NOT_FOUND,
+                                    "404"
                             )
                     )
             );
@@ -201,5 +204,19 @@ public class AgendamientoCitaService implements IAgendamientoCita {
                 );
 
         agendamientoCitaDao.delete(agendamientoCita);
+    }
+
+    // Método adicional para llamar a la API externa usando RestTemplate
+    public List<AgendamientoCitaDto> getAgendamientosFromApi() {
+        try {
+            String url = ApiUrlsConfig.API_AGENDACITAMEDICA_URL;  // Usa la URL definida en ApiUrlsConfig
+            return restTemplate.getForObject(url, List.class);  // Realiza la solicitud GET
+        } catch (Exception e) {
+            throw new CustomRuntimeException(
+                    "Error al obtener los agendamientos de la API externa",
+                    HttpStatus.INTERNAL_SERVER_ERROR,
+                    "500"
+            );
+        }
     }
 }

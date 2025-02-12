@@ -1,22 +1,20 @@
 package com.ug.ec.controller.views;
 
-import com.ug.ec.controller.apis.ParroquiaController;
 import com.ug.ec.dto.parroquia.ParroquiaDto;
+import com.ug.ec.service.ParroquiaService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Controller
 @RequestMapping("/parroquias")
 public class ParroquiaViewController {
     @Autowired
-    private ParroquiaController parroquiaController;
+    private ParroquiaService parroquiaService;
 
     @GetMapping("/formParroquia")
     public String ParroquiaForm(Model model) {
@@ -35,9 +33,7 @@ public class ParroquiaViewController {
         model.addAttribute("headerTitle", "Consultar Parroquia");
         List<String> headers = List.of("ID", "Nombre", "Canton");
 
-        ResponseEntity<List<ParroquiaDto>> response = parroquiaController.getAllParroquias();
-        List<ParroquiaDto> parroquias = response.getBody();
-        List<ParroquiaDto> personasValue = new ArrayList<>();
+        List<ParroquiaDto> parroquias = parroquiaService.getAll();
 
 
         model.addAttribute("headers", headers);

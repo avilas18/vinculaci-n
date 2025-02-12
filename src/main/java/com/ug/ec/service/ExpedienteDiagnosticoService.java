@@ -13,6 +13,7 @@ import com.ug.ec.dto.expediente_diagnostico.ExpedienteDiagnosticoUpdateDto;
 import com.ug.ec.exception.CustomRuntimeException;
 import com.ug.ec.interfaces.IExpedienteDiagnostico;
 import com.ug.ec.mapper.ExpedienteDiagnosticoMapper;
+import com.ug.ec.config.ApiUrlsConfig; // Importando la configuración de las URLs
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -35,6 +36,8 @@ public class ExpedienteDiagnosticoService implements IExpedienteDiagnostico {
 
     @Autowired
     private ExpedienteDiagnosticoMapper expedienteDiagnosticoMapper;
+
+    private static final String API_EXPEDIENTEDIAGNOSTICO_URL = ApiUrlsConfig.API_EXPEDIENTEDIAGNOSTICO_URL;  // Usando la base URL configurada
 
     @Override
     public List<ExpedienteDiagnosticoDto> getAll() {
