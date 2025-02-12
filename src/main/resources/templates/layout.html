@@ -533,14 +533,14 @@
 
     })
 
-    //validacion de rolbase
+                                       //validaciones
     $.validator.setDefaults({
       submitHandler: function () {
         alert("Formulario enviado exitosamente!");
       }
     });
 
-    $('#Validrol').validate({
+    $('#Validaciones').validate({
       rules: {
       nombreRol: {
         required: true,
@@ -550,17 +550,70 @@
         required: true,
         maxlength: 200
       },
-      fechaCreacion: {
+      cedula: {
         required: true,
-        date: true
+        digits: true,
+        minlength: 10,
+        maxlength: 10
       },
-      fechaModificacion: {
+      nombreNacionalidadEtnica: {
+            required: true
+      },
+      primerNombre: {
         required: true,
-        date: true
+        minlength: 2,
+        maxlength: 50,
+        lettersonly: true
       },
-      customSwitch1: {
-        required: true
-      }
+      segundoNombre: {
+        required: true,
+        minlength: 2,
+        maxlength: 50,
+        lettersonly: true
+      },
+      primerApellido: {
+        required: true,
+        minlength: 2,
+        maxlength: 50,
+        lettersonly: true
+      },
+      segundoApellido: {
+        required: true,
+        minlength: 2,
+        maxlength: 50,
+        lettersonly: true
+      },
+      correoElectronico: {
+        required: true,
+        email: true
+      },
+      telefono: {
+        required: true,
+        phoneFormat: true
+      },
+      nombreParroquia: {
+        required: true,
+        minlength: 3,
+        maxlength: 100,
+        lettersonly: true
+      },
+      direccion: {
+        required: true,
+        minlength: 5,
+        maxlength: 200
+      },
+      nombreProvincia: {
+            required: true
+      },
+      nombrePueblo: {
+            required: true
+      },
+      nombreCanton: {
+            required: true
+      },
+      estado: {
+            required: true
+      },
     },
     messages: {
       nombreRol: {
@@ -571,16 +624,69 @@
         required: "Por favor, ingrese la descripción",
         maxlength: "La descripción no puede exceder los 200 caracteres"
       },
-      fechaCreacion: {
-        required: "Por favor, ingrese la fecha de creación",
-        date: "Ingrese una fecha válida"
+      cedula: {
+        required: "La cédula es obligatoria.",
+        digits: "Solo se permiten números en la cédula.",
+        minlength: "La cédula debe tener 10 dígitos.",
+        maxlength: "La cédula debe tener 10 dígitos."
       },
-      fechaModificacion: {
-        required: "Por favor, ingrese la fecha de modificación",
-        date: "Ingrese una fecha válida"
+      primerNombre: {
+        required: "El primer nombre es obligatorio.",
+        minlength: "Debe tener al menos 2 caracteres.",
+        maxlength: "No puede tener más de 50 caracteres.",
+        lettersonly: "Solo se permiten letras."
       },
-      customSwitch1: {
-        required: "Por favor, indique el estado"
+      segundoNombre: {
+        required: "El Segundo nombre es obligatorio.",
+        minlength: "Debe tener al menos 2 caracteres.",
+        maxlength: "No puede tener más de 50 caracteres.",
+        lettersonly: "Solo se permiten letras."
+      },
+      primerApellido: {
+        required: "El apellido paterno es obligatorio.",
+        minlength: "Debe tener al menos 2 caracteres.",
+        maxlength: "No puede tener más de 50 caracteres.",
+        lettersonly: "Solo se permiten letras."
+      },
+      segundoApellido: {
+        required: "El apellido materno es obligatorio.",
+        minlength: "Debe tener al menos 2 caracteres.",
+        maxlength: "No puede tener más de 50 caracteres.",
+        lettersonly: "Solo se permiten letras."
+      },
+      nombreNacionalidadEtnica: {
+            required: "Debe seleccionar una opción."
+      },
+      correoElectronico: {
+        required: "El correo electrónico es obligatorio.",
+        email: "Ingrese un correo electrónico válido."
+      },
+      telefono: {
+        required: "El teléfono es obligatorio.",
+        phoneFormat: "Ingrese un número de teléfono válido (7-10 dígitos)."
+      },
+      nombreParroquia: {
+         required: "El nombre de la parroquia es obligatorio.",
+         minlength: "Debe tener al menos 3 caracteres.",
+         maxlength: "No puede tener más de 100 caracteres.",
+         lettersonly: "Solo se permiten letras."
+      },
+      direccion: {
+         required: "La dirección es obligatoria.",
+         minlength: "Debe tener al menos 5 caracteres.",
+         maxlength: "No puede tener más de 200 caracteres."
+      },
+      nombreProvincia:{
+         required: "Debe seleccionar una opción."
+      },
+      nombrePueblo:{
+         required: "Debe seleccionar una opción."
+      },
+      nombreCanton:{
+         required: "Debe seleccionar una opción."
+      },
+      estado:{
+         required: "Debe seleccionar un estado."
       }
     },
     errorElement: 'span',
@@ -594,6 +700,31 @@
     unhighlight: function (element, errorClass, validClass) {
       $(element).removeClass('is-invalid');
     }
+    });
+
+    jQuery.validator.addMethod("lettersonly", function(value, element) {
+      return this.optional(element) || /^[a-zA-ZÀ-ÿ\s]+$/.test(value);
+    }, "Solo se permiten letras.");
+
+    jQuery.validator.addMethod("phoneFormat", function(value, element) {
+      return this.optional(element) || /^[0-9]{7,10}$/.test(value);
+    }, "Ingrese un número de teléfono válido (7-10 dígitos).");
+
+    //boton prueba
+    $('#btnSubmit').click(function(e) {
+      // Prevenir el comportamiento por defecto del botón (enviar el formulario)
+      e.preventDefault();
+
+      // Validar el formulario
+      if ($('#Validaciones').valid()) {
+        // Si es válido, mostrar el mensaje de éxito
+        alert("Formulario enviado exitosamente!");
+        // Aquí podrías ejecutar el código para enviar el formulario si es necesario
+        // $('#Validaciones').submit(); // Descomentar esto si deseas enviar el formulario manualmente
+      } else {
+        // Si no es válido, los mensajes de error ya se mostrarán automáticamente
+        console.log("El formulario no es válido");
+      }
     });
 
     // BS-Stepper Init
