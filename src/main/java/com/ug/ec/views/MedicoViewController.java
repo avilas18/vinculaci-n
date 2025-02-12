@@ -1,4 +1,4 @@
-package com.ug.ec.controller.views;
+package com.ug.ec.views;
 
 import com.ug.ec.dto.medico.MedicoDto;
 import com.ug.ec.service.MedicoService;

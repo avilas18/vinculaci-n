@@ -1,4 +1,4 @@
-package com.ug.ec.controller.views;
+package com.ug.ec.views;
 import com.ug.ec.dto.catalogo.CatalogoDto;
 import com.ug.ec.service.CatalogoService;
 import org.springframework.beans.factory.annotation.Autowired;

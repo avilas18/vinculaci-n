@@ -1,7 +1,6 @@
-package com.ug.ec.controller.views;
+package com.ug.ec.views;
 
 import com.ug.ec.dto.provincia.ProvinciaDto;
-import com.ug.ec.exception.CustomException;
 import com.ug.ec.service.ProvinciaService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
