@@ -1,7 +1,7 @@
 package com.ug.ec.mapper;
 
 import com.ug.ec.domain.RegistroCambio;
-import com.ug.ec.dto.RegistroCambioDto;
+import com.ug.ec.dto.registro_cambio.RegistroCambioDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Component;
 

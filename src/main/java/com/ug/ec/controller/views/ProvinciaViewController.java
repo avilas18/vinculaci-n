@@ -1,11 +1,14 @@
 package com.ug.ec.controller.views;
 
 import com.ug.ec.controller.apis.ProvinciaController;
-import com.ug.ec.dto.ProvinciaDto;
+import com.ug.ec.dto.provincia.ProvinciaDto;
+import com.ug.ec.exception.CustomException;
+import com.ug.ec.service.ProvinciaService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BeanPropertyBindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -19,7 +22,7 @@ import java.util.ArrayList;
 public class ProvinciaViewController {
 
     @Autowired
-    private ProvinciaController provinciaController;
+    private ProvinciaController provinciaController; // Usamos el controlador API en vez del servicio
 
     @GetMapping("/formProvincia")
     public String formProvincia(Model model) {
@@ -31,8 +34,8 @@ public class ProvinciaViewController {
     }
 
     @PostMapping("/guardar")
-    public String createProvincia(@ModelAttribute ProvinciaDto provinciaDto) {
-        provinciaController.createProvincia(provinciaDto);
+    public String createProvincia(@ModelAttribute ProvinciaDto provinciaDto) throws CustomException {
+        provinciaController.createProvincia(provinciaDto, new BeanPropertyBindingResult(provinciaDto, "provinciaDto"));
         return "redirect:/provincias/listprovincia";
     }
 
@@ -47,10 +50,9 @@ public class ProvinciaViewController {
         // Cabeceras de la tabla
         List<String> headers = List.of("ID", "Nombre de la Provincia");
 
-        // Obtener datos del API
-        ResponseEntity<List<ProvinciaDto>> response = provinciaController.getAllProvincias();
-        List<ProvinciaDto> provincias = response.getBody();
-        List<ProvinciaDto> provinciasValue = new ArrayList<>();
+        // Obtener datos del API de provincias
+        ResponseEntity<List<ProvinciaDto>> responseEntity = provinciaController.getAllProvincias();
+        List<ProvinciaDto> provincias = responseEntity.getBody();
 
         model.addAttribute("headers", headers);
         model.addAttribute("rows", provincias);

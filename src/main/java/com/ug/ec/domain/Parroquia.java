@@ -16,7 +16,7 @@ public class Parroquia {
     @Column(length = 100)
     private String nombreParroquia;
 
-    private char estado;
+    private Character estado;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "id_canton")

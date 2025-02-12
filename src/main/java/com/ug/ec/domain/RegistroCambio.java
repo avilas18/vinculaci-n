@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import lombok.Data;
 
+import java.time.LocalDate;
 import java.util.Date;
 
 @Data
@@ -15,7 +16,7 @@ public class RegistroCambio {
     @Column(name = "id_registro_cambio")
     private Long id;
 
-    private Date fechaRegistro;
+    private LocalDate fechaRegistro;
 
     private String telefono;
 
@@ -57,7 +58,7 @@ public class RegistroCambio {
 
     private int idTipoBonoRecibe;
 
-    private Date fechaCambio;
+    private LocalDate fechaCambio;
 
     private String motivoCambio;
 

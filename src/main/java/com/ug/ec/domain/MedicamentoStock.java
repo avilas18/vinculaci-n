@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import lombok.Data;
 
+import java.time.LocalDate;
 import java.util.Date;
 
 @Data
@@ -27,9 +28,9 @@ public class MedicamentoStock {
     @Column(length = 250, nullable = false)
     private String laboratorioFabricante;
 
-    private Date fechaFabricacion;
+    private LocalDate fechaFabricacion;
 
-    private Date fechaCaducidad;
+    private LocalDate fechaCaducidad;
 
     @Column(length = 250, nullable = false)
     private String lote;
@@ -53,9 +54,9 @@ public class MedicamentoStock {
     @Column(length = 250)
     private String observaciones;
 
-    private Date fechaUltimaReposicion;
+    private LocalDate fechaUltimaReposicion;
 
-    private Date fechaProximaReposicion;
+    private LocalDate fechaProximaReposicion;
 
     @Column(length = 250, nullable = false)
     private String reponsableIngreso;

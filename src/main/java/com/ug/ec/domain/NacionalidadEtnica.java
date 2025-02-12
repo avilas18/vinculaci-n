@@ -15,7 +15,7 @@ public class NacionalidadEtnica {
 
     private String nombreNacionalidadEtnica;
 
-    private char estado;
+    private Character estado;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = true)
     @JoinColumn(name = "id_pueblo")

@@ -1,21 +1,25 @@
 package com.ug.ec.controller.apis;
 
-import com.ug.ec.dto.CitaMedicaDto;
+import com.ug.ec.dto.cita_medica.CitaMedicaDto;
+import com.ug.ec.exception.CustomException;
 import com.ug.ec.service.CitaMedicaService;
+import com.ug.ec.utils.ValidationBindingResult;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/citas")
+@RequestMapping("/api/citas-medicas")
 public class CitaMedicaController {
     @Autowired
     private CitaMedicaService citaMedicaService;
 
-    @GetMapping("/medicas")
+    @GetMapping
     public ResponseEntity<List<CitaMedicaDto>> getAllCitasMedicas() {
         return new ResponseEntity<>(
                 citaMedicaService.getAll(),
@@ -23,7 +27,7 @@ public class CitaMedicaController {
         );
     }
 
-    @GetMapping("/medicas/{id}")
+    @GetMapping("/{id}")
     public ResponseEntity<CitaMedicaDto> getByIdCitaMedica(@PathVariable Long id) {
         return new ResponseEntity<>(
                 citaMedicaService.getById(id),
@@ -31,29 +35,52 @@ public class CitaMedicaController {
         );
     }
 
-    @PostMapping("/medicas")
-    public ResponseEntity<CitaMedicaDto> createCitaMedica(@RequestBody CitaMedicaDto citaMedicaDto) {
+    @PostMapping
+    public ResponseEntity<CitaMedicaDto> createCitaMedica(
+            @Valid @RequestBody CitaMedicaDto dto,
+            BindingResult result
+    ) throws CustomException {
+
+        if(result.hasFieldErrors()) {
+            throw new CustomException(
+                    "Error de campos",
+                    ValidationBindingResult.getValidationErrors(result),
+                    HttpStatus.BAD_REQUEST,
+                    "400"
+            );
+        }
+
         return new ResponseEntity<>(
-                citaMedicaService.create(citaMedicaDto),
+                citaMedicaService.create(dto),
                 HttpStatus.CREATED
         );
     }
 
-    @PutMapping("/medicas")
-    public ResponseEntity<CitaMedicaDto> updateCitaMedica(@RequestBody CitaMedicaDto citaMedicaDto) {
+    @PutMapping
+    public ResponseEntity<CitaMedicaDto> updateCitaMedica(
+            @Valid @RequestBody CitaMedicaDto dto,
+            BindingResult result
+    ) throws CustomException {
+
+        if(result.hasFieldErrors()) {
+            throw new CustomException(
+                    "Error de campos",
+                    ValidationBindingResult.getValidationErrors(result),
+                    HttpStatus.BAD_REQUEST,
+                    "400"
+            );
+        }
+
         return new ResponseEntity<>(
-                citaMedicaService.update(citaMedicaDto),
+                citaMedicaService.update(dto),
                 HttpStatus.OK
         );
     }
 
-    @DeleteMapping("/medicas/{id}")
-    public ResponseEntity<String> deleteCitaMedica(@PathVariable Long id) {
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteCitaMedica(@PathVariable Long id) {
         citaMedicaService.delete(id);
 
-        return new ResponseEntity<>(
-                "Registro eliminado",
-                HttpStatus.OK
-        );
+        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 }

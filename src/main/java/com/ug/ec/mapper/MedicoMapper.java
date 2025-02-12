@@ -1,8 +1,7 @@
 package com.ug.ec.mapper;
 
 import com.ug.ec.domain.Medico;
-import com.ug.ec.dto.medico.MedicoDto;
-import com.ug.ec.dto.medico.MedicoSaveDto;
+import com.ug.ec.dto.medico.*;
 import org.modelmapper.ModelMapper;
 import org.modelmapper.PropertyMap;
 import org.springframework.stereotype.Component;
@@ -15,35 +14,67 @@ public class MedicoMapper {
     private final ModelMapper mapper = new ModelMapper();
 
     public MedicoMapper() {
-        // Configuración explícita del mapeo
-        mapper.addMappings(new PropertyMap<Medico, MedicoDto>() {
+        this.customMedicoCreate();
+        this.customMedicoSearchDto();
+        this.customMedicoNamesDto();
+    }
+
+    private void customMedicoNamesDto() {
+        mapper.addMappings(new PropertyMap<Medico, MedicoNameDto>() {
             @Override
             protected void configure() {
-                // Mapear datos de Persona a los campos de PacienteDto
+                map(source.getPersona().getPrimerNombre(), destination.getNombre());
                 map(source.getPersona().getPrimerApellido(), destination.getPrimerApellido());
                 map(source.getPersona().getSegundoApellido(), destination.getSegundoApellido());
-                map(source.getPersona().getPrimerNombre(), destination.getPrimerNombre());
-                map(source.getPersona().getCedula(), destination.getCedula());
-                map(source.getPersona().getEstado(), destination.getEstado());
-                // Mapear Usuario (ya está funcionando correctamente)
-                map(source.getUsuario().getUsername(), destination.getUsername());
-                // Mapear otros campos
-                map(source.getEspecialidad(), destination.getEspecialidad());
             }
         });
     }
 
-    public List<MedicoDto> toMedicosDtos(List<Medico> medicos) {
+    private void customMedicoSearchDto() {
+        mapper.addMappings(new PropertyMap<Medico, MedicoSearchDto>() {
+            @Override
+            protected void configure() {
+                map(source.getPersona().getPrimerNombre(), destination.getPersona().getPrimerNombre());
+                map(source.getPersona().getPrimerApellido(), destination.getPersona().getPrimerApellido());
+                map(source.getPersona().getSegundoApellido(), destination.getPersona().getSegundoApellido());
+
+                map(source.getUsuario().getUsername(), destination.getUsuario().getUsername());
+            }
+        });
+
+    }
+
+    private void customMedicoCreate() {
+        mapper.addMappings(new PropertyMap<MedicoCreateDto, Medico>() {
+            @Override
+            protected void configure() {
+                map(source.getUsuario(), destination.getUsuario().getId());
+                map(source.getPersona(), destination.getPersona().getId());
+            }
+        });
+    }
+
+    public List<MedicoDto> toDtos(List<Medico> medicos) {
         return medicos.stream()
-                .map(this::toMedicoDto)
+                .map(this::toDto)
                 .collect(Collectors.toList());
     }
 
-    public Medico toMedico(MedicoSaveDto medicoSaveDto) {
-        return mapper.map(medicoSaveDto, Medico.class);
-    }
-
-    public MedicoDto toMedicoDto(Medico medico) {
+    public MedicoDto toDto(Medico medico) {
         return mapper.map(medico, MedicoDto.class);
     }
+    public MedicoSearchDto toSearchDto(Medico medico) {
+        return mapper.map(medico, MedicoSearchDto.class);
+    }
+
+    public Medico toEntity(MedicoCreateDto dto) {
+        return mapper.map(dto, Medico.class);
+    }
+    public Medico toEntity(MedicoDto dto) {
+        return mapper.map(dto, Medico.class);
+    }
+    public Medico toEntity(MedicoUpdateDto dto) {
+        return mapper.map(dto, Medico.class);
+    }
+
 }

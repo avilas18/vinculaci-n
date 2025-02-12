@@ -3,6 +3,7 @@ package com.ug.ec.domain;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -24,7 +25,7 @@ public class CitaMedica {
     @Column(length = 120, nullable = false)
     private String motivoConsulta;
 
-    private char estado;
+    private Character estado;
 
     @OneToMany(mappedBy = "citaMedica", cascade = CascadeType.ALL)
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})

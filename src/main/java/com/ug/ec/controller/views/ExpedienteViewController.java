@@ -1,7 +1,9 @@
 package com.ug.ec.controller.views;
 
 import com.ug.ec.controller.apis.ExpedienteController;
-import com.ug.ec.dto.ExpedienteDto;
+import com.ug.ec.dto.expediente.ExpedienteDto;
+import com.ug.ec.dto.provincia.ProvinciaDto;
+import com.ug.ec.service.ExpedienteService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -38,10 +40,9 @@ public class ExpedienteViewController {
         // Cabeceras de la tabla
         List<String> headers = List.of("ID", "Observaciones", "Estado", "Fecha de Creación", "Fecha de Modificación", "ID del Paciente");
 
-        // Obtener datos del API
-        ResponseEntity<List<ExpedienteDto>> response = expedienteController.getAll();
-        List<ExpedienteDto> expedientes = response.getBody();
-        List<ExpedienteDto> expedientesValue = new ArrayList<>(expedientes);
+        // Obtener datos del API de provincias
+        ResponseEntity<List<ExpedienteDto>> responseEntity = expedienteController.getAllExpedientes();
+        List<ExpedienteDto> expedientesValue = responseEntity.getBody();
 
         model.addAttribute("headers", headers);
         model.addAttribute("rows", expedientesValue);

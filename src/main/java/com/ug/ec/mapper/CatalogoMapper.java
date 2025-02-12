@@ -1,7 +1,7 @@
 package com.ug.ec.mapper;
 
 import com.ug.ec.domain.Catalogo;
-import com.ug.ec.dto.CatalogoDto;
+import com.ug.ec.dto.catalogo.CatalogoDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Component;
 
@@ -14,17 +14,17 @@ public class CatalogoMapper {
 
 
 
-    public List<CatalogoDto> toCatalogoDtos(List<Catalogo> catalogos) {
+    public List<CatalogoDto> toDtos(List<Catalogo> catalogos) {
         return catalogos.stream()
                 .map(catalogo -> mapper.map(catalogo, CatalogoDto.class))
                 .collect(Collectors.toList());
     }
 
-    public Catalogo toCatalogo(CatalogoDto catalogoDto) {
-        return mapper.map(catalogoDto, Catalogo.class);
+    public Catalogo toEntity(CatalogoDto dto) {
+        return mapper.map(dto, Catalogo.class);
     }
 
-    public CatalogoDto toCatalogoDto(Catalogo catalogo) {
+    public CatalogoDto toDto(Catalogo catalogo) {
         return mapper.map(catalogo, CatalogoDto.class);
     }
 }

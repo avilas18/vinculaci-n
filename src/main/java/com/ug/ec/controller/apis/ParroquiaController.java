@@ -1,10 +1,17 @@
 package com.ug.ec.controller.apis;
 
-import com.ug.ec.dto.ParroquiaDto;
+import com.ug.ec.dto.parroquia.ParroquiaCreateDto;
+import com.ug.ec.dto.parroquia.ParroquiaDto;
+import com.ug.ec.dto.parroquia.ParroquiaSearchDto;
+import com.ug.ec.dto.parroquia.ParroquiaUpdateDto;
+import com.ug.ec.exception.CustomException;
 import com.ug.ec.service.ParroquiaService;
+import com.ug.ec.utils.ValidationBindingResult;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -24,35 +31,59 @@ public class ParroquiaController {
         );
     }
 
-    @GetMapping(value = "/{id}")
-    public ResponseEntity<ParroquiaDto> getParroquiaById(@PathVariable Long id) {
-        return new ResponseEntity<ParroquiaDto>(
+    @GetMapping("/{id}")
+    public ResponseEntity<ParroquiaSearchDto> getParroquiaById(@PathVariable Long id) {
+        return new ResponseEntity<>(
                 parroquiaService.getById(id),
                 HttpStatus.OK
         );
     }
 
     @PostMapping
-    public ResponseEntity<ParroquiaDto> createParroquia(@RequestBody ParroquiaDto parroquiaDto) {
-        return new ResponseEntity<ParroquiaDto>(
-                parroquiaService.create(parroquiaDto),
+    public ResponseEntity<ParroquiaDto> createParroquia(
+            @Valid @RequestBody ParroquiaCreateDto dto,
+            BindingResult result
+    ) throws CustomException {
+
+        if(result.hasFieldErrors()) {
+            throw new CustomException(
+                    "Error de campos",
+                    ValidationBindingResult.getValidationErrors(result),
+                    HttpStatus.BAD_REQUEST,
+                    "400"
+            );
+        }
+
+        return new ResponseEntity<>(
+                parroquiaService.create(dto),
                 HttpStatus.CREATED
         );
     }
 
-    @PutMapping(value = "/{id}")
+    @PutMapping
     public ResponseEntity<ParroquiaDto> updateParroquia(
-            @PathVariable Long id, @RequestBody ParroquiaDto parroquiaDto) {
+            @Valid @RequestBody ParroquiaUpdateDto dto,
+            BindingResult result
+    ) throws CustomException {
 
-        return new ResponseEntity<ParroquiaDto>(
-                parroquiaService.update(id, parroquiaDto),
+        if(result.hasFieldErrors()) {
+            throw new CustomException(
+                    "Error de campos",
+                    ValidationBindingResult.getValidationErrors(result),
+                    HttpStatus.BAD_REQUEST,
+                    "400"
+            );
+        }
+
+        return new ResponseEntity<>(
+                parroquiaService.update(dto),
                 HttpStatus.OK
         );
     }
 
-    @DeleteMapping(value = "/{id}")
+    @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteParroquia(@PathVariable Long id) {
         parroquiaService.delete(id);
-        return new ResponseEntity<Void>(HttpStatus.NO_CONTENT);
+        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 }

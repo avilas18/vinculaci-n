@@ -1,10 +1,15 @@
 package com.ug.ec.controller.apis;
 
-import com.ug.ec.dto.ProvinciaDto;
+import com.ug.ec.dto.provincia.ProvinciaDto;
+import com.ug.ec.dto.provincia.ProvinciaNameDto;
+import com.ug.ec.exception.CustomException;
 import com.ug.ec.service.ProvinciaService;
+import com.ug.ec.utils.ValidationBindingResult;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -22,23 +27,46 @@ public class ProvinciaController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ProvinciaDto> getProvinciaById(@PathVariable Long id) {
-        ProvinciaDto provincia = provinciaService.getById(id);
-        return new ResponseEntity<>(provincia, HttpStatus.OK);
+    public ResponseEntity<ProvinciaNameDto> getByIdProvincia(@PathVariable Long id) {
+
+        return new ResponseEntity<>(provinciaService.getById(id), HttpStatus.OK);
     }
 
     @PostMapping
-    public ResponseEntity<ProvinciaDto> createProvincia(@RequestBody ProvinciaDto provinciaDto) {
+    public ResponseEntity<ProvinciaDto> createProvincia(
+            @Valid @RequestBody ProvinciaDto provinciaDto,
+            BindingResult result
+    ) throws CustomException {
+
+        if(result.hasFieldErrors()) {
+            throw new CustomException(
+                    "Error de campos",
+                    ValidationBindingResult.getValidationErrors(result),
+                    HttpStatus.BAD_REQUEST,
+                    "400"
+            );
+        }
+
         ProvinciaDto createdProvincia = provinciaService.create(provinciaDto);
         return new ResponseEntity<>(createdProvincia, HttpStatus.CREATED);
     }
 
-    @PutMapping("/{id}")
+    @PutMapping
     public ResponseEntity<ProvinciaDto> updateProvincia(
-            @PathVariable Long id,
-            @RequestBody ProvinciaDto provinciaDto
-    ) {
-        ProvinciaDto updatedProvincia = provinciaService.update(id, provinciaDto);
+            @Valid @RequestBody ProvinciaDto provinciaDto,
+            BindingResult result
+    ) throws CustomException {
+
+        if(result.hasFieldErrors()) {
+            throw new CustomException(
+                    "Error de campos",
+                    ValidationBindingResult.getValidationErrors(result),
+                    HttpStatus.BAD_REQUEST,
+                    "400"
+            );
+        }
+
+        ProvinciaDto updatedProvincia = provinciaService.update(provinciaDto);
         return new ResponseEntity<>(updatedProvincia, HttpStatus.OK);
     }
 

@@ -2,13 +2,19 @@ package com.ug.ec.service;
 
 import com.ug.ec.dao.PersonaDao;
 import com.ug.ec.domain.Persona;
-import com.ug.ec.dto.PersonaDto;
+import com.ug.ec.dto.persona.PersonaDto;
+import com.ug.ec.dto.persona.PersonaSearchDto;
+import com.ug.ec.exception.CustomException;
+import com.ug.ec.exception.CustomRuntimeException;
 import com.ug.ec.interfaces.IPersona;
 import com.ug.ec.mapper.PersonaMapper;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class PersonaService implements IPersona {
@@ -20,47 +26,123 @@ public class PersonaService implements IPersona {
 
     @Override
     public List<PersonaDto> getAll() {
-        List<Persona> personas = personaDao.findAll();
+        try {
+            List<Persona> personas = personaDao.findAll();
 
-        if(personas.isEmpty()) return null;
+            return personaMapper.toDtos(personas);
 
-        return personaMapper.toPersonasDtos(personas);
+        } catch (RuntimeException e) {
+            throw new CustomRuntimeException(
+                    e.getMessage(),
+                    HttpStatus.INTERNAL_SERVER_ERROR,
+                    "500"
+            );
+        }
     }
 
     @Override
-    public PersonaDto getById(Long id) {
+    public PersonaSearchDto getById(Long id) {
         Persona persona = personaDao.findById(id)
-                .orElse(null);
+                .orElseThrow(() -> new CustomRuntimeException(
+                        "Registro no encontrado",
+                        HttpStatus.NOT_FOUND,
+                        "404"
+                ));
 
-        if(persona == null) return null;
-
-        return personaMapper.toPersonaDto(persona);
+        return personaMapper.toSearchDto(persona);
     }
 
     @Override
-    public PersonaDto create(PersonaDto personaDto) {
-        Persona persona = personaMapper.toPersona(personaDto);
+    public PersonaDto create(PersonaDto dto) throws CustomException {
+        boolean existsCedula = personaDao.existsByCedula(dto.getCedula());
+        boolean existsTelefono = personaDao.existsByTelefono(dto.getTelefono());
+
+        if(existsCedula) {
+            throw new CustomException(
+                    "La cedula ya esta registrada en otro usuario",
+                    HttpStatus.BAD_REQUEST,
+                    "400"
+            );
+        }
+
+        if(existsTelefono) {
+            throw new CustomException(
+                    "El telefono ya esta registrado en otro usuario",
+                    HttpStatus.BAD_REQUEST,
+                    "400"
+            );
+        }
+
+        Persona persona = personaMapper.toEntity(dto);
         Persona newPersona = personaDao.save(persona);
-        return personaMapper.toPersonaDto(newPersona);
+
+        return personaMapper.toDto(newPersona);
+
     }
 
     @Override
-    public PersonaDto update(PersonaDto personaDto) {
-        boolean isPresent = personaDao.findById(personaDto.getId()).isPresent();
+    public PersonaDto update(PersonaDto dto) throws CustomException {
+        Persona personaSearch = personaDao.findById(dto.getId())
+                .orElseThrow(() -> new CustomRuntimeException(
+                        "Registro no encontrado",
+                        HttpStatus.NOT_FOUND,
+                        "404"
+                ));
 
-        if(!isPresent) return null;
+        Persona beforeUpdate = new Persona();
+        BeanUtils.copyProperties(personaSearch, beforeUpdate);
 
-        Persona persona = personaMapper.toPersona(personaDto);
-        Persona personaUpdate = personaDao.save(persona);
+        fieldsUpdate(personaSearch, dto);
 
-        return personaMapper.toPersonaDto(personaUpdate);
+        if(!personaSearch.equals(beforeUpdate)) {
+            Persona personaUpdate = personaDao.save(personaSearch);
+            return personaMapper.toDto(personaUpdate);
+        }
+
+        return personaMapper.toDto(personaSearch);
+    }
+
+    @Override
+    public void fieldsUpdate(Persona destino, PersonaDto origen) throws CustomException {
+        boolean existsCedula = personaDao.existsByCedulaAndIdNot(origen.getCedula(), origen.getId());
+        boolean existsTelefono = personaDao.existsByTelefonoAndIdNot(origen.getTelefono(), origen.getId());
+
+        if(existsCedula) {
+            throw new CustomException(
+                    "La cedula ya esta registrada en otro usuario",
+                    HttpStatus.BAD_REQUEST,
+                    "400"
+            );
+        }
+
+        if(existsTelefono) {
+            throw new CustomException(
+                    "El telefono ya esta registrado en otro usuario",
+                    HttpStatus.BAD_REQUEST,
+                    "400"
+            );
+        }
+
+        Optional.ofNullable(origen.getCedula()).ifPresent(destino::setCedula);
+        Optional.ofNullable(origen.getDireccion()).ifPresent(destino::setDireccion);
+        Optional.ofNullable(origen.getEstado()).ifPresent(destino::setEstado);
+        Optional.ofNullable(origen.getPrimerApellido()).ifPresent(destino::setPrimerApellido);
+        Optional.ofNullable(origen.getSegundoApellido()).ifPresent(destino::setSegundoApellido);
+        Optional.ofNullable(origen.getPrimerNombre()).ifPresent(destino::setPrimerNombre);
+        Optional.ofNullable(origen.getSegundoNombre()).ifPresent(destino::setSegundoNombre);
+        Optional.ofNullable(origen.getCorreoElectronico()).ifPresent(destino::setCorreoElectronico);
+        Optional.ofNullable(origen.getTelefono()).ifPresent(destino::setTelefono);
+
     }
 
     @Override
     public void delete(Long id) {
-        Persona persona = personaDao.findById(id).orElse(null);
-
-        if (persona == null) return;
+        Persona persona = personaDao.findById(id)
+                .orElseThrow(() -> new CustomRuntimeException(
+                        "Registro no encontrado",
+                        HttpStatus.NOT_FOUND,
+                        "404"
+                ));
 
         personaDao.delete(persona);
     }

@@ -4,16 +4,20 @@ import com.ug.ec.dao.CantonDao;
 import com.ug.ec.dao.ProvinciaDao;
 import com.ug.ec.domain.Canton;
 import com.ug.ec.domain.Provincia;
-import com.ug.ec.dto.CantonDto;
-import com.ug.ec.dto.ProvinciaDto;
+import com.ug.ec.dto.canton.CantonCreateDto;
+import com.ug.ec.dto.canton.CantonDto;
+import com.ug.ec.dto.canton.CantonUpdateDto;
+import com.ug.ec.exception.CustomRuntimeException;
 import com.ug.ec.interfaces.ICanton;
 import com.ug.ec.mapper.CantonMapper;
-import com.ug.ec.mapper.ProvinciaMapper;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class CantonService implements ICanton {
@@ -25,80 +29,110 @@ public class CantonService implements ICanton {
 
     @Autowired
     private CantonMapper cantonMapper;
-    @Autowired
-    private ProvinciaMapper provinciaMapper;
 
     @Override
     public List<CantonDto> getAll() {
-        List<Canton> cantones = cantonDao.findAll();
+        try {
+            List<Canton> cantones = cantonDao.findAll();
 
-        if (cantones.isEmpty()) {
-            return null;
+            return cantonMapper.toDtos(cantones);
+
+        } catch (RuntimeException e) {
+            throw new CustomRuntimeException(
+                    e.getMessage(),
+                    HttpStatus.INTERNAL_SERVER_ERROR,
+                    "500"
+            );
         }
 
-        return cantonMapper.toCantonDtos(cantones);
     }
 
     @Override
     public CantonDto getById(Long id) {
-        Canton canton = cantonDao.findById(id).orElse(null);
+        Canton canton = cantonDao.findById(id).orElseThrow(
+                () -> new CustomRuntimeException(
+                        "Registro no encontrado",
+                        HttpStatus.NOT_FOUND,
+                        "404"
+                )
+        );
 
-        if (canton == null) {
-            return null;
-        }
-
-        return cantonMapper.toCantonDto(canton);
+        return cantonMapper.toDto(canton);
     }
 
     @Override
     @Transactional
-    public CantonDto create(CantonDto cantonDto) {
+    public CantonDto create(CantonCreateDto dto) {
         // BUSCAMOS LA RELACION CON PROVINCIA
-        Provincia provincia = provinciaDao.findById(
-                cantonDto.getProvincia().getId()
-        ).orElse(null);
+        Provincia provincia = provinciaDao.findById(dto.getProvincia())
+                .orElseThrow(
+                        () -> new CustomRuntimeException(
+                                "La provincia ingresada no existe",
+                                HttpStatus.NOT_FOUND,
+                                "404"
+                        )
+                );
 
         // MAPEAMOS CANTONDTO CON CANTON
-        Canton canton = cantonMapper.toCanton(cantonDto);
+        Canton canton = cantonMapper.toEntity(dto);
 
-        // SETEAMOS LAS RELACIONES
         canton.setProvincia(provincia);
-
-        // GUARDAMOS EL NUEVO CANTON
         Canton newCanton = cantonDao.save(canton);
 
-        // RETORNAMOS EL CANTON MAPEADO
-        return cantonMapper.toCantonDto(newCanton);
+        return cantonMapper.toDto(newCanton);
     }
 
     @Override
     @Transactional
-    public CantonDto update(CantonDto cantonDto) {
-        boolean isPresent = cantonDao.findById(cantonDto.getId()).isPresent();
+    public CantonDto update(CantonUpdateDto dto) {
+        Canton cantonSearch = cantonDao.findById(dto.getId())
+                .orElseThrow(
+                        () -> new CustomRuntimeException(
+                                "Registro no encontrado",
+                                HttpStatus.NOT_FOUND,
+                                "404"
+                        )
+                );
 
-        if (!isPresent) return null;
+        Canton beforeUpdate = new Canton();
+        BeanUtils.copyProperties(cantonSearch, beforeUpdate);
 
-        Canton canton = cantonMapper.toCanton(cantonDto);
+        fieldsUpdate(cantonSearch, dto);
 
-        // BUSCAMOS RELACIONES
-        Provincia provincia = provinciaDao.findById(
-                cantonDto.getProvincia().getId()
-        ).orElse(null);
-
-        if(provincia != null) {
-            ProvinciaDto provinciaDto = cantonDto.getProvincia();
-            canton.setProvincia(provinciaMapper.toProvincia(provinciaDto));
+        if(!cantonSearch.equals(beforeUpdate)) {
+            Canton cantonUpdate = cantonDao.save(cantonSearch);
+            return cantonMapper.toDto(cantonUpdate);
         }
 
-        Canton cantonUpdate = cantonDao.save(canton);
+        return cantonMapper.toDto(cantonSearch);
+    }
 
-        return cantonMapper.toCantonDto(cantonUpdate);
+    @Override
+    public void fieldsUpdate(Canton destino, CantonUpdateDto origen) {
+        Optional.ofNullable(origen.getNombreCanton()).ifPresent(destino::setNombreCanton);
+        Optional.ofNullable(origen.getEstado()).ifPresent(destino::setEstado);
+        Optional.ofNullable(origen.getProvincia()).ifPresent(id -> {
+            destino.setProvincia(
+                    provinciaDao.findById(id).orElseThrow(() -> new CustomRuntimeException(
+                            "La provincia ingresada no existe",
+                            HttpStatus.NOT_FOUND,
+                            "404"
+                            )
+                    )
+            );
+        });
     }
 
     @Override
     public void delete(Long id) {
-        if (cantonDao.existsById(id)) {
-            cantonDao.deleteById(id);
-        }
+        Canton canton = cantonDao.findById(id)
+                .orElseThrow(
+                        () -> new CustomRuntimeException(
+                                "Registro no encontrado",
+                                HttpStatus.NOT_FOUND,
+                                "404"
+                        )
+                );
+        cantonDao.delete(canton);
     }
 }

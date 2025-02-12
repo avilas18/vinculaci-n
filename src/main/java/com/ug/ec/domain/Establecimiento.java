@@ -1,7 +1,9 @@
 package com.ug.ec.domain;
 
 import jakarta.persistence.*;
+
 import lombok.Data;
+import org.hibernate.Length;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDate;
@@ -26,11 +28,12 @@ public class Establecimiento {
 
     private int unicodigo;
 
-
-    private LocalDate fechaCreacion;
+    @CreationTimestamp
+    @Column(name = "fecha_creacion", updatable = false)
+    private LocalDateTime fechaCreacion;
 
     @Column(nullable = false)
-    private char estado;
+    private Character estado;
 
     @OneToMany(mappedBy = "establecimiento", cascade = CascadeType.ALL)
     Set<Usuario> usuarios = new HashSet<>();

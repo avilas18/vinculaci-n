@@ -2,15 +2,21 @@ package com.ug.ec.service;
 
 import com.ug.ec.dao.CatalogoDao;
 import com.ug.ec.domain.Catalogo;
-import com.ug.ec.dto.CatalogoDto;
+import com.ug.ec.dto.catalogo.CatalogoDto;
+import com.ug.ec.exception.CustomRuntimeException;
+import com.ug.ec.interfaces.ICatalogo;
 import com.ug.ec.mapper.CatalogoMapper;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
-public class CatalogoService {
+public class CatalogoService implements ICatalogo {
 
     @Autowired
     private CatalogoDao catalogoDao;
@@ -18,76 +24,96 @@ public class CatalogoService {
     @Autowired
     private CatalogoMapper catalogoMapper;
 
-    /**
-     * Obtiene todos los catálogos.
-     *
-     * @return Lista de CatalogoDto o null si no hay datos.
-     */
+    @Override
     public List<CatalogoDto> getAll() {
-        List<Catalogo> catalogos = catalogoDao.findAll();
+        try {
+            List<Catalogo> catalogos = catalogoDao.findAll();
 
-        if (catalogos.isEmpty()) {
-            return null;
+            return catalogoMapper.toDtos(catalogos);
+
+        } catch (RuntimeException e) {
+            throw new CustomRuntimeException(
+                    e.getMessage(),
+                    HttpStatus.INTERNAL_SERVER_ERROR,
+                    "500"
+            );
         }
-
-        return catalogoMapper.toCatalogoDtos(catalogos);
     }
 
-    /**
-     * Obtiene un catálogo por ID.
-     *
-     * @param id Identificador del catálogo.
-     * @return CatalogoDto o null si no se encuentra.
-     */
+    @Override
+    @Transactional
     public CatalogoDto getById(Long id) {
-        Catalogo catalogo = catalogoDao.findById(id).orElse(null);
+        Catalogo catalogo = catalogoDao.findById(id)
+                .orElseThrow(
+                        () -> new CustomRuntimeException(
+                                "Registro no encontrado",
+                                HttpStatus.NOT_FOUND,
+                                "404"
+                        )
+                );
 
-        if (catalogo == null) {
-            return null;
+        return catalogoMapper.toDto(catalogo);
+    }
+
+    @Override
+    public CatalogoDto create(CatalogoDto dto) {
+        try {
+            Catalogo catalogo = catalogoMapper.toEntity(dto);
+            Catalogo newCatalogo = catalogoDao.save(catalogo);
+            return catalogoMapper.toDto(newCatalogo);
+
+        } catch (RuntimeException e) {
+            throw new CustomRuntimeException(
+                    e.getMessage(),
+                    HttpStatus.INTERNAL_SERVER_ERROR,
+                    "500"
+            );
         }
 
-        return catalogoMapper.toCatalogoDto(catalogo);
     }
 
-    /**
-     * Crea un nuevo catálogo.
-     *
-     * @param catalogoDto Datos del catálogo.
-     * @return CatalogoDto creado.
-     */
-    public CatalogoDto create(CatalogoDto catalogoDto) {
-        Catalogo catalogo = catalogoMapper.toCatalogo(catalogoDto);
-        Catalogo newCatalogo = catalogoDao.save(catalogo);
-        return catalogoMapper.toCatalogoDto(newCatalogo);
-    }
+    @Override
+    @Transactional
+    public CatalogoDto update(CatalogoDto dto) {
+        Catalogo catalogoSearch = catalogoDao.findById(dto.getId())
+                .orElseThrow(
+                        () -> new CustomRuntimeException(
+                                "Registro no encontrado",
+                                HttpStatus.NOT_FOUND,
+                                "404"
+                        )
+                );
 
-    /**
-     * Actualiza un catálogo existente.
-     *
-     * @param id          Identificador del catálogo a actualizar.
-     * @param catalogoDto Datos del catálogo actualizado.
-     * @return CatalogoDto actualizado o null si no se encuentra.
-     */
-    public CatalogoDto update(Long id, CatalogoDto catalogoDto) {
-        if (!catalogoDao.existsById(id)) {
-            return null;
+        Catalogo beforeUpdate = new Catalogo();
+        BeanUtils.copyProperties(catalogoSearch, beforeUpdate);
+
+        fieldsUpdate(catalogoSearch, dto);
+
+        if(!catalogoSearch.equals(beforeUpdate)) {
+            Catalogo catalogoUpdate = catalogoDao.save(catalogoSearch);
+            return catalogoMapper.toDto(catalogoUpdate);
         }
 
-        Catalogo catalogo = catalogoMapper.toCatalogo(catalogoDto);
-       //catalogo.setId(id); // Aseguramos que el ID sea el correcto
-        Catalogo updatedCatalogo = catalogoDao.save(catalogo);
-
-        return catalogoMapper.toCatalogoDto(updatedCatalogo);
+        return catalogoMapper.toDto(catalogoSearch);
     }
 
-    /**
-     * Elimina un catálogo por ID.
-     *
-     * @param id Identificador del catálogo a eliminar.
-     */
+    @Override
+    public void fieldsUpdate(Catalogo destino, CatalogoDto origen) {
+        Optional.ofNullable(origen.getNombreCatalogo()).ifPresent(destino::setNombreCatalogo);
+        Optional.ofNullable(origen.getEstado()).ifPresent(destino::setEstado);
+    }
+
+    @Override
     public void delete(Long id) {
-        if (catalogoDao.existsById(id)) {
-            catalogoDao.deleteById(id);
-        }
+        Catalogo catalogo = catalogoDao.findById(id)
+                .orElseThrow(
+                        () -> new CustomRuntimeException(
+                                "Registro no encontrado",
+                                HttpStatus.NOT_FOUND,
+                                "404"
+                        )
+                );
+
+        catalogoDao.delete(catalogo);
     }
 }

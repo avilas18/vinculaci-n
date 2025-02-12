@@ -6,18 +6,24 @@ import com.ug.ec.dao.UsuarioDao;
 import com.ug.ec.domain.Medico;
 import com.ug.ec.domain.Persona;
 import com.ug.ec.domain.Usuario;
-import com.ug.ec.dto.PersonaDto;
-import com.ug.ec.dto.medico.MedicoDto;
-import com.ug.ec.dto.medico.MedicoSaveDto;
+import com.ug.ec.dto.medico.MedicoCreateDto;
+import com.ug.ec.dto.medico.MedicoSearchDto;
+import com.ug.ec.dto.medico.MedicoUpdateDto;
+import com.ug.ec.dto.persona.PersonaDto;
 import com.ug.ec.dto.usuario.UsuarioDto;
+import com.ug.ec.dto.medico.MedicoDto;
+import com.ug.ec.exception.CustomRuntimeException;
 import com.ug.ec.interfaces.IMedico;
 import com.ug.ec.mapper.MedicoMapper;
-import com.ug.ec.mapper.PersonaMapper;
-import com.ug.ec.mapper.UsuarioMapper;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+import javax.swing.text.html.Option;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class MedicoService implements IMedico {
@@ -30,38 +36,62 @@ public class MedicoService implements IMedico {
 
     @Autowired
     private MedicoMapper medicoMapper;
-    @Autowired
-    private PersonaMapper personaMapper;
-    @Autowired
-    private UsuarioMapper usuarioMapper;
 
     @Override
     public List<MedicoDto> getAll() {
-        List<Medico> medicos = medicoDao.findAll();
+        try {
+            List<Medico> medicos = medicoDao.findAll();
 
-        if(medicos.isEmpty()) return null;
+            return medicoMapper.toDtos(medicos);
 
-        return medicoMapper.toMedicosDtos(medicos);
+        } catch (RuntimeException e) {
+            throw new CustomRuntimeException(
+                    e.getMessage(),
+                    HttpStatus.INTERNAL_SERVER_ERROR,
+                    "500"
+            );
+        }
     }
 
     @Override
-    public MedicoDto getById(Long id) {
+    public MedicoSearchDto getById(Long id) {
         Medico medico = medicoDao.findById(id)
-                .orElse(null);
+                .orElseThrow(() ->
+                        new CustomRuntimeException(
+                                "Registro no encontrado",
+                                HttpStatus.NOT_FOUND,
+                                "404"
+                        )
+                );
 
-        if(medico == null) return null;
 
-        return medicoMapper.toMedicoDto(medico);
+        return medicoMapper.toSearchDto(medico);
     }
 
     @Override
-    public MedicoDto create(MedicoSaveDto medicoSaveDto) {
+    @Transactional
+    public MedicoDto create(MedicoCreateDto dto) {
         // BUSCAMOS LAS RELACIONES
-        Persona persona = personaDao.findById(medicoSaveDto.getPersona().getId()).orElse(null);
-        Usuario usuario = usuarioDao.findById(medicoSaveDto.getUsuario().getId()).orElse(null);
+        Persona persona = personaDao.findById(dto.getPersona())
+                .orElseThrow(() ->
+                        new CustomRuntimeException(
+                                "La persona ingresada no existe",
+                                HttpStatus.NOT_FOUND,
+                                "404"
+                        )
+                );
+
+        Usuario usuario = usuarioDao.findById(dto.getUsuario())
+                .orElseThrow(() ->
+                        new CustomRuntimeException(
+                                "El usuario ingresado no existe",
+                                HttpStatus.NOT_FOUND,
+                                "404"
+                        )
+                );
 
         // MAPEAMOS MEDICO SAVE DTO A ENTIDAD MEDICO
-        Medico medico = medicoMapper.toMedico(medicoSaveDto);
+        Medico medico = medicoMapper.toEntity(dto);
 
         // SETEAMOS LAS RELACIONES PERSONA - USUARIO
         medico.setPersona(persona);
@@ -71,43 +101,74 @@ public class MedicoService implements IMedico {
         Medico newMedico = medicoDao.save(medico);
 
         // RETORNAMOS EL MEDICO MAPEADO
-        return medicoMapper.toMedicoDto(newMedico);
+        return medicoMapper.toDto(newMedico);
     }
 
     @Override
-    public MedicoDto update(MedicoSaveDto medicoSaveDto) {
-        boolean isPresent = medicoDao.findById(medicoSaveDto.getId()).isPresent();
+    @Transactional
+    public MedicoDto update(MedicoUpdateDto dto) {
+        Medico medicoSearch = medicoDao.findById(dto.getId())
+                .orElseThrow(() ->
+                        new CustomRuntimeException(
+                                "Registro no encontrado",
+                                HttpStatus.NOT_FOUND,
+                                "404"
+                        )
+                );
 
-        if(!isPresent) return null;
+        Medico beforeUpdate = new Medico();
+        BeanUtils.copyProperties(medicoSearch, beforeUpdate);
 
-        Medico medico = medicoMapper.toMedico(medicoSaveDto);
+        fieldsUpdate(medicoSearch, dto);
 
-        // BUSCAMOS RELACIONES
-        Persona persona = personaDao.findById(medicoSaveDto.getPersona().getId()).orElse(null);
-        Usuario usuario = usuarioDao.findById(medicoSaveDto.getUsuario().getId()).orElse(null);
-
-        // ASIGNAMOS RELACIONES SI ESTÁN PRESENTES
-        if (persona != null) {
-            PersonaDto personaDto = medicoSaveDto.getPersona();
-            medico.setPersona(personaMapper.toPersona(personaDto));
+        if(!medicoSearch.equals(beforeUpdate)) {
+            Medico medicoUpdate = medicoDao.save(medicoSearch);
+            return medicoMapper.toDto(medicoUpdate);
         }
 
-        if (usuario != null) {
-            UsuarioDto usuarioDto = medicoSaveDto.getUsuario();
-            medico.setUsuario(usuarioMapper.toUsuario(usuarioDto));
-        }
+        return medicoMapper.toDto(medicoSearch);
 
-        // ACTUALIZAMOS LOS DATOS
-        Medico medicoUpdate = medicoDao.save(medico);
+    }
 
-        return medicoMapper.toMedicoDto(medicoUpdate);
+    @Override
+    public void fieldsUpdate(Medico destino, MedicoUpdateDto origen) {
+        Optional.ofNullable(origen.getUsuario()).ifPresent(id -> {
+            destino.setUsuario(
+                    usuarioDao.findById(id).orElseThrow(() -> new CustomRuntimeException(
+                                    "El usuario ingresado no existe",
+                                    HttpStatus.NOT_FOUND,
+                                    "404"
+                            )
+                    )
+            );
+        });
+
+        Optional.ofNullable(origen.getPersona()).ifPresent(id -> {
+            destino.setPersona(
+                    personaDao.findById(id).orElseThrow(() -> new CustomRuntimeException(
+                                    "La persona ingresada no existe",
+                                    HttpStatus.NOT_FOUND,
+                                    "404"
+                            )
+                    )
+            );
+        });
+
+        Optional.ofNullable(origen.getFirma()).ifPresent(destino::setFirma);
+        Optional.ofNullable(origen.getSello()).ifPresent(destino::setSello);
+
     }
 
     @Override
     public void delete(Long id) {
-        Medico medico = medicoDao.findById(id).orElse(null);
-
-        if (medico == null) return;
+        Medico medico = medicoDao.findById(id)
+                .orElseThrow(() ->
+                        new CustomRuntimeException(
+                                "Registro no encontrado",
+                                HttpStatus.NOT_FOUND,
+                                "404"
+                        )
+                );
 
         medicoDao.delete(medico);
     }

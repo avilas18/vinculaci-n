@@ -1,7 +1,8 @@
 package com.ug.ec.mapper;
 
 import com.ug.ec.domain.Provincia;
-import com.ug.ec.dto.ProvinciaDto;
+import com.ug.ec.dto.provincia.ProvinciaDto;
+import com.ug.ec.dto.provincia.ProvinciaNameDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Component;
 
@@ -12,17 +13,20 @@ import java.util.stream.Collectors;
 public class ProvinciaMapper {
     private final ModelMapper mapper = new ModelMapper();
 
-    public List<ProvinciaDto> toProvinciasDtos(List<Provincia> provincias) {
+    public List<ProvinciaDto> toDtos(List<Provincia> provincias) {
         return provincias.stream()
                 .map(provincia -> mapper.map(provincia, ProvinciaDto.class))
                 .collect(Collectors.toList());
     }
 
-    public Provincia toProvincia(ProvinciaDto provinciaDto) {
-        return mapper.map(provinciaDto, Provincia.class);
+    public ProvinciaDto toDto(Provincia provincia) {
+        return mapper.map(provincia, ProvinciaDto.class);
+    }
+    public ProvinciaNameDto toSearchDto(Provincia provincia) {
+        return mapper.map(provincia, ProvinciaNameDto.class);
     }
 
-    public ProvinciaDto toProvinciaDto(Provincia provincia) {
-        return mapper.map(provincia, ProvinciaDto.class);
+    public Provincia toEntity(ProvinciaDto dto) {
+        return mapper.map(dto, Provincia.class);
     }
 }

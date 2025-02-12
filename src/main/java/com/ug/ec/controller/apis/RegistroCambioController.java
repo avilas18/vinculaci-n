@@ -1,6 +1,6 @@
 package com.ug.ec.controller.apis;
 
-import com.ug.ec.dto.RegistroCambioDto;
+import com.ug.ec.dto.registro_cambio.RegistroCambioDto;
 import com.ug.ec.service.RegistroCambioService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -37,11 +37,10 @@ public class RegistroCambioController {
         return new ResponseEntity<>(createdRegistro, HttpStatus.CREATED);
     }
 
-    @PutMapping("/{id}")
+    @PutMapping
     public ResponseEntity<RegistroCambioDto> updateRegistroCambio(
-            @PathVariable Long id,
             @RequestBody RegistroCambioDto registroCambioDto) {
-        RegistroCambioDto updatedRegistro = registroCambioService.update(id, registroCambioDto);
+        RegistroCambioDto updatedRegistro = registroCambioService.update(registroCambioDto);
         if (updatedRegistro != null) {
             return new ResponseEntity<>(updatedRegistro, HttpStatus.OK);
         } else {

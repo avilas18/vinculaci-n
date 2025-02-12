@@ -1,5 +1,10 @@
 package com.ug.ec.domain;
 
+import java.time.LocalDateTime;
+import java.util.HashSet;
+import java.util.Objects;
+import java.util.Set;
+
 import com.ug.ec.utils.RolEnum;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -7,11 +12,6 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
-
-import java.time.LocalDateTime;
-import java.util.HashSet;
-import java.util.Objects;
-import java.util.Set;
 
 @Entity
 @Data

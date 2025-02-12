@@ -247,6 +247,18 @@
                  <div th:insert="registroAdmision/listRegistroadmsion :: listRegistroadmsion"></div>
               </i>
 
+               <i th:case="formlocalidad" >
+                  <div th:insert="localidad/formLocalidad :: formLocalidad"></div>
+               </i>
+
+               <i th:case="cantonlist">
+                 <div th:insert="canton/listCanton:: listCanton"></div>
+              </i>
+
+               <i th:case="formpersonaregistro" >
+                   <div th:insert="personas/FormPersonaRegistro :: FormPersonaRegistro"></div>
+              </i>
+
             </span>
             </div>
 

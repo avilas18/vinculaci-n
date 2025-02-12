@@ -1,0 +1,11 @@
+package com.ug.ec.dto.permiso;
+
+import lombok.Data;
+
+import java.io.Serializable;
+
+@Data
+public class PermisoDto implements Serializable {
+    private Long id;
+    private String name;
+}

@@ -1,7 +1,8 @@
 package com.ug.ec.mapper;
 
 import com.ug.ec.domain.Proveedor;
-import com.ug.ec.dto.ProveedorDto;
+import com.ug.ec.dto.proveedor.ProveedorDto;
+import com.ug.ec.dto.proveedor.ProveedorNameDto;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Component;
 
@@ -13,17 +14,20 @@ public class ProveedorMapper {
 
     private final ModelMapper mapper = new ModelMapper();
 
-    public List<ProveedorDto> toProveedoresDtos(List<Proveedor> proveedores) {
+    public List<ProveedorDto> toDtos(List<Proveedor> proveedores) {
         return proveedores.stream()
                 .map(proveedor -> mapper.map(proveedor, ProveedorDto.class))
                 .collect(Collectors.toList());
     }
 
-    public Proveedor toProveedor(ProveedorDto proveedorDto) {
-        return mapper.map(proveedorDto, Proveedor.class);
+    public ProveedorDto toDto(Proveedor proveedor) {
+        return mapper.map(proveedor, ProveedorDto.class);
+    }
+    public ProveedorNameDto toSearchDto(Proveedor proveedor) {
+        return mapper.map(proveedor, ProveedorNameDto.class);
     }
 
-    public ProveedorDto toProveedorDto(Proveedor proveedor) {
-        return mapper.map(proveedor, ProveedorDto.class);
+    public Proveedor toEntity(ProveedorDto proveedorDto) {
+        return mapper.map(proveedorDto, Proveedor.class);
     }
 }

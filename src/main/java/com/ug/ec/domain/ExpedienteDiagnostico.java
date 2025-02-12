@@ -2,6 +2,8 @@ package com.ug.ec.domain;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.JoinColumn;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 

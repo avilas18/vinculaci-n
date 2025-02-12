@@ -1,7 +1,9 @@
 package com.ug.ec.controller.views;
 
 import com.ug.ec.controller.apis.ExpedienteDiagnosticoController;
-import com.ug.ec.dto.ExpedienteDiagnosticoDto;
+import com.ug.ec.dto.expediente_diagnostico.ExpedienteDiagnosticoDto;
+import com.ug.ec.dto.provincia.ProvinciaDto;
+import com.ug.ec.service.ExpedienteDiagnosticoService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -39,9 +41,9 @@ public class ExpedienteDiagnosticoViewController {
         List<String> headers = List.of("ID Expediente", "ID Médico", "Edad", "Peso", "Altura", "Presión Arterial", "Fecha de Creación");
 
         // Obtener datos del API
-        ResponseEntity<List<ExpedienteDiagnosticoDto>> response = expedienteDiagnosticoController.getAll();
-        List<ExpedienteDiagnosticoDto> expedientes_diagnosticos = response.getBody();
-        List<ExpedienteDiagnosticoDto> expedientesDiagnosticosValue = new ArrayList<>();
+        ResponseEntity<List<ExpedienteDiagnosticoDto>> responseEntity = expedienteDiagnosticoController.getAllExpedienteDiagnosticos();
+        List<ExpedienteDiagnosticoDto> expedientes_diagnosticos = responseEntity.getBody();
+
 
         model.addAttribute("headers", headers);
         model.addAttribute("rows", expedientes_diagnosticos);

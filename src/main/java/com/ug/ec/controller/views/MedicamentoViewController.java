@@ -1,7 +1,9 @@
 package com.ug.ec.controller.views;
 
 import com.ug.ec.controller.apis.MedicamentoController;
-import com.ug.ec.dto.MedicamentoDto;
+import com.ug.ec.dto.medicamento.MedicamentoDto;
+import com.ug.ec.dto.provincia.ProvinciaDto;
+import com.ug.ec.service.MedicamentoService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -35,9 +37,9 @@ public class MedicamentoViewController {
         model.addAttribute("headerTitle", "Consultar Medicamentos");
         List<String> headers = List.of("ID", "NOMBRE", "DESCRIPCIÓN","PRECIO", "ID_PROVEEDOR");
 
-        ResponseEntity<List<MedicamentoDto>> response = medicamentoController.getAll();
-        List<MedicamentoDto> medicamentos = response.getBody();
-        List<MedicamentoDto> personasValue = new ArrayList<>();
+        // Obtener datos del API de provincias
+        ResponseEntity<List<MedicamentoDto>> responseEntity = medicamentoController.getAllMedicamentos();
+        List<MedicamentoDto> medicamentos = responseEntity.getBody();
 
         model.addAttribute("headers", headers);
         model.addAttribute("rows", medicamentos);

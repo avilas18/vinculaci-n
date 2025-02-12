@@ -16,7 +16,7 @@ public class Permiso {
     @Column(name = "id_permiso")
     private Long id;
 
-    @Column(name = "nombre", unique = true, nullable = false, updatable = false)
+    @Column(name = "nombre", nullable = false)
     private String name;
 
     public Permiso(String name) {

@@ -5,7 +5,9 @@ import jakarta.persistence.*;
 import lombok.Data;
 
 import java.sql.Time;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.Date;
 
 @Data
@@ -34,8 +36,8 @@ public class AgendamientoCita {
 
     private LocalDateTime fechaAgendamiento;
 
-    private Time hora;
+    private LocalTime hora;
 
-    private Date fechaCita;
+    private LocalDate fechaCita;
 
 }
