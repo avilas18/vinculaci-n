@@ -1,0 +1,47 @@
+package com.ug.ec.views;
+
+import com.ug.ec.pojos.rol.RolDto;
+import com.ug.ec.service.RolService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+import java.util.List;
+
+@Controller
+@RequestMapping("/roles")
+public class RolViewController {
+
+    @Autowired
+    private RolService rolService;
+
+    @GetMapping("/formRoles")
+    public String RolForm (Model model) {
+        model.addAttribute("tipo", "formrol");
+        model.addAttribute("title", "Formulario Rol");
+        model.addAttribute("headerTitle", "Gestionar Rol");
+        model.addAttribute("content", "rol/formRoles :: content");
+        return "layout";
+    }
+
+    @GetMapping("/listrol")
+    public String getAllRoles(Model model) {
+        // Configuración de la vista
+        model.addAttribute("tipo", "roleslist");
+        model.addAttribute("title", "Roles");
+        model.addAttribute("headerTitle", "Consultar Roles");
+
+        // Cabeceras de la tabla
+        List<String> headers = List.of("ID", "Nombre del Rol", "Descripción", "Fecha de Creación", "Fecha de Modificación");
+
+        // Obtener datos del API
+        List<RolDto> roles = rolService.getAll();
+
+        model.addAttribute("headers", headers);
+        model.addAttribute("rows", roles);
+
+        return "layout";
+    }
+}

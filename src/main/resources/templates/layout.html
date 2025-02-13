@@ -102,161 +102,159 @@
                   <div th:insert="dashboard :: content"></div>
               </i>
               <i th:case="personas" >
-                   <div th:insert="personas/form :: persona"></div>
+                   <div th:insert="formularios/personas/form :: persona"></div>
               </i>
-                    <!--              <i th:case="productos" class="fas fa-times yellow-text">-->
-                    <!--                  <div th:insert="productos/form :: producto"></div>-->
-                    <!--              </i>-->
+
               <i th:case="personaslist" >
-                  <div th:insert="personas/list :: personalist"></div>
+                  <div th:insert="formularios/personas/list :: personalist"></div>
               </i>
               <i th:case="formpaciente" >
-                  <div th:insert="pacientes/formPacientes :: formPacientes"></div>
+                  <div th:insert="formularios/pacientes/formPacientes :: formPacientes"></div>
               </i>
 
               <i th:case="pacienteslist" >
-                  <div th:insert="pacientes/listPacientes :: listPacientes"></div>
+                  <div th:insert="formularios/pacientes/listPacientes :: listPacientes"></div>
               </i>
               <i th:case="formrol" >
-                  <div th:insert="rol/formRoles :: formRoles"></div>
+                  <div th:insert="formularios/rol/formRoles :: formRoles"></div>
               </i>
               <i th:case="roleslist" >
-                  <div th:insert="rol/listRol :: listRol"></div>
+                  <div th:insert="formularios/rol/listRol :: listRol"></div>
               </i>
               <i th:case="formprovincia" >
-                  <div th:insert="provincia/formProvincia :: formProvincia"></div>
+                  <div th:insert="formularios/provincia/formProvincia :: formProvincia"></div>
               </i>
               <i th:case="provinciaslist" >
-                  <div th:insert="provincia/listProvincia :: listProvincia"></div>
+                  <div th:insert="formularios/provincia/listProvincia :: listProvincia"></div>
               </i>
               <i th:case="formpueblo" >
-                  <div th:insert="pueblo/formPueblo :: formPueblo"></div>
+                  <div th:insert="formularios/pueblo/formPueblo :: formPueblo"></div>
               </i>
               <i th:case="puebloslist" >
-                  <div th:insert="pueblo/listPueblo :: listPueblo"></div>
+                  <div th:insert="formularios/pueblo/listPueblo :: listPueblo"></div>
               </i>
 
                 <i th:case="formestablecimiento" >
-                  <div th:insert="establecimiento/formEstablecimiento :: formEstablecimiento"></div>
+                  <div th:insert="formularios/establecimiento/formEstablecimiento :: formEstablecimiento"></div>
               </i>
 
                 <i th:case="establecimientolist" >
-                  <div th:insert="establecimiento/listEstablecimiento :: listEstablecimiento"></div>
+                  <div th:insert="formularios/establecimiento/listEstablecimiento :: listEstablecimiento"></div>
               </i>
 
                 <i th:case="formmedico" >
-                  <div th:insert="medico/formMedico :: formmedico"></div>
+                  <div th:insert="formularios/medico/formMedico :: formmedico"></div>
               </i>
 
               <i th:case="medicolist" >
-                  <div th:insert="medico/listmedico:: medicolist"></div>
+                  <div th:insert="formularios/medico/listmedico:: medicolist"></div>
               </i>
 
               <i th:case="formProveedor" >
-                  <div th:insert="proveedor/formProveedor :: formProveedor"></div>
+                  <div th:insert="formularios/proveedor/formProveedor :: formProveedor"></div>
               </i>
 
               <i th:case="proveedorlist" >
-                  <div th:insert="proveedor/listProveedor :: listProveedor"></div>
+                  <div th:insert="formularios/proveedor/listProveedor :: listProveedor"></div>
               </i>
 
               <i th:case="formcatalogo" >
-                  <div th:insert="catalogo/formCatalogo :: formcatalogo"></div>
+                  <div th:insert="formularios/catalogo/formCatalogo :: formcatalogo"></div>
               </i>
 
               <i th:case="catalogolist" >
-                  <div th:insert="catalogo/listCatalogo :: listCatalogo"></div>
+                  <div th:insert="formularios/catalogo/listCatalogo :: listCatalogo"></div>
               </i>
 
                     <!-- despues de :: va el nombre del fragmento del formulario-->
               <i th:case="formcita" >
-                  <div th:insert="citaMedica/formCitaMedica :: formcita"></div>
+                  <div th:insert="formularios/citaMedica/formCitaMedica :: formcita"></div>
               </i>
 
               <i th:case="citamedicalist" >
-                  <div th:insert="citaMedica/listCitaMedica :: listCitaMedica"></div>
+                  <div th:insert="formularios/citaMedica/listCitaMedica :: listCitaMedica"></div>
               </i>
 
               <i th:case="formreceta" >
-                  <div th:insert="receta/formReceta :: formreceta"></div>
+                  <div th:insert="formularios/receta/formReceta :: formreceta"></div>
               </i>
 
               <i th:case="recetalist" >
-                  <div th:insert="/receta/listReceta :: listReceta"></div>
+                  <div th:insert="formularios/receta/listReceta :: listReceta"></div>
               </i>
 
               <i th:case="medicamentolist" >
-                  <div th:insert="medicamento/listMedicamento :: listMedicamento"></div>
+                  <div th:insert="formularios/medicamento/listMedicamento :: listMedicamento"></div>
               </i>
 
               <i th:case="formagendamientoCita">
-                  <div th:insert="agendamientoCita/formAgendamientoCita :: formAgendamientoCita"></div>
+                  <div th:insert="formularios/agendamientoCita/formAgendamientoCita :: formAgendamientoCita"></div>
               </i>
               <i th:case="agendamientolist">
-                  <div th:insert="agendamientoCita/listAgendamientoCita :: listAgendamientoCita"></div>
+                  <div th:insert="formularios/agendamientoCita/listAgendamientoCita :: listAgendamientoCita"></div>
               </i>
 
               <i th:case="formexpediente">
-                <div th:insert="expediente/formExpedientes :: formExpedientes"></div>
+                <div th:insert="formularios/expediente/formExpedientes :: formExpedientes"></div>
               </i>
               <i th:case="expedienteslist">
-                 <div th:insert="expediente/listExpediente :: listExpediente"></div>
+                 <div th:insert="formularios/expediente/listExpediente :: listExpediente"></div>
               </i>
 
               <i th:case="formexpedienteDiagnostico">
-                 <div th:insert="expedienteDiagnostico/formExpedienteDiagnostico :: formExpedienteDiagnostico"></div>
+                 <div th:insert="formularios/expedienteDiagnostico/formExpedienteDiagnostico :: formExpedienteDiagnostico"></div>
               </i>
               <i th:case="expedientediagnosticolist">
-                 <div th:insert="expedienteDiagnostico/listExpedienteDiagnostico :: listExpedienteDiagnostico"></div>
+                 <div th:insert="formularios/expedienteDiagnostico/listExpedienteDiagnostico :: listExpedienteDiagnostico"></div>
               </i>
 
               <i th:case="medicamentostocklist">
-                 <div th:insert="StockMedi/listStockMedicamento :: listStockMedicamento"></div>
+                 <div th:insert="formularios/StockMedi/listStockMedicamento :: listStockMedicamento"></div>
               </i>
 
               <i th:case="nacionalidadeslist">
-                 <div th:insert="Nacionalidades/listNacionalidades:: listNacionalidades"></div>
+                 <div th:insert="formularios/Nacionalidades/listNacionalidades:: listNacionalidades"></div>
               </i>
 
               <!--3 ultimos-->
               <i th:case="formmedicamento">
-                <div th:insert="medicamento/formMedicamento :: formMedicamiento"></div>
+                <div th:insert="formularios/medicamento/formMedicamento :: formMedicamiento"></div>
               </i>
 
               <i th:case="formstockmedicamento">
-                <div th:insert="StockMedi/formStockMedicamento :: formStockMedicamento"></div>
+                <div th:insert="formularios/StockMedi/formStockMedicamento :: formStockMedicamento"></div>
               </i>
 
               <i th:case="formnacionalidades">
-                <div th:insert="Nacionalidades/formNacionalidades:: formNacionalidades"></div>
+                <div th:insert="formularios/Nacionalidades/formNacionalidades:: formNacionalidades"></div>
               </i>
 
               <i th:case="formparroquia">
-                <div th:insert="parroquia/formParroquia :: formParroquia"></div>
+                <div th:insert="formularios/parroquia/formParroquia :: formParroquia"></div>
               </i>
 
               <i th:case="parroquialist">
-                 <div th:insert="parroquia/listParroquia:: listParroquia"></div>
+                 <div th:insert="formularios/parroquia/listParroquia:: listParroquia"></div>
               </i>
 
               <i th:case="formregistroadmision">
-                <div th:insert="/registroAdmision/formRegistroadmision :: formregistroadmision"></div>
+                <div th:insert="formularios/registroAdmision/formRegistroadmision :: formregistroadmision"></div>
               </i>
 
               <i th:case="registroadmisionlist">
-                 <div th:insert="registroAdmision/listRegistroadmsion :: listRegistroadmsion"></div>
+                 <div th:insert="formularios/registroAdmision/listRegistroadmsion :: listRegistroadmsion"></div>
               </i>
 
                <i th:case="formlocalidad" >
-                  <div th:insert="localidad/formLocalidad :: formLocalidad"></div>
+                  <div th:insert="formularios/localidad/formLocalidad :: formLocalidad"></div>
                </i>
 
                <i th:case="cantonlist">
-                 <div th:insert="canton/listCanton:: listCanton"></div>
+                 <div th:insert="formularios/canton/listCanton:: listCanton"></div>
               </i>
 
                <i th:case="formpersonaregistro" >
-                   <div th:insert="personas/FormPersonaRegistro :: FormPersonaRegistro"></div>
+                   <div th:insert="formularios/personas/FormPersonaRegistro :: FormPersonaRegistro"></div>
               </i>
 
             </span>
