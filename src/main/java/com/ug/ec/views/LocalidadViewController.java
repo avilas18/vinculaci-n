@@ -4,7 +4,6 @@ import com.ug.ec.pojos.canton.CantonCreateDto;
 
 import com.ug.ec.pojos.canton.CantonDto;
 import com.ug.ec.pojos.provincia.ProvinciaDto; // DTO de Provincia
-import com.ug.ec.exception.CustomException;
 import com.ug.ec.service.CantonService;
 import com.ug.ec.service.ProvinciaService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -37,7 +36,7 @@ public class  LocalidadViewController {
 
     @PostMapping("/guardar")
     public String createLocalidad(@ModelAttribute("provincia") ProvinciaDto provinciaDto,
-                                  @ModelAttribute("canton") CantonCreateDto cantonCreateDto) throws CustomException {
+                                  @ModelAttribute("canton") CantonCreateDto cantonCreateDto)   {
 
         // Crear la provincia usando el servicio
         ProvinciaDto provinciaResponse = provinciaService.create(provinciaDto);
