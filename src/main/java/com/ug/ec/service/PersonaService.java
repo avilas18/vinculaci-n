@@ -32,15 +32,11 @@ public class PersonaService {
     }
 
     public List<PersonaDto> getAll() {
-        ResponseEntity<PersonaDto[]> response = restTemplate.getForEntity(
-                GET_URL(),
-                PersonaDto[].class
-        );
-
-        logger.info(response.toString());
-
-        return Arrays.asList(Objects.requireNonNull(response.getBody()));
+        ResponseEntity<PersonaDto[]> response = restTemplate.getForEntity(GET_URL(), PersonaDto[].class);
+        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new PersonaDto[0]));
     }
+
+
 
     public PersonaSearchDto getById(Long id) {
         return restTemplate.getForObject(
@@ -50,8 +46,9 @@ public class PersonaService {
         );
     }
 
+
     public PersonaDto create(PersonaDto pojo) {
-        return restTemplate.postForObject(apiBaseUrl, pojo, PersonaDto.class);
+        return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), PersonaDto.class).getBody();
     }
 
     public PersonaDto update(PersonaDto pojo) {
