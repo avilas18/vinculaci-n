@@ -1,6 +1,6 @@
 package com.ug.ec.service;
 
-import com.ug.ec.config.ApiUrlsConfig;
+import com.ug.ec.config.ApiRoutes;
 import com.ug.ec.pojos.persona.PersonaDto;
 import com.ug.ec.pojos.persona.PersonaSearchDto;
 import org.slf4j.Logger;
@@ -19,20 +19,21 @@ import java.util.Objects;
 
 @Service
 public class PersonaService {
+    @Value("${api.base.url}")
+    private String apiBaseUrl;
+
     private static final Logger logger = LoggerFactory.getLogger(PersonaService.class);
 
     @Autowired
     private RestTemplate restTemplate;
 
-    @Value("${api.base.url}")// Inyecta la URL base desde application.properties
-    public String apiBaseUrl;
+    public String GET_URL() {
+        return this.apiBaseUrl + ApiRoutes.PERSONAS;
+    }
 
     public List<PersonaDto> getAll() {
-        String URL = apiBaseUrl + "/api/personas";
-        logger.info(apiBaseUrl);
-
         ResponseEntity<PersonaDto[]> response = restTemplate.getForEntity(
-                URL,
+                GET_URL(),
                 PersonaDto[].class
         );
 
@@ -43,7 +44,7 @@ public class PersonaService {
 
     public PersonaSearchDto getById(Long id) {
         return restTemplate.getForObject(
-                apiBaseUrl + "/{id}",
+                GET_URL() + "/{id}",
                 PersonaSearchDto.class,
                 id
         );
@@ -55,7 +56,7 @@ public class PersonaService {
 
     public PersonaDto update(PersonaDto pojo) {
         return restTemplate.exchange(
-                apiBaseUrl,
+                GET_URL(),
                 HttpMethod.PUT,
                 new HttpEntity<>(pojo),
                 PersonaDto.class
@@ -63,6 +64,6 @@ public class PersonaService {
     }
 
     public void delete(Long id) {
-        restTemplate.delete(apiBaseUrl + "/" + id); // Realiza la solicitud DELETE
+        restTemplate.delete(GET_URL() + "/" + id); // Realiza la solicitud DELETE
     }
 }
