@@ -8,7 +8,7 @@
         public static final String PERSONAS = "/api/personas";
         public static final String ESTABLECIMIENTOS = "/api/establecimientos";
         public static final String PUEBLOS = "/api/pueblos";  // URL de pueblos
-        public static final String CITAS_MEDICAS = "/api/citamedica";  // URL de CitaMedica
+        public static final String CITAS_MEDICAS = "/api/citas-medicas";  // URL de CitaMedica
         public static final String CATALOGOS = "/api/catalogos";  // URL de Catalogos
         public static final String CANTONES = "/api/cantones";  // URL de Cantones
         public static final String PARROQUIAS = "/api/parroquias";  // URL de Cantones
