@@ -1,7 +1,6 @@
 package com.ug.ec.views;
 
-import com.ug.ec.dto.persona.PersonaDto;
-import com.ug.ec.exception.CustomException;
+import com.ug.ec.pojos.persona.PersonaDto;
 import com.ug.ec.service.PersonaService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -18,7 +17,7 @@ import java.util.List;
 public class PersonaViewController {
 
     @Autowired
-    private PersonaService personaService;  // Inyectas el servicio que ahora maneja las provincias
+    private PersonaService clientService;  // Inyectas el servicio que ahora maneja las provincias
 
     @GetMapping("/form")
     public String personaForm(Model model) {
@@ -30,8 +29,8 @@ public class PersonaViewController {
     }
 
     @PostMapping("/guardar")
-    public String createPersona(@ModelAttribute PersonaDto personaDto) throws CustomException {
-        personaService.create(personaDto);
+    public String createPersona(@ModelAttribute PersonaDto personaDto) {
+        clientService.create(personaDto);
         return "redirect:/personas/listpersona";
     }
 
@@ -48,7 +47,7 @@ public class PersonaViewController {
                 "Cédula", "Teléfono", "Dirección", "Correo Electrónico");
 
 
-        List<PersonaDto> personas = personaService.getAll();
+        List<PersonaDto> personas = clientService.getAll();
 
         model.addAttribute("headers", headers);
         model.addAttribute("rows", personas);
