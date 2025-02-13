@@ -14,7 +14,7 @@ import java.util.List;
 @RequestMapping("/nacionalidades_etnicas")
 public class NacionalidadEtnicaViewController {
     @Autowired
-    private NacionalidadEtnicaService nacionalidadEtnicaService;
+    private NacionalidadEtnicaService clientService;
 
     @GetMapping("/formNacionalidades")
     public String NacionalidadesForm(Model model) {
@@ -33,7 +33,7 @@ public class NacionalidadEtnicaViewController {
         model.addAttribute("headerTitle", "Consultar Nacionalidades Etnicas");
         List<String> headers = List.of("ID", "nombreNacionalidadEtnica", "Estado","pueblo");
 
-        List<NacionalidadEtnicaDto> nacionalidades_etnicas = nacionalidadEtnicaService.getAll();
+        List<NacionalidadEtnicaDto> nacionalidades_etnicas = clientService.getAll();
 
         model.addAttribute("headers", headers);
         model.addAttribute("rows", nacionalidades_etnicas);

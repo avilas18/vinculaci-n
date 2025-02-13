@@ -35,7 +35,13 @@ public class CitaMedicaService {
         return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new CitaMedicaDto[0]));
     }
 
-
+    public CitaMedicaDto getById(Long id) {
+        return restTemplate.getForObject(
+                GET_URL() + "/{id}",
+                CitaMedicaDto.class,
+                id
+        );
+    }
 
     public CitaMedicaDto create(CitaMedicaDto pojo) {
         return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), CitaMedicaDto.class).getBody();

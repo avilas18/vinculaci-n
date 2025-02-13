@@ -14,7 +14,7 @@ import java.util.List;
 @RequestMapping("/medicos")
 public class MedicoViewController {
     @Autowired
-    private MedicoService medicoService;
+    private MedicoService clientService;
 
     @GetMapping("/formMedico")
     public String formMedico(Model model) {
@@ -33,7 +33,7 @@ public class MedicoViewController {
         model.addAttribute("headerTitle", "Consultar Medicos");
         List<String> headers = List.of("ID", "Especialidad", "Fecha creación","Fecha modificación", "firma", "Sello");
 
-        List<MedicoDto> medicos = medicoService.getAll();
+        List<MedicoDto> medicos = clientService.getAll();
 
         model.addAttribute("headers", headers);
         model.addAttribute("rows", medicos);

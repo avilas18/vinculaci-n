@@ -17,7 +17,7 @@ import java.util.List;
 public class ProvinciaViewController {
 
     @Autowired
-    private ProvinciaService provinciaService;  // Inyectas el servicio que ahora maneja las provincias
+    private ProvinciaService clientService;  // Inyectas el servicio que ahora maneja las provincias
 
     @GetMapping("/formProvincia")
     public String formProvincia(Model model) {
@@ -31,7 +31,7 @@ public class ProvinciaViewController {
     @PostMapping("/guardar")
     public String createProvincia(@ModelAttribute ProvinciaDto provinciaDto){
         // Usamos el servicio para crear la provincia
-        provinciaService.create(provinciaDto);
+        clientService.create(provinciaDto);
         return "redirect:/provincias/listprovincia";
     }
 
@@ -45,7 +45,7 @@ public class ProvinciaViewController {
         List<String> headers = List.of("ID", "Nombre de la Provincia");
 
         // Llamada al servicio para obtener la lista de provincias
-        List<ProvinciaDto> provincias = provinciaService.getAll();  // Usamos el servicio para obtener la lista de provincias
+        List<ProvinciaDto> provincias = clientService.getAll();  // Usamos el servicio para obtener la lista de provincias
 
         model.addAttribute("headers", headers);
         model.addAttribute("rows", provincias);
