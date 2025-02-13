@@ -533,67 +533,95 @@
 
     })
 
-    //validacion de rolbase
+                                       //validaciones
     $.validator.setDefaults({
-      submitHandler: function () {
-        alert("Formulario enviado exitosamente!");
+      submitHandler: function (form) {
+        form.submit();
       }
     });
 
-    $('#Validrol').validate({
+    // Reglas y mensajes reutilizables
+    var reglaTexto = { required: true, minlength: 2, maxlength: 50, lettersonly: true };
+    var mensajeTexto = {
+      required: "Este campo es obligatorio.",
+      minlength: "Debe tener al menos 2 caracteres.",
+      maxlength: "No puede tener más de 50 caracteres.",
+      lettersonly: "Solo se permiten letras."
+    };
+
+    $('#Validaciones').validate({
       rules: {
-      nombreRol: {
-        required: true,
-        minlength: 3
+        nombreRol: { required: true, minlength: 3 },
+        descripcion: { required: true, maxlength: 200 },
+        cedula: { required: true, digits: true, minlength: 10, maxlength: 10 },
+        nombreNacionalidadEtnica: { required: true },
+        primerNombre: reglaTexto,
+        segundoNombre: reglaTexto,
+        primerApellido: reglaTexto,
+        segundoApellido: reglaTexto,
+        correoElectronico: { required: true, email: true },
+        telefono: { required: true, phoneFormat: true },
+        nombreParroquia: { required: true, minlength: 3, maxlength: 100, lettersonly: true },
+        direccion: { required: true, minlength: 5, maxlength: 200 },
+        nombreProvincia: { required: true },
+        nombrePueblo: { required: true },
+        nombreCanton: { required: true },
+        estado: { required: true },
+        institucionSistema: { required: true, minlength: 3, maxlength: 100 },
+        establecimientoSalud: { required: true, minlength: 3, maxlength: 100 },
+        unicodigo: { required: true, digits: true, minlength: 2, maxlength: 10 }
       },
-      descripcion: {
-        required: true,
-        maxlength: 200
+      messages: {
+        nombreRol: { required: "Por favor, ingrese el nombre del rol", minlength: "Debe tener al menos 3 caracteres" },
+        descripcion: { required: "Por favor, ingrese la descripción", maxlength: "No puede exceder los 200 caracteres" },
+        cedula: { required: "La cédula es obligatoria.", digits: "Solo números.", minlength: "Debe tener 10 dígitos.", maxlength: "Debe tener 10 dígitos." },
+        primerNombre: mensajeTexto,
+        segundoNombre: mensajeTexto,
+        primerApellido: mensajeTexto,
+        segundoApellido: mensajeTexto,
+        nombreNacionalidadEtnica: { required: "Debe seleccionar una opción." },
+        correoElectronico: { required: "El correo es obligatorio.", email: "Ingrese un correo válido." },
+        telefono: { required: "El teléfono es obligatorio.", phoneFormat: "Ingrese un número válido (7-10 dígitos)." },
+        nombreParroquia: { required: "El nombre de la parroquia es obligatorio.", minlength: "Mínimo 3 caracteres.", maxlength: "Máximo 100 caracteres.", lettersonly: "Solo letras." },
+        direccion: { required: "La dirección es obligatoria.", minlength: "Mínimo 5 caracteres.", maxlength: "Máximo 200 caracteres." },
+        nombreProvincia: { required: "Debe seleccionar una provincia." },
+        nombrePueblo: { required: "Debe seleccionar un pueblo." },
+        nombreCanton: { required: "Debe seleccionar un cantón." },
+        estado: { required: "Debe seleccionar un estado." },
+        institucionSistema: { required: "Institución obligatoria.", minlength: "Mínimo 3 caracteres.", maxlength: "Máximo 100 caracteres." },
+        establecimientoSalud: { required: "Establecimiento obligatorio.", minlength: "Mínimo 3 caracteres.", maxlength: "Máximo 100 caracteres." },
+        unicodigo: { required: "Unicódigo obligatorio.", digits: "Solo números.", minlength: "Mínimo 2 dígitos.", maxlength: "Máximo 10 dígitos." }
       },
-      fechaCreacion: {
-        required: true,
-        date: true
+      errorElement: 'span',
+      errorPlacement: function (error, element) {
+        error.addClass('invalid-feedback');
+        element.closest('.form-group').append(error);
       },
-      fechaModificacion: {
-        required: true,
-        date: true
+      highlight: function (element) {
+        $(element).addClass('is-invalid');
       },
-      customSwitch1: {
-        required: true
+      unhighlight: function (element) {
+        $(element).removeClass('is-invalid');
       }
-    },
-    messages: {
-      nombreRol: {
-        required: "Por favor, ingrese el nombre del rol",
-        minlength: "El nombre del rol debe tener al menos 3 caracteres"
-      },
-      descripcion: {
-        required: "Por favor, ingrese la descripción",
-        maxlength: "La descripción no puede exceder los 200 caracteres"
-      },
-      fechaCreacion: {
-        required: "Por favor, ingrese la fecha de creación",
-        date: "Ingrese una fecha válida"
-      },
-      fechaModificacion: {
-        required: "Por favor, ingrese la fecha de modificación",
-        date: "Ingrese una fecha válida"
-      },
-      customSwitch1: {
-        required: "Por favor, indique el estado"
-      }
-    },
-    errorElement: 'span',
-    errorPlacement: function (error, element) {
-      error.addClass('invalid-feedback');
-      element.closest('.form-group').append(error);
-    },
-    highlight: function (element, errorClass, validClass) {
-      $(element).addClass('is-invalid');
-    },
-    unhighlight: function (element, errorClass, validClass) {
-      $(element).removeClass('is-invalid');
-    }
+    })
+
+    jQuery.validator.addMethod("lettersonly", function(value, element) {
+      return this.optional(element) || /^[a-zA-ZÀ-ÿ\s]+$/.test(value);
+    }, "Solo se permiten letras.");
+
+    jQuery.validator.addMethod("phoneFormat", function(value, element) {
+      return this.optional(element) || /^[0-9]{7,10}$/.test(value);
+    }, "Ingrese un número de teléfono válido (7-10 dígitos).");
+
+    //boton prueba
+    $('#btnSubmit').click(function(e) {
+         // Prevenir el envío del formulario por defecto
+         e.preventDefault(); // Evita que el formulario se envíe automáticamente
+
+         if ($('#Validaciones').valid()) {
+           // Enviar el formulario si es válido
+            $('#Validaciones')[0].submit();
+         }
     });
 
     // BS-Stepper Init

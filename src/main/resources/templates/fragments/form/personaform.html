@@ -1,5 +1,5 @@
 <div th:fragment="personaform">
-    <form th:action="@{/personas/guardar}" method="POST">
+    <form th:action="@{/personas/guardar}" method="POST" id="Validaciones">
         <div class="card card-info">
             <div class="card-header">
                 <h3 class="card-title">INFORMACION GENERAL</h3>
@@ -78,12 +78,7 @@
                 </div>
             </div>
 
-
-
-
-
-
-            <div class="card-footer">
+           <div class="card-footer">
                 <button type="submit" class="btn btn-info">Guardar</button>
                 <button type="reset" class="btn btn-default float-right">Cancelar</button>
             </div>
