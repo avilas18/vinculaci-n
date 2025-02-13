@@ -15,7 +15,7 @@ import java.util.List;
 public class PacienteViewController {
 
     @Autowired
-    private PacienteService pacienteService;
+    private PacienteService clientService;
 
     @GetMapping("/formPacientes")
     public String personaPacienteForm(Model model) {
@@ -39,7 +39,7 @@ public class PacienteViewController {
                 "Nacionalidad Étnica", "Condición Edad", "Calle Principal", "Calle Secundaria", "Referencia");
 
         // Obtener datos del API
-        List<PacienteDto> pacientes = pacienteService.getAll();
+        List<PacienteDto> pacientes = clientService.getAll();
 
         // Agregar los datos al modelo
         model.addAttribute("headers", headers);

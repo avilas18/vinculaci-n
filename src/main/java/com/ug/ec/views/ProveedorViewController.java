@@ -14,7 +14,7 @@ import java.util.List;
 @RequestMapping("/proveedores")
 public class ProveedorViewController {
     @Autowired
-    private ProveedorService proveedorService;
+    private ProveedorService clientService;
 
     @GetMapping("/formProveedor")
     public String formProveedor(Model model) {
@@ -34,7 +34,7 @@ public class ProveedorViewController {
         model.addAttribute("headerTitle", "Consultar Proveedor");
         List<String> headers = List.of("ID", "Nombre", "ruc", "Direccion", "Celular", "Telefono", "Condiciones", "Fecha creación", "fecha modificación");
 
-        List<ProveedorDto> proveedores = proveedorService.getAll();
+        List<ProveedorDto> proveedores = clientService.getAll();
 
 
         model.addAttribute("headers", headers);

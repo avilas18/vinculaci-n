@@ -17,7 +17,7 @@ import java.util.List;
 public class PuebloViewController {
 
     @Autowired
-    private PuebloService puebloService;
+    private PuebloService clientService;
 
     @GetMapping("/formPueblo")
     public String formPueblo(Model model) {
@@ -29,7 +29,7 @@ public class PuebloViewController {
     }
     @PostMapping("/guardar")
     public String createPueblo(@ModelAttribute PuebloDto puebloDto) {
-        puebloService.create(puebloDto);
+        clientService.create(puebloDto);
 
         return "redirect:/pueblos/listpueblo";
     }
@@ -45,7 +45,7 @@ public class PuebloViewController {
         // Cabeceras de la tabla
         List<String> headers = List.of("ID", "Nombre del Pueblo");
 
-        List<PuebloDto> pueblos = puebloService.getAll();
+        List<PuebloDto> pueblos = clientService.getAll();
 
         model.addAttribute("headers", headers);
         model.addAttribute("rows", pueblos);

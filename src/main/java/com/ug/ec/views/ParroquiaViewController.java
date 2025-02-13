@@ -24,7 +24,7 @@ import java.util.List;
 @RequestMapping("/parroquias")
 public class ParroquiaViewController {
     @Autowired
-    private ParroquiaService parroquiaService;
+    private ParroquiaService clientService;
 
     @GetMapping("/formParroquia")
     public String ParroquiaForm(Model model) {
@@ -51,7 +51,7 @@ public class ParroquiaViewController {
         model.addAttribute("headerTitle", "Consultar Parroquia");
         List<String> headers = List.of("ID", "Nombre", "Canton");
 
-        List<ParroquiaDto> parroquias = parroquiaService.getAll();
+        List<ParroquiaDto> parroquias = clientService.getAll();
 
         model.addAttribute("headers", headers);
         model.addAttribute("items", parroquias);  // Cambia de "rows" a "items"

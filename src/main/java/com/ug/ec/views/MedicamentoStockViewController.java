@@ -14,7 +14,7 @@ import java.util.List;
 @RequestMapping("/medicamentos_stock")
 public class MedicamentoStockViewController {
     @Autowired
-    private MedicamentoStockService medicamentoStockService;
+    private MedicamentoStockService clientService;
 
     @GetMapping("/formStockMedicamento")
     public String StockMedicamentoForm(Model model) {
@@ -37,7 +37,7 @@ public class MedicamentoStockViewController {
                 "responsableIngreso", "idMedicamento");
 
 
-        List<MedicamentoStockDto> medicamentos_stock = medicamentoStockService.getAll();
+        List<MedicamentoStockDto> medicamentos_stock = clientService.getAll();
 
         model.addAttribute("headers", headers);
         model.addAttribute("rows", medicamentos_stock);
