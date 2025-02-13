@@ -36,6 +36,8 @@ public class PersonaService {
         return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new PersonaDto[0]));
     }
 
+
+
     public PersonaSearchDto getById(Long id) {
         return restTemplate.getForObject(
                 GET_URL() + "/{id}",
@@ -43,6 +45,7 @@ public class PersonaService {
                 id
         );
     }
+
 
     public PersonaDto create(PersonaDto pojo) {
         return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), PersonaDto.class).getBody();

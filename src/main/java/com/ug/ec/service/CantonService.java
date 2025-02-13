@@ -1,7 +1,9 @@
 package com.ug.ec.service;
 
 import com.ug.ec.config.ApiRoutes;
+import com.ug.ec.pojos.canton.CantonCreateDto;
 import com.ug.ec.pojos.canton.CantonDto;
+import com.ug.ec.pojos.canton.CantonUpdateDto;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,6 +20,7 @@ import java.util.Objects;
 
 @Service
 public class CantonService {
+
     @Value("${api.base.url}")
     private String apiBaseUrl;
 
@@ -35,13 +38,19 @@ public class CantonService {
         return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new CantonDto[0]));
     }
 
+    public CantonDto getById(Long id) {
+        return restTemplate.getForObject(
+                GET_URL() + "/{id}",
+                CantonDto.class,
+                id
+        );
+    }
 
-
-    public CantonDto create(CantonDto pojo) {
+    public CantonDto create(CantonCreateDto pojo) {
         return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), CantonDto.class).getBody();
     }
 
-    public CantonDto update(CantonDto pojo) {
+    public CantonDto update(CantonUpdateDto pojo) {
         return restTemplate.exchange(
                 GET_URL(),
                 HttpMethod.PUT,
