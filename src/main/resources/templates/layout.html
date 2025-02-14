@@ -538,21 +538,23 @@
       }
     });
 
-    // Reglas y mensajes reutilizables
+    // Reglas reutilizables
     var reglaTexto = { required: true, minlength: 2, maxlength: 50, lettersonly: true };
+    var reglaSeleccion = { required: true };
     var mensajeTexto = {
       required: "Este campo es obligatorio.",
       minlength: "Debe tener al menos 2 caracteres.",
       maxlength: "No puede tener más de 50 caracteres.",
       lettersonly: "Solo se permiten letras."
     };
+    var mensajeSeleccion = { required: "Debe seleccionar una opción." };
 
     $('#Validaciones').validate({
       rules: {
         nombreRol: { required: true, minlength: 3 },
         descripcion: { required: true, maxlength: 200 },
         cedula: { required: true, digits: true, minlength: 10, maxlength: 10 },
-        nombreNacionalidadEtnica: { required: true },
+        nombreNacionalidadEtnica: reglaSeleccion,
         primerNombre: reglaTexto,
         segundoNombre: reglaTexto,
         primerApellido: reglaTexto,
@@ -561,10 +563,10 @@
         telefono: { required: true, phoneFormat: true },
         nombreParroquia: { required: true, minlength: 3, maxlength: 100, lettersonly: true },
         direccion: { required: true, minlength: 5, maxlength: 200 },
-        nombreProvincia: { required: true },
-        nombrePueblo: { required: true },
-        nombreCanton: { required: true },
-        estado: { required: true },
+        nombreProvincia: reglaSeleccion,
+        nombrePueblo: reglaSeleccion,
+        nombreCanton: reglaSeleccion,
+        estado: reglaSeleccion,
         institucionSistema: { required: true, minlength: 3, maxlength: 100 },
         establecimientoSalud: { required: true, minlength: 3, maxlength: 100 },
         unicodigo: { required: true, digits: true, minlength: 2, maxlength: 10 }
@@ -577,15 +579,15 @@
         segundoNombre: mensajeTexto,
         primerApellido: mensajeTexto,
         segundoApellido: mensajeTexto,
-        nombreNacionalidadEtnica: { required: "Debe seleccionar una opción." },
+        nombreNacionalidadEtnica: mensajeSeleccion,
         correoElectronico: { required: "El correo es obligatorio.", email: "Ingrese un correo válido." },
         telefono: { required: "El teléfono es obligatorio.", phoneFormat: "Ingrese un número válido (7-10 dígitos)." },
         nombreParroquia: { required: "El nombre de la parroquia es obligatorio.", minlength: "Mínimo 3 caracteres.", maxlength: "Máximo 100 caracteres.", lettersonly: "Solo letras." },
         direccion: { required: "La dirección es obligatoria.", minlength: "Mínimo 5 caracteres.", maxlength: "Máximo 200 caracteres." },
-        nombreProvincia: { required: "Debe seleccionar una provincia." },
-        nombrePueblo: { required: "Debe seleccionar un pueblo." },
-        nombreCanton: { required: "Debe seleccionar un cantón." },
-        estado: { required: "Debe seleccionar un estado." },
+        nombreProvincia: mensajeSeleccion,
+        nombrePueblo: mensajeSeleccion,
+        nombreCanton: mensajeSeleccion,
+        estado: mensajeSeleccion,
         institucionSistema: { required: "Institución obligatoria.", minlength: "Mínimo 3 caracteres.", maxlength: "Máximo 100 caracteres." },
         establecimientoSalud: { required: "Establecimiento obligatorio.", minlength: "Mínimo 3 caracteres.", maxlength: "Máximo 100 caracteres." },
         unicodigo: { required: "Unicódigo obligatorio.", digits: "Solo números.", minlength: "Mínimo 2 dígitos.", maxlength: "Máximo 10 dígitos." }
@@ -601,7 +603,7 @@
       unhighlight: function (element) {
         $(element).removeClass('is-invalid');
       }
-    })
+    });
 
     jQuery.validator.addMethod("lettersonly", function(value, element) {
       return this.optional(element) || /^[a-zA-ZÀ-ÿ\s]+$/.test(value);
