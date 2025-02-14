@@ -553,6 +553,9 @@
       rules: {
         nombreRol: { required: true, minlength: 3 },
         descripcion: { required: true, maxlength: 200 },
+        motivoConsulta: { required: true, maxlength: 200 },
+        observaciones: { required: true, maxlength: 200 },
+        indicaciones: { required: true, maxlength: 200 },
         cedula: { required: true, digits: true, minlength: 10, maxlength: 10 },
         nombreNacionalidadEtnica: reglaSeleccion,
         primerNombre: reglaTexto,
@@ -569,11 +572,16 @@
         estado: reglaSeleccion,
         institucionSistema: { required: true, minlength: 3, maxlength: 100 },
         establecimientoSalud: { required: true, minlength: 3, maxlength: 100 },
-        unicodigo: { required: true, digits: true, minlength: 2, maxlength: 10 }
+        unicodigo: { required: true, digits: true, minlength: 2, maxlength: 10 },
+        nombreCatalogo: reglaTexto,
+        especialidad: { required: true, minlength: 3, maxlength: 100 } //
       },
       messages: {
         nombreRol: { required: "Por favor, ingrese el nombre del rol", minlength: "Debe tener al menos 3 caracteres" },
         descripcion: { required: "Por favor, ingrese la descripción", maxlength: "No puede exceder los 200 caracteres" },
+        motivoConsulta: { required: "Por favor, ingrese el motivo de consulta", maxlength: "No puede exceder los 200 caracteres" },
+        observaciones: { required: "Por favor, ingrese las observaciones", maxlength: "No puede exceder los 200 caracteres" },
+        indicaciones: { required: "Por favor, ingrese las indicaciones", maxlength: "No puede exceder los 200 caracteres" },
         cedula: { required: "La cédula es obligatoria.", digits: "Solo números.", minlength: "Debe tener 10 dígitos.", maxlength: "Debe tener 10 dígitos." },
         primerNombre: mensajeTexto,
         segundoNombre: mensajeTexto,
@@ -590,7 +598,9 @@
         estado: mensajeSeleccion,
         institucionSistema: { required: "Institución obligatoria.", minlength: "Mínimo 3 caracteres.", maxlength: "Máximo 100 caracteres." },
         establecimientoSalud: { required: "Establecimiento obligatorio.", minlength: "Mínimo 3 caracteres.", maxlength: "Máximo 100 caracteres." },
-        unicodigo: { required: "Unicódigo obligatorio.", digits: "Solo números.", minlength: "Mínimo 2 dígitos.", maxlength: "Máximo 10 dígitos." }
+        unicodigo: { required: "Unicódigo obligatorio.", digits: "Solo números.", minlength: "Mínimo 2 dígitos.", maxlength: "Máximo 10 dígitos." },
+        nombreCatalogo: mensajeTexto,
+        especialidad: { required: "La especialidad es obligatoria.", minlength: "Debe tener al menos 3 caracteres.", maxlength: "No puede tener más de 100 caracteres." }
       },
       errorElement: 'span',
       errorPlacement: function (error, element) {
@@ -603,7 +613,7 @@
       unhighlight: function (element) {
         $(element).removeClass('is-invalid');
       }
-    });
+    })
 
     jQuery.validator.addMethod("lettersonly", function(value, element) {
       return this.optional(element) || /^[a-zA-ZÀ-ÿ\s]+$/.test(value);
