@@ -574,7 +574,23 @@
         establecimientoSalud: { required: true, minlength: 3, maxlength: 100 },
         unicodigo: { required: true, digits: true, minlength: 2, maxlength: 10 },
         nombreCatalogo: reglaTexto,
-        especialidad: { required: true, minlength: 3, maxlength: 100 } //
+        especialidad: { required: true, minlength: 3, maxlength: 100 },
+        // Validación para fechaModificacion
+        fechaModificacion: {
+          required: true,
+          date: true, // Valida que sea una fecha válida
+          maxDate: function() {
+            return new Date(); // La fecha no debe ser posterior al día de hoy
+          }
+        },
+        // Validación para fechaCreacion
+        fechaCreacion: {
+          required: true,
+          date: true, // Valida que sea una fecha válida
+          maxDate: function() {
+            return new Date(); // La fecha no debe ser posterior al día de hoy
+          }
+        }
       },
       messages: {
         nombreRol: { required: "Por favor, ingrese el nombre del rol", minlength: "Debe tener al menos 3 caracteres" },
@@ -600,7 +616,19 @@
         establecimientoSalud: { required: "Establecimiento obligatorio.", minlength: "Mínimo 3 caracteres.", maxlength: "Máximo 100 caracteres." },
         unicodigo: { required: "Unicódigo obligatorio.", digits: "Solo números.", minlength: "Mínimo 2 dígitos.", maxlength: "Máximo 10 dígitos." },
         nombreCatalogo: mensajeTexto,
-        especialidad: { required: "La especialidad es obligatoria.", minlength: "Debe tener al menos 3 caracteres.", maxlength: "No puede tener más de 100 caracteres." }
+        especialidad: { required: "La especialidad es obligatoria.", minlength: "Debe tener al menos 3 caracteres.", maxlength: "No puede tener más de 100 caracteres." },
+        // Mensajes de validación para fechaModificacion
+        fechaModificacion: {
+          required: "La fecha de modificación es obligatoria.",
+          date: "Por favor, ingrese una fecha válida.",
+          maxDate: "La fecha no puede ser posterior al día de hoy."
+        },
+        // Mensajes de validación para fechaCreacion
+        fechaCreacion: {
+          required: "La fecha de creación es obligatoria.",
+          date: "Por favor, ingrese una fecha válida.",
+          maxDate: "La fecha no puede ser posterior al día de hoy."
+        }
       },
       errorElement: 'span',
       errorPlacement: function (error, element) {
@@ -613,15 +641,24 @@
       unhighlight: function (element) {
         $(element).removeClass('is-invalid');
       }
-    })
+    });
 
-    jQuery.validator.addMethod("lettersonly", function(value, element) {
-      return this.optional(element) || /^[a-zA-ZÀ-ÿ\s]+$/.test(value);
-    }, "Solo se permiten letras.");
 
+    jQuery.validator.addMethod("maxDate", function(value, element, param) {
+      var inputDate = new Date(value);
+      var maxDate = param ? new Date(param) : new Date();
+      return this.optional(element) || inputDate <= maxDate;
+    }, "La fecha no puede ser posterior a la fecha actual.");
+
+    // Método personalizado para validar que el teléfono tenga formato correcto
     jQuery.validator.addMethod("phoneFormat", function(value, element) {
       return this.optional(element) || /^[0-9]{7,10}$/.test(value);
     }, "Ingrese un número de teléfono válido (7-10 dígitos).");
+
+    // Método personalizado para permitir solo letras
+    jQuery.validator.addMethod("lettersonly", function(value, element) {
+      return this.optional(element) || /^[a-zA-ZÀ-ÿ\s]+$/.test(value);
+    }, "Solo se permiten letras.");
 
     //boton prueba
     $('#btnSubmit').click(function(e) {
