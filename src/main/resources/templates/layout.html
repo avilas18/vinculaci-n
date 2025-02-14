@@ -547,7 +547,7 @@
       maxlength: "No puede tener más de 50 caracteres.",
       lettersonly: "Solo se permiten letras."
     };
-    var mensajeSeleccion = { required: "Debe seleccionar una opción." };
+    var mensajeSeleccion = { required: "Campo obligatorio." };
 
     $('#Validaciones').validate({
       rules: {
@@ -556,14 +556,21 @@
         motivoConsulta: { required: true, maxlength: 200 },
         observaciones: { required: true, maxlength: 200 },
         indicaciones: { required: true, maxlength: 200 },
+        condicionesEntrega: { required: true, maxlength: 200 },
         cedula: { required: true, digits: true, minlength: 10, maxlength: 10 },
         nombreNacionalidadEtnica: reglaSeleccion,
+        pueblo: reglaSeleccion,
         primerNombre: reglaTexto,
         segundoNombre: reglaTexto,
         primerApellido: reglaTexto,
         segundoApellido: reglaTexto,
+        nombreProveedor: reglaTexto,
+        ciudad: reglaTexto,
         correoElectronico: { required: true, email: true },
+        correo: { required: true, email: true },
         telefono: { required: true, phoneFormat: true },
+        celular: { required: true, phoneFormat: true },
+        ruc: { required: true, digits: true, minlength: 13, maxlength: 13 },
         nombreParroquia: { required: true, minlength: 3, maxlength: 100, lettersonly: true },
         direccion: { required: true, minlength: 5, maxlength: 200 },
         nombreProvincia: reglaSeleccion,
@@ -578,19 +585,33 @@
         // Validación para fechaModificacion
         fechaModificacion: {
           required: true,
-          date: true, // Valida que sea una fecha válida
+          date: true,
           maxDate: function() {
-            return new Date(); // La fecha no debe ser posterior al día de hoy
+            return new Date();
           }
         },
-        // Validación para fechaCreacion
+        fechaAdmision: {
+          required: true,
+          date: true,
+          maxDate: function() {
+            return new Date();
+          }
+        },
         fechaCreacion: {
           required: true,
-          date: true, // Valida que sea una fecha válida
+          date: true,
           maxDate: function() {
-            return new Date(); // La fecha no debe ser posterior al día de hoy
+            return new Date();
           }
-        }
+        },
+        fechaAgendamiento: {
+            required: true,
+            date: true,
+            maxDate: function() {
+                return new Date();
+            }
+        },
+        fechaCita: { required: true, date: true, minDate: new Date() },
       },
       messages: {
         nombreRol: { required: "Por favor, ingrese el nombre del rol", minlength: "Debe tener al menos 3 caracteres" },
@@ -598,14 +619,21 @@
         motivoConsulta: { required: "Por favor, ingrese el motivo de consulta", maxlength: "No puede exceder los 200 caracteres" },
         observaciones: { required: "Por favor, ingrese las observaciones", maxlength: "No puede exceder los 200 caracteres" },
         indicaciones: { required: "Por favor, ingrese las indicaciones", maxlength: "No puede exceder los 200 caracteres" },
+        condicionesEntrega: { required: "Por favor, ingrese las condiciones de entrega", maxlength: "No puede exceder los 200 caracteres" },
         cedula: { required: "La cédula es obligatoria.", digits: "Solo números.", minlength: "Debe tener 10 dígitos.", maxlength: "Debe tener 10 dígitos." },
         primerNombre: mensajeTexto,
         segundoNombre: mensajeTexto,
         primerApellido: mensajeTexto,
         segundoApellido: mensajeTexto,
+        nombreProveedor: mensajeTexto,
+        ciudad: mensajeTexto,
         nombreNacionalidadEtnica: mensajeSeleccion,
+        pueblo: mensajeSeleccion,
         correoElectronico: { required: "El correo es obligatorio.", email: "Ingrese un correo válido." },
+        correo: { required: "El correo es obligatorio.", email: "Ingrese un correo válido." },
         telefono: { required: "El teléfono es obligatorio.", phoneFormat: "Ingrese un número válido (7-10 dígitos)." },
+        celular: { required: "Este campo es obligatorio.", phoneFormat: "Ingrese un número válido (7-10 dígitos)." },
+        ruc: { required: "El ruc es obligatorio.", digits: "Solo números.", minlength: "Debe tener 13 dígitos.", maxlength: "Debe tener máximo 13 dígitos." },
         nombreParroquia: { required: "El nombre de la parroquia es obligatorio.", minlength: "Mínimo 3 caracteres.", maxlength: "Máximo 100 caracteres.", lettersonly: "Solo letras." },
         direccion: { required: "La dirección es obligatoria.", minlength: "Mínimo 5 caracteres.", maxlength: "Máximo 200 caracteres." },
         nombreProvincia: mensajeSeleccion,
@@ -623,12 +651,26 @@
           date: "Por favor, ingrese una fecha válida.",
           maxDate: "La fecha no puede ser posterior al día de hoy."
         },
-        // Mensajes de validación para fechaCreacion
+        fechaAdmision: {
+          required: "La fecha de Admisión es obligatoria.",
+          date: "Por favor, ingrese una fecha válida.",
+          maxDate: "La fecha no puede ser posterior al día de hoy."
+        },
         fechaCreacion: {
           required: "La fecha de creación es obligatoria.",
           date: "Por favor, ingrese una fecha válida.",
           maxDate: "La fecha no puede ser posterior al día de hoy."
-        }
+        },
+        fechaAgendamiento: {
+          required: "La fecha de agendamiento es obligatoria.",
+          date: "Ingrese una fecha válida.",
+          maxDate: "La fecha no puede ser posterior al día de hoy."
+        },
+        fechaCita: {
+          required: "La fecha de la cita es obligatoria.",
+          date: "Ingrese una fecha válida.",
+          minDate: "La fecha debe ser a partir de hoy."
+        },
       },
       errorElement: 'span',
       errorPlacement: function (error, element) {
@@ -643,12 +685,21 @@
       }
     });
 
-
     jQuery.validator.addMethod("maxDate", function(value, element, param) {
       var inputDate = new Date(value);
       var maxDate = param ? new Date(param) : new Date();
       return this.optional(element) || inputDate <= maxDate;
     }, "La fecha no puede ser posterior a la fecha actual.");
+
+    jQuery.validator.addMethod("minDate", function(value, element, param) {
+      var inputDate = new Date(value);
+      var minDate = new Date(param);
+      return this.optional(element) || inputDate >= minDate;
+    }, "La fecha no puede ser anterior a la fecha actual.");
+
+    jQuery.validator.addMethod("timeFormat", function(value, element) {
+      return this.optional(element) || /^([01]?\d|2[0-3]):([0-5]\d)$/.test(value);
+    }, "Ingrese una hora válida en formato HH:MM.");
 
     // Método personalizado para validar que el teléfono tenga formato correcto
     jQuery.validator.addMethod("phoneFormat", function(value, element) {
