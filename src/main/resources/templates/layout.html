@@ -537,152 +537,98 @@
         form.submit();
       }
     });
+    // Reglas y mensajes reutilizables
+    const reglaTexto = { required: true, minlength: 2, maxlength: 50, lettersonly: true };
+    const reglaSeleccion = { required: true };
+    const mensajeTexto = { required: "Este campo es obligatorio.", minlength: "Debe tener al menos 2 caracteres.", maxlength: "No puede tener más de 50 caracteres.", lettersonly: "Solo se permiten letras." };
+    const mensajeSeleccion = { required: "Campo obligatorio." };
 
-    // Reglas reutilizables
-    var reglaTexto = { required: true, minlength: 2, maxlength: 50, lettersonly: true };
-    var reglaSeleccion = { required: true };
-    var mensajeTexto = {
-      required: "Este campo es obligatorio.",
-      minlength: "Debe tener al menos 2 caracteres.",
-      maxlength: "No puede tener más de 50 caracteres.",
-      lettersonly: "Solo se permiten letras."
+    // Reglas de validación
+    const reglas = {
+      nombreRol: { required: true, minlength: 3 },
+      descripcion: { required: true, maxlength: 200 },
+      motivoConsulta: { required: true, maxlength: 200 },
+      observaciones: { required: true, maxlength: 200 },
+      indicaciones: { required: true, maxlength: 200 },
+      condicionesEntrega: { required: true, maxlength: 200 },
+      cedula: { required: true, digits: true, minlength: 10, maxlength: 10 },
+      nombreNacionalidadEtnica: reglaSeleccion,
+      pueblo: reglaSeleccion,
+      primerNombre: reglaTexto,
+      segundoNombre: reglaTexto,
+      primerApellido: reglaTexto,
+      segundoApellido: reglaTexto,
+      nombreProveedor: reglaTexto,
+      ciudad: reglaTexto,
+      correoElectronico: { required: true, email: true },
+      correo: { required: true, email: true },
+      telefono: { required: true, phoneFormat: true },
+      celular: { required: true, phoneFormat: true },
+      ruc: { required: true, digits: true, minlength: 13, maxlength: 13 },
+      nombreParroquia: { required: true, minlength: 3, maxlength: 100, lettersonly: true },
+      direccion: { required: true, minlength: 5, maxlength: 200 },
+      nombreProvincia: reglaSeleccion,
+      nombrePueblo: reglaSeleccion,
+      nombreCanton: reglaSeleccion,
+      estado: reglaSeleccion,
+      institucionSistema: { required: true, minlength: 3, maxlength: 100 },
+      establecimientoSalud: { required: true, minlength: 3, maxlength: 100 },
+      unicodigo: { required: true, digits: true, minlength: 2, maxlength: 10 },
+      nombreCatalogo: reglaTexto,
+      especialidad: { required: true, minlength: 3, maxlength: 100 },
+      fechaModificacion: { required: true, date: true, maxDate: new Date() },
+      fechaAdmision: { required: true, date: true, maxDate: new Date() },
+      fechaCreacion: { required: true, date: true, maxDate: new Date() },
+      fechaAgendamiento: { required: true, date: true, maxDate: new Date() },
+      fechaCita: { required: true, date: true, minDate: new Date() },
     };
-    var mensajeSeleccion = { required: "Campo obligatorio." };
+    // Mensajes de validación
+    const mensajes = {
+      nombreRol: { required: "Por favor, ingrese el nombre del rol", minlength: "Debe tener al menos 3 caracteres" },
+      descripcion: { required: "Por favor, ingrese la descripción", maxlength: "No puede exceder los 200 caracteres" },
+      motivoConsulta: { required: "Por favor, ingrese el motivo de consulta", maxlength: "No puede exceder los 200 caracteres" },
+      observaciones: { required: "Por favor, ingrese las observaciones", maxlength: "No puede exceder los 200 caracteres" },
+      indicaciones: { required: "Por favor, ingrese las indicaciones", maxlength: "No puede exceder los 200 caracteres" },
+      condicionesEntrega: { required: "Por favor, ingrese las condiciones de entrega", maxlength: "No puede exceder los 200 caracteres" },
+      cedula: { required: "La cédula es obligatoria.", digits: "Solo números.", minlength: "Debe tener 10 dígitos.", maxlength: "Debe tener 10 dígitos." },
+      primerNombre: mensajeTexto,
+      segundoNombre: mensajeTexto,
+      primerApellido: mensajeTexto,
+      segundoApellido: mensajeTexto,
+      nombreProveedor: mensajeTexto,
+      ciudad: mensajeTexto,
+      nombreNacionalidadEtnica: mensajeSeleccion,
+      pueblo: mensajeSeleccion,
+      correoElectronico: { required: "El correo es obligatorio.", email: "Ingrese un correo válido." },
+      correo: { required: "El correo es obligatorio.", email: "Ingrese un correo válido." },
+      telefono: { required: "El teléfono es obligatorio.", phoneFormat: "Ingrese un número válido (7-10 dígitos)." },
+      celular: { required: "Este campo es obligatorio.", phoneFormat: "Ingrese un número válido (7-10 dígitos)." },
+      ruc: { required: "El ruc es obligatorio.", digits: "Solo números.", minlength: "Debe tener 13 dígitos.", maxlength: "Debe tener máximo 13 dígitos." },
+      nombreParroquia: { required: "El nombre de la parroquia es obligatorio.", minlength: "Mínimo 3 caracteres.", maxlength: "Máximo 100 caracteres.", lettersonly: "Solo letras." },
+      direccion: { required: "La dirección es obligatoria.", minlength: "Mínimo 5 caracteres.", maxlength: "Máximo 200 caracteres." },
+      nombreProvincia: mensajeSeleccion,
+      nombrePueblo: mensajeSeleccion,
+      nombreCanton: mensajeSeleccion,
+      estado: mensajeSeleccion,
+      institucionSistema: { required: "Institución obligatoria.", minlength: "Mínimo 3 caracteres.", maxlength: "Máximo 100 caracteres." },
+      establecimientoSalud: { required: "Establecimiento obligatorio.", minlength: "Mínimo 3 caracteres.", maxlength: "Máximo 100 caracteres." },
+      unicodigo: { required: "Unicódigo obligatorio.", digits: "Solo números.", minlength: "Mínimo 2 dígitos.", maxlength: "Máximo 10 dígitos." },
+      nombreCatalogo: mensajeTexto,
+      especialidad: { required: "La especialidad es obligatoria.", minlength: "Debe tener al menos 3 caracteres.", maxlength: "No puede tener más de 100 caracteres." },
+      fechaModificacion: { required: "La fecha de modificación es obligatoria.", date: "Por favor, ingrese una fecha válida.", maxDate: "La fecha no puede ser posterior al día de hoy." },
+      fechaAdmision: { required: "La fecha de Admisión es obligatoria.", date: "Por favor, ingrese una fecha válida.", maxDate: "La fecha no puede ser posterior al día de hoy." },
+      fechaCreacion: { required: "La fecha de creación es obligatoria.", date: "Por favor, ingrese una fecha válida.", maxDate: "La fecha no puede ser posterior al día de hoy." },
+      fechaAgendamiento: { required: "La fecha de agendamiento es obligatoria.", date: "Ingrese una fecha válida.", maxDate: "La fecha no puede ser posterior al día de hoy." },
+      fechaCita: { required: "La fecha de la cita es obligatoria.", date: "Ingrese una fecha válida.", minDate: "La fecha debe ser a partir de hoy." },
+    };
 
     $('#Validaciones').validate({
-      rules: {
-        nombreRol: { required: true, minlength: 3 },
-        descripcion: { required: true, maxlength: 200 },
-        motivoConsulta: { required: true, maxlength: 200 },
-        observaciones: { required: true, maxlength: 200 },
-        indicaciones: { required: true, maxlength: 200 },
-        condicionesEntrega: { required: true, maxlength: 200 },
-        cedula: { required: true, digits: true, minlength: 10, maxlength: 10 },
-        nombreNacionalidadEtnica: reglaSeleccion,
-        pueblo: reglaSeleccion,
-        primerNombre: reglaTexto,
-        segundoNombre: reglaTexto,
-        primerApellido: reglaTexto,
-        segundoApellido: reglaTexto,
-        nombreProveedor: reglaTexto,
-        ciudad: reglaTexto,
-        correoElectronico: { required: true, email: true },
-        correo: { required: true, email: true },
-        telefono: { required: true, phoneFormat: true },
-        celular: { required: true, phoneFormat: true },
-        ruc: { required: true, digits: true, minlength: 13, maxlength: 13 },
-        nombreParroquia: { required: true, minlength: 3, maxlength: 100, lettersonly: true },
-        direccion: { required: true, minlength: 5, maxlength: 200 },
-        nombreProvincia: reglaSeleccion,
-        nombrePueblo: reglaSeleccion,
-        nombreCanton: reglaSeleccion,
-        estado: reglaSeleccion,
-        institucionSistema: { required: true, minlength: 3, maxlength: 100 },
-        establecimientoSalud: { required: true, minlength: 3, maxlength: 100 },
-        unicodigo: { required: true, digits: true, minlength: 2, maxlength: 10 },
-        nombreCatalogo: reglaTexto,
-        especialidad: { required: true, minlength: 3, maxlength: 100 },
-        // Validación para fechaModificacion
-        fechaModificacion: {
-          required: true,
-          date: true,
-          maxDate: function() {
-            return new Date();
-          }
-        },
-        fechaAdmision: {
-          required: true,
-          date: true,
-          maxDate: function() {
-            return new Date();
-          }
-        },
-        fechaCreacion: {
-          required: true,
-          date: true,
-          maxDate: function() {
-            return new Date();
-          }
-        },
-        fechaAgendamiento: {
-            required: true,
-            date: true,
-            maxDate: function() {
-                return new Date();
-            }
-        },
-        fechaCita: { required: true, date: true, minDate: new Date() },
-      },
-      messages: {
-        nombreRol: { required: "Por favor, ingrese el nombre del rol", minlength: "Debe tener al menos 3 caracteres" },
-        descripcion: { required: "Por favor, ingrese la descripción", maxlength: "No puede exceder los 200 caracteres" },
-        motivoConsulta: { required: "Por favor, ingrese el motivo de consulta", maxlength: "No puede exceder los 200 caracteres" },
-        observaciones: { required: "Por favor, ingrese las observaciones", maxlength: "No puede exceder los 200 caracteres" },
-        indicaciones: { required: "Por favor, ingrese las indicaciones", maxlength: "No puede exceder los 200 caracteres" },
-        condicionesEntrega: { required: "Por favor, ingrese las condiciones de entrega", maxlength: "No puede exceder los 200 caracteres" },
-        cedula: { required: "La cédula es obligatoria.", digits: "Solo números.", minlength: "Debe tener 10 dígitos.", maxlength: "Debe tener 10 dígitos." },
-        primerNombre: mensajeTexto,
-        segundoNombre: mensajeTexto,
-        primerApellido: mensajeTexto,
-        segundoApellido: mensajeTexto,
-        nombreProveedor: mensajeTexto,
-        ciudad: mensajeTexto,
-        nombreNacionalidadEtnica: mensajeSeleccion,
-        pueblo: mensajeSeleccion,
-        correoElectronico: { required: "El correo es obligatorio.", email: "Ingrese un correo válido." },
-        correo: { required: "El correo es obligatorio.", email: "Ingrese un correo válido." },
-        telefono: { required: "El teléfono es obligatorio.", phoneFormat: "Ingrese un número válido (7-10 dígitos)." },
-        celular: { required: "Este campo es obligatorio.", phoneFormat: "Ingrese un número válido (7-10 dígitos)." },
-        ruc: { required: "El ruc es obligatorio.", digits: "Solo números.", minlength: "Debe tener 13 dígitos.", maxlength: "Debe tener máximo 13 dígitos." },
-        nombreParroquia: { required: "El nombre de la parroquia es obligatorio.", minlength: "Mínimo 3 caracteres.", maxlength: "Máximo 100 caracteres.", lettersonly: "Solo letras." },
-        direccion: { required: "La dirección es obligatoria.", minlength: "Mínimo 5 caracteres.", maxlength: "Máximo 200 caracteres." },
-        nombreProvincia: mensajeSeleccion,
-        nombrePueblo: mensajeSeleccion,
-        nombreCanton: mensajeSeleccion,
-        estado: mensajeSeleccion,
-        institucionSistema: { required: "Institución obligatoria.", minlength: "Mínimo 3 caracteres.", maxlength: "Máximo 100 caracteres." },
-        establecimientoSalud: { required: "Establecimiento obligatorio.", minlength: "Mínimo 3 caracteres.", maxlength: "Máximo 100 caracteres." },
-        unicodigo: { required: "Unicódigo obligatorio.", digits: "Solo números.", minlength: "Mínimo 2 dígitos.", maxlength: "Máximo 10 dígitos." },
-        nombreCatalogo: mensajeTexto,
-        especialidad: { required: "La especialidad es obligatoria.", minlength: "Debe tener al menos 3 caracteres.", maxlength: "No puede tener más de 100 caracteres." },
-        // Mensajes de validación para fechaModificacion
-        fechaModificacion: {
-          required: "La fecha de modificación es obligatoria.",
-          date: "Por favor, ingrese una fecha válida.",
-          maxDate: "La fecha no puede ser posterior al día de hoy."
-        },
-        fechaAdmision: {
-          required: "La fecha de Admisión es obligatoria.",
-          date: "Por favor, ingrese una fecha válida.",
-          maxDate: "La fecha no puede ser posterior al día de hoy."
-        },
-        fechaCreacion: {
-          required: "La fecha de creación es obligatoria.",
-          date: "Por favor, ingrese una fecha válida.",
-          maxDate: "La fecha no puede ser posterior al día de hoy."
-        },
-        fechaAgendamiento: {
-          required: "La fecha de agendamiento es obligatoria.",
-          date: "Ingrese una fecha válida.",
-          maxDate: "La fecha no puede ser posterior al día de hoy."
-        },
-        fechaCita: {
-          required: "La fecha de la cita es obligatoria.",
-          date: "Ingrese una fecha válida.",
-          minDate: "La fecha debe ser a partir de hoy."
-        },
-      },
+      rules: reglas,
+      messages: mensajes,
       errorElement: 'span',
-      errorPlacement: function (error, element) {
-        error.addClass('invalid-feedback');
-        element.closest('.form-group').append(error);
-      },
-      highlight: function (element) {
-        $(element).addClass('is-invalid');
-      },
-      unhighlight: function (element) {
-        $(element).removeClass('is-invalid');
-      }
+      errorPlacement: (error, element) => error.addClass('invalid-feedback').appendTo(element.closest('.form-group')),
+      highlight: (element) => $(element).addClass("is-invalid").removeClass("is-valid"),
+      unhighlight: (element) => $(element).removeClass("is-invalid").addClass("is-valid")
     });
 
     jQuery.validator.addMethod("maxDate", function(value, element, param) {
@@ -701,15 +647,17 @@
       return this.optional(element) || /^([01]?\d|2[0-3]):([0-5]\d)$/.test(value);
     }, "Ingrese una hora válida en formato HH:MM.");
 
-    // Método personalizado para validar que el teléfono tenga formato correcto
     jQuery.validator.addMethod("phoneFormat", function(value, element) {
       return this.optional(element) || /^[0-9]{7,10}$/.test(value);
     }, "Ingrese un número de teléfono válido (7-10 dígitos).");
 
-    // Método personalizado para permitir solo letras
     jQuery.validator.addMethod("lettersonly", function(value, element) {
       return this.optional(element) || /^[a-zA-ZÀ-ÿ\s]+$/.test(value);
     }, "Solo se permiten letras.");
+
+    $('#Validaciones input, #Validaciones select, #Validaciones textarea').on('focusin', function () {
+      $(this).valid();
+    });
 
     //boton prueba
     $('#btnSubmit').click(function(e) {
