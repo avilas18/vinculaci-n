@@ -53,5 +53,13 @@ public class MedicoViewController {
 //
 //    }
 
+    @GetMapping("/calendarioMedico")
+    public String calendarioMedicos(Model model) {
+        model.addAttribute("tipo", "calendariomedico");
+        model.addAttribute("title", "Calendario de Médicos");
+        model.addAttribute("headerTitle", "Horarios Disponibles");
+        model.addAttribute("content", "medico/calendarioMedico :: content");
+        return "layout";
+    }
 
 }

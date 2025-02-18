@@ -15,6 +15,22 @@
     <!-- Tempusdominus Bootstrap 4 -->
     <link rel="stylesheet" th:href="@{../../plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css}">
 
+
+
+    <!-- CSS Dependencies -->
+
+    <link rel="stylesheet" th:href="@{/plugins/fullcalendar/main.css}">
+
+
+    <!-- Core JS Dependencies - Load these first -->
+    <script th:src="@{/plugins/jquery/jquery.min.js}"></script>
+    <script th:src="@{/plugins/jquery-ui/jquery-ui.min.js}"></script>
+    <script th:src="@{/plugins/bootstrap/js/bootstrap.bundle.min.js}"></script>
+    <script th:src="@{/plugins/fullcalendar/main.js}"></script>
+
+
+
+
     <!-- iCheck for checkboxes and radio inputs -->
     <link rel="stylesheet" th:href="@{../../plugins/icheck-bootstrap/icheck-bootstrap.min.css}">
 
@@ -28,6 +44,10 @@
 
 
     <link rel="stylesheet" th:href="@{/plugins/datatables-bs4/css/dataTables.bootstrap4.min.css}">
+
+    <link rel="stylesheet" th:href="@{/plugins/fullcalendar/main.css}">
+
+
     <script th:src="@{/plugins/datatables/jquery.dataTables.min.js}"></script>
     <script th:src="@{/plugins/datatables-bs4/js/dataTables.bootstrap4.min.js}"></script>
 
@@ -148,6 +168,9 @@
 
               <i th:case="medicolist" >
                   <div th:insert="formularios/medico/listmedico:: medicolist"></div>
+              </i>
+              <i th:case="calendariomedico" >
+                  <div th:insert="formularios/medico/calendarioMedico:: calendariomedico"></div>
               </i>
 
               <i th:case="formProveedor" >
@@ -735,7 +758,74 @@
 
 
 
+</script>
 
+<!-- Calendar Initialization Script -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        /* initialize the external events */
+        var containerEl = document.getElementById('external-events');
+        new FullCalendar.Draggable(containerEl, {
+            itemSelector: '.external-event',
+            eventData: function(eventEl) {
+                return {
+                    title: eventEl.innerText,
+                    backgroundColor: window.getComputedStyle(eventEl).getPropertyValue('background-color'),
+                    borderColor: window.getComputedStyle(eventEl).getPropertyValue('background-color'),
+                    textColor: window.getComputedStyle(eventEl).getPropertyValue('color'),
+                };
+            }
+        });
+
+        /* initialize the calendar */
+        var calendarEl = document.getElementById('calendar');
+        var calendar = new FullCalendar.Calendar(calendarEl, {
+            headerToolbar: {
+                left: 'prev,next today',
+                center: 'title',
+                right: 'dayGridMonth,timeGridWeek,timeGridDay'
+            },
+            themeSystem: 'bootstrap',
+            events: [],
+            editable: true,
+            droppable: true,
+            drop: function(info) {
+                if (document.getElementById('drop-remove').checked) {
+                    info.draggedEl.parentNode.removeChild(info.draggedEl);
+                }
+            }
+        });
+        calendar.render();
+
+        // Color chooser button
+        var currColor = '#3c8dbc';
+        $('#color-chooser > li > a').click(function(e) {
+            e.preventDefault();
+            currColor = $(this).css('color');
+            $('#add-new-event').css({
+                'background-color': currColor,
+                'border-color': currColor
+            });
+        });
+
+        $('#add-new-event').click(function(e) {
+            e.preventDefault();
+            var val = $('#new-event').val();
+            if (val.length == 0) {
+                return;
+            }
+            var event = $('<div />');
+            event.css({
+                'background-color': currColor,
+                'border-color': currColor,
+                'color': '#fff'
+            }).addClass('external-event');
+            event.text(val);
+            $('#external-events').prepend(event);
+            new FullCalendar.Draggable(event[0]);
+            $('#new-event').val('');
+        });
+    });
 </script>
 
 
