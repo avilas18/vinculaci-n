@@ -1,34 +1,11 @@
-<!-- src/main/resources/templates/fragments/sidebar.html
-<aside class="main-sidebar sidebar-dark-primary elevation-4" th:fragment="sidebar">
-    <a href="#" class="brand-link">
-        <span class="brand-text font-weight-light">Citas Médicas</span>
-    </a>
-    <div class="sidebar">
-        <nav class="mt-2">
-            <ul class="nav nav-pills nav-sidebar flex-column" role="menu">
-                <li class="nav-item">
-                    <a href="/dashboard" class="nav-link">
-                        <i class="nav-icon fas fa-tachometer-alt"></i>
-                        <p>Dashboard</p>
-                    </a>
-                </li>
-
-            </ul>
-        </nav>
-    </div>
-</aside>
--->
-
 <!-- src/main/resources/templates/fragments/sidebar.html -->
 <div th:fragment="sidebar">
-
-
     <!-- Main Sidebar Container -->
-    <aside class="main-sidebar sidebar-dark-primary elevation-4">
+    <aside class="main-sidebar sidebar-dark-primary elevation-4 custom-sidebar" style="height: 100vh; overflow-y: auto;">
         <!-- Brand Logo -->
         <a href="/" class="brand-link">
             <img th:src="@{/dist/img/caminando.png}" alt="Caminando Logo" class="brand-image img-circle elevation-3" style="opacity: .8">
-            <span class="brand-text font-weight-light">CAMINANDO JUNTOS </span>
+            <span class="brand-text font-weight-light">Caminando Juntos</span>
         </a>
 
         <!-- Sidebar -->
@@ -36,504 +13,260 @@
             <!-- Sidebar user (optional) -->
             <div class="user-panel mt-3 pb-3 mb-3 d-flex">
                 <div class="info">
-                    <a href="#" class="d-block">MANTENIMIENTO</a>
+                    <a href="#" class="d-block">Mantenimiento</a>
                 </div>
             </div>
 
             <!-- Sidebar Menu -->
             <nav class="mt-2">
                 <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
-                    <!-- Sección de Formularios -->
-                    <li class="nav-header">FORMULARIOS</li>
+                    <!-- Dashboard -->
+                    <!--  <li class="nav-item">
+                         <a href="/dashboard" class="nav-link">
+                             <i class="nav-icon fas fa-tachometer-alt"></i>
+                             <p>Dashboard</p>
+                         </a>
+                     </li>-->
 
-                    <!-- Formulario Persona -->
-                    <li class="nav-item ">
-                        <a href="#" class="nav-link active">
-                            <i class="nav-icon fas fa-edit"></i>
-                            <p>
-                                Persona
+                    <!-- Sección de Formularios -->
+                    <li class="nav-header">Formularios</li>
+
+                    <!-- Persona -->
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="nav-icon fas fa-user"></i>
+                            <p>Persona
                                 <i class="right fas fa-angle-left"></i>
                             </p>
                         </a>
-
                         <ul class="nav nav-treeview">
                             <li class="nav-item">
                                 <a th:href="@{/personas/form}" class="nav-link">
                                     <i class="nav-icon fas fa-user"></i>
-                                    <p>
-                                        Formulario persona
-                                    </p>
+                                    <p>Formulario Persona</p>
                                 </a>
                             </li>
-                            <li class="nav-item">
+                            <!--<li class="nav-item">
                                 <a th:href="@{/personasregistros/FormPersonaRegistro}" class="nav-link">
                                     <i class="nav-icon fas fa-user"></i>
-                                    <p>
-                                        Formulario Registro
-                                    </p>
+                                    <p>Formulario Registro</p>
                                 </a>
-                            </li>
+                            </li>-->
                             <li class="nav-item">
                                 <a th:href="@{/personas/listpersona}" class="nav-link">
-                                    <i class="nav-icon fas fa-user"></i>
-                                    <p>
-                                        Lista Persona
-                                    </p>
+                                    <i class="nav-icon fas fa-list"></i>
+                                    <p>Lista De Persona</p>
                                 </a>
                             </li>
                         </ul>
                     </li>
 
-
-                    <li class="nav-item ">
-                        <a href="#" class="nav-link ">
-                            <i class="nav-icon fas fa-edit"></i>
-                            <p>
-                                Establecimiento
+                    <!-- Cita Médica -->
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="nav-icon fas fa-calendar-check"></i>
+                            <p>Cita Médica
                                 <i class="right fas fa-angle-left"></i>
                             </p>
                         </a>
-
                         <ul class="nav nav-treeview">
                             <li class="nav-item">
-                                <a th:href="@{/establecimientos/formEstablecimiento}" class="nav-link">
-                                    <i class="nav-icon fas fa-box"></i>
-                                    <p> Formulario establecimiento
-                                    </p>
+                                <a th:href="@{/citas_medicas/formCitaMedica}" class="nav-link">
+                                    <i class="nav-icon fas fa-user"></i>
+                                    <p>Agendar Cita Medica</p>
                                 </a>
                             </li>
-
                             <li class="nav-item">
-                                <a th:href="@{/establecimientos/listestablecimiento}" class="nav-link">
-                                    <i class="nav-icon fas fa-user"></i>
-                                    <p>
-                                        Lista Establecimiento
-                                    </p>
+                                <a th:href="@{/citas_medicas/listcitamedica}" class="nav-link">
+                                    <i class="nav-icon fas fa-list"></i>
+                                    <p>Lista De Citas</p>
                                 </a>
                             </li>
                         </ul>
                     </li>
 
-
-                    <li class="nav-item ">
-                        <a href="#" class="nav-link ">
-                            <i class="nav-icon fas fa-edit"></i>
-                            <p>
-                                Medico
+                    <!-- Paciente -->
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="nav-icon fas fa-user-injured"></i>
+                            <p>Paciente
                                 <i class="right fas fa-angle-left"></i>
                             </p>
                         </a>
+                        <ul class="nav nav-treeview">
+                            <li class="nav-item">
+                                <a th:href="@{/pacientes/formPacientes}" class="nav-link">
+                                    <i class="nav-icon fas fa-box"></i>
+                                    <p>Formulario Paciente</p>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a th:href="@{/pacientes/list}" class="nav-link">
+                                    <i class="nav-icon fas fa-users"></i>
+                                    <p>Lista De Pacientes</p>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
 
+                    <!-- Médico -->
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="nav-icon fas fa-user-md"></i>
+                            <p>Médico
+                                <i class="right fas fa-angle-left"></i>
+                            </p>
+                        </a>
                         <ul class="nav nav-treeview">
                             <li class="nav-item">
                                 <a th:href="@{/medicos/formMedico}" class="nav-link">
-                                    <i class="nav-icon fas fa-box"></i>
-                                    <p>
-                                        Médico
-                                    </p>
+                                    <i class="nav-icon fas fa-user"></i>
+                                    <p>Formulario Médico</p>
                                 </a>
                             </li>
-
                             <li class="nav-item">
                                 <a th:href="@{/medicos/listMedico}" class="nav-link">
-                                    <i class="nav-icon fas fa-user"></i>
-                                    <p>
-                                        Lista de Médicos
-                                    </p>
+                                    <i class="nav-icon fas fa-list"></i>
+                                    <p>Lista De Médicos</p>
                                 </a>
                             </li>
                             <li class="nav-item">
                                 <a th:href="@{/medicos/calendarioMedico}" class="nav-link">
                                     <i class="nav-icon fas fa-calendar-alt"></i>
-                                    <p>
-                                        Horarios Disponibles
-                                    </p>
+                                    <p>Horarios Disponibles</p>
                                 </a>
                             </li>
                         </ul>
                     </li>
 
-
-                    <li class="nav-item ">
-                        <a href="#" class="nav-link ">
-                            <i class="nav-icon fas fa-edit"></i>
-                            <p>
-                                Rol
+                    <!-- Agendamiento Cita -->
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="nav-icon fas fa-calendar-plus"></i>
+                            <p>Agendamiento Cita
                                 <i class="right fas fa-angle-left"></i>
                             </p>
                         </a>
-
-                        <ul class="nav nav-treeview">
-                            <li class="nav-item">
-                                <a th:href="@{/roles/formRoles}" class="nav-link">
-                                    <i class="nav-icon fas fa-box"></i>
-                                    <p>
-                                        Rol
-                                    </p>
-                                </a>
-                            </li>
-
-                            <!---->
-                            <li class="nav-item">
-                                <a th:href="@{/roles/listrol}" class="nav-link">
-                                    <i class="nav-icon fas fa-user"></i>
-                                    <p>
-                                        Lista Roles
-                                    </p>
-                                </a>
-                            </li>
-                        </ul>
-                    </li>
-
-
-                    <li class="nav-item ">
-                        <a href="#" class="nav-link ">
-                            <i class="nav-icon fas fa-edit"></i>
-                            <p>
-                                Localidad
-                                <i class="right fas fa-angle-left"></i>
-                            </p>
-                        </a>
-
-                        <ul class="nav nav-treeview">
-                            <li class="nav-item">
-                                <a th:href="@{/provincias/formProvincia}" class="nav-link">
-                                    <i class="nav-icon fas fa-box"></i>
-                                    <p>
-                                        Provincias y Pueblos
-                                    </p>
-                                </a>
-                            </li>
-
-                            <li class="nav-item">
-                                <a th:href="@{/cantones/listcanton}" class="nav-link">
-                                    <i class="nav-icon fas fa-user"></i>
-                                    <p>
-                                        Lista de Cantones
-                                    </p>
-                                </a>
-                            </li>
-
-                            <li class="nav-item">
-                                <a th:href="@{/provincias/listprovincia}" class="nav-link">
-                                    <i class="nav-icon fas fa-user"></i>
-                                    <p>
-                                        Lista de Provincias
-                                    </p>
-                                </a>
-                            </li>
-
-                            <li class="nav-item">
-                                <a th:href="@{/pueblos/listpueblo}" class="nav-link">
-                                    <i class="nav-icon fas fa-user"></i>
-                                    <p>
-                                        Lista de Pueblos
-                                    </p>
-                                </a>
-                            </li>
-
-                            <li class="nav-item">
-                                <a th:href="@{/localidades/formLocalidad}" class="nav-link">
-                                    <i class="nav-icon fas fa-box"></i>
-                                    <p>
-                                        localidad
-                                    </p>
-                                </a>
-                            </li>
-
-                        </ul>
-                    </li>
-
-
-                    <li class="nav-item ">
-                        <a href="#" class="nav-link ">
-                            <i class="nav-icon fas fa-edit"></i>
-                            <p>
-                                Catalogo
-                                <i class="right fas fa-angle-left"></i>
-                            </p>
-                        </a>
-
-                        <ul class="nav nav-treeview">
-                            <li class="nav-item">
-                                <a th:href="@{/catalogos/formCatalogo}" class="nav-link">
-                                    <i class="nav-icon fas fa-box"></i>
-                                    <p>
-                                        Formulario catalogo
-                                    </p>
-                                </a>
-                            </li>
-
-                            <li class="nav-item">
-                                <a th:href="@{/catalogos/listcatalogo}" class="nav-link">
-                                    <i class="nav-icon fas fa-user"></i>
-                                    <p>
-                                        Lista de Catalogos
-                                    </p>
-                                </a>
-                            </li>
-                        </ul>
-                    </li>
-
-
-                    <li class="nav-item ">
-                        <a href="#" class="nav-link ">
-                            <i class="nav-icon fas fa-edit"></i>
-                            <p>
-                                Cita Medica
-                                <i class="right fas fa-angle-left"></i>
-                            </p>
-                        </a>
-
-                        <ul class="nav nav-treeview">
-                            <li class="nav-item">
-                                <a th:href="@{/citas_medicas/formCitaMedica}" class="nav-link">
-                                    <i class="nav-icon fas fa-user"></i>
-                                    <p>
-                                        Formulario Cita Medica
-                                    </p>
-                                </a>
-                            </li>
-
-                            <li class="nav-item">
-                                <a th:href="@{/citas_medicas/listcitamedica}" class="nav-link">
-                                    <i class="nav-icon fas fa-user"></i>
-                                    <p>
-                                        Lista de Citas
-                                    </p>
-                                </a>
-                            </li>
-                        </ul>
-                    </li>
-
-
-                    <li class="nav-item ">
-                        <a href="#" class="nav-link ">
-                            <i class="nav-icon fas fa-edit"></i>
-                            <p>
-                                Recetas
-                                <i class="right fas fa-angle-left"></i>
-                            </p>
-                        </a>
-
-                        <ul class="nav nav-treeview">
-                            <li class="nav-item">
-                                <a th:href="@{/recetas/formReceta}" class="nav-link">
-                                    <i class="nav-icon fas fa-user"></i>
-                                    <p>
-                                        Formulario recetas
-                                    </p>
-                                </a>
-                            </li>
-
-                            <li class="nav-item">
-                                <a th:href="@{/recetas/listreceta}" class="nav-link">
-                                    <i class="nav-icon fas fa-user"></i>
-                                    <p>
-                                        Lista de Recetas
-                                    </p>
-                                </a>
-                            </li>
-                        </ul>
-                    </li>
-
-                    <li class="nav-item ">
-                        <a href="#" class="nav-link ">
-                            <i class="nav-icon fas fa-edit"></i>
-                            <p>
-                                Proveedor
-                                <i class="right fas fa-angle-left"></i>
-                            </p>
-                        </a>
-
-                        <ul class="nav nav-treeview">
-                            <li class="nav-item">
-                                <a th:href="@{/proveedores/formProveedor}" class="nav-link">
-                                    <i class="nav-icon fas fa-user"></i>
-                                    <p>Formulario Proveedor</p>
-                                </a>
-                            </li>
-
-                            <li class="nav-item">
-                                <a th:href="@{/proveedores/listproveedor}" class="nav-link">
-                                    <i class="nav-icon fas fa-user"></i>
-                                    <p>
-                                        Lista de Proveedor
-                                    </p>
-                                </a>
-                            </li>
-                        </ul>
-                    </li>
-
-
-                    <li class="nav-item ">
-                        <a href="#" class="nav-link ">
-                            <i class="nav-icon fas fa-edit"></i>
-                            <p>
-                                Parroquia
-                                <i class="right fas fa-angle-left"></i>
-                            </p>
-                        </a>
-
-                        <ul class="nav nav-treeview">
-                            <li class="nav-item">
-                                <a th:href="@{/parroquias/formParroquia}" class="nav-link">
-                                    <i class="nav-icon fas fa-user"></i>
-                                     <p>Formulario Parroquia</p>
-                                </a>
-                            </li>
-
-                            <li class="nav-item">
-                                <a th:href="@{/parroquias/listparroquia}" class="nav-link">
-                                    <i class="nav-icon fas fa-user"></i>
-                                    <p>
-                                        Lista de Parroquias
-                                    </p>
-                                </a>
-                            </li>
-                        </ul>
-                    </li>
-
-                    <li class="nav-item ">
-                        <a href="#" class="nav-link ">
-                            <i class="nav-icon fas fa-edit"></i>
-                            <p>
-                                Paciente
-                                <i class="right fas fa-angle-left"></i>
-                            </p>
-                        </a>
-
-                        <ul class="nav nav-treeview">
-                            <li class="nav-item">
-                                <a th:href="@{/pacientes/formPacientes}" class="nav-link">
-                                    <i class="nav-icon fas fa-box"></i>
-                                    <p>
-                                        Formulario de Paciente
-                                    </p>
-                                </a>
-                            </li>
-
-
-
-                            <li class="nav-item">
-                                <a th:href="@{/pacientes/list}" class="nav-link">
-                                    <i class="nav-icon fas fa-user"></i>
-                                    <p>
-                                        Listado de Pacientes
-                                    </p>
-                                </a>
-                            </li>
-
-                        </ul>
-                    </li>
-
-
-
-
-                    <li class="nav-item ">
-                        <a href="#" class="nav-link ">
-                            <i class="nav-icon fas fa-edit"></i>
-                            <p>
-                                Agendamiento Cita
-                                <i class="right fas fa-angle-left"></i>
-                            </p>
-                        </a>
-
                         <ul class="nav nav-treeview">
                             <li class="nav-item">
                                 <a th:href="@{/agendamiento_citas/formAgendamientoCita}" class="nav-link">
                                     <i class="nav-icon fas fa-box"></i>
-                                    <p>
-                                        Formulario de Agendamientos de citas
-                                    </p>
+                                    <p>Agendar Nueva Cita</p>
                                 </a>
                             </li>
-
-                            <!---->
                             <li class="nav-item">
                                 <a th:href="@{/agendamiento_citas/listagendamientocita}" class="nav-link">
-                                    <i class="nav-icon fas fa-user"></i>
-                                    <p>
-                                        Listado de Agendamientos de citas
-                                    </p>
+                                    <i class="nav-icon fas fa-list"></i>
+                                    <p>Lista de Agendamientos</p>
                                 </a>
                             </li>
                         </ul>
                     </li>
 
-                    <li class="nav-item ">
-                        <a href="#" class="nav-link ">
-                            <i class="nav-icon fas fa-edit"></i>
-                            <p>
-                                Expedientes
+                    <!-- Establecimiento -->
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="nav-icon fas fa-building"></i>
+                            <p>Establecimiento
                                 <i class="right fas fa-angle-left"></i>
                             </p>
                         </a>
+                        <ul class="nav nav-treeview">
+                            <li class="nav-item">
+                                <a th:href="@{/establecimientos/formEstablecimiento}" class="nav-link">
+                                    <i class="nav-icon fas fa-box"></i>
+                                    <p>Formulario Establecimiento</p>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a th:href="@{/establecimientos/listestablecimiento}" class="nav-link">
+                                    <i class="nav-icon fas fa-list"></i>
+                                    <p>Lista Establecimiento</p>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
 
+                    <!-- Expedientes -->
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="nav-icon fas fa-file-medical"></i>
+                            <p>Expedientes
+                                <i class="right fas fa-angle-left"></i>
+                            </p>
+                        </a>
                         <ul class="nav nav-treeview">
                             <li class="nav-item">
                                 <a th:href="@{/expedientes/formExpedientes}" class="nav-link">
                                     <i class="nav-icon fas fa-box"></i>
-                                    <p>
-                                        Formulario de Expedientes
-                                    </p>
+                                    <p>Formulario de Expedientes</p>
                                 </a>
                             </li>
-
-                            <!---->
                             <li class="nav-item">
                                 <a th:href="@{/expedientes/listexpediente}" class="nav-link">
-                                    <i class="nav-icon fas fa-user"></i>
-                                    <p>
-                                        Listado de Expedientes
-                                    </p>
+                                    <i class="nav-icon fas fa-list"></i>
+                                    <p>Lista De Expedientes</p>
                                 </a>
                             </li>
                         </ul>
                     </li>
 
-
-                    <li class="nav-item ">
-                        <a href="#" class="nav-link ">
-                            <i class="nav-icon fas fa-edit"></i>
-                            <p>
-                                Expedientes Diagnostico
+                    <!-- Expedientes Diagnóstico -->
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="nav-icon fas fa-stethoscope"></i>
+                            <p>Expedientes Diagnóstico
                                 <i class="right fas fa-angle-left"></i>
                             </p>
                         </a>
-
                         <ul class="nav nav-treeview">
                             <li class="nav-item">
                                 <a th:href="@{/expedientes_diagnosticos/formExpedienteDiagnostico}" class="nav-link">
                                     <i class="nav-icon fas fa-box"></i>
-                                    <p>
-                                        Formulario de Expedientes Diagnostico
-                                    </p>
+                                    <p>Formulario De Expedientes Diagnóstico</p>
                                 </a>
                             </li>
-
-                            <!---->
                             <li class="nav-item">
                                 <a th:href="@{/expedientes_diagnosticos/listexpedientediagnostico}" class="nav-link">
-                                    <i class="nav-icon fas fa-user"></i>
-                                    <p>
-                                        Listado de Expedientes Diagnostico
-                                    </p>
+                                    <i class="nav-icon fas fa-list"></i>
+                                    <p>Lista De Expedientes Diagnóstico</p>
                                 </a>
                             </li>
                         </ul>
                     </li>
 
-
-                    <li class="nav-item ">
-                        <a href="#" class="nav-link ">
-                            <i class="nav-icon fas fa-edit"></i>
-                            <p>
-                                Medicamentos
+                    <!-- Recetas -->
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="nav-icon fas fa-prescription"></i>
+                            <p>Recetas
                                 <i class="right fas fa-angle-left"></i>
                             </p>
                         </a>
+                        <ul class="nav nav-treeview">
+                            <li class="nav-item">
+                                <a th:href="@{/recetas/formReceta}" class="nav-link">
+                                    <i class="nav-icon fas fa-user"></i>
+                                    <p>Formulario Recetas</p>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a th:href="@{/recetas/listreceta}" class="nav-link">
+                                    <i class="nav-icon fas fa-list"></i>
+                                    <p>Lista De Recetas</p>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
 
+                    <!-- Medicamentos -->
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="nav-icon fas fa-pills"></i>
+                            <p>Medicamentos
+                                <i class="right fas fa-angle-left"></i>
+                            </p>
+                        </a>
                         <ul class="nav nav-treeview">
                             <li class="nav-item">
                                 <a th:href="@{/medicamentos/formMedicamento}" class="nav-link">
@@ -541,27 +274,23 @@
                                     <p>Formulario Medicamento</p>
                                 </a>
                             </li>
-
                             <li class="nav-item">
                                 <a th:href="@{/medicamentos/listmedicamento}" class="nav-link">
-                                    <i class="nav-icon fas fa-user"></i>
-                                    <p>
-                                        Lista de Medicamentos
-                                    </p>
+                                    <i class="nav-icon fas fa-list"></i>
+                                    <p>Lista de Medicamentos</p>
                                 </a>
                             </li>
                         </ul>
                     </li>
 
-                    <li class="nav-item ">
-                        <a href="#" class="nav-link ">
-                            <i class="nav-icon fas fa-edit"></i>
-                            <p>
-                                Medicamentos Stock
+                    <!-- Medicamentos Stock -->
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="nav-icon fas fa-box-open"></i>
+                            <p>Medicamentos Stock
                                 <i class="right fas fa-angle-left"></i>
                             </p>
                         </a>
-
                         <ul class="nav nav-treeview">
                             <li class="nav-item">
                                 <a th:href="@{/medicamentos_stock/formStockMedicamento}" class="nav-link">
@@ -569,85 +298,206 @@
                                     <p>Formulario Stock Medicamentos</p>
                                 </a>
                             </li>
-
                             <li class="nav-item">
                                 <a th:href="@{/medicamentos_stock/listmedicamentostock}" class="nav-link">
-                                    <i class="nav-icon fas fa-user"></i>
-                                    <p>
-                                        Lista Stock de medicamentos
-                                    </p>
+                                    <i class="nav-icon fas fa-list"></i>
+                                    <p>Lista Stock Medicamentos</p>
                                 </a>
                             </li>
                         </ul>
                     </li>
 
-                    <li class="nav-item ">
-                        <a href="#" class="nav-link ">
-                            <i class="nav-icon fas fa-edit"></i>
-                            <p>
-                                Nacionalidades Etnicas
+                    <!-- Proveedor -->
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="nav-icon fas fa-truck"></i>
+                            <p>Proveedor
                                 <i class="right fas fa-angle-left"></i>
                             </p>
                         </a>
+                        <ul class="nav nav-treeview">
+                            <li class="nav-item">
+                                <a th:href="@{/proveedores/formProveedor}" class="nav-link">
+                                    <i class="nav-icon fas fa-user"></i>
+                                    <p>Formulario Proveedor</p>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a th:href="@{/proveedores/listproveedor}" class="nav-link">
+                                    <i class="nav-icon fas fa-list"></i>
+                                    <p>Lista De Proveedor</p>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
 
+                    <!-- Rol -->
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="nav-icon fas fa-user-tag"></i>
+                            <p>Rol
+                                <i class="right fas fa-angle-left"></i>
+                            </p>
+                        </a>
+                        <ul class="nav nav-treeview">
+                            <li class="nav-item">
+                                <a th:href="@{/roles/formRoles}" class="nav-link">
+                                    <i class="nav-icon fas fa-box"></i>
+                                    <p>Formulario Rol</p>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a th:href="@{/roles/listrol}" class="nav-link">
+                                    <i class="nav-icon fas fa-list"></i>
+                                    <p>Lista Roles</p>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <!-- Localidad -->
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="nav-icon fas fa-map-marker-alt"></i>
+                            <p>Localidad
+                                <i class="right fas fa-angle-left"></i>
+                            </p>
+                        </a>
+                        <ul class="nav nav-treeview">
+                            <li class="nav-item">
+                                <a th:href="@{/provincias/formProvincia}" class="nav-link">
+                                    <i class="nav-icon fas fa-box"></i>
+                                    <p>Provincias y Pueblos</p>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a th:href="@{/cantones/listcanton}" class="nav-link">
+                                    <i class="nav-icon fas fa-list"></i>
+                                    <p>Lista de Cantones</p>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a th:href="@{/provincias/listprovincia}" class="nav-link">
+                                    <i class="nav-icon fas fa-list"></i>
+                                    <p>Lista de Provincias</p>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a th:href="@{/pueblos/listpueblo}" class="nav-link">
+                                    <i class="nav-icon fas fa-list"></i>
+                                    <p>Lista de Pueblos</p>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a th:href="@{/localidades/formLocalidad}" class="nav-link">
+                                    <i class="nav-icon fas fa-box"></i>
+                                    <p>Localidad</p>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <!-- Parroquia -->
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="nav-icon fas fa-church"></i>
+                            <p>Parroquia
+                                <i class="right fas fa-angle-left"></i>
+                            </p>
+                        </a>
+                        <ul class="nav nav-treeview">
+                            <li class="nav-item">
+                                <a th:href="@{/parroquias/formParroquia}" class="nav-link">
+                                    <i class="nav-icon fas fa-user"></i>
+                                    <p>Formulario Parroquia</p>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a th:href="@{/parroquias/listparroquia}" class="nav-link">
+                                    <i class="nav-icon fas fa-list"></i>
+                                    <p>Lista de Parroquias</p>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <!-- Nacionalidades Étnicas -->
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="nav-icon fas fa-globe"></i>
+                            <p>Nacionalidades Étnicas
+                                <i class="right fas fa-angle-left"></i>
+                            </p>
+                        </a>
                         <ul class="nav nav-treeview">
                             <li class="nav-item">
                                 <a th:href="@{/nacionalidades_etnicas/formNacionalidades}" class="nav-link">
                                     <i class="nav-icon fas fa-user"></i>
-                                    <p>Formulario Nacionalidades Etnicas</p>
+                                    <p>Formulario Nacionalidades Étnicas</p>
                                 </a>
                             </li>
-
                             <li class="nav-item">
                                 <a th:href="@{/nacionalidades_etnicas/listnacionalidades}" class="nav-link">
-                                    <i class="nav-icon fas fa-user"></i>
-                                    <p>
-                                        Nacionalidades Etnicas
-                                    </p>
+                                    <i class="nav-icon fas fa-list"></i>
+                                    <p>Lista Nacionalidades</p>
                                 </a>
                             </li>
                         </ul>
                     </li>
 
-                    <li class="nav-item ">
-                        <a href="#" class="nav-link ">
-                            <i class="nav-icon fas fa-edit"></i>
-                            <p>
-                                Registro Admision
+                    <!-- Registro Admisión -->
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="nav-icon fas fa-clipboard"></i>
+                            <p>Registro Admisión
                                 <i class="right fas fa-angle-left"></i>
                             </p>
                         </a>
-
                         <ul class="nav nav-treeview">
                             <li class="nav-item">
                                 <a th:href="@{/registros_admision/formRegistroadmision}" class="nav-link">
                                     <i class="nav-icon fas fa-user"></i>
-                                    <p>
-                                        Formulario Registro Admision
-                                    </p>
+                                    <p>Formulario Registro Admisión</p>
                                 </a>
                             </li>
-
                             <li class="nav-item">
                                 <a th:href="@{/registros_admision/listregistroadmision}" class="nav-link">
-                                    <i class="nav-icon fas fa-user"></i>
-                                    <p>
-                                        Lista de Registro Admision
-                                    </p>
+                                    <i class="nav-icon fas fa-list"></i>
+                                    <p>Lista De Registro Admisión</p>
                                 </a>
                             </li>
                         </ul>
                     </li>
 
 
-
-
+                    <!-- Catálogo -->
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="nav-icon fas fa-book"></i>
+                            <p>Catálogo
+                                <i class="right fas fa-angle-left"></i>
+                            </p>
+                        </a>
+                        <ul class="nav nav-treeview">
+                            <li class="nav-item">
+                                <a th:href="@{/catalogos/formCatalogo}" class="nav-link">
+                                    <i class="nav-icon fas fa-box"></i>
+                                    <p>Formulario Catálogo</p>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a th:href="@{/catalogos/listcatalogo}" class="nav-link">
+                                    <i class="nav-icon fas fa-list"></i>
+                                    <p>Lista de Catálogos</p>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
                 </ul>
             </nav>
             <!-- /.sidebar-menu -->
+
         </div>
         <!-- /.sidebar -->
     </aside>
-
-
 </div>
