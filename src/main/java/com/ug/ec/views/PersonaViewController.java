@@ -23,7 +23,7 @@ public class PersonaViewController {
     public String personaForm(Model model) {
         model.addAttribute("tipo", "personas");
         model.addAttribute("title", "Formulario Persona");
-//        model.addAttribute("headerTitle", "Gestionar Persona");
+        model.addAttribute("headerTitle", "Gestionar Persona");
         model.addAttribute("content", "personas/form :: content");
         return "layout";
     }
