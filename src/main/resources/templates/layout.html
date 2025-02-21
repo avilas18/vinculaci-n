@@ -660,11 +660,21 @@
       return this.optional(element) || inputDate <= maxDate;
     }, "La fecha no puede ser posterior a la fecha actual.");
 
-    jQuery.validator.addMethod("minDate", function(value, element, param) {
-      var inputDate = new Date(value);
-      var minDate = new Date(param);
-      return this.optional(element) || inputDate >= minDate;
-    }, "La fecha no puede ser anterior a la fecha actual.");
+<!--    jQuery.validator.addMethod("minDate", function(value, element, param) {-->
+<!--      var inputDate = new Date(value);-->
+<!--      var minDate = new Date(param);-->
+<!--      return this.optional(element) || inputDate >= minDate;-->
+<!--    }, "La fecha no puede ser anterior a la fecha actual.");-->
+    jQuery.validator.addMethod("minDate", function(value, element) {
+        var inputDate = new Date(value);
+        var today = new Date();
+
+        // Establecer la fecha de hoy sin hora para comparar solo la fecha
+        today.setHours(0, 0, 0, 0);
+        inputDate.setHours(0, 0, 0, 0);
+
+        return this.optional(element) || inputDate >= today;
+    }, "La fecha debe ser a partir de hoy.");
 
     jQuery.validator.addMethod("timeFormat", function(value, element) {
       return this.optional(element) || /^([01]?\d|2[0-3]):([0-5]\d)$/.test(value);
