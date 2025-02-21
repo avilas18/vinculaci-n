@@ -21,7 +21,7 @@ public class AgendamientoCitaViewController {
     public String AgendamientoCitaForm(Model model) {
         model.addAttribute("tipo", "formagendamientoCita");
         model.addAttribute("title", "Formulario Agendamiento Cita");
-        model.addAttribute("headerTitle", "Gestionar Agendamientos de Citas");
+//        model.addAttribute("headerTitle", "Gestionar Agendamientos de Citas");
         model.addAttribute("content", "agendamientoCita/formAgendamientoCita :: content");
         return "layout";
     }

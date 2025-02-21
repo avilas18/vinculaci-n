@@ -24,7 +24,7 @@ public class CitamedicaViewController {
     public String formCitaMedica(Model model) {
         model.addAttribute("tipo", "formcita");
         model.addAttribute("title", "Formulario de Cita Medica");
-        model.addAttribute("headerTitle", "Gestionar Cita Medica");
+//        model.addAttribute("headerTitle", "Gestionar Cita Medica");
         model.addAttribute("content", "/citaMedica/formCitaMedica :: content");
         return "layout";
     }

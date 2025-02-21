@@ -1,33 +1,52 @@
-
-<div th:fragment="Fragcita">
-  <form th:action="@{/citas_medicas/guardar}" method="POST" id="Validaciones">
+<div th:fragment="Fragcita" style="max-width: 1200px; margin: 0 auto;">
+  <form th:action="@{/citas_medicas/guardar}" method="POST" id="Validaciones" >
     <div class="card card-info">
       <div class="card-header">
-        <h3 class="card-title">Informacion de Consultas</h3>
+        <h3 class="card-title">GESTIÓN DE CITAS MÉDICAS</h3>
       </div>
-      <!-- /.card-header -->
-      <!-- form start -->
-      <form class="form-horizontal">
 
-        <div class="card-body p-4">
-          <div class="form-row">
-            <div class="form-group col-md-6">
-              <label for="fechaCita">Fecha deseada</label>
-              <div class="input-group date" id="fechaCita" data-target-input="nearest">
-                <input type="text" name="fechaCita" class="form-control datetimepicker-input" data-target="#fechaCita" required/>
-                <div class="input-group-append" data-target="#fechaCita" data-toggle="datetimepicker">
-                  <div class="input-group-text"><i class="fa fa-calendar"></i></div>
-                </div>
+      <div class="card-body p-3">
+        <div class="form-row mb-4">
+          <div class="form-group col-md-6">
+            <label for="fechaCita">Fecha deseada</label>
+            <div class="input-group date" id="fechaCita" data-target-input="nearest">
+              <input type="text" name="fechaCita" class="form-control datetimepicker-input" data-target="#fechaCita" required />
+              <div class="input-group-append" data-target="#fechaCita" data-toggle="datetimepicker">
+                <div class="input-group-text"><i class="fa fa-calendar"></i></div>
               </div>
-            </div>
-            <div class="form-group col-md-6">
-              <label for="motivoConsulta">Motivo de consulta</label>
-              <textarea class="form-control" name="motivoConsulta" id="motivoConsulta" rows="3" required></textarea>
             </div>
           </div>
 
-          <!-- Estado Switch -->
-          <div class="form-group row">
+          <div class="form-group col-md-6">
+            <label for="idPaciente">Paciente</label>
+            <select class="form-control" id="idPaciente" name="idPaciente" required>
+              <option value="" disabled selected>Seleccione un paciente</option>
+              <option th:each="paciente : ${pacientes}" th:value="${paciente.id}" th:text="${paciente.nombre}"></option>
+              <!--campos de prueba-->
+              <option value="A">Pablo</option>
+              <option value="P">Pedro</option>
+              <option value="C">Juan</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row mb-3">
+
+          <div class="form-group col-md-6">
+            <label for="idMedico">Médico</label>
+            <select class="form-control" id="idMedico" name="idMedico" required>
+              <option th:each="medico : ${medicos}" th:value="${medico.id}" th:text="${medico.nombre}"></option>
+              <!--campos de prueba-->
+              <option value="" disabled selected>Seleccione un médico</option>
+              <option value="A">Marco</option>
+              <option value="P">Maria</option>
+              <option value="C">Marcela</option>
+
+            </select>
+          </div>
+
+          <!-- Estado de la cita -->
+          <div class="form-group col-md-6">
             <label for="estado">Estado</label>
             <select class="form-control" id="estado" name="estado" required>
               <option value="" disabled selected>Seleccione un estado</option>
@@ -37,15 +56,20 @@
             </select>
           </div>
         </div>
-        <!-- /.card-body -->
-        <div class="card-footer">
-          <button type="submit" id="btnSubmit" class="btn btn-info">Grabar</button>
-          <button type="submit" class="btn btn-default float-right">Cancelar</button>
+
+        <div class="form-group mb-3">
+          <label for="motivoConsulta">Motivo de consulta</label>
+          <textarea class="form-control" name="motivoConsulta" id="motivoConsulta" rows="4" required
+                    style="height: 250px; width: 100%;"></textarea>
         </div>
-        <!-- /.card-footer -->
-      </form>
+
+      </div>
+
+      <!-- Botones de acción -->
+      <div class="card-footer">
+        <button type="submit" id="btnSubmit" class="btn btn-info">Grabar</button>
+        <button type="reset" class="btn btn-default float-right">Cancelar</button>
+      </div>
     </div>
   </form>
-
 </div>
-
