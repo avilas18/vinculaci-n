@@ -111,6 +111,11 @@
     <div class="card card-info">
       <div class="card-header">
         <h3 class="card-title">Informacion de los medicos</h3>
+        <div class="card-tools">
+          <button type="button" class="btn btn-tool" data-card-widget="collapse">
+            <i class="fas fa-minus"></i>
+          </button>
+        </div>
       </div>
 
       <form class="form-horizontal">
@@ -144,34 +149,32 @@
               </div>
             </div>
 
-            <!--sellos y firmas/verificar si esto va o no-->
             <div class="form-row mt-3 " >
+
               <div class="form-group col-md-6">
-                <!-- Imagen con ajuste al contenedor -->
-                <div class="d-flex justify-content-center align-items-center">
-                  <img class="img-fluid h-100" style="object-fit: contain;" id="previewImg" >
-                </div>
-                <!-- Entrada para subir archivos -->
+<!--                <div class="d-flex justify-content-center align-items-center">-->
+<!--                  <img class="img-fluid h-100" style="object-fit: contain;" id="previewImg3" >-->
+<!--                </div>-->
                 <div class="input-group">
-                  <input type="file" class="form-control" accept="image/*" id="fileInput" multiple >
-                  <button class="btn btn-outline-secondary" type="button" id="clearFiles">Limpiar</button>
+                  <!--agregar accept="image/*"-->
+                  <input type="file" class="form-control" accept="" id="fileInput3" multiple >
+                  <button class="btn btn-outline-secondary" type="button" id="clearFiles3">Limpiar</button>
                 </div>
                 <label class="form-label d-block mb-3 text-center">Ingrese Firma</label>
               </div>
 
-              <!--SELLO-->
               <div class="form-group col-md-6">
-                <!-- Imagen con ajuste al contenedor -->
-                <div class="d-flex justify-content-center align-items-center">
-                  <img class="img-fluid h-100" style="object-fit: contain;" id="previewImg2" >
-                </div>
-                <!-- Entrada para subir archivos -->
+<!--                <div class="d-flex justify-content-center align-items-center">-->
+<!--                  <img class="img-fluid h-100" style="object-fit: contain;" id="previewImg2" >-->
+<!--                </div>-->
                 <div class="input-group">
-                  <input type="file" class="form-control" accept="image/*" id="fileInput2" multiple >
+                  <input type="file" class="form-control" accept="" id="fileInput2" multiple >
                   <button class="btn btn-outline-secondary" type="button" id="clearsellos">Limpiar</button>
                 </div>
                 <label class="form-label d-block mb-3 text-center">Ingrese Sello</label>
               </div>
+
+
             </div>
 
             <!-- Estado Switch -->
