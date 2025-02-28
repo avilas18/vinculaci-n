@@ -292,6 +292,11 @@
 </div>
 <!-- JavaScript -->
 <script th:src="@{/plugins/jquery/jquery.min.js}"></script>
+<!-- Toastr CSS -->
+<link rel="stylesheet" th:href="@{/plugins/toastr/toastr.min.css}">
+<!-- Toastr JS -->
+<script th:src="@{/plugins/toastr/toastr.min.js}"></script>
+
 <script th:src="@{/plugins/bootstrap/js/bootstrap.bundle.min.js}"></script>
 <script th:src="@{/dist/js/adminlte.min.js}"></script>
 
@@ -844,7 +849,40 @@
         });
     });
 </script>
+<script>
+    $(document).ready(function() {
+        // Configurar opciones de Toastr
+        toastr.options = {
+            "closeButton": true,
+            "progressBar": true,
+            "positionClass": "toast-top-right",
+            "timeOut": "3000"
+        };
 
+        // Validación al enviar el formulario
+        $('#Validaciones').on('submit', function(e) {
+            e.preventDefault(); // Evita el envío inmediato
+
+            // Obtener valores de los campos
+            var institucion = $('#institucionSistema').val().trim();
+            var establecimiento = $('#establecimientoSalud').val().trim();
+            var unicodigo = $('#unicodigo').val(); // Agregado
+            var estado = $('#estado').val();
+
+            // Validar campos obligatorios, incluyendo unicodigo
+            if (!institucion || !establecimiento || !unicodigo || !estado) {
+                toastr.error('Por favor, completa todos los campos obligatorios.');
+                return; // Detiene el proceso si falta algo
+            }
+
+            // Si todo está bien, mostrar éxito y enviar
+            toastr.success('¡Establecimiento guardado exitosamente!');
+            setTimeout(function() {
+                $('#Validaciones').off('submit').submit(); // Envía el formulario
+            }, 1000); // Retraso para ver el mensaje
+        });
+    });
+</script>
 
 
 
