@@ -35,6 +35,14 @@ public class EstablecimientoService {
         return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new EstablecimientoDto[0]));
     }
 
+    public EstablecimientoDto getById(Long id) {
+        return restTemplate.getForObject(
+                GET_URL() + "/{id}",
+                EstablecimientoDto.class,
+                id
+        );
+    }
+
 
     public EstablecimientoDto create(EstablecimientoDto pojo) {
         return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), EstablecimientoDto.class).getBody();

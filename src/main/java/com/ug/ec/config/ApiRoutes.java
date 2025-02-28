@@ -25,6 +25,16 @@
         public static final String REGISTRO_ADMISIONES = "/api/registros-admisiones";  // URL de Cantones
         public static final String ROLES = "/api/roles";  // URL de Cantones
 
+        //Se agregaron apis adicionales faltantes
+        public static final String BARRIOS = "/api/barrios";
+        public static final String AUTOIDENTIFICACION_ETNICA = "/api/auto-identidad-etnicas";
+        public static final String CONTACTO = "/api/contactos";
+        public static final String DETALLE_RECETA = "/api/detalle-recetas";
+        public static final String EMPLEADOS = "/api/empleados";
+        public static final String USUARIOS = "/api/usuarios";
+        public static final String REGISTROCAMBIO = "/api/registros-cambios";
+        public static final String PERMISOS = "/api/permisos";
+
 
 
     }

@@ -35,6 +35,14 @@ public class CatalogoService {
         return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new CatalogoDto[0]));
     }
 
+    public CatalogoDto getById(Long id) {
+        return restTemplate.getForObject(
+                GET_URL() + "/{id}",
+                CatalogoDto.class,
+                id
+        );
+    }
+
 
     public CatalogoDto create(CatalogoDto pojo) {
         return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), CatalogoDto.class).getBody();
