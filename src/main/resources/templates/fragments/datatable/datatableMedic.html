@@ -20,13 +20,11 @@
         <!-- Filas dinámicas -->
         <tr th:each="item : ${items}">
           <td th:text="${item.id}"></td>
-          <td th:text="${item.primerApellido}"></td>
-          <td th:text="${item.segundoApellido}"></td>
-          <td th:text="${item.primerNombre}"></td>
-          <td th:text="${item.cedula}"></td>
-          <td th:text="${item.estado}"></td>
-          <td th:text="${item.nombreUsuario}"></td>
+          <td th:text="${item.persona.id}"></td>
+          <td th:text="${item.usuario != null ? item.usuario.id : 'Sin usuario'}"></td>
           <td th:text="${item.especialidad}"></td>
+          <td th:text="${item.firma}"></td>
+          <td th:text="${item.sello}"></td>
         </tr>
         </tbody>
       </table>
