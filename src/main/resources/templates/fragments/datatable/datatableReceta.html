@@ -14,12 +14,12 @@
         <tbody>
         <!-- Filas dinámicas -->
         <tr th:each="item : ${items}">
-          <td th:text="${item.id}"></td>
-          <td th:text="${item.idPaciente}"></td>
-          <td th:text="${item.observaciones}"></td>
-          <td th:text="${item.indicaciones}"></td>
-          <td th:text="${item.fechaCreacion}"></td>
-          <td th:text="${item.fechaModificacion}"></td>
+          <td th:text="${item.id}"></td> <!-- id -->
+          <td th:text="${item.paciente.id}"></td> <!-- id del paciente dentro del objeto PacienteSimpleDTO -->
+          <td th:text="${item.expedienteDiagnostico.id}"></td>
+          <td th:text="${item.observaciones}"></td> <!-- observaciones -->
+          <td th:text="${item.indicaciones}"></td> <!-- indicaciones -->
+          <td th:text="${item.estado}"></td> <!-- estado --><!-- id del expedienteDiagnostico (supuesto que tenga un campo id) -->
         </tr>
         </tbody>
       </table>
