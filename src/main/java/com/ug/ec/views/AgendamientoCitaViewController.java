@@ -34,7 +34,7 @@ public class AgendamientoCitaViewController {
         model.addAttribute("headerTitle", "Consultar Agendamientos de Citas");
 
         // Cabeceras de la tabla
-        List<String> headers = List.of("ID", "ID Cita Médica", "ID Médico", "ID Paciente", "Fecha de Agendamiento", "Fecha de Cita", "Hora");
+        List<String> headers = List.of("ID", "fechaAgendamiento", "fechaCita", "hora", "citaMedica", "medico", "paciente");
 
         // Obtener datos del API
         List<AgendaCitaDTO> agendamiento_citas = clientService.getAll();
