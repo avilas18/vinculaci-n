@@ -1,6 +1,6 @@
 package com.ug.ec.views;
 
-import com.ug.ec.pojos.rol.RolDto;
+import com.ug.ec.pojos.rol.*;
 import com.ug.ec.service.RolService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -37,7 +37,7 @@ public class RolViewController {
         List<String> headers = List.of("ID", "Nombre del Rol", "Descripción", "Fecha de Creación", "Fecha de Modificación");
 
         // Obtener datos del API
-        List<RolDto> roles = rolService.getAll();
+        List<RolDTO> roles = rolService.getAll();
 
         model.addAttribute("headers", headers);
         model.addAttribute("rows", roles);

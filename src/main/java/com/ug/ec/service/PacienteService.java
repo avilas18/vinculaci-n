@@ -1,9 +1,6 @@
 package com.ug.ec.service;
 
-import com.ug.ec.pojos.paciente.PacienteDto;
-import com.ug.ec.pojos.paciente.PacienteCreateDto;
-import com.ug.ec.pojos.paciente.PacienteSearchDto;
-import com.ug.ec.pojos.paciente.PacienteUpdateDto;
+import com.ug.ec.pojos.paciente.*;
 import com.ug.ec.config.ApiRoutes;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -34,30 +31,30 @@ public class PacienteService {
         return this.apiBaseUrl + ApiRoutes.PACIENTES;
     }
 
-    public List<PacienteDto> getAll() {
-        ResponseEntity<PacienteDto[]> response = restTemplate.getForEntity(GET_URL(), PacienteDto[].class);
-        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new PacienteDto[0]));
+    public List<PacienteDTO> getAll() {
+        ResponseEntity<PacienteDTO[]> response = restTemplate.getForEntity(GET_URL(), PacienteDTO[].class);
+        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new PacienteDTO[0]));
     }
 
-    public PacienteSearchDto getById(Long id) {
-        return restTemplate.getForObject(GET_URL() + "/{id}", PacienteSearchDto.class, id);
+    public PacienteDTO getById(Long id) {
+        return restTemplate.getForObject(GET_URL() + "/{id}", PacienteDTO.class, id);
     }
 
-    public PacienteDto create(PacienteCreateDto dto) {
+    public PacienteDTO create(PacienteSaveDTO dto) {
         return restTemplate.exchange(
                 GET_URL(),
                 HttpMethod.POST,
                 new HttpEntity<>(dto),
-                PacienteDto.class
+                PacienteDTO.class
         ).getBody();
     }
 
-    public PacienteDto update(PacienteUpdateDto dto) {
+    public PacienteDTO update(PacienteSaveDTO dto) {
         return restTemplate.exchange(
                 GET_URL(),
                 HttpMethod.PUT,
                 new HttpEntity<>(dto),
-                PacienteDto.class
+                PacienteDTO.class
         ).getBody();
     }
 

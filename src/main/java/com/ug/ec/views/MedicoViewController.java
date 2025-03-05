@@ -1,6 +1,6 @@
 package com.ug.ec.views;
 
-import com.ug.ec.pojos.medico.MedicoDto;
+import com.ug.ec.pojos.medico.*;
 import com.ug.ec.service.MedicoService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -33,7 +33,7 @@ public class MedicoViewController {
         model.addAttribute("headerTitle", "Consultar Medicos");
         List<String> headers = List.of("ID", "Especialidad", "Fecha creación","Fecha modificación", "firma", "Sello");
 
-        List<MedicoDto> medicos = clientService.getAll();
+        List<MedicoDTO> medicos = clientService.getAll();
 
         model.addAttribute("headers", headers);
         model.addAttribute("rows", medicos);

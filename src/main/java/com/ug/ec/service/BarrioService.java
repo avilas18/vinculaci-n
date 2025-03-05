@@ -1,7 +1,7 @@
 package com.ug.ec.service;
 
 import com.ug.ec.config.ApiRoutes;
-import com.ug.ec.pojos.barrio.BarrioDto;
+import com.ug.ec.pojos.barrio.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,29 +30,29 @@ public class BarrioService {
         return this.apiBaseUrl + ApiRoutes.BARRIOS;
     }
 
-    public List<BarrioDto> getAll() {
-        ResponseEntity<BarrioDto[]> response = restTemplate.getForEntity(GET_URL(), BarrioDto[].class);
-        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new BarrioDto[0]));
+    public List<BarrioDTO> getAll() {
+        ResponseEntity<BarrioDTO[]> response = restTemplate.getForEntity(GET_URL(), BarrioDTO[].class);
+        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new BarrioDTO[0]));
     }
 
-    public BarrioDto getById(Long id) {
+    public BarrioDTO getById(Long id) {
         return restTemplate.getForObject(
                 GET_URL() + "/{id}",
-                BarrioDto.class,
+                BarrioDTO.class,
                 id
         );
     }
 
-    public BarrioDto create(BarrioDto pojo) {
-        return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), BarrioDto.class).getBody();
+    public BarrioDTO create(BarrioSaveDTO pojo) {
+        return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), BarrioDTO.class).getBody();
     }
 
-    public BarrioDto update(BarrioDto pojo) {
+    public BarrioDTO update(BarrioSaveDTO pojo) {
         return restTemplate.exchange(
                 GET_URL(),
                 HttpMethod.PUT,
                 new HttpEntity<>(pojo),
-                BarrioDto.class
+                BarrioDTO.class
         ).getBody();
     }
 

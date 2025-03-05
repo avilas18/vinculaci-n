@@ -1,9 +1,7 @@
 package com.ug.ec.views;
 
-import com.ug.ec.pojos.canton.CantonCreateDto;
-
-import com.ug.ec.pojos.canton.CantonDto;
-import com.ug.ec.pojos.provincia.ProvinciaDto; // DTO de Provincia
+import com.ug.ec.pojos.canton.*;
+import com.ug.ec.pojos.provincia.*; // DTO de Provincia
 import com.ug.ec.service.CantonService;
 import com.ug.ec.service.ProvinciaService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -35,18 +33,18 @@ public class  LocalidadViewController {
     }
 
     @PostMapping("/guardar")
-    public String createLocalidad(@ModelAttribute("provincia") ProvinciaDto provinciaDto,
-                                  @ModelAttribute("canton") CantonCreateDto cantonCreateDto)   {
+    public String createLocalidad(@ModelAttribute("provincia") ProvinciaSaveDTO provinciaSaveDTO,
+                                  @ModelAttribute("canton") CantonSaveDTO cantonSaveDTO)   {
 
         // Crear la provincia usando el servicio
-        ProvinciaDto provinciaResponse = provinciaService.create(provinciaDto);
+        ProvinciaDTO provinciaResponse = provinciaService.create(provinciaSaveDTO);
 
         if (provinciaResponse != null) {
             Long provinciaId = provinciaResponse.getId();
-            cantonCreateDto.setProvincia(provinciaId);
+            cantonSaveDTO.setProvincia(provinciaId);
 
             // Crear el cantón usando el servicio
-            CantonDto cantonResponse = cantonService.create(cantonCreateDto);
+            CantonDTO cantonResponse = cantonService.create(cantonSaveDTO);
         }
 
         return "redirect:/localidades/formLocalidad";

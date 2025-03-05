@@ -1,10 +1,8 @@
 package com.ug.ec.service;
 
 import com.ug.ec.config.ApiRoutes;
-import com.ug.ec.pojos.parroquia.ParroquiaCreateDto;
-import com.ug.ec.pojos.parroquia.ParroquiaDto;
-import com.ug.ec.pojos.parroquia.ParroquiaSearchDto;
-import com.ug.ec.pojos.parroquia.ParroquiaUpdateDto;
+import com.ug.ec.pojos.parroquia.*;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -34,30 +32,30 @@ public class ParroquiaService {
         return this.apiBaseUrl + ApiRoutes.PARROQUIAS;
     }
 
-    public List<ParroquiaDto> getAll() {
-        ResponseEntity<ParroquiaDto[]> response = restTemplate.getForEntity(GET_URL(), ParroquiaDto[].class);
-        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new ParroquiaDto[0]));
+    public List<ParroquiaDTO> getAll() {
+        ResponseEntity<ParroquiaDTO[]> response = restTemplate.getForEntity(GET_URL(), ParroquiaDTO[].class);
+        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new ParroquiaDTO[0]));
     }
 
-    public ParroquiaSearchDto getById(Long id) {
-        return restTemplate.getForObject(GET_URL() + "/{id}", ParroquiaSearchDto.class, id);
+    public ParroquiaDTO getById(Long id) {
+        return restTemplate.getForObject(GET_URL() + "/{id}", ParroquiaDTO.class, id);
     }
 
-    public ParroquiaDto create(ParroquiaCreateDto dto) {
+    public ParroquiaDTO create(ParroquiaSaveDTO dto) {
         return restTemplate.exchange(
                 GET_URL(),
                 HttpMethod.POST,
                 new HttpEntity<>(dto),
-                ParroquiaDto.class
+                ParroquiaDTO.class
         ).getBody();
     }
 
-    public ParroquiaDto update(ParroquiaUpdateDto dto) {
+    public ParroquiaDTO update(ParroquiaSaveDTO dto) {
         return restTemplate.exchange(
                 GET_URL(),
                 HttpMethod.PUT,
                 new HttpEntity<>(dto),
-                ParroquiaDto.class
+                ParroquiaDTO.class
         ).getBody();
     }
 

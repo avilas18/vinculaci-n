@@ -1,7 +1,7 @@
 package com.ug.ec.views;
 
 import com.ug.ec.service.PuebloService;
-import com.ug.ec.pojos.pueblo.PuebloDto;
+import com.ug.ec.pojos.pueblo.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -28,8 +28,8 @@ public class PuebloViewController {
         return "layout";
     }
     @PostMapping("/guardar")
-    public String createPueblo(@ModelAttribute PuebloDto puebloDto) {
-        clientService.create(puebloDto);
+    public String createPueblo(@ModelAttribute PuebloSaveDTO puebloSaveDTO) {
+        clientService.create(puebloSaveDTO);
 
         return "redirect:/pueblos/listpueblo";
     }
@@ -45,7 +45,7 @@ public class PuebloViewController {
         // Cabeceras de la tabla
         List<String> headers = List.of("ID", "Nombre del Pueblo");
 
-        List<PuebloDto> pueblos = clientService.getAll();
+        List<PuebloDTO> pueblos = clientService.getAll();
 
         model.addAttribute("headers", headers);
         model.addAttribute("rows", pueblos);

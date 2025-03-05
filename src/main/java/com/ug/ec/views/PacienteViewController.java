@@ -1,6 +1,6 @@
 package com.ug.ec.views;
 
-import com.ug.ec.pojos.paciente.PacienteDto;
+import com.ug.ec.pojos.paciente.*;
 import com.ug.ec.service.PacienteService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -39,7 +39,7 @@ public class PacienteViewController {
                 "Nacionalidad Étnica", "Condición Edad", "Calle Principal", "Calle Secundaria", "Referencia");
 
         // Obtener datos del API
-        List<PacienteDto> pacientes = clientService.getAll();
+        List<PacienteDTO> pacientes = clientService.getAll();
 
         // Agregar los datos al modelo
         model.addAttribute("headers", headers);

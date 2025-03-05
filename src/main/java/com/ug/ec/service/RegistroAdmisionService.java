@@ -1,10 +1,8 @@
 package com.ug.ec.service;
 
 import com.ug.ec.config.ApiRoutes;
-import com.ug.ec.pojos.registro_admision.RegistroAdmisionCreateDto;
-import com.ug.ec.pojos.registro_admision.RegistroAdmisionDto;
-import com.ug.ec.pojos.registro_admision.RegistroAdmisionSearchDto;
-import com.ug.ec.pojos.registro_admision.RegistroAdmisionUpdateDto;
+import com.ug.ec.pojos.registroadmision.*;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -34,34 +32,34 @@ public class RegistroAdmisionService {
         return this.apiBaseUrl + ApiRoutes.REGISTRO_ADMISIONES;
     }
 
-    public List<RegistroAdmisionDto> getAll() {
-        ResponseEntity<RegistroAdmisionDto[]> response = restTemplate.getForEntity(GET_URL(), RegistroAdmisionDto[].class);
-        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new RegistroAdmisionDto[0]));
+    public List<RegistroAdmisionDTO> getAll() {
+        ResponseEntity<RegistroAdmisionDTO[]> response = restTemplate.getForEntity(GET_URL(), RegistroAdmisionDTO[].class);
+        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new RegistroAdmisionDTO[0]));
     }
 
-    public RegistroAdmisionSearchDto getById(Long id) {
+    public RegistroAdmisionDTO getById(Long id) {
         return restTemplate.getForObject(
                 GET_URL() + "/{id}",
-                RegistroAdmisionSearchDto.class,
+                RegistroAdmisionDTO.class,
                 id
         );
     }
 
-    public RegistroAdmisionDto create(RegistroAdmisionCreateDto pojo) {
+    public RegistroAdmisionDTO create(RegistroAdmisionSaveDTO pojo) {
         return restTemplate.exchange(
                 GET_URL(),
                 HttpMethod.POST,
                 new HttpEntity<>(pojo),
-                RegistroAdmisionDto.class
+                RegistroAdmisionDTO.class
         ).getBody();
     }
 
-    public RegistroAdmisionDto update(RegistroAdmisionUpdateDto pojo) {
+    public RegistroAdmisionDTO update(RegistroAdmisionSaveDTO pojo) {
         return restTemplate.exchange(
                 GET_URL(),
                 HttpMethod.PUT,
                 new HttpEntity<>(pojo),
-                RegistroAdmisionDto.class
+                RegistroAdmisionDTO.class
         ).getBody();
     }
 

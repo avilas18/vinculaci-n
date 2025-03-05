@@ -1,7 +1,7 @@
 package com.ug.ec.service;
 
 import com.ug.ec.config.ApiRoutes;
-import com.ug.ec.pojos.cita_medica.CitaMedicaDto;
+import com.ug.ec.pojos.citamedica.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,29 +30,29 @@ public class CitaMedicaService {
         return this.apiBaseUrl + ApiRoutes.CITAS_MEDICAS;
     }
 
-    public List<CitaMedicaDto> getAll() {
-        ResponseEntity<CitaMedicaDto[]> response = restTemplate.getForEntity(GET_URL(), CitaMedicaDto[].class);
-        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new CitaMedicaDto[0]));
+    public List<CitaMedicaDTO> getAll() {
+        ResponseEntity<CitaMedicaDTO[]> response = restTemplate.getForEntity(GET_URL(), CitaMedicaDTO[].class);
+        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new CitaMedicaDTO[0]));
     }
 
-    public CitaMedicaDto create(CitaMedicaDto pojo) {
-        return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), CitaMedicaDto.class).getBody();
+    public CitaMedicaDTO create(CitaMedicaSaveDTO pojo) {
+        return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), CitaMedicaDTO.class).getBody();
     }
 
-    public CitaMedicaDto getById(Long id) {
+    public CitaMedicaDTO getById(Long id) {
         return restTemplate.getForObject(
                 GET_URL() + "/{id}",
-                CitaMedicaDto.class,
+                CitaMedicaDTO.class,
                 id
         );
     }
 
-    public CitaMedicaDto update(CitaMedicaDto pojo) {
+    public CitaMedicaDTO update(CitaMedicaSaveDTO pojo) {
         return restTemplate.exchange(
                 GET_URL(),
                 HttpMethod.PUT,
                 new HttpEntity<>(pojo),
-                CitaMedicaDto.class
+                CitaMedicaDTO.class
         ).getBody();
     }
 

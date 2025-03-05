@@ -1,10 +1,7 @@
 package com.ug.ec.service;
 
 import com.ug.ec.config.ApiRoutes;
-import com.ug.ec.pojos.agendamiento_cita.AgendamientoCitaCreateDto;
-import com.ug.ec.pojos.agendamiento_cita.AgendamientoCitaDto;
-import com.ug.ec.pojos.agendamiento_cita.AgendamientoCitaSearchDto;
-import com.ug.ec.pojos.agendamiento_cita.AgendamientoCitaUpdateDto;
+import com.ug.ec.pojos.agendamientocita.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpEntity;
@@ -29,33 +26,33 @@ public class AgendamientoCitaService {
         return this.apiBaseUrl + ApiRoutes.AGENDA_CITA_MEDICAS;
     }
 
-    public List<AgendamientoCitaDto> getAll() {
-        ResponseEntity<AgendamientoCitaDto[]> response = restTemplate.getForEntity(
+    public List<AgendaCitaDTO> getAll() {
+        ResponseEntity<AgendaCitaDTO[]> response = restTemplate.getForEntity(
                 GET_URL(),
-                AgendamientoCitaDto[].class
+                AgendaCitaDTO[].class
         );
 
         return Arrays.asList(Objects.requireNonNull(response.getBody()));
     }
 
-    public AgendamientoCitaSearchDto getById(Long id) {
+    public AgendaCitaDTO getById(Long id) {
         return restTemplate.getForObject(
                 GET_URL() + "/{id}",
-                AgendamientoCitaSearchDto.class,
+                AgendaCitaDTO.class,
                 id
         );
     }
 
-    public AgendamientoCitaDto create(AgendamientoCitaCreateDto pojo) {
-        return restTemplate.postForObject(GET_URL(), pojo, AgendamientoCitaDto.class);
+    public AgendaCitaDTO create(AgendaCitaSaveDTO pojo) {
+        return restTemplate.postForObject(GET_URL(), pojo, AgendaCitaDTO.class);
     }
 
-    public AgendamientoCitaDto update(AgendamientoCitaUpdateDto pojo) {
+    public AgendaCitaDTO update(AgendaCitaSaveDTO pojo) {
         return restTemplate.exchange(
                 GET_URL(),
                 HttpMethod.PUT,
                 new HttpEntity<>(pojo),
-                AgendamientoCitaDto.class
+                AgendaCitaDTO.class
         ).getBody();
     }
 

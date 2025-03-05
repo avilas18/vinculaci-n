@@ -1,8 +1,7 @@
 package com.ug.ec.service;
 
 import com.ug.ec.config.ApiRoutes;
-import com.ug.ec.pojos.expediente.ExpedienteDto;
-import com.ug.ec.pojos.expediente.ExpedienteSearchDto;
+import com.ug.ec.pojos.expediente.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -31,29 +30,29 @@ public class ExpedienteService {
         return this.apiBaseUrl + ApiRoutes.EXPEDIENTE;
     }
 
-    public List<ExpedienteDto> getAll() {
-        ResponseEntity<ExpedienteDto[]> response = restTemplate.getForEntity(GET_URL(), ExpedienteDto[].class);
-        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new ExpedienteDto[0]));
+    public List<ExpedienteDTO> getAll() {
+        ResponseEntity<ExpedienteDTO[]> response = restTemplate.getForEntity(GET_URL(), ExpedienteDTO[].class);
+        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new ExpedienteDTO[0]));
     }
 
-    public ExpedienteSearchDto getById(Long id) {
+    public ExpedienteDTO getById(Long id) {
         return restTemplate.getForObject(
                 GET_URL() + "/{id}",
-                ExpedienteSearchDto.class,
+                ExpedienteDTO.class,
                 id
         );
     }
 
-    public ExpedienteDto create(ExpedienteDto pojo) {
-        return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), ExpedienteDto.class).getBody();
+    public ExpedienteDTO create(ExpedienteSaveDTO pojo) {
+        return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), ExpedienteDTO.class).getBody();
     }
 
-    public ExpedienteDto update(ExpedienteDto pojo) {
+    public ExpedienteDTO update(ExpedienteSaveDTO pojo) {
         return restTemplate.exchange(
                 GET_URL(),
                 HttpMethod.PUT,
                 new HttpEntity<>(pojo),
-                ExpedienteDto.class
+                ExpedienteDTO.class
         ).getBody();
     }
 

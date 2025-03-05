@@ -1,6 +1,6 @@
 package com.ug.ec.views;
 
-import com.ug.ec.pojos.registro_admision.RegistroAdmisionDto;
+import com.ug.ec.pojos.registroadmision.*;
 import com.ug.ec.service.RegistroAdmisionService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -37,7 +37,7 @@ public class RegistroadmisionViewController {
         List<String> headers = List.of("ID", "ID Usuario", "ID Establecimiento","Fecha Admision", "Observaciones");
 
         // Obtener datos del API
-        List<RegistroAdmisionDto> registros_admision = registroAdmisionService.getAll();
+        List<RegistroAdmisionDTO> registros_admision = registroAdmisionService.getAll();
 
         model.addAttribute("headers", headers);
         model.addAttribute("rows", registros_admision);

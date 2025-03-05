@@ -1,8 +1,7 @@
 package com.ug.ec.service;
 
 import com.ug.ec.config.ApiRoutes;
-import com.ug.ec.pojos.provincia.ProvinciaDto;
-import com.ug.ec.pojos.provincia.ProvinciaNameDto;
+import com.ug.ec.pojos.provincia.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -31,29 +30,29 @@ public class ProvinciaService {
         return this.apiBaseUrl + ApiRoutes.PROVINCIAS;
     }
 
-    public List<ProvinciaDto> getAll() {
-        ResponseEntity<ProvinciaDto[]> response = restTemplate.getForEntity(GET_URL(), ProvinciaDto[].class);
-        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new ProvinciaDto[0]));
+    public List<ProvinciaDTO> getAll() {
+        ResponseEntity<ProvinciaDTO[]> response = restTemplate.getForEntity(GET_URL(), ProvinciaDTO[].class);
+        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new ProvinciaDTO[0]));
     }
 
-    public ProvinciaNameDto getById(Long id) {
+    public ProvinciaDTO getById(Long id) {
         return restTemplate.getForObject(
                 GET_URL() + "/{id}",
-                ProvinciaNameDto.class,
+                ProvinciaDTO.class,
                 id
         );
     }
 
-    public ProvinciaDto create(ProvinciaDto pojo) {
-        return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), ProvinciaDto.class).getBody();
+    public ProvinciaDTO create(ProvinciaSaveDTO pojo) {
+        return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), ProvinciaDTO.class).getBody();
     }
 
-    public ProvinciaDto update(ProvinciaDto pojo) {
+    public ProvinciaDTO update(ProvinciaSaveDTO pojo) {
         return restTemplate.exchange(
                 GET_URL(),
                 HttpMethod.PUT,
                 new HttpEntity<>(pojo),
-                ProvinciaDto.class
+                ProvinciaDTO.class
         ).getBody();
     }
 

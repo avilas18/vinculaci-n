@@ -1,9 +1,7 @@
 package com.ug.ec.service;
 
 import com.ug.ec.config.ApiRoutes;
-import com.ug.ec.pojos.canton.CantonCreateDto;
-import com.ug.ec.pojos.canton.CantonDto;
-import com.ug.ec.pojos.canton.CantonUpdateDto;
+import com.ug.ec.pojos.canton.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -33,29 +31,29 @@ public class CantonService {
         return this.apiBaseUrl + ApiRoutes.CANTONES;
     }
 
-    public List<CantonDto> getAll() {
-        ResponseEntity<CantonDto[]> response = restTemplate.getForEntity(GET_URL(), CantonDto[].class);
-        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new CantonDto[0]));
+    public List<CantonDTO> getAll() {
+        ResponseEntity<CantonDTO[]> response = restTemplate.getForEntity(GET_URL(), CantonDTO[].class);
+        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new CantonDTO[0]));
     }
 
-    public CantonDto getById(Long id) {
+    public CantonDTO getById(Long id) {
         return restTemplate.getForObject(
                 GET_URL() + "/{id}",
-                CantonDto.class,
+                CantonDTO.class,
                 id
         );
     }
 
-    public CantonDto create(CantonCreateDto pojo) {
-        return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), CantonDto.class).getBody();
+    public CantonDTO create(CantonSaveDTO pojo) {
+        return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), CantonDTO.class).getBody();
     }
 
-    public CantonDto update(CantonUpdateDto pojo) {
+    public CantonDTO update(CantonSaveDTO pojo) {
         return restTemplate.exchange(
                 GET_URL(),
                 HttpMethod.PUT,
                 new HttpEntity<>(pojo),
-                CantonDto.class
+                CantonDTO.class
         ).getBody();
     }
 

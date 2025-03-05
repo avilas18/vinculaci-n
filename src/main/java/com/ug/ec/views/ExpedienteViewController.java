@@ -1,7 +1,7 @@
 package com.ug.ec.views;
 
 
-import com.ug.ec.pojos.expediente.ExpedienteDto;
+import com.ug.ec.pojos.expediente.*;
 import com.ug.ec.service.ExpedienteService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -30,8 +30,8 @@ public class ExpedienteViewController {
     }
 
     @PostMapping("/guardar")
-    public String createExpediente(@ModelAttribute ExpedienteDto expedienteDto) {
-        clientService.create(expedienteDto);
+    public String createExpediente(@ModelAttribute ExpedienteSaveDTO expedienteSaveDTO) {
+        clientService.create(expedienteSaveDTO);
         return "redirect:/expedientes/listexpediente";
     }
 
@@ -46,7 +46,7 @@ public class ExpedienteViewController {
         List<String> headers = List.of("ID", "Observaciones", "Estado", "Fecha de Creación", "Fecha de Modificación", "ID del Paciente");
 
         // Obtener datos del API de provincias
-        List<ExpedienteDto> expedientesValue = clientService.getAll();
+        List<ExpedienteDTO> expedientesValue = clientService.getAll();
 
         model.addAttribute("headers", headers);
         model.addAttribute("rows", expedientesValue);

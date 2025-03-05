@@ -1,11 +1,8 @@
 package com.ug.ec.service;
 
 import com.ug.ec.config.ApiRoutes;
-import com.ug.ec.pojos.usuario.UsuarioDto;
-import com.ug.ec.pojos.usuario.UsuarioSearchDto;
-import com.ug.ec.pojos.usuario.UsuarioCreateDto;
-import com.ug.ec.pojos.usuario.UsuarioUpdateDto;
-import com.ug.ec.pojos.usuario.UsuarioNameDto;
+import com.ug.ec.pojos.usuario.*;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -34,49 +31,33 @@ public class UsuarioService {
         return this.apiBaseUrl + ApiRoutes.USUARIOS;
     }
 
-    public List<UsuarioDto> getAll() {
-        ResponseEntity<UsuarioDto[]> response = restTemplate.getForEntity(GET_URL(), UsuarioDto[].class);
-        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new UsuarioDto[0]));
+    public List<UsuarioDTO> getAll() {
+        ResponseEntity<UsuarioDTO[]> response = restTemplate.getForEntity(GET_URL(), UsuarioDTO[].class);
+        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new UsuarioDTO[0]));
     }
 
-    public UsuarioSearchDto getById(Long id) {
+    public UsuarioDTO getById(Long id) {
         return restTemplate.getForObject(
                 GET_URL() + "/{id}",
-                UsuarioSearchDto.class,
+                UsuarioDTO.class,
                 id
         );
     }
 
-    public UsuarioDto getByUsername(String username) {
-        return restTemplate.getForObject(
-                GET_URL() + "/username/{username}",
-                UsuarioDto.class,
-                username
-        );
+
+
+    public UsuarioDTO create(UsuarioSaveDTO pojo) {
+        return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), UsuarioDTO.class).getBody();
     }
 
-    public UsuarioDto create(UsuarioCreateDto pojo) {
-        return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), UsuarioDto.class).getBody();
-    }
-
-    public UsuarioDto update(UsuarioUpdateDto pojo) {
+    public UsuarioDTO update(UsuarioSaveDTO pojo) {
         return restTemplate.exchange(
                 GET_URL(),
                 HttpMethod.PUT,
                 new HttpEntity<>(pojo),
-                UsuarioDto.class
+                UsuarioDTO.class
         ).getBody();
     }
 
-    public void delete(Long id) {
-        restTemplate.delete(GET_URL() + "/" + id); // Realiza la solicitud DELETE
-    }
 
-    public UsuarioNameDto getUsername(Long id) {
-        return restTemplate.getForObject(
-                GET_URL() + "/{id}/username",
-                UsuarioNameDto.class,
-                id
-        );
-    }
 }

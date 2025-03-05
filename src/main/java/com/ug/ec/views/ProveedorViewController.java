@@ -1,6 +1,6 @@
 package com.ug.ec.views;
 
-import com.ug.ec.pojos.proveedor.ProveedorDto;
+import com.ug.ec.pojos.proveedor.*;
 import com.ug.ec.service.ProveedorService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -34,7 +34,7 @@ public class ProveedorViewController {
         model.addAttribute("headerTitle", "Consultar Proveedor");
         List<String> headers = List.of("ID", "Nombre", "ruc", "Direccion", "Celular", "Telefono", "Condiciones", "Fecha creación", "fecha modificación");
 
-        List<ProveedorDto> proveedores = clientService.getAll();
+        List<ProveedorDTO> proveedores = clientService.getAll();
 
 
         model.addAttribute("headers", headers);

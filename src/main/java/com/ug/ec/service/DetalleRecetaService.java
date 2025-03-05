@@ -1,10 +1,7 @@
 package com.ug.ec.service;
 
 import com.ug.ec.config.ApiRoutes;
-import com.ug.ec.pojos.detalle_receta.DetalleRecetaDto;
-import com.ug.ec.pojos.detalle_receta.DetalleRecetaSearchDto;
-import com.ug.ec.pojos.detalle_receta.DetalleRecetaCreateDto;
-import com.ug.ec.pojos.detalle_receta.DetalleRecetaUpdateDto;
+import com.ug.ec.pojos.detallereceta.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -33,29 +30,29 @@ public class DetalleRecetaService {
         return this.apiBaseUrl + ApiRoutes.DETALLE_RECETA;
     }
 
-    public List<DetalleRecetaDto> getAll() {
-        ResponseEntity<DetalleRecetaDto[]> response = restTemplate.getForEntity(GET_URL(), DetalleRecetaDto[].class);
-        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new DetalleRecetaDto[0]));
+    public List<DetalleRecetaDTO> getAll() {
+        ResponseEntity<DetalleRecetaDTO[]> response = restTemplate.getForEntity(GET_URL(), DetalleRecetaDTO[].class);
+        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new DetalleRecetaDTO[0]));
     }
 
-    public DetalleRecetaSearchDto getById(Long id) {
+    public DetalleRecetaDTO getById(Long id) {
         return restTemplate.getForObject(
                 GET_URL() + "/{id}",
-                DetalleRecetaSearchDto.class,
+                DetalleRecetaDTO.class,
                 id
         );
     }
 
-    public DetalleRecetaDto create(DetalleRecetaCreateDto pojo) {
-        return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), DetalleRecetaDto.class).getBody();
+    public DetalleRecetaDTO create(DetalleRecetaSaveDTO pojo) {
+        return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), DetalleRecetaDTO.class).getBody();
     }
 
-    public DetalleRecetaDto update(DetalleRecetaUpdateDto pojo) {
+    public DetalleRecetaDTO update(DetalleRecetaSaveDTO pojo) {
         return restTemplate.exchange(
                 GET_URL(),
                 HttpMethod.PUT,
                 new HttpEntity<>(pojo),
-                DetalleRecetaDto.class
+                DetalleRecetaDTO.class
         ).getBody();
     }
 

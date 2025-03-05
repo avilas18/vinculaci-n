@@ -1,7 +1,7 @@
 package com.ug.ec.service;
 
 import com.ug.ec.config.ApiRoutes;
-import com.ug.ec.pojos.establecimiento.EstablecimientoDto;
+import com.ug.ec.pojos.establecimiento.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,30 +30,30 @@ public class EstablecimientoService {
         return this.apiBaseUrl + ApiRoutes.ESTABLECIMIENTOS;
     }
 
-    public List<EstablecimientoDto> getAll() {
-        ResponseEntity<EstablecimientoDto[]> response = restTemplate.getForEntity(GET_URL(), EstablecimientoDto[].class);
-        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new EstablecimientoDto[0]));
+    public List<EstablecimientoDTO> getAll() {
+        ResponseEntity<EstablecimientoDTO[]> response = restTemplate.getForEntity(GET_URL(), EstablecimientoDTO[].class);
+        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new EstablecimientoDTO[0]));
     }
 
-    public EstablecimientoDto getById(Long id) {
+    public EstablecimientoDTO getById(Long id) {
         return restTemplate.getForObject(
                 GET_URL() + "/{id}",
-                EstablecimientoDto.class,
+                EstablecimientoDTO.class,
                 id
         );
     }
 
 
-    public EstablecimientoDto create(EstablecimientoDto pojo) {
-        return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), EstablecimientoDto.class).getBody();
+    public EstablecimientoDTO create(EstablecimientoSaveDTO pojo) {
+        return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), EstablecimientoDTO.class).getBody();
     }
 
-    public EstablecimientoDto update(EstablecimientoDto pojo) {
+    public EstablecimientoDTO update(EstablecimientoSaveDTO pojo) {
         return restTemplate.exchange(
                 GET_URL(),
                 HttpMethod.PUT,
                 new HttpEntity<>(pojo),
-                EstablecimientoDto.class
+                EstablecimientoDTO.class
         ).getBody();
     }
 

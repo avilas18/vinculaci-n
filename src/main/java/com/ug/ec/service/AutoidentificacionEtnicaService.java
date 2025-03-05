@@ -1,10 +1,7 @@
 package com.ug.ec.service;
 
 import com.ug.ec.config.ApiRoutes;
-import com.ug.ec.pojos.autoidentificacion_etnica.IdentidadEtnicaDto;
-import com.ug.ec.pojos.autoidentificacion_etnica.IdentidadEtnicaSearchDto;
-import com.ug.ec.pojos.autoidentificacion_etnica.IdentidadEtnicaCreateDto;
-import com.ug.ec.pojos.autoidentificacion_etnica.IdentidadEtnicaUpdateDto;
+import com.ug.ec.pojos.autoidetnica.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -33,29 +30,29 @@ public class AutoidentificacionEtnicaService {
         return this.apiBaseUrl + ApiRoutes.AUTOIDENTIFICACION_ETNICA;
     }
 
-    public List<IdentidadEtnicaDto> getAll() {
-        ResponseEntity<IdentidadEtnicaDto[]> response = restTemplate.getForEntity(GET_URL(), IdentidadEtnicaDto[].class);
-        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new IdentidadEtnicaDto[0]));
+    public List<AutoIdentidadEtnicaDTO> getAll() {
+        ResponseEntity<AutoIdentidadEtnicaDTO[]> response = restTemplate.getForEntity(GET_URL(), AutoIdentidadEtnicaDTO[].class);
+        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new AutoIdentidadEtnicaDTO[0]));
     }
 
-    public IdentidadEtnicaSearchDto getById(Long id) {
+    public AutoIdentidadEtnicaDTO getById(Long id) {
         return restTemplate.getForObject(
                 GET_URL() + "/{id}",
-                IdentidadEtnicaSearchDto.class,
+                AutoIdentidadEtnicaDTO.class,
                 id
         );
     }
 
-    public IdentidadEtnicaDto create(IdentidadEtnicaCreateDto pojo) {
-        return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), IdentidadEtnicaDto.class).getBody();
+    public AutoIdentidadEtnicaDTO create(AutoIdentidadEtnicaSaveDTO pojo) {
+        return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), AutoIdentidadEtnicaDTO.class).getBody();
     }
 
-    public IdentidadEtnicaDto update(IdentidadEtnicaUpdateDto pojo) {
+    public AutoIdentidadEtnicaDTO update(AutoIdentidadEtnicaSaveDTO pojo) {
         return restTemplate.exchange(
                 GET_URL(),
                 HttpMethod.PUT,
                 new HttpEntity<>(pojo),
-                IdentidadEtnicaDto.class
+                AutoIdentidadEtnicaDTO.class
         ).getBody();
     }
 

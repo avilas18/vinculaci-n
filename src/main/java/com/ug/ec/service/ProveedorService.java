@@ -1,7 +1,7 @@
 package com.ug.ec.service;
 
 import com.ug.ec.config.ApiRoutes;
-import com.ug.ec.pojos.proveedor.ProveedorDto;
+import com.ug.ec.pojos.proveedor.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,29 +30,29 @@ public class ProveedorService {
         return this.apiBaseUrl + ApiRoutes.PROVEEDORES;
     }
 
-    public List<ProveedorDto> getAll() {
-        ResponseEntity<ProveedorDto[]> response = restTemplate.getForEntity(GET_URL(), ProveedorDto[].class);
-        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new ProveedorDto[0]));
+    public List<ProveedorDTO> getAll() {
+        ResponseEntity<ProveedorDTO[]> response = restTemplate.getForEntity(GET_URL(), ProveedorDTO[].class);
+        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new ProveedorDTO[0]));
     }
 
-    public ProveedorDto getById(Long id) {
+    public ProveedorDTO getById(Long id) {
         return restTemplate.getForObject(
                 GET_URL() + "/{id}",
-                ProveedorDto.class,
+                ProveedorDTO.class,
                 id
         );
     }
 
-    public ProveedorDto create(ProveedorDto pojo) {
-        return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), ProveedorDto.class).getBody();
+    public ProveedorDTO create(ProveedorSaveDTO pojo) {
+        return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), ProveedorDTO.class).getBody();
     }
 
-    public ProveedorDto update(ProveedorDto pojo) {
+    public ProveedorDTO update(ProveedorSaveDTO pojo) {
         return restTemplate.exchange(
                 GET_URL(),
                 HttpMethod.PUT,
                 new HttpEntity<>(pojo),
-                ProveedorDto.class
+                ProveedorDTO.class
         ).getBody();
     }
 

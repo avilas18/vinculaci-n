@@ -1,6 +1,6 @@
 package com.ug.ec.views;
 
-import com.ug.ec.pojos.receta.RecetaDto;
+import com.ug.ec.pojos.receta.*;
 import com.ug.ec.service.RecetaService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -37,7 +37,7 @@ public class RecetaViewController {
         List<String> headers = List.of("ID","ID Paciente", "Observaciones", "Indicaciones", "Fecha de Creación", "Fecha de Modificación");
 
         // Obtener datos del API
-        List<RecetaDto> recetas = recetaService.getAll();
+        List<RecetaDTO> recetas = recetaService.getAll();
 
         model.addAttribute("headers", headers);
         model.addAttribute("rows", recetas);

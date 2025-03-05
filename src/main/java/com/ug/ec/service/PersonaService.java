@@ -1,8 +1,7 @@
 package com.ug.ec.service;
 
 import com.ug.ec.config.ApiRoutes;
-import com.ug.ec.pojos.persona.PersonaDto;
-import com.ug.ec.pojos.persona.PersonaSearchDto;
+import com.ug.ec.pojos.persona.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -31,32 +30,32 @@ public class PersonaService {
         return this.apiBaseUrl + ApiRoutes.PERSONAS;
     }
 
-    public List<PersonaDto> getAll() {
-        ResponseEntity<PersonaDto[]> response = restTemplate.getForEntity(GET_URL(), PersonaDto[].class);
-        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new PersonaDto[0]));
+    public List<PersonaDTO> getAll() {
+        ResponseEntity<PersonaDTO[]> response = restTemplate.getForEntity(GET_URL(), PersonaDTO[].class);
+        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new PersonaDTO[0]));
     }
 
 
 
-    public PersonaSearchDto getById(Long id) {
+    public PersonaDTO getById(Long id) {
         return restTemplate.getForObject(
                 GET_URL() + "/{id}",
-                PersonaSearchDto.class,
+                PersonaDTO.class,
                 id
         );
     }
 
 
-    public PersonaDto create(PersonaDto pojo) {
-        return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), PersonaDto.class).getBody();
+    public PersonaDTO create(PersonaSaveDTO pojo) {
+        return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), PersonaDTO.class).getBody();
     }
 
-    public PersonaDto update(PersonaDto pojo) {
+    public PersonaDTO update(PersonaSaveDTO pojo) {
         return restTemplate.exchange(
                 GET_URL(),
                 HttpMethod.PUT,
                 new HttpEntity<>(pojo),
-                PersonaDto.class
+                PersonaDTO.class
         ).getBody();
     }
 

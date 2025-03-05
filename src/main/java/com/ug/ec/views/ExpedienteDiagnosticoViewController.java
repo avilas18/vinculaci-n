@@ -1,8 +1,6 @@
 package com.ug.ec.views;
 
-
-
-import com.ug.ec.pojos.expediente_diagnostico.ExpedienteDiagnosticoDto;
+import com.ug.ec.pojos.expedientediagnostico.*;
 import com.ug.ec.service.ExpedienteDiagnosticoService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -31,8 +29,8 @@ public class ExpedienteDiagnosticoViewController {
     }
 
     @PostMapping("/guardar")
-    public String createExpedienteDiagnostico(@ModelAttribute ExpedienteDiagnosticoDto expedienteDiagnosticoDto) {
-        clientService.create(expedienteDiagnosticoDto);
+    public String createExpedienteDiagnostico(@ModelAttribute ExpedienteDiagnosticoSaveDTO expedienteDiagnosticoSaveDTO) {
+        clientService.create(expedienteDiagnosticoSaveDTO);
         return "redirect:/expedientes_diagnostico/listexpedientediagnostico";
     }
 
@@ -49,7 +47,7 @@ public class ExpedienteDiagnosticoViewController {
         List<String> headers = List.of("ID Expediente", "ID Médico", "Edad", "Peso", "Altura", "Presión Arterial", "Fecha de Creación");
 
         // Obtener datos del API
-        List<ExpedienteDiagnosticoDto> expedientes_diagnosticos = clientService.getAll();
+        List<ExpedienteDiagnosticoDTO> expedientes_diagnosticos = clientService.getAll();
 
 
         model.addAttribute("headers", headers);

@@ -1,9 +1,6 @@
 package com.ug.ec.service;
 
-import com.ug.ec.pojos.medicamento.MedicamentoDto;
-import com.ug.ec.pojos.medicamento.MedicamentoSearchDto;
-import com.ug.ec.pojos.medicamento.MedicamentoCreateDto;
-import com.ug.ec.pojos.medicamento.MedicamentoUpdateDto;
+import com.ug.ec.pojos.medicamento.*;
 import com.ug.ec.config.ApiRoutes;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -34,30 +31,30 @@ public class MedicamentoService {
         return this.apiBaseUrl + ApiRoutes.MEDICAMENTOS;
     }
 
-    public List<MedicamentoDto> getAll() {
-        ResponseEntity<MedicamentoDto[]> response = restTemplate.getForEntity(GET_URL(), MedicamentoDto[].class);
-        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new MedicamentoDto[0]));
+    public List<MedicamentoDTO> getAll() {
+        ResponseEntity<MedicamentoDTO[]> response = restTemplate.getForEntity(GET_URL(), MedicamentoDTO[].class);
+        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new MedicamentoDTO[0]));
     }
 
-    public MedicamentoSearchDto getById(Long id) {
-        return restTemplate.getForObject(GET_URL() + "/{id}", MedicamentoSearchDto.class, id);
+    public MedicamentoDTO getById(Long id) {
+        return restTemplate.getForObject(GET_URL() + "/{id}", MedicamentoDTO.class, id);
     }
 
-    public MedicamentoDto create(MedicamentoCreateDto dto) {
+    public MedicamentoDTO create(MedicamentoSaveDTO dto) {
         return restTemplate.exchange(
                 GET_URL(),
                 HttpMethod.POST,
                 new HttpEntity<>(dto),
-                MedicamentoDto.class
+                MedicamentoDTO.class
         ).getBody();
     }
 
-    public MedicamentoDto update(MedicamentoUpdateDto dto) {
+    public MedicamentoDTO update(MedicamentoSaveDTO dto) {
         return restTemplate.exchange(
                 GET_URL(),
                 HttpMethod.PUT,
                 new HttpEntity<>(dto),
-                MedicamentoDto.class
+                MedicamentoDTO.class
         ).getBody();
     }
 

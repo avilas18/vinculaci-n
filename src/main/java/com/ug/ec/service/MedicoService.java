@@ -1,9 +1,7 @@
 package com.ug.ec.service;
 
-import com.ug.ec.pojos.medico.MedicoDto;
-import com.ug.ec.pojos.medico.MedicoSearchDto;
-import com.ug.ec.pojos.medico.MedicoCreateDto;
-import com.ug.ec.pojos.medico.MedicoUpdateDto;
+import com.ug.ec.pojos.medico.*;
+
 import com.ug.ec.config.ApiRoutes;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -34,30 +32,30 @@ public class MedicoService {
         return this.apiBaseUrl + ApiRoutes.MEDICOS;
     }
 
-    public List<MedicoDto> getAll() {
-        ResponseEntity<MedicoDto[]> response = restTemplate.getForEntity(GET_URL(), MedicoDto[].class);
-        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new MedicoDto[0]));
+    public List<MedicoDTO> getAll() {
+        ResponseEntity<MedicoDTO[]> response = restTemplate.getForEntity(GET_URL(), MedicoDTO[].class);
+        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new MedicoDTO[0]));
     }
 
-    public MedicoSearchDto getById(Long id) {
-        return restTemplate.getForObject(GET_URL() + "/{id}", MedicoSearchDto.class, id);
+    public MedicoDTO getById(Long id) {
+        return restTemplate.getForObject(GET_URL() + "/{id}", MedicoDTO.class, id);
     }
 
-    public MedicoDto create(MedicoCreateDto dto) {
+    public MedicoDTO create(MedicoSaveDTO dto) {
         return restTemplate.exchange(
                 GET_URL(),
                 HttpMethod.POST,
                 new HttpEntity<>(dto),
-                MedicoDto.class
+                MedicoDTO.class
         ).getBody();
     }
 
-    public MedicoDto update(MedicoUpdateDto dto) {
+    public MedicoDTO update(MedicoSaveDTO dto) {
         return restTemplate.exchange(
                 GET_URL(),
                 HttpMethod.PUT,
                 new HttpEntity<>(dto),
-                MedicoDto.class
+                MedicoDTO.class
         ).getBody();
     }
 

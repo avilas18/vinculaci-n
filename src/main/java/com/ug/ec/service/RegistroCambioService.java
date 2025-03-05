@@ -1,7 +1,7 @@
 package com.ug.ec.service;
 
 import com.ug.ec.config.ApiRoutes;
-import com.ug.ec.pojos.registro_cambio.RegistroCambioDto;
+import com.ug.ec.pojos.registrocambio.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,29 +30,29 @@ public class RegistroCambioService {
         return this.apiBaseUrl + ApiRoutes.REGISTROCAMBIO;
     }
 
-    public List<RegistroCambioDto> getAll() {
-        ResponseEntity<RegistroCambioDto[]> response = restTemplate.getForEntity(GET_URL(), RegistroCambioDto[].class);
-        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new RegistroCambioDto[0]));
+    public List<RegistroCambioDTO> getAll() {
+        ResponseEntity<RegistroCambioDTO[]> response = restTemplate.getForEntity(GET_URL(), RegistroCambioDTO[].class);
+        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new RegistroCambioDTO[0]));
     }
 
-    public RegistroCambioDto getById(Long id) {
+    public RegistroCambioDTO getById(Long id) {
         return restTemplate.getForObject(
                 GET_URL() + "/{id}",
-                RegistroCambioDto.class,
+                RegistroCambioDTO.class,
                 id
         );
     }
 
-    public RegistroCambioDto create(RegistroCambioDto pojo) {
-        return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), RegistroCambioDto.class).getBody();
+    public RegistroCambioDTO create(RegistroCambioDTO pojo) {
+        return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), RegistroCambioDTO.class).getBody();
     }
 
-    public RegistroCambioDto update(RegistroCambioDto pojo) {
+    public RegistroCambioDTO update(RegistroCambioDTO pojo) {
         return restTemplate.exchange(
                 GET_URL(),
                 HttpMethod.PUT,
                 new HttpEntity<>(pojo),
-                RegistroCambioDto.class
+                RegistroCambioDTO.class
         ).getBody();
     }
 

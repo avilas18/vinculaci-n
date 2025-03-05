@@ -1,6 +1,6 @@
 package com.ug.ec.views;
 
-import com.ug.ec.pojos.medicamento_stock.MedicamentoStockDto;
+import com.ug.ec.pojos.medicamentostock.*;
 import com.ug.ec.service.MedicamentoStockService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -37,7 +37,7 @@ public class MedicamentoStockViewController {
                 "responsableIngreso", "idMedicamento");
 
 
-        List<MedicamentoStockDto> medicamentos_stock = clientService.getAll();
+        List<MedicamentoStockDTO> medicamentos_stock = clientService.getAll();
 
         model.addAttribute("headers", headers);
         model.addAttribute("rows", medicamentos_stock);

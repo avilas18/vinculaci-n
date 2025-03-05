@@ -1,6 +1,6 @@
 package com.ug.ec.views;
 
-import com.ug.ec.pojos.nacionalidad_etnica.NacionalidadEtnicaDto;
+import com.ug.ec.pojos.nacionalidadetnica.NacionalidadEtnicaDTO;
 import com.ug.ec.service.NacionalidadEtnicaService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -33,7 +33,7 @@ public class NacionalidadEtnicaViewController {
         model.addAttribute("headerTitle", "Consultar Nacionalidades Etnicas");
         List<String> headers = List.of("ID", "nombreNacionalidadEtnica", "Estado","pueblo");
 
-        List<NacionalidadEtnicaDto> nacionalidades_etnicas = clientService.getAll();
+        List<NacionalidadEtnicaDTO> nacionalidades_etnicas = clientService.getAll();
 
         model.addAttribute("headers", headers);
         model.addAttribute("rows", nacionalidades_etnicas);

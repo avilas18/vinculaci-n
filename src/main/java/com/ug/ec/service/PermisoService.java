@@ -1,8 +1,7 @@
 package com.ug.ec.service;
 
 import com.ug.ec.config.ApiRoutes;
-import com.ug.ec.pojos.permiso.PermisoDto;
-import com.ug.ec.pojos.permiso.PermisoNameDto;
+import com.ug.ec.pojos.permiso.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -31,29 +30,29 @@ public class PermisoService {
         return this.apiBaseUrl + ApiRoutes.PERMISOS;
     }
 
-    public List<PermisoDto> getAll() {
-        ResponseEntity<PermisoDto[]> response = restTemplate.getForEntity(GET_URL(), PermisoDto[].class);
-        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new PermisoDto[0]));
+    public List<PermisoDTO> getAll() {
+        ResponseEntity<PermisoDTO[]> response = restTemplate.getForEntity(GET_URL(), PermisoDTO[].class);
+        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new PermisoDTO[0]));
     }
 
-    public PermisoDto getById(Long id) {
+    public PermisoDTO getById(Long id) {
         return restTemplate.getForObject(
                 GET_URL() + "/{id}",
-                PermisoDto.class,
+                PermisoDTO.class,
                 id
         );
     }
 
-    public PermisoDto create(PermisoDto pojo) {
-        return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), PermisoDto.class).getBody();
+    public PermisoDTO create(PermisoSaveDTO pojo) {
+        return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), PermisoDTO.class).getBody();
     }
 
-    public PermisoDto update(PermisoDto pojo) {
+    public PermisoDTO update(PermisoSaveDTO pojo) {
         return restTemplate.exchange(
                 GET_URL(),
                 HttpMethod.PUT,
                 new HttpEntity<>(pojo),
-                PermisoDto.class
+                PermisoDTO.class
         ).getBody();
     }
 
@@ -61,9 +60,9 @@ public class PermisoService {
         restTemplate.delete(GET_URL() + "/" + id); // Realiza la solicitud DELETE
     }
 
-    // Método adicional para obtener permisos por nombre
-    public List<PermisoNameDto> getByName(String name) {
-        ResponseEntity<PermisoNameDto[]> response = restTemplate.getForEntity(GET_URL() + "/name/{name}", PermisoNameDto[].class, name);
-        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new PermisoNameDto[0]));
+    // Metodo adicional para obtener permisos por nombre
+    public List<PermisoDTO> getByName(String name) {
+        ResponseEntity<PermisoDTO[]> response = restTemplate.getForEntity(GET_URL() + "/name/{name}", PermisoDTO[].class, name);
+        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new PermisoDTO[0]));
     }
 }

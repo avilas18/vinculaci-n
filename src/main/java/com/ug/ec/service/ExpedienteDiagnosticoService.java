@@ -1,8 +1,7 @@
 package com.ug.ec.service;
 
 import com.ug.ec.config.ApiRoutes;
-import com.ug.ec.pojos.expediente_diagnostico.ExpedienteDiagnosticoDto;
-import com.ug.ec.pojos.expediente_diagnostico.ExpedienteDiagnosticoSearchDto;
+import com.ug.ec.pojos.expedientediagnostico.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -31,29 +30,29 @@ public class ExpedienteDiagnosticoService {
         return this.apiBaseUrl + ApiRoutes.EXPEDIENTE_DIAGNOSTICOS;
     }
 
-    public List<ExpedienteDiagnosticoDto> getAll() {
-        ResponseEntity<ExpedienteDiagnosticoDto[]> response = restTemplate.getForEntity(GET_URL(), ExpedienteDiagnosticoDto[].class);
-        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new ExpedienteDiagnosticoDto[0]));
+    public List<ExpedienteDiagnosticoDTO> getAll() {
+        ResponseEntity<ExpedienteDiagnosticoDTO[]> response = restTemplate.getForEntity(GET_URL(), ExpedienteDiagnosticoDTO[].class);
+        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new ExpedienteDiagnosticoDTO[0]));
     }
 
-    public ExpedienteDiagnosticoSearchDto getById(Long id) {
+    public ExpedienteDiagnosticoDTO getById(Long id) {
         return restTemplate.getForObject(
                 GET_URL() + "/{id}",
-                ExpedienteDiagnosticoSearchDto.class,
+                ExpedienteDiagnosticoDTO.class,
                 id
         );
     }
 
-    public ExpedienteDiagnosticoDto create(ExpedienteDiagnosticoDto pojo) {
-        return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), ExpedienteDiagnosticoDto.class).getBody();
+    public ExpedienteDiagnosticoDTO create(ExpedienteDiagnosticoSaveDTO pojo) {
+        return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), ExpedienteDiagnosticoDTO.class).getBody();
     }
 
-    public ExpedienteDiagnosticoDto update(ExpedienteDiagnosticoDto pojo) {
+    public ExpedienteDiagnosticoDTO update(ExpedienteDiagnosticoSaveDTO pojo) {
         return restTemplate.exchange(
                 GET_URL(),
                 HttpMethod.PUT,
                 new HttpEntity<>(pojo),
-                ExpedienteDiagnosticoDto.class
+                ExpedienteDiagnosticoDTO.class
         ).getBody();
     }
 

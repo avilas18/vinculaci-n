@@ -1,7 +1,7 @@
 package com.ug.ec.views;
 
 
-import com.ug.ec.pojos.cita_medica.CitaMedicaDto;
+import com.ug.ec.pojos.citamedica.*;
 import com.ug.ec.service.CitaMedicaService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -30,8 +30,8 @@ public class CitamedicaViewController {
     }
 
     @PostMapping("/guardar")
-    public String createCitamedica(@ModelAttribute CitaMedicaDto citaMedicaDto)  {
-        clientService.create(citaMedicaDto);
+    public String createCitamedica(@ModelAttribute CitaMedicaSaveDTO citaMedicaSaveDTO)  {
+        clientService.create(citaMedicaSaveDTO);
 
         return "redirect:/citas_medicas/listcitamedica";
     }
@@ -46,7 +46,7 @@ public class CitamedicaViewController {
         // Cabeceras de la tabla
         List<String> headers = List.of("ID", "Fecha de Cita", "Motivo de Consulta", "Estado");
 
-        List<CitaMedicaDto> citasMedicas = clientService.getAll();
+        List<CitaMedicaDTO> citasMedicas = clientService.getAll();
 
         model.addAttribute("headers", headers);
         model.addAttribute("rows", citasMedicas);

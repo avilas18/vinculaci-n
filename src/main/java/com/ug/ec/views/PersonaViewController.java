@@ -1,6 +1,6 @@
 package com.ug.ec.views;
 
-import com.ug.ec.pojos.persona.PersonaDto;
+import com.ug.ec.pojos.persona.*;
 import com.ug.ec.service.PersonaService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -29,9 +29,22 @@ public class PersonaViewController {
     }
 
     @PostMapping("/guardar")
-    public String createPersona(@ModelAttribute PersonaDto personaDto) {
-        clientService.create(personaDto);
+    public String createPersona(@ModelAttribute PersonaSaveDTO personaSaveDTO) {
+        clientService.create(personaSaveDTO);
         return "redirect:/personas/listpersona";
+    }
+
+    @PostMapping("/buscar")
+    public String buscarPersona(@ModelAttribute("id") Long id, Model model) {
+        PersonaDTO persona = clientService.getById(id);
+
+        if (persona == null) {
+            model.addAttribute("mensaje", "No se encontró la persona con la cédula: " + id);
+            return "personas/form"; // Vuelve al formulario sin datos
+        }
+
+        model.addAttribute("persona", persona); // Agrega los datos encontrados al modelo
+        return "personas/form"; // Vuelve a cargar la vista del formulario con los datos
     }
 
     @GetMapping("/listpersona")
@@ -47,7 +60,7 @@ public class PersonaViewController {
                 "Cédula", "Teléfono", "Dirección", "Correo Electrónico");
 
 
-        List<PersonaDto> personas = clientService.getAll();
+        List<PersonaDTO> personas = clientService.getAll();
 
         model.addAttribute("headers", headers);
         model.addAttribute("rows", personas);

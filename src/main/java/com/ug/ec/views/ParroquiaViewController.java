@@ -1,11 +1,10 @@
 package com.ug.ec.views;
 
-import com.ug.ec.pojos.canton.CantonCreateDto;
-import com.ug.ec.pojos.canton.CantonDto;
-import com.ug.ec.pojos.parroquia.ParroquiaCreateDto;
-import com.ug.ec.pojos.parroquia.ParroquiaDto;
-import com.ug.ec.pojos.persona.PersonaDto;
-import com.ug.ec.pojos.provincia.ProvinciaDto;
+import com.ug.ec.pojos.canton.*;
+import com.ug.ec.pojos.canton.*;
+import com.ug.ec.pojos.parroquia.*;
+import com.ug.ec.pojos.persona.*;
+import com.ug.ec.pojos.provincia.*;
 //import com.ug.ec.exception.CustomException;
 //import com.ug.ec.exception.CustomRuntimeException;
 import com.ug.ec.service.ParroquiaService;
@@ -51,7 +50,7 @@ public class ParroquiaViewController {
         model.addAttribute("headerTitle", "Consultar Parroquia");
         List<String> headers = List.of("ID", "Nombre", "Canton");
 
-        List<ParroquiaDto> parroquias = clientService.getAll();
+        List<ParroquiaDTO> parroquias = clientService.getAll();
 
         model.addAttribute("headers", headers);
         model.addAttribute("items", parroquias);  // Cambia de "rows" a "items"

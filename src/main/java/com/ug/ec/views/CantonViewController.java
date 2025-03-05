@@ -1,7 +1,7 @@
 package com.ug.ec.views;
 
 
-import com.ug.ec.pojos.canton.CantonDto;
+import com.ug.ec.pojos.canton.*;
 import com.ug.ec.service.CantonService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -35,7 +35,7 @@ public class CantonViewController {
         model.addAttribute("headerTitle", "Consultar Cantón");
         List<String> headers = List.of("ID", "Nombre del Cantón", "Estado", "Provincia");
 
-        List<CantonDto> cantones = clientService.getAll();
+        List<CantonDTO> cantones = clientService.getAll();
 
         model.addAttribute("headers", headers);
         model.addAttribute("rows", cantones);

@@ -1,9 +1,7 @@
 package com.ug.ec.service;
 
-import com.ug.ec.pojos.medicamento_stock.MedicamentoStockDto;
-import com.ug.ec.pojos.medicamento_stock.MedicamentoStockSearchDto;
-import com.ug.ec.pojos.medicamento_stock.MedicamentoStockCreateDto;
-import com.ug.ec.pojos.medicamento_stock.MedicamentoStockUpdateDto;
+import com.ug.ec.pojos.medicamentostock.*;
+
 import com.ug.ec.config.ApiRoutes;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -34,29 +32,29 @@ public class MedicamentoStockService {
         return this.apiBaseUrl + ApiRoutes.MEDICAMENTOS_STOCK;
     }
 
-    public List<MedicamentoStockDto> getAll() {
-        ResponseEntity<MedicamentoStockDto[]> response = restTemplate.getForEntity(GET_URL(), MedicamentoStockDto[].class);
-        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new MedicamentoStockDto[0]));
+    public List<MedicamentoStockDTO> getAll() {
+        ResponseEntity<MedicamentoStockDTO[]> response = restTemplate.getForEntity(GET_URL(), MedicamentoStockDTO[].class);
+        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new MedicamentoStockDTO[0]));
     }
 
-    public MedicamentoStockSearchDto getById(Long id) {
+    public MedicamentoStockDTO getById(Long id) {
         return restTemplate.getForObject(
                 GET_URL() + "/{id}",
-                MedicamentoStockSearchDto.class,
+                MedicamentoStockDTO.class,
                 id
         );
     }
 
-    public MedicamentoStockDto create(MedicamentoStockCreateDto dto) {
-        return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(dto), MedicamentoStockDto.class).getBody();
+    public MedicamentoStockDTO create(MedicamentoStockSaveDTO dto) {
+        return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(dto), MedicamentoStockDTO.class).getBody();
     }
 
-    public MedicamentoStockDto update(MedicamentoStockUpdateDto dto) {
+    public MedicamentoStockDTO update(MedicamentoStockSaveDTO dto) {
         return restTemplate.exchange(
                 GET_URL(),
                 HttpMethod.PUT,
                 new HttpEntity<>(dto),
-                MedicamentoStockDto.class
+                MedicamentoStockDTO.class
         ).getBody();
     }
 

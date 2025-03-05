@@ -1,10 +1,8 @@
 package com.ug.ec.service;
 
 import com.ug.ec.config.ApiRoutes;
-import com.ug.ec.pojos.empleado.EmpleadoDto;
-import com.ug.ec.pojos.empleado.EmpleadoSearchDto;
-import com.ug.ec.pojos.empleado.EmpleadoCreateDto;
-import com.ug.ec.pojos.empleado.EmpleadoUpdateDto;
+import com.ug.ec.pojos.empleado.*;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -33,29 +31,29 @@ public class EmpleadoService {
         return this.apiBaseUrl + ApiRoutes.EMPLEADOS;
     }
 
-    public List<EmpleadoDto> getAll() {
-        ResponseEntity<EmpleadoDto[]> response = restTemplate.getForEntity(GET_URL(), EmpleadoDto[].class);
-        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new EmpleadoDto[0]));
+    public List<EmpleadoDTO> getAll() {
+        ResponseEntity<EmpleadoDTO[]> response = restTemplate.getForEntity(GET_URL(), EmpleadoDTO[].class);
+        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new EmpleadoDTO[0]));
     }
 
-    public EmpleadoSearchDto getById(Long id) {
+    public EmpleadoDTO getById(Long id) {
         return restTemplate.getForObject(
                 GET_URL() + "/{id}",
-                EmpleadoSearchDto.class,
+                EmpleadoDTO.class,
                 id
         );
     }
 
-    public EmpleadoDto create(EmpleadoCreateDto pojo) {
-        return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), EmpleadoDto.class).getBody();
+    public EmpleadoDTO create(EmpleadoSaveDTO pojo) {
+        return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), EmpleadoDTO.class).getBody();
     }
 
-    public EmpleadoDto update(EmpleadoUpdateDto pojo) {
+    public EmpleadoDTO update(EmpleadoSaveDTO pojo) {
         return restTemplate.exchange(
                 GET_URL(),
                 HttpMethod.PUT,
                 new HttpEntity<>(pojo),
-                EmpleadoDto.class
+                EmpleadoDTO.class
         ).getBody();
     }
 

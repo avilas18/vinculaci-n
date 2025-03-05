@@ -1,10 +1,7 @@
 package com.ug.ec.service;
 
 import com.ug.ec.config.ApiRoutes;
-import com.ug.ec.pojos.receta.RecetaCreateDto;
-import com.ug.ec.pojos.receta.RecetaDto;
-import com.ug.ec.pojos.receta.RecetaSearchDto;
-import com.ug.ec.pojos.receta.RecetaUpdateDto;
+import com.ug.ec.pojos.receta.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -34,29 +31,29 @@ public class RecetaService {
         return this.apiBaseUrl + ApiRoutes.RECETAS;
     }
 
-    public List<RecetaDto> getAll() {
-        ResponseEntity<RecetaDto[]> response = restTemplate.getForEntity(GET_URL(), RecetaDto[].class);
-        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new RecetaDto[0]));
+    public List<RecetaDTO> getAll() {
+        ResponseEntity<RecetaDTO[]> response = restTemplate.getForEntity(GET_URL(), RecetaDTO[].class);
+        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new RecetaDTO[0]));
     }
 
-    public RecetaSearchDto getById(Long id) {
+    public RecetaDTO getById(Long id) {
         return restTemplate.getForObject(
                 GET_URL() + "/{id}",
-                RecetaSearchDto.class,
+                RecetaDTO.class,
                 id
         );
     }
 
-    public RecetaDto create(RecetaCreateDto pojo) {
-        return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), RecetaDto.class).getBody();
+    public RecetaDTO create(RecetaSaveDTO pojo) {
+        return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), RecetaDTO.class).getBody();
     }
 
-    public RecetaDto update(RecetaUpdateDto pojo) {
+    public RecetaDTO update(RecetaSaveDTO pojo) {
         return restTemplate.exchange(
                 GET_URL(),
                 HttpMethod.PUT,
                 new HttpEntity<>(pojo),
-                RecetaDto.class
+                RecetaDTO.class
         ).getBody();
     }
 

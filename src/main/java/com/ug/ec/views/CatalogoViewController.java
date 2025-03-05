@@ -1,6 +1,6 @@
 package com.ug.ec.views;
 
-import com.ug.ec.pojos.catalogo.CatalogoDto;
+import com.ug.ec.pojos.catalogo.*;
 import com.ug.ec.service.CatalogoService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -29,8 +29,8 @@ public class CatalogoViewController {
     }
 
     @PostMapping("/guardar")
-    public String createCatalogo(@ModelAttribute CatalogoDto catalogoDto) {
-        clientService.create(catalogoDto);
+    public String createCatalogo(@ModelAttribute CatalogoSaveDTO catalogoSaveDTO) {
+        clientService.create(catalogoSaveDTO);
         return "redirect:/catalogos/listcatalogo";
     }
 
@@ -46,7 +46,7 @@ public class CatalogoViewController {
         List<String> headers = List.of("ID", "Nombre del Catálogo", "Estado", "Fecha de Creación", "Fecha de Modificación");
 
         //Obtener datos del API
-        List<CatalogoDto> catalogos = clientService.getAll();
+        List<CatalogoDTO> catalogos = clientService.getAll();
 
         model.addAttribute("headers", headers);
         model.addAttribute("rows", catalogos);

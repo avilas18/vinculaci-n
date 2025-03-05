@@ -1,6 +1,7 @@
 
 <div th:fragment="personaform" style="max-width: 980px; margin: 0 auto;">
-    <form th:action="@{/personas/guardar}" method="POST" id="Validaciones">
+    <form th:action="@{/personas/guardar}" method="POST"
+    >
         <div class="card card-info">
             <div class="card-header">
                 <h3 class="card-title">INFORMACIÓN GENERAL</h3>
@@ -17,9 +18,15 @@
                         <div class="form-group">
                             <label for="cedula" class="form-label">Cédula de Identidad</label>
                             <div class="input-group">
-                                <span class="input-group-text"><i class="fas fa-id-card"></i></span>
-                                <input id="cedula" name="cedula" class="form-control" type="text" placeholder="Ingresar cédula" required>
-                                <button type="button" class="btn btn-info">Buscar</button>
+                                <!-- Formulario solo para la búsqueda de persona por cédula -->
+                                <!-- Formulario solo para buscar persona por cédula -->
+                                <form th:action="@{/personas/buscar}" method="GET" style="display: inline-flex;">
+                                    <input id="id" name="id" class="form-control" type="text" placeholder="Ingresar cédula" required>
+                                    <button type="submit" class="btn btn-info">
+                                        <i class="fas fa-search"></i> Buscar
+                                    </button>
+                                </form>
+
                             </div>
                         </div>
                     </div>
@@ -31,15 +38,16 @@
                             <label for="primerNombre">Primer Nombre</label>
                             <div class="input-group">
                                 <span class="input-group-text"><i class="fas fa-user"></i></span>
-                                <input id="primerNombre" name="primerNombre" class="form-control" type="text" placeholder="Ingresar primer nombre" required>
-                            </div>
+                                <input id="primerNombre" name="primerNombre" class="form-control" type="text"
+                                       placeholder="Ingresar primer nombre" th:value="${persona?.primerNombre}" required>                            </div>
                         </div>
                         <div class="form-group">
                             <label for="primerApellido">Apellido Paterno</label>
                             <div class="input-group">
                                 <span class="input-group-text"><i class="fas fa-user"></i></span>
-                                <input id="primerApellido" name="primerApellido" class="form-control" type="text" placeholder="Ingresar apellido paterno" required>
-                            </div>
+
+                                <input id="primerApellido" name="primerApellido" class="form-control" type="text"
+                                       placeholder="Ingresar apellido paterno" th:value="${persona?.primerApellido}" required>                            </div>
                         </div>
                     </div>
                     <div class="col-md-6">
@@ -47,15 +55,15 @@
                             <label for="segundoNombre">Segundo Nombre</label>
                             <div class="input-group">
                                 <span class="input-group-text"><i class="fas fa-user"></i></span>
-                                <input id="segundoNombre" name="segundoNombre" class="form-control" type="text" placeholder="Ingresar segundo nombre" required>
-                            </div>
+                                <input id="segundoNombre" name="segundoNombre" class="form-control" type="text"
+                                       placeholder="Ingresar segundo nombre" th:value="${persona?.segundoNombre}" required>                            </div>
                         </div>
                         <div class="form-group">
                             <label for="segundoApellido">Apellido Materno</label>
                             <div class="input-group">
                                 <span class="input-group-text"><i class="fas fa-user"></i></span>
-                                <input id="segundoApellido" name="segundoApellido" class="form-control" type="text" placeholder="Ingresar apellido materno" required>
-                            </div>
+                                <input id="segundoApellido" name="segundoApellido" class="form-control" type="text"
+                                       placeholder="Ingresar apellido materno" th:value="${persona?.segundoApellido}" required>                            </div>
                         </div>
                     </div>
                 </div>

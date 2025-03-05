@@ -1,7 +1,7 @@
 package com.ug.ec.service;
 
 import com.ug.ec.config.ApiRoutes;
-import com.ug.ec.pojos.pueblo.PuebloDto;
+import com.ug.ec.pojos.pueblo.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,29 +30,29 @@ public class PuebloService {
         return this.apiBaseUrl + ApiRoutes.PUEBLOS;
     }
 
-    public List<PuebloDto> getAll() {
-        ResponseEntity<PuebloDto[]> response = restTemplate.getForEntity(GET_URL(), PuebloDto[].class);
-        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new PuebloDto[0]));
+    public List<PuebloDTO> getAll() {
+        ResponseEntity<PuebloDTO[]> response = restTemplate.getForEntity(GET_URL(), PuebloDTO[].class);
+        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new PuebloDTO[0]));
     }
 
-    public PuebloDto getById(Long id) {
+    public PuebloDTO getById(Long id) {
         return restTemplate.getForObject(
                 GET_URL() + "/{id}",
-                PuebloDto.class,
+                PuebloDTO.class,
                 id
         );
     }
 
-    public PuebloDto create(PuebloDto pojo) {
-        return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), PuebloDto.class).getBody();
+    public PuebloDTO create(PuebloSaveDTO pojo) {
+        return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), PuebloDTO.class).getBody();
     }
 
-    public PuebloDto update(PuebloDto pojo) {
+    public PuebloDTO update(PuebloSaveDTO pojo) {
         return restTemplate.exchange(
                 GET_URL(),
                 HttpMethod.PUT,
                 new HttpEntity<>(pojo),
-                PuebloDto.class
+                PuebloDTO.class
         ).getBody();
     }
 

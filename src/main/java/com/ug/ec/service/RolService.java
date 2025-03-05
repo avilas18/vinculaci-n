@@ -1,8 +1,8 @@
 package com.ug.ec.service;
 
 import com.ug.ec.config.ApiRoutes;
-import com.ug.ec.pojos.permiso.PermisoDto;
-import com.ug.ec.pojos.rol.RolDto;
+import com.ug.ec.pojos.permiso.*;
+import com.ug.ec.pojos.rol.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -32,34 +32,34 @@ public class RolService {
         return this.apiBaseUrl + ApiRoutes.ROLES;
     }
 
-    public List<RolDto> getAll() {
-        ResponseEntity<RolDto[]> response = restTemplate.getForEntity(GET_URL(), RolDto[].class);
-        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new RolDto[0]));
+    public List<RolDTO> getAll() {
+        ResponseEntity<RolDTO[]> response = restTemplate.getForEntity(GET_URL(), RolDTO[].class);
+        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new RolDTO[0]));
     }
 
-    public RolDto getById(Long id) {
+    public RolDTO getById(Long id) {
         return restTemplate.getForObject(
                 GET_URL() + "/{id}",
-                RolDto.class,
+                RolDTO.class,
                 id
         );
     }
 
-    public RolDto create(RolDto pojo) {
+    public RolDTO create(RolSaveDTO pojo) {
         return restTemplate.exchange(
                 GET_URL(),
                 HttpMethod.POST,
                 new HttpEntity<>(pojo),
-                RolDto.class
+                RolDTO.class
         ).getBody();
     }
 
-    public RolDto update(RolDto pojo) {
+    public RolDTO update(RolSaveDTO pojo) {
         return restTemplate.exchange(
                 GET_URL(),
                 HttpMethod.PUT,
                 new HttpEntity<>(pojo),
-                RolDto.class
+                RolDTO.class
         ).getBody();
     }
 

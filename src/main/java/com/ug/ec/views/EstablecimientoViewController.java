@@ -1,7 +1,7 @@
 package com.ug.ec.views;
 
 
-import com.ug.ec.pojos.establecimiento.EstablecimientoDto;
+import com.ug.ec.pojos.establecimiento.*;
 import com.ug.ec.service.EstablecimientoService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -29,8 +29,8 @@ public class EstablecimientoViewController {
     }
 
     @PostMapping("/guardar")
-    public String create(@ModelAttribute EstablecimientoDto establecimientoDto)   {
-        clientService.create(establecimientoDto);
+    public String create(@ModelAttribute EstablecimientoSaveDTO establecimientoSaveDTO)   {
+        clientService.create(establecimientoSaveDTO);
         return "redirect:/establecimientos/listestablecimiento";
     }
 
@@ -43,7 +43,7 @@ public class EstablecimientoViewController {
 
         List<String> headers = List.of("ID", "Institución", "Establecimiento","Código único", "estado");
 
-        List<EstablecimientoDto> establecimientos = clientService.getAll();
+        List<EstablecimientoDTO> establecimientos = clientService.getAll();
 
         model.addAttribute("headers", headers);
         model.addAttribute("rows", establecimientos);

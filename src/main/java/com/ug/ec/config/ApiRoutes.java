@@ -34,7 +34,7 @@
         public static final String USUARIOS = "/api/usuarios";
         public static final String REGISTROCAMBIO = "/api/registros-cambios";
         public static final String PERMISOS = "/api/permisos";
-
+        public static final String DETALLE_CATALOGO = "/api/permisos";
 
 
     }

@@ -1,7 +1,7 @@
 package com.ug.ec.service;
 
 import com.ug.ec.config.ApiRoutes;
-import com.ug.ec.pojos.catalogo.CatalogoDto;
+import com.ug.ec.pojos.catalogo.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,30 +30,30 @@ public class CatalogoService {
         return this.apiBaseUrl + ApiRoutes.CATALOGOS;
     }
 
-    public List<CatalogoDto> getAll() {
-        ResponseEntity<CatalogoDto[]> response = restTemplate.getForEntity(GET_URL(), CatalogoDto[].class);
-        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new CatalogoDto[0]));
+    public List<CatalogoDTO> getAll() {
+        ResponseEntity<CatalogoDTO[]> response = restTemplate.getForEntity(GET_URL(), CatalogoDTO[].class);
+        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new CatalogoDTO[0]));
     }
 
-    public CatalogoDto getById(Long id) {
+    public CatalogoDTO getById(Long id) {
         return restTemplate.getForObject(
                 GET_URL() + "/{id}",
-                CatalogoDto.class,
+                CatalogoDTO.class,
                 id
         );
     }
 
 
-    public CatalogoDto create(CatalogoDto pojo) {
-        return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), CatalogoDto.class).getBody();
+    public CatalogoDTO create(CatalogoSaveDTO pojo) {
+        return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), CatalogoDTO.class).getBody();
     }
 
-    public CatalogoDto update(CatalogoDto pojo) {
+    public CatalogoDTO update(CatalogoSaveDTO pojo) {
         return restTemplate.exchange(
                 GET_URL(),
                 HttpMethod.PUT,
                 new HttpEntity<>(pojo),
-                CatalogoDto.class
+                CatalogoDTO.class
         ).getBody();
     }
 

@@ -1,6 +1,6 @@
 package com.ug.ec.views;
 
-import com.ug.ec.pojos.medicamento.MedicamentoDto;
+import com.ug.ec.pojos.medicamento.*;
 import com.ug.ec.service.MedicamentoService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -34,7 +34,7 @@ public class MedicamentoViewController {
         List<String> headers = List.of("ID", "NOMBRE", "DESCRIPCIÓN","PRECIO", "ID_PROVEEDOR");
 
         // Obtener datos del API de provincias
-        List<MedicamentoDto> medicamentos = clientService.getAll();
+        List<MedicamentoDTO> medicamentos = clientService.getAll();
 
         model.addAttribute("headers", headers);
         model.addAttribute("rows", medicamentos);

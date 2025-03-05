@@ -1,9 +1,7 @@
 package com.ug.ec.service;
 
-import com.ug.ec.pojos.nacionalidad_etnica.NacionalidadEtnicaDto;
-import com.ug.ec.pojos.nacionalidad_etnica.NacionalidadEtnicaSearchDto;
-import com.ug.ec.pojos.nacionalidad_etnica.NacionalidadEtnicaCreateDto;
-import com.ug.ec.pojos.nacionalidad_etnica.NacionalidadEtnicaUpdateDto;
+import com.ug.ec.pojos.nacionalidadetnica.*;
+
 import com.ug.ec.config.ApiRoutes;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -34,30 +32,30 @@ public class NacionalidadEtnicaService {
         return this.apiBaseUrl + ApiRoutes.NACIONALIDADES_ETNICAS;
     }
 
-    public List<NacionalidadEtnicaDto> getAll() {
-        ResponseEntity<NacionalidadEtnicaDto[]> response = restTemplate.getForEntity(GET_URL(), NacionalidadEtnicaDto[].class);
-        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new NacionalidadEtnicaDto[0]));
+    public List<NacionalidadEtnicaDTO> getAll() {
+        ResponseEntity<NacionalidadEtnicaDTO[]> response = restTemplate.getForEntity(GET_URL(), NacionalidadEtnicaDTO[].class);
+        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new NacionalidadEtnicaDTO[0]));
     }
 
-    public NacionalidadEtnicaSearchDto getById(Long id) {
-        return restTemplate.getForObject(GET_URL() + "/{id}", NacionalidadEtnicaSearchDto.class, id);
+    public NacionalidadEtnicaDTO getById(Long id) {
+        return restTemplate.getForObject(GET_URL() + "/{id}", NacionalidadEtnicaDTO.class, id);
     }
 
-    public NacionalidadEtnicaDto create(NacionalidadEtnicaCreateDto dto) {
+    public NacionalidadEtnicaDTO create(NacionalidadEtnicaSaveDTO dto) {
         return restTemplate.exchange(
                 GET_URL(),
                 HttpMethod.POST,
                 new HttpEntity<>(dto),
-                NacionalidadEtnicaDto.class
+                NacionalidadEtnicaDTO.class
         ).getBody();
     }
 
-    public NacionalidadEtnicaDto update(NacionalidadEtnicaUpdateDto dto) {
+    public NacionalidadEtnicaDTO update(NacionalidadEtnicaSaveDTO dto) {
         return restTemplate.exchange(
                 GET_URL(),
                 HttpMethod.PUT,
                 new HttpEntity<>(dto),
-                NacionalidadEtnicaDto.class
+                NacionalidadEtnicaDTO.class
         ).getBody();
     }
 
