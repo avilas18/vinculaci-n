@@ -32,9 +32,9 @@ public class MedicamentoStockViewController {
         model.addAttribute("title", "MedicamentosStock");
         model.addAttribute("headerTitle", "Consultar Stock Medicamentos");
         List<String> headers = List.of("ID", "Nombre", "presentacion","concentracion", "Laboratorio fabricante",
-                "fecha Fabricacion","fecha Caducidad","Lote","fecha Caducidad", "Registro sanitario","información extra",
-                "Codigo", "Stock inicial", "Stock Actual","Ubicación", "Observaciones","fechaUltimaObservacion", "fechaProximaObservacion",
-                "responsableIngreso", "idMedicamento");
+                "fecha Fabricacion","fecha Caducidad","Lote","Registro sanitario","información extra",
+                "Codigo Barra", "Stock inicial", "Stock Actual","Ubicación Almacen", "Observaciones","fecha Ultima Reposicion", "fecha Proxima Reposicion",
+                "responsable Ingreso", "id_Medicamento");
 
 
         List<MedicamentoStockDTO> medicamentos_stock = clientService.getAll();

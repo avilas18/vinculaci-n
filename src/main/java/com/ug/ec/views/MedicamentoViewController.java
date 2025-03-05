@@ -31,7 +31,7 @@ public class MedicamentoViewController {
         model.addAttribute("tipo", "medicamentolist");
         model.addAttribute("title", "Medicamentos");
         model.addAttribute("headerTitle", "Consultar Medicamentos");
-        List<String> headers = List.of("ID", "NOMBRE", "DESCRIPCIÓN","PRECIO", "ID_PROVEEDOR");
+        List<String> headers = List.of("ID", "NOMBRE MEDICAMENTO", "DESCRIPCIÓN","PRECIO", "ID_PROVEEDOR");
 
         // Obtener datos del API de provincias
         List<MedicamentoDTO> medicamentos = clientService.getAll();

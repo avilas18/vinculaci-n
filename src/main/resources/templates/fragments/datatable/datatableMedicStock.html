@@ -16,7 +16,7 @@
         <!-- Filas dinámicas -->
         <tr th:each="item : ${items}">
           <td th:text="${item.id}"></td>
-          <td th:text="${item.nombre}"></td>
+          <td th:text="${item.nombreMedicamento}"></td>
           <td th:text="${item.presentacion}"></td>
           <td th:text="${item.concentracion}"></td>
           <td th:text="${item.laboratorioFabricante}"></td>
@@ -25,15 +25,15 @@
           <td th:text="${item.lote}"></td>
           <td th:text="${item.registroSanitario}"></td>
           <td th:text="${item.informacionExtra}"></td>
-          <td th:text="${item.codigoBarras}"></td>
-          <td th:text="${item.stokInicial}"></td>
-          <td th:text="${item.stokActual}"></td>
-          <td th:text="${item.ubicacionAlamacen}"></td>
+          <td th:text="${item.codigoBarra}"></td>
+          <td th:text="${item.stockInicial}"></td>
+          <td th:text="${item.stockActual}"></td>
+          <td th:text="${item.ubicacionAlmacen}"></td>
           <td th:text="${item.observaciones}"></td>
-          <td th:text="${item.fechaUltimaObservacion}"></td>
-          <td th:text="${item.fechaProximaObservacion}"></td>
-          <td th:text="${item.responsableIngreso}"></td>
-          <td th:text="${item.idMedicamento}"></td>
+          <td th:text="${item.fechaUltimaReposicion}"></td>
+          <td th:text="${item.fechaProximaReposicion}"></td>
+          <td th:text="${item.reponsableIngreso}"></td>
+          <td th:text="${item.medicamento.id}"></td>
         </tr>
         </tbody>
       </table>
