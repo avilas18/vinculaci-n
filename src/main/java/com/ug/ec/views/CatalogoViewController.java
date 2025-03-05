@@ -43,7 +43,7 @@ public class CatalogoViewController {
         model.addAttribute("headerTitle", "Consultar Catalogos");
 
         //Cabeceras de la tabla
-        List<String> headers = List.of("ID", "Nombre del Catálogo", "Estado", "Fecha de Creación", "Fecha de Modificación");
+        List<String> headers = List.of("ID", "Nombre del Catálogo", "Estado");
 
         //Obtener datos del API
         List<CatalogoDTO> catalogos = clientService.getAll();

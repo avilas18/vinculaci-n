@@ -20,10 +20,10 @@
         <!-- Filas dinámicas -->
         <tr th:each="item : ${items}">
           <td th:text="${item.id}"></td>
-          <td th:text="${item.nombreRol}"></td>
-          <td th:text="${item.descripcion}"></td>
-          <td th:text="${item.fechaCreacion}"></td>
-          <td th:text="${item.fechaModificacion}"></td>
+          <td th:text="${item.name}"></td>
+<!--          <td th:text="${item.descripcion}"></td>-->
+<!--          <td th:text="${item.fechaCreacion}"></td>-->
+<!--          <td th:text="${item.fechaModificacion}"></td>-->
         </tr>
         </tbody>
       </table>

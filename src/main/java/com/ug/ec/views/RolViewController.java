@@ -34,7 +34,7 @@ public class RolViewController {
         model.addAttribute("headerTitle", "Consultar Roles");
 
         // Cabeceras de la tabla
-        List<String> headers = List.of("ID", "Nombre del Rol", "Descripción", "Fecha de Creación", "Fecha de Modificación");
+        List<String> headers = List.of("ID", "Nombre del Rol");
 
         // Obtener datos del API
         List<RolDTO> roles = rolService.getAll();
