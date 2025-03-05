@@ -35,8 +35,8 @@ public class PacienteViewController {
         model.addAttribute("headerTitle", "Consultar Pacientes");
 
         // Cabeceras de la tabla
-        List<String> headers = List.of("ID", "Primer Apellido", "Segundo Apellido", "Primer Nombre", "Cédula", "Barrio",
-                "Nacionalidad Étnica", "Condición Edad", "Calle Principal", "Calle Secundaria", "Referencia");
+        List<String> headers = List.of("ID", "fechaNacimiento", "lugarNacimiento", "edad", "callePrincipal", "calleSecundaria",
+                "referenciaLugar", "usuario", "persona", "nacionalidadEtnica", "barrio");
 
         // Obtener datos del API
         List<PacienteDTO> pacientes = clientService.getAll();

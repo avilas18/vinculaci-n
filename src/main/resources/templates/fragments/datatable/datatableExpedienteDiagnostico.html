@@ -15,13 +15,13 @@
         <tbody>
         <!-- Filas dinámicas -->
         <tr th:each="item : ${items}">
-          <td th:text="${item.idExpediente}"></td>
-          <td th:text="${item.idMedico}"></td>
+          <td th:text="${item.id}"></td>
           <td th:text="${item.edad}"></td>
           <td th:text="${item.peso}"></td>
           <td th:text="${item.altura}"></td>
-          <td th:text="${item.presionArteriar}"></td>
-          <td th:text="${item.fechaCreacion}"></td>
+          <td th:text="${item.presionArterial}"></td>
+          <td th:text="${item.medico.id}"></td>
+          <td th:text="${item.expediente.id}"></td>
         </tr>
         </tbody>
       </table>

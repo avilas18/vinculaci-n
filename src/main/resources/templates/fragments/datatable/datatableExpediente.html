@@ -17,10 +17,10 @@
         <tr th:each="item : ${items}">
           <td th:text="${item.id}"></td>
           <td th:text="${item.observaciones}"></td>
+          <td th:text="${item.paciente.id}"></td>
           <td th:text="${item.estado}"></td>
-          <td th:text="${item.fechaCreacion}"></td>
-          <td th:text="${item.fechaModificacion}"></td>
-          <td th:text="${item.idPaciente}"></td>
+<!--          <td th:text="${item.fechaModificacion}"></td>-->
+<!--          <td th:text="${item.idPaciente}"></td>-->
         </tr>
         </tbody>
       </table>

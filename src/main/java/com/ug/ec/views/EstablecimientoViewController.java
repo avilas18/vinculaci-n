@@ -41,7 +41,7 @@ public class EstablecimientoViewController {
         model.addAttribute("title", "Establecimiento");
         model.addAttribute("headerTitle", "Consultar Establecimiento");
 
-        List<String> headers = List.of("ID", "Institución", "Establecimiento","Código único", "estado");
+        List<String> headers = List.of("ID", "Institución", "Establecimiento", "Fecha de Creacion", "Código único", "estado");
 
         List<EstablecimientoDTO> establecimientos = clientService.getAll();
 
