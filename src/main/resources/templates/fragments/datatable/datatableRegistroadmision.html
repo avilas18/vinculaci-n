@@ -19,12 +19,11 @@
         <!-- Filas dinámicas -->
         <tr th:each="item : ${items}">
           <td th:text="${item.id}"></td>
-          <td th:text="${item.idUsuario}"></td>
-          <td th:text="${item.idEstablecimiento}"></td>
-          <td th:text="${item.observaciones}"></td>
           <td th:text="${item.fechaAdmision}"></td>
           <td th:text="${item.observacion}"></td>
+          <td th:text="${item.establecimiento.id}"></td> <!-- Suponiendo que 'nombre' es un atributo de EstablecimientoSimpleDTO -->
         </tr>
+
         </tbody>
       </table>
     </div>
