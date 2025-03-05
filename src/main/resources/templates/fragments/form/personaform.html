@@ -1,7 +1,29 @@
-
 <div th:fragment="personaform" style="max-width: 980px; margin: 0 auto;">
-    <form th:action="@{/personas/guardar}" method="POST"
-    >
+    <!-- Formulario para buscar por ID -->
+    <form th:action="@{/personas/buscar}" method="POST">
+        <div class="card card-info">
+            <div class="card-header">
+                <h3 class="card-title">INFORMACIÓN GENERAL</h3>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="id">ID</label>
+                            <div class="input-group">
+                                <input id="id" name="id" class="form-control" type="text" placeholder="Ingresar ID" required>
+                                <button type="submit" class="btn btn-info">
+                                    <i class="fas fa-search"></i> Buscar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <form th:action="@{/personas/guardar}" method="POST" id="Validaciones">
         <div class="card card-info">
             <div class="card-header">
                 <h3 class="card-title">INFORMACIÓN GENERAL</h3>
@@ -16,17 +38,11 @@
                 <div class="row">
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label for="cedula" class="form-label">Cédula de Identidad</label>
+                            <label for="cedula">Cedula Identidad</label>
                             <div class="input-group">
-                                <!-- Formulario solo para la búsqueda de persona por cédula -->
-                                <!-- Formulario solo para buscar persona por cédula -->
-                                <form th:action="@{/personas/buscar}" method="GET" style="display: inline-flex;">
-                                    <input id="id" name="id" class="form-control" type="text" placeholder="Ingresar cédula" required>
-                                    <button type="submit" class="btn btn-info">
-                                        <i class="fas fa-search"></i> Buscar
-                                    </button>
-                                </form>
-
+                                <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                <input id="cedula" name="cedula" class="form-control" type="text"
+                                       placeholder="Ingresar la cedula " th:value="${persona?.cedula}" required>
                             </div>
                         </div>
                     </div>
@@ -63,7 +79,8 @@
                             <div class="input-group">
                                 <span class="input-group-text"><i class="fas fa-user"></i></span>
                                 <input id="segundoApellido" name="segundoApellido" class="form-control" type="text"
-                                       placeholder="Ingresar apellido materno" th:value="${persona?.segundoApellido}" required>                            </div>
+                                       placeholder="Ingresar apellido materno" th:value="${persona?.segundoApellido}" required>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -74,7 +91,7 @@
                             <label for="correoElectronico">Correo Electrónico</label>
                             <div class="input-group">
                                 <span class="input-group-text"><i class="fas fa-envelope"></i></span>
-                                <input id="correoElectronico" name="correoElectronico" type="email" class="form-control" placeholder="Ingresar correo electrónico" required>
+                                <input id="correoElectronico" name="correoElectronico" type="email" class="form-control" placeholder="Ingresar correo electrónico" th:value="${persona?.correoElectronico}"required>
                             </div>
                         </div>
                     </div>
@@ -83,7 +100,7 @@
                             <label for="telefono">Teléfono</label>
                             <div class="input-group">
                                 <span class="input-group-text"><i class="fas fa-phone"></i></span>
-                                <input id="telefono" name="telefono" class="form-control" type="text" placeholder="Ingresar teléfono" required>
+                                <input id="telefono" name="telefono" class="form-control" type="text" placeholder="Ingresar teléfono" th:value="${persona?.telefono}"required>
                             </div>
                         </div>
                     </div>
@@ -95,7 +112,7 @@
                             <label for="direccion">Dirección General</label>
                             <div class="input-group">
                                 <span class="input-group-text"><i class="fas fa-map-marker-alt"></i></span>
-                                <input id="direccion" name="direccion" class="form-control" type="text" placeholder="Ingresar dirección" required>
+                                <input id="direccion" name="direccion" class="form-control" type="text" placeholder="Ingresar dirección" th:value="${persona?.direccion}"required>
                             </div>
                         </div>
                     </div>
@@ -105,17 +122,15 @@
                     <label for="estado">Estado Civil</label>
                     <div class="input-group">
                         <span class="input-group-text"><i class="fas fa-info-circle"></i></span>
-                        <select class="form-control" id="estado" name="estado">
-                            <option value="" disabled selected>Seleccione un estado</option>
-                            <option value="S">Soltero</option>
-                            <option value="C">Casado</option>
-                            <option value="D">Divorciado</option>
-                            <option value="V">Viudo</option>
-                            <option value="U">Unido</option>
-                            <option value="H">Unión de hecho</option>
-                        </select>
+                        <input list="estados" class="form-control" id="estado" name="estado" th:value="${persona?.estado}" placeholder="Selecciona o escribe un estado">
+                        <datalist id="estados">
+                            <option value="A">Activo</option>
+                            <option value="P">Pendiente</option>
+                        </datalist>
                     </div>
                 </div>
+
+
             </div>
 
             <div class="card-footer">
@@ -127,5 +142,5 @@
                 </button>
             </div>
         </div>
-    </form>
+          </form>
 </div>

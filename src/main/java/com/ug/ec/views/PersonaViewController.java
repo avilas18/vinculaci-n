@@ -1,14 +1,12 @@
 package com.ug.ec.views;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.ug.ec.pojos.persona.*;
 import com.ug.ec.service.PersonaService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -34,18 +32,7 @@ public class PersonaViewController {
         return "redirect:/personas/listpersona";
     }
 
-    @PostMapping("/buscar")
-    public String buscarPersona(@ModelAttribute("id") Long id, Model model) {
-        PersonaDTO persona = clientService.getById(id);
 
-        if (persona == null) {
-            model.addAttribute("mensaje", "No se encontró la persona con la cédula: " + id);
-            return "personas/form"; // Vuelve al formulario sin datos
-        }
-
-        model.addAttribute("persona", persona); // Agrega los datos encontrados al modelo
-        return "personas/form"; // Vuelve a cargar la vista del formulario con los datos
-    }
 
     @GetMapping("/listpersona")
     public String getAllPersonas(Model model) {
@@ -57,7 +44,7 @@ public class PersonaViewController {
 
         // Cabeceras de la tabla
         List<String> headers = List.of("ID", "Primer Apellido", "Segundo Apellido", "Primer Nombre", "Segundo Nombre",
-                "Cédula", "Teléfono", "Dirección", "Correo Electrónico");
+                "Cédula", "Teléfono", "Dirección", "Correo Electrónico", "Estado");
 
 
         List<PersonaDTO> personas = clientService.getAll();
@@ -67,4 +54,26 @@ public class PersonaViewController {
 
         return "layout";
     }
+
+    // En tu método buscarPersona
+    @PostMapping("/buscar")
+    public String buscarPersona(@ModelAttribute("id") Long id, Model model, RedirectAttributes redirectAttributes) {
+        // Llamamos al servicio para obtener los datos de la persona por ID
+        PersonaDTO persona = clientService.getById(id);
+
+        // Si la persona no se encuentra
+        if (persona == null) {
+            model.addAttribute("mensaje", "No se encontró la persona con la cédula: " + id);
+            return "redirect:/personas/form"; // Redirigir al formulario
+        }
+
+        // Si la persona se encuentra, agregamos los datos al modelo
+        redirectAttributes.addFlashAttribute("persona", persona); // Usamos addFlashAttribute para que sobrevivan al redireccionamiento
+
+        return "redirect:/personas/form"; // Redirige de nuevo al formulario
+    }
+
+
+
+
 }

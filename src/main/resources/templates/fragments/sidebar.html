@@ -45,17 +45,30 @@
                     <li class="nav-header"><strong>PACIENTES</strong></li>
 
                     <li class="nav-item">
-                        <a th:href="@{/pacientes/formPacientes}" class="nav-link">
-                            <i class="nav-icon fas fa-user-plus"></i>
-                            <p>Registro De Paciente</p>
-                        </a>
-                    </li>
 
-                    <li class="nav-item">
-                        <a th:href="@{/pacientes/list}" class="nav-link">
-                            <i class="nav-icon fas fa-users"></i>
-                            <p>Lista De Pacientes</p>
+                        <a href="#" class="nav-link">
+                            <i class="nav-icon fas fa-edit"></i>
+                            <p>
+                                Pacientes
+                                <i class="fas fa-angle-left right"></i>
+                            </p>
                         </a>
+
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a th:href="@{/pacientes/formPacientes}" class="nav-link">
+                                <i class="nav-icon fas fa-user-plus"></i>
+                                <p>Registro De Paciente</p>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a th:href="@{/pacientes/list}" class="nav-link">
+                                <i class="nav-icon fas fa-users"></i>
+                                <p>Lista De Pacientes</p>
+                            </a>
+                        </li>
+                    </ul>
                     </li>
 
 
