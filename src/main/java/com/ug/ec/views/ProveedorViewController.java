@@ -32,7 +32,8 @@ public class ProveedorViewController {
         model.addAttribute("tipo", "proveedorlist");
         model.addAttribute("title", "Proveedor");
         model.addAttribute("headerTitle", "Consultar Proveedor");
-        List<String> headers = List.of("ID", "Nombre", "ruc", "Direccion", "Celular", "Telefono", "Condiciones", "Fecha creación", "fecha modificación");
+        List<String> headers = List.of("ID", "Nombre Proveedor", "RUC", "Dirección", "Celular", "Ciudad", "Correo", "Telefono Vendedor", "Condiciones de Entrega");
+
 
         List<ProveedorDTO> proveedores = clientService.getAll();
 
