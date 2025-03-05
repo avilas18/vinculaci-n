@@ -31,23 +31,25 @@
               </div>
             </div>
 
-            <div class="form-group">
-              <label for="unicodigo">Código único</label>
-              <div class="input-group">
-                <div class="input-group-prepend">
-                  <span class="input-group-text"><i class="fas fa-key"></i></span>
+            <!-- Fila con Código Único y Fecha de Creación -->
+            <div class="row">
+              <div class="form-group col-md-6">
+                <label for="unicodigo">Código único</label>
+                <div class="input-group">
+                  <div class="input-group-prepend">
+                    <span class="input-group-text"><i class="fas fa-key"></i></span>
+                  </div>
+                  <input type="number" name="unicodigo" class="form-control" id="unicodigo" required>
                 </div>
-                <input type="number" name="unicodigo" class="form-control" id="unicodigo" required>
               </div>
-            </div>
 
-
-            <div class="form-group col-md-12">
-              <label for="fechaCreacion">Fecha de Creación</label>
-              <div class="input-group date" id="fechaCreacion" data-target-input="nearest">
-                <input type="text" name="fechaCreacion" class="form-control datetimepicker-input" data-target="#fechaCreacion" required />
-                <div class="input-group-append" data-target="#fechaCreacion" data-toggle="datetimepicker">
-                  <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+              <div class="form-group col-md-6">
+                <label for="fechaCreacion">Fecha de Creación</label>
+                <div class="input-group date" id="fechaCreacion" data-target-input="nearest">
+                  <input type="text" name="fechaCreacion" class="form-control datetimepicker-input" data-target="#fechaCreacion" required />
+                  <div class="input-group-append" data-target="#fechaCreacion" data-toggle="datetimepicker">
+                    <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                  </div>
                 </div>
               </div>
             </div>
