@@ -1,7 +1,6 @@
 
 <div th:fragment="personaform" style="max-width: 980px; margin: 0 auto;">
-    <form th:action="@{/personas/guardar}" method="POST"
-    >
+    <form th:action="@{/personas/guardar}" method="POST" id="Validaciones">
         <div class="card card-info">
             <div class="card-header">
                 <h3 class="card-title">INFORMACIÓN GENERAL</h3>
@@ -17,11 +16,11 @@
                     <div class="col-md-6">
                         <div class="form-group">
                             <label for="cedula" class="form-label">Cédula de Identidad</label>
-                            <div class="input-group">
+                            <div class="input-group" id="cedula">
                                 <!-- Formulario solo para la búsqueda de persona por cédula -->
                                 <!-- Formulario solo para buscar persona por cédula -->
                                 <form th:action="@{/personas/buscar}" method="GET" style="display: inline-flex;">
-                                    <input id="id" name="id" class="form-control" type="text" placeholder="Ingresar cédula" required>
+                                    <input id="id" name="cedula" class="form-control" type="text" placeholder="Ingresar cédula" required>
                                     <button type="submit" class="btn btn-info">
                                         <i class="fas fa-search"></i> Buscar
                                     </button>
@@ -107,12 +106,13 @@
                         <span class="input-group-text"><i class="fas fa-info-circle"></i></span>
                         <select class="form-control" id="estado" name="estado">
                             <option value="" disabled selected>Seleccione un estado</option>
-                            <option value="S">Soltero</option>
-                            <option value="C">Casado</option>
-                            <option value="D">Divorciado</option>
-                            <option value="V">Viudo</option>
-                            <option value="U">Unido</option>
-                            <option value="H">Unión de hecho</option>
+                            <option value="A">Activo</option>
+                            <option value="P">Pendiente</option>
+<!--                            <option value="C">Casado</option>-->
+<!--                            <option value="D">Divorciado</option>-->
+<!--                            <option value="V">Viudo</option>-->
+<!--                            <option value="U">Unido</option>-->
+<!--                            <option value="H">Unión de hecho</option>-->
                         </select>
                     </div>
                 </div>
