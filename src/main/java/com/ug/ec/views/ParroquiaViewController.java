@@ -42,18 +42,25 @@ public class ParroquiaViewController {
 //        return "redirect:/parroquias/listparroquia";  // Redirigir a la lista de parroquias
 //    }
 
+    @PostMapping("/guardar")
+    public String createParroquia(@ModelAttribute ParroquiaSaveDTO parroquiaSaveDTO){
+        // Usamos el servicio para crear la provincia
+        clientService.create(parroquiaSaveDTO);
+        return "redirect:/parroquias/listparroquia";
+    }
+
     @GetMapping("/listparroquia")
     public String getAllParroquias(Model model) {
         // Cabeceras de la tabla establecimiento
         model.addAttribute("tipo", "parroquialist");
         model.addAttribute("title", "Parroquia");
         model.addAttribute("headerTitle", "Consultar Parroquia");
-        List<String> headers = List.of("ID", "Nombre", "Canton");
+        List<String> headers = List.of("ID", "Nombre","Canton", "Estado");
 
         List<ParroquiaDTO> parroquias = clientService.getAll();
 
         model.addAttribute("headers", headers);
-        model.addAttribute("items", parroquias);  // Cambia de "rows" a "items"
+        model.addAttribute("rows", parroquias);  // Cambia de "rows" a "items"
 
         return "layout";
     }
