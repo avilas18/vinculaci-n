@@ -34,7 +34,8 @@ public class RegistroadmisionViewController {
         model.addAttribute("headerTitle", "Consultar Registro Admision");
 
         // Cabeceras de la tabla
-        List<String> headers = List.of("ID", "ID Usuario", "ID Establecimiento","Fecha Admision", "Observaciones");
+        List<String> headers = List.of("ID", "Fecha Admisión", "Observación", "Establecimiento");
+
 
         // Obtener datos del API
         List<RegistroAdmisionDTO> registros_admision = registroAdmisionService.getAll();
