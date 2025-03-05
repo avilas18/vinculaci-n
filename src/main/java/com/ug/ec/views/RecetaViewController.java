@@ -34,7 +34,8 @@ public class RecetaViewController {
         model.addAttribute("headerTitle", "Consultar Receta");
 
         // Cabeceras de la tabla
-        List<String> headers = List.of("ID","ID Paciente", "Observaciones", "Indicaciones", "Fecha de Creación", "Fecha de Modificación");
+        List<String> headers = List.of("ID", "ID Paciente", "ID Expediente Diagnóstico", "Observaciones", "Indicaciones", "Estado");
+
 
         // Obtener datos del API
         List<RecetaDTO> recetas = recetaService.getAll();
