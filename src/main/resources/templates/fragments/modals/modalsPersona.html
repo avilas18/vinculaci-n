@@ -1,0 +1,129 @@
+<div th:fragment="modalsPersona">
+    <div class="modal fade" id="personaModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <form th:action="@{/personas/actualizar}" method="POST">
+                    <div class="modal-header bg-info">
+                        <h5 class="modal-title">Editar Persona</h5>
+                        <button type="button" class="close" data-dismiss="modal">
+                            <span>&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="hidden" name="id" id="personaId">
+
+                        <!-- Fila para la cédula -->
+                        <div class="form-group">
+                            <label>Cédula</label>
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text"><i class="fas fa-id-card"></i></span>
+                                </div>
+                                <input type="text" name="cedula" id="personaCedula" class="form-control" required>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <!-- Primer Nombre -->
+                                <div class="form-group">
+                                    <label>Primer Nombre</label>
+                                    <div class="input-group">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                        </div>
+                                        <input type="text" name="primerNombre" id="personaPrimerNombre" class="form-control" required>
+                                    </div>
+                                </div>
+
+                                <!-- Primer Apellido -->
+                                <div class="form-group">
+                                    <label>Primer Apellido</label>
+                                    <div class="input-group">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                        </div>
+                                        <input type="text" name="primerApellido" id="personaPrimerApellido" class="form-control" required>
+                                    </div>
+                                </div>
+
+                                <!-- Correo Electrónico -->
+                                <div class="form-group">
+                                    <label>Correo Electrónico</label>
+                                    <div class="input-group">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                                        </div>
+                                        <input type="email" name="correoElectronico" id="personaCorreoElectronico" class="form-control">
+                                    </div>
+                                </div>
+
+                                <!-- Dirección -->
+                                <div class="form-group">
+                                    <label>Dirección</label>
+                                    <div class="input-group">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"><i class="fas fa-map-marker-alt"></i></span>
+                                        </div>
+                                        <input type="text" name="direccion" id="personaDireccion" class="form-control">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <!-- Segundo Nombre -->
+                                <div class="form-group">
+                                    <label>Segundo Nombre</label>
+                                    <div class="input-group">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                        </div>
+                                        <input type="text" name="segundoNombre" id="personaSegundoNombre" class="form-control">
+                                    </div>
+                                </div>
+
+                                <!-- Segundo Apellido -->
+                                <div class="form-group">
+                                    <label>Segundo Apellido</label>
+                                    <div class="input-group">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                        </div>
+                                        <input type="text" name="segundoApellido" id="personaSegundoApellido" class="form-control" required>
+                                    </div>
+                                </div>
+
+                                <!-- Teléfono -->
+                                <div class="form-group">
+                                    <label>Teléfono</label>
+                                    <div class="input-group">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"><i class="fas fa-phone"></i></span>
+                                        </div>
+                                        <input type="text" name="telefono" id="personaTelefono" class="form-control">
+                                    </div>
+                                </div>
+
+                                <!-- Estado -->
+                                <div class="form-group">
+                                    <label>Estado</label>
+                                    <select class="form-control" id="personaEstado" name="estado">
+                                        <option value="" disabled selected>Seleccione un estado</option>
+                                        <option value="A">Activo</option>
+                                        <option value="I">Inactivo</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-info">Actualizar</button>
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

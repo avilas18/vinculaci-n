@@ -35,9 +35,21 @@
           <td th:text="${item.correoElectronico}"></td>
           <td th:text="${item.estado}"></td>
           <td>
-            <a th:href="@{/personas/editar/{id}(id=${item.id})}" class="btn btn-warning btn-sm">
+            <a href="#" class="btn btn-warning btn-sm editar-persona"
+               th:data-id="${item.id}"
+               th:data-primer-apellido="${item.primerApellido}"
+               th:data-segundo-apellido="${item.segundoApellido}"
+               th:data-primer-nombre="${item.primerNombre}"
+               th:data-segundo-nombre="${item.segundoNombre}"
+               th:data-cedula="${item.cedula}"
+               th:data-telefono="${item.telefono}"
+               th:data-direccion="${item.direccion}"
+               th:data-correo-electronico="${item.correoElectronico}"
+               th:data-estado="${item.estado}"
+               data-toggle="modal" data-target="#personaModal">
               <i class="fas fa-edit"></i>
             </a>
+
             <a th:href="@{/personas/eliminar/{id}(id=${item.id})}"
                class="btn btn-danger btn-sm"
                onclick="return confirm('¿Estás seguro de eliminar este registro?');">
@@ -49,4 +61,5 @@
       </table>
     </div>
   </div>
+  <div th:replace="fragments/modals/modalsPersona :: modalsPersona"></div>
 </div>

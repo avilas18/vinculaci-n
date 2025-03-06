@@ -73,6 +73,28 @@ public class PersonaViewController {
         return "redirect:/personas/form"; // Redirige de nuevo al formulario
     }
 
+    @GetMapping("/editar/{id}")
+    public String editarPersona(@PathVariable("id") Long id, Model model) {
+        PersonaDTO persona = clientService.getById(id);
+        if (persona == null) {
+            model.addAttribute("mensaje", "No se encontró la persona con ID: " + id);
+            return "redirect:/personas/listpersona";
+        }
+        model.addAttribute("persona", persona);
+        return "layout"; // Aquí carga el modal con los datos
+    }
+
+    @PostMapping("/actualizar")
+    public String actualizarPersona(@ModelAttribute PersonaSaveDTO personaSaveDTO, RedirectAttributes redirectAttributes) {
+        try {
+            clientService.update(personaSaveDTO);
+            redirectAttributes.addFlashAttribute("mensaje", "Persona actualizada exitosamente");
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("mensaje", "Error al actualizar la persona: " + e.getMessage());
+        }
+        return "redirect:/personas/listpersona";
+    }
+
 
     @GetMapping("/eliminar/{id}")
     public String deletePersona(@PathVariable("id") Long id, RedirectAttributes redirectAttributes) {
