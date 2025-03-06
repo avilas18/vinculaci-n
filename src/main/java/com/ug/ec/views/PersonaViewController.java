@@ -55,15 +55,15 @@ public class PersonaViewController {
         return "layout";
     }
 
-    // En tu método buscarPersona
+    // En tu metodo buscarPersona
     @PostMapping("/buscar")
-    public String buscarPersona(@ModelAttribute("id") Long id, Model model, RedirectAttributes redirectAttributes) {
+    public String buscarPersona(@ModelAttribute("cedula") String cedula, Model model, RedirectAttributes redirectAttributes) {
         // Llamamos al servicio para obtener los datos de la persona por ID
-        PersonaDTO persona = clientService.getById(id);
+        PersonaDTO persona = clientService.getByCedula(cedula);
 
         // Si la persona no se encuentra
         if (persona == null) {
-            model.addAttribute("mensaje", "No se encontró la persona con la cédula: " + id);
+            model.addAttribute("mensaje", "No se encontró la persona con la cédula: " + cedula);
             return "redirect:/personas/form"; // Redirigir al formulario
         }
 

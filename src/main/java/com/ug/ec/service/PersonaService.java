@@ -45,6 +45,15 @@ public class PersonaService {
         );
     }
 
+    public PersonaDTO getByCedula(String cedula) {
+        return restTemplate.getForObject(
+                GET_URL() + "/cedula/{cedula}",
+                PersonaDTO.class,
+                cedula
+        );
+    }
+
+
 
     public PersonaDTO create(PersonaSaveDTO pojo) {
         return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), PersonaDTO.class).getBody();
