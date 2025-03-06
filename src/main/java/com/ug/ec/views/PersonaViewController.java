@@ -74,6 +74,24 @@ public class PersonaViewController {
     }
 
 
+    @GetMapping("/eliminar/{id}")
+    public String deletePersona(@PathVariable("id") Long id, RedirectAttributes redirectAttributes) {
+        try {
+            PersonaDTO persona = clientService.getById(id);
+            if (persona == null) {
+                redirectAttributes.addFlashAttribute("mensaje", "No se encontró la persona con ID: " + id);
+                return "redirect:/personas/listpersona";
+            }
+            clientService.delete(id);
+            redirectAttributes.addFlashAttribute("mensaje", "Persona eliminada exitosamente");
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("mensaje", "Error al eliminar la persona: " + e.getMessage());
+        }
+        return "redirect:/personas/listpersona";
+    }
+
+
+
 
 
 }
