@@ -32,24 +32,26 @@
           <td th:text="${item.unicodigo}"></td>
           <td th:text="${item.estado}"></td>
           <td>
-            <!-- Botón para editar -->
-            <a href="#" class="btn btn-warning btn-sm editar-establecimiento"
-               th:data-id="${item.id}"
-               th:data-institucion-sistema="${item.institucionSistema}"
-               th:data-establecimiento-salud="${item.establecimientoSalud}"
-               th:data-fecha-creacion="${item.fechaCreacion}"
-               th:data-unicodigo="${item.unicodigo}"
-               th:data-estado="${item.estado}"
-               data-toggle="modal" data-target="#establecimientoTableModal">
-              <i class="fas fa-edit"></i>
-            </a>
+            <div style="display: flex; gap: 10px;">
+              <!-- Botón Editar -->
+              <a href="#" class="btn btn-warning btn-sm editar-establecimiento"
+                 th:data-id="${item.id}"
+                 th:data-institucion-sistema="${item.institucionSistema}"
+                 th:data-establecimiento-salud="${item.establecimientoSalud}"
+                 th:data-fecha-creacion="${item.fechaCreacion}"
+                 th:data-unicodigo="${item.unicodigo}"
+                 th:data-estado="${item.estado}"
+                 data-toggle="modal" data-target="#establecimientoTableModal">
+                <i class="fas fa-edit"></i>
+              </a>
 
-            <!-- Botón para eliminar -->
-            <a th:href="@{/establecimientos/eliminar/{id}(id=${item.id})}"
-               class="btn btn-danger btn-sm"
-               onclick="return confirm('¿Estás seguro de eliminar este registro?');">
-              <i class="fas fa-trash"></i>
-            </a>
+              <!-- Botón Eliminar -->
+              <form th:action="@{/establecimientos/eliminar/{id}(id=${item.id})}" method="post" onsubmit="return confirm('¿Estás seguro de eliminar este registro?');">
+                <button type="submit" class="btn btn-danger btn-sm">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </form>
+            </div>
           </td>
         </tr>
         </tbody>

@@ -96,7 +96,7 @@ public class PersonaViewController {
     }
 
 
-    @GetMapping("/eliminar/{id}")
+    @PostMapping("/eliminar/{id}")
     public String deletePersona(@PathVariable("id") Long id, RedirectAttributes redirectAttributes) {
         try {
             PersonaDTO persona = clientService.getById(id);
@@ -111,6 +111,7 @@ public class PersonaViewController {
         }
         return "redirect:/personas/listpersona";
     }
+
 
 
 

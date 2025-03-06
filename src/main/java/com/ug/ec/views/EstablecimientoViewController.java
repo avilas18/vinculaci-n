@@ -71,7 +71,7 @@ public class EstablecimientoViewController {
         return "redirect:/establecimientos/listestablecimiento";
     }
 
-    @GetMapping("/eliminar/{id}")
+    @PostMapping("/eliminar/{id}")
     public String deleteEstablecimiento(@PathVariable("id") Long id, RedirectAttributes redirectAttributes) {
         try {
             EstablecimientoDTO establecimiento = clientService.getById(id);
@@ -86,6 +86,7 @@ public class EstablecimientoViewController {
         }
         return "redirect:/establecimientos/listestablecimiento";
     }
+
 
 
 
