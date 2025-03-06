@@ -3,21 +3,26 @@
   <div class="card">
     <div class="card-header">
       <h3 class="card-title" th:text="${title}"></h3>
-      <!-- Botón Nuevo -->
       <a th:href="@{/personas/form}" class="btn btn-info float-right">
         <i class="fas fa-plus"></i> Nuevo
       </a>
     </div>
     <div class="card-body">
+      <!-- Mostrar mensajes de éxito o error -->
+      <div th:if="${mensaje}" class="alert"
+           th:classappend="${mensaje.contains('Error') ? 'alert-danger' : 'alert-success'}"
+           role="alert" id="alerta">
+        <span th:text="${mensaje}"></span>
+      </div>
+
       <table id="example" class="table table-bordered table-striped">
         <thead>
         <tr>
-          <!-- Cabeceras dinámicas -->
           <th th:each="header : ${headers}" th:text="${header}"></th>
+          <th>Acciones</th>
         </tr>
         </thead>
         <tbody>
-        <!-- Filas dinámicas -->
         <tr th:each="item : ${items}">
           <td th:text="${item.id}"></td>
           <td th:text="${item.primerApellido}"></td>
@@ -29,6 +34,16 @@
           <td th:text="${item.direccion}"></td>
           <td th:text="${item.correoElectronico}"></td>
           <td th:text="${item.estado}"></td>
+          <td>
+            <a th:href="@{/personas/editar/{id}(id=${item.id})}" class="btn btn-warning btn-sm">
+              <i class="fas fa-edit"></i>
+            </a>
+            <a th:href="@{/personas/eliminar/{id}(id=${item.id})}"
+               class="btn btn-danger btn-sm"
+               onclick="return confirm('¿Estás seguro de eliminar este registro?');">
+              <i class="fas fa-trash"></i>
+            </a>
+          </td>
         </tr>
         </tbody>
       </table>
