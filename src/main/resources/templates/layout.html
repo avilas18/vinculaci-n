@@ -297,6 +297,9 @@
 <!-- Toastr JS -->
 <script th:src="@{/plugins/toastr/toastr.min.js}"></script>
 
+<link rel="stylesheet" th:href="@{/plugins/sweetalert2-theme-bootstrap-4/bootstrap-4.min.css}">
+<script th:src="@{/plugins/sweetalert2/sweetalert2.min.js}"></script>
+
 <script th:src="@{/plugins/bootstrap/js/bootstrap.bundle.min.js}"></script>
 <script th:src="@{/dist/js/adminlte.min.js}"></script>
 
@@ -351,6 +354,7 @@
 <script th:src="@{../../plugins/datatables-buttons/js/buttons.html5.min.js}"></script>
 <script th:src="@{../../plugins/datatables-buttons/js/buttons.print.min.js}"></script>
 <script th:src="@{../../plugins/datatables-buttons/js/buttons.colVis.min.js}"></script>
+
 
 
 
@@ -883,6 +887,52 @@
         });
     });
 </script>
+
+<script>
+    document.getElementById("guardarBtn").addEventListener("click", function() {
+        // Obtener los valores de los campos
+        let cedula = document.getElementById("cedula").value;
+        let primerApellido = document.getElementById("primerApellido").value;
+        let segundoApellido = document.getElementById("segundoApellido").value;
+        let primerNombre = document.getElementById("primerNombre").value;
+        let segundoNombre = document.getElementById("segundoNombre").value;
+        let telefono = document.getElementById("telefono").value;
+        let direccion = document.getElementById("direccion").value;
+        let correoElectronico = document.getElementById("correoElectronico").value;
+        let estado = document.getElementById("estado").value;
+
+        // Verificar si todos los campos están llenos
+        if (cedula.trim() === "" || primerApellido.trim() === "" || segundoApellido.trim() === "" ||
+            primerNombre.trim() === "" || segundoNombre.trim() === "" || telefono.trim() === "" ||
+            direccion.trim() === "" || correoElectronico.trim() === "" || estado.trim() === "") {
+            Swal.fire({
+                title: "Error",
+                text: "Por favor llene todos los campos",
+                icon: "error",
+                confirmButtonText: "Aceptar"
+            });
+        } else {
+            Swal.fire({
+                title: "¡Éxito!",
+                text: "Se registró la persona correctamente",
+                icon: "success",
+                confirmButtonText: "Aceptar"
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Enviar el formulario después de la alerta
+                    document.getElementById("Validaciones").submit();
+                }
+            });
+        }
+    });
+</script>
+
+
+
+
+
+
+
 
 
 
