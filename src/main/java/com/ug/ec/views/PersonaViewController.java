@@ -90,7 +90,7 @@ public class PersonaViewController {
             clientService.update(personaSaveDTO);
             redirectAttributes.addFlashAttribute("mensaje", "Persona actualizada exitosamente");
         } catch (Exception e) {
-            redirectAttributes.addFlashAttribute("mensaje", "Error al actualizar la persona: " + e.getMessage());
+            redirectAttributes.addFlashAttribute("mensaje", "Error al actualizar la persona: ");
         }
         return "redirect:/personas/listpersona";
     }
@@ -107,7 +107,7 @@ public class PersonaViewController {
             clientService.delete(id);
             redirectAttributes.addFlashAttribute("mensaje", "Persona eliminada exitosamente");
         } catch (Exception e) {
-            redirectAttributes.addFlashAttribute("mensaje", "Error al eliminar la persona: " + e.getMessage());
+            redirectAttributes.addFlashAttribute("mensaje", "Error al eliminar la persona: ");
         }
         return "redirect:/personas/listpersona";
     }

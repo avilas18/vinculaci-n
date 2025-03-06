@@ -9,7 +9,7 @@
         </a>
 
         <!-- Sidebar -->
-        <div class="sidebar">
+        <div class="sidebar overflow-auto p-1">
             <!-- Sidebar user (optional)
             <div class="user-panel mt-3 pb-3 mb-3 d-flex align-items-center">
                 <div class="image">
@@ -24,11 +24,10 @@
             <nav class="mt-2">
                 <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
 
-
                     <!-- PERSONA -->
-                    <li class="nav-header1"><strong>PERSONA</strong></li>
+                    <li class="nav-header text-white p-2 fs-5"><strong>PERSONA</strong></li>
 
-                    <li class="nav-item">
+                    <li class="nav-item has-treeview">
 
                         <a href="#" class="nav-link">
                             <i class="nav-icon fas fa-user"></i>
@@ -56,7 +55,7 @@
                     </li>
 
                     <!-- PACIENTES -->
-                    <li class="nav-header1"><strong>PACIENTES</strong></li>
+                    <li class="nav-header text-white p-2 fs-5"><strong>PACIENTES</strong></li>
 
                     <li class="nav-item">
 
@@ -87,7 +86,7 @@
 
 
                     <!-- MEDICOS -->
-                    <li class="nav-header1"><strong>MÉDICOS</strong></li>
+                    <li class="nav-header text-white p-2 fs-5"><strong>MÉDICOS</strong></li>
                     <li class="nav-item">
                         <a th:href="@{/medicos/formMedico}" class="nav-link">
                             <i class="nav-icon fas fa-user-md"></i>
@@ -109,7 +108,7 @@
                     </li>
 
                     <!-- CITAS MEDICAS -->
-                    <li class="nav-header1"><strong>CITAS MÉDICAS</strong></li>
+                    <li class="nav-header text-white p-2 fs-5"><strong>CITAS MÉDICAS</strong></li>
 
                     <li class="nav-item">
                         <a th:href="@{/citas_medicas/formCitaMedica}" class="nav-link">
@@ -126,7 +125,7 @@
                     </li>
 
                     <!-- AGENDAMIENTO CITAS -->
-                    <li class="nav-header1"><strong>AGENDAMIENTO CITAS</strong></li>
+                    <li class="nav-header text-white p-2 fs-5"><strong>AGENDAMIENTO CITAS</strong></li>
 
                     <li class="nav-item">
                         <a th:href="@{/agendamiento_citas/formAgendamientoCita}" class="nav-link">
@@ -143,7 +142,7 @@
                     </li>
 
                     <!-- ESTABLECIMIENTO -->
-                    <li class="nav-header1"><strong>ESTABLECIMIENTOS</strong></li>
+                    <li class="nav-header text-white p-2 fs-5"><strong>ESTABLECIMIENTOS</strong></li>
 
                     <!--<li class="nav-item">
                         <a th:href="@{/establecimientos/formEstablecimiento}" class="nav-link">
@@ -160,7 +159,7 @@
                     </li>
 
                     <!-- EXPEDIENTES -->
-                    <li class="nav-header1"><strong>EXPEDIENTES</strong></li>
+                    <li class="nav-header text-white p-2 fs-5"><strong>EXPEDIENTES</strong></li>
 
                     <li class="nav-item">
                         <a th:href="@{/expedientes/formExpedientes}" class="nav-link">
@@ -176,7 +175,7 @@
                         </a>
                     </li>
                     <!-- EXPEDIENTES DIAGNOSTICO -->
-                    <li class="nav-header1"><strong>EXPEDIENTES DIAGNOSTICO</strong></li>
+                    <li class="nav-header text-white p-2 fs-5"><strong>EXPEDIENTES DIAGNOSTICO</strong></li>
 
                     <li class="nav-item">
                         <a th:href="@{/expedientes_diagnosticos/formExpedienteDiagnostico}" class="nav-link">
@@ -194,7 +193,7 @@
                     </li>
 
                     <!-- RECETAS -->
-                    <li class="nav-header1"><strong>RECETAS</strong></li>
+                    <li class="nav-header text-white p-2 fs-5"><strong>RECETAS</strong></li>
 
                     <li class="nav-item">
                         <a th:href="@{/recetas/formReceta}" class="nav-link">
@@ -210,7 +209,7 @@
                     </li>
 
                     <!-- MEDICAMENTOS -->
-                    <li class="nav-header1"><strong>MEDICAMENTOS</strong></li>
+                    <li class="nav-header text-white p-2 fs-5"><strong>MEDICAMENTOS</strong></li>
 
                     <li class="nav-item">
                         <a th:href="@{/medicamentos/formMedicamento}" class="nav-link">
@@ -226,7 +225,7 @@
                     </li>
 
                     <!-- MEDICAMENTOS STOCK-->
-                    <li class="nav-header1"><strong>MEDICAMENTOS STOCK</strong></li>
+                    <li class="nav-header text-white p-2 fs-5"><strong>MEDICAMENTOS STOCK</strong></li>
 
                     <li class="nav-item">
                         <a th:href="@{/medicamentos_stock/formStockMedicamento}" class="nav-link">
@@ -242,7 +241,7 @@
                     </li>
 
                     <!-- PROVEEEDOR-->
-                    <li class="nav-header1"><strong>PROVEEDOR</strong></li>
+                    <li class="nav-header text-white p-2 fs-5"><strong>PROVEEDOR</strong></li>
 
                     <li class="nav-item">
                         <a th:href="@{/proveedores/formProveedor}" class="nav-link">
@@ -258,7 +257,7 @@
                     </li>
 
                     <!-- LOCALIDADES-->
-                    <li class="nav-header1"><strong>LOCALIDADES</strong></li>
+                    <li class="nav-header text-white p-2 fs-5"><strong>LOCALIDADES</strong></li>
 
                     <li class="nav-item">
                         <a th:href="@{/localidades/formLocalidad}" class="nav-link">
@@ -292,7 +291,7 @@
                         </a>
                     </li>
                     <!-- PARROQUIAS-->
-                    <li class="nav-header1"><strong>PARROQUIAS</strong></li>
+                    <li class="nav-header text-white p-2 fs-5"><strong>PARROQUIAS</strong></li>
 
                     <li class="nav-item">
                         <a th:href="@{/parroquias/formParroquia}" class="nav-link">
@@ -309,7 +308,7 @@
                     </li>
 
                     <!-- NACIONALIDADES ETNICAS-->
-                    <li class="nav-header1"><strong>NACIONALIDADES ÉTNICAS</strong></li>
+                    <li class="nav-header"><strong>NACIONALIDADES ÉTNICAS</strong></li>
 
                     <li class="nav-item">
                         <a th:href="@{/nacionalidades_etnicas/formNacionalidades}" class="nav-link">
@@ -325,7 +324,7 @@
                         </a>
                     </li>
                     <!-- CATALOGO-->
-                    <li class="nav-header1"><strong>CATÁLOGO</strong></li>
+                    <li class="nav-header"><strong>CATÁLOGO</strong></li>
 
                     <li class="nav-item">
                         <a th:href="@{/catalogos/formCatalogo}" class="nav-link">
@@ -342,7 +341,7 @@
                     </li>
 
                     <!-- ROLES-->
-                    <li class="nav-header1"><strong>ROLES</strong></li>
+                    <li class="nav-header"><strong>ROLES</strong></li>
 
                     <li class="nav-item">
                         <a th:href="@{/roles/formRoles}" class="nav-link">
@@ -359,7 +358,7 @@
                     </li>
 
                     <!-- REGISTRO DE ADMISION-->
-                    <li class="nav-header1"><strong>REGISTRO DE ADMISION</strong></li>
+                    <li class="nav-header"><strong>REGISTRO DE ADMISION</strong></li>
 
                     <li class="nav-item">
                         <a th:href="@{/registros_admision/formRegistroadmision}" class="nav-link">
