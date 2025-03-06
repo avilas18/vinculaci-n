@@ -884,8 +884,8 @@
             // Si todo está bien, mostrar éxito y enviar
             toastr.success('¡Establecimiento guardado exitosamente!');
             setTimeout(function() {
-                $('#Validaciones').off('submit').submit(); // Envía el formulario
-            }, 1000); // Retraso para ver el mensaje
+                $('#Validaciones').off('submit').submit();
+            }, 1000);
         });
     });
 </script>
@@ -956,13 +956,44 @@
 </script>
 
 
+<script>
+    $(document).on("click", ".editar-establecimiento", function () {
+        var id = $(this).data("id");
+        var institucionSistema = $(this).data("institucion-sistema");
+        var establecimientoSalud = $(this).data("establecimiento-salud");
+        var fechaCreacion = $(this).data("fecha-creacion");
+        var unicodigo = $(this).data("unicodigo");
+        var estado = $(this).data("estado");
 
+        // Asignar valores al modal
+        $("#establecimientoId").val(id);
+        $("#establecimientoInstitucionSistema").val(institucionSistema);
+        $("#establecimientoEstablecimientoSalud").val(establecimientoSalud);
+        $("#fechaCreacion").val(fechaCreacion);
+        $("#establecimientoUnicodigo").val(unicodigo);
+        $("#establecimientoEstado").val(estado);
 
+        $('#establecimientoFechaCreacion').datetimepicker({
+            format: 'L'
+        });
+    });
+</script>
 
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+      var alerta = document.getElementById("alerta");
 
+      if (alerta) {
+        setTimeout(function() {
+          alerta.style.transition = "opacity 0.5s ease";
+          alerta.style.opacity = "0";
 
-
-
-
+          setTimeout(function() {
+            alerta.remove();
+          }, 500);
+        }, 3000);
+      }
+    });
+</script>
 </body>
 </html>

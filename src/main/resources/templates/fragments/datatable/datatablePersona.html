@@ -35,26 +35,30 @@
           <td th:text="${item.correoElectronico}"></td>
           <td th:text="${item.estado}"></td>
           <td>
-            <a href="#" class="btn btn-warning btn-sm editar-persona"
-               th:data-id="${item.id}"
-               th:data-primer-apellido="${item.primerApellido}"
-               th:data-segundo-apellido="${item.segundoApellido}"
-               th:data-primer-nombre="${item.primerNombre}"
-               th:data-segundo-nombre="${item.segundoNombre}"
-               th:data-cedula="${item.cedula}"
-               th:data-telefono="${item.telefono}"
-               th:data-direccion="${item.direccion}"
-               th:data-correo-electronico="${item.correoElectronico}"
-               th:data-estado="${item.estado}"
-               data-toggle="modal" data-target="#personaModal">
-              <i class="fas fa-edit"></i>
-            </a>
+            <div style="display: flex; gap: 10px;">
+              <!-- Botón Editar -->
+              <a href="#" class="btn btn-warning btn-sm editar-persona"
+                 th:data-id="${item.id}"
+                 th:data-primer-apellido="${item.primerApellido}"
+                 th:data-segundo-apellido="${item.segundoApellido}"
+                 th:data-primer-nombre="${item.primerNombre}"
+                 th:data-segundo-nombre="${item.segundoNombre}"
+                 th:data-cedula="${item.cedula}"
+                 th:data-telefono="${item.telefono}"
+                 th:data-direccion="${item.direccion}"
+                 th:data-correo-electronico="${item.correoElectronico}"
+                 th:data-estado="${item.estado}"
+                 data-toggle="modal" data-target="#personaModal">
+                <i class="fas fa-edit"></i>
+              </a>
 
-            <a th:href="@{/personas/eliminar/{id}(id=${item.id})}"
-               class="btn btn-danger btn-sm"
-               onclick="return confirm('¿Estás seguro de eliminar este registro?');">
-              <i class="fas fa-trash"></i>
-            </a>
+              <!-- Formulario para eliminar persona -->
+              <form th:action="@{/personas/eliminar/{id}(id=${item.id})}" method="post" onsubmit="return confirm('¿Estás seguro de eliminar este registro?');">
+                <button type="submit" class="btn btn-danger btn-sm">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </form>
+            </div>
           </td>
         </tr>
         </tbody>
