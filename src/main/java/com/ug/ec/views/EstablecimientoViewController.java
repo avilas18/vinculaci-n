@@ -1,4 +1,6 @@
 package com.ug.ec.views;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 
 import com.ug.ec.pojos.establecimiento.*;
@@ -6,10 +8,6 @@ import com.ug.ec.service.EstablecimientoService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
 
 import java.util.List;
 
@@ -51,18 +49,45 @@ public class EstablecimientoViewController {
         return "layout";
 
     }
+    @GetMapping("/editar/{id}")
+    public String editarEstablecimiento(@PathVariable("id") Long id, Model model) {
+        EstablecimientoDTO establecimiento = clientService.getById(id);
+        if (establecimiento == null) {
+            model.addAttribute("mensaje", "No se encontró el establecimiento con ID: " + id);
+            return "redirect:/establecimientos/listestablecimiento";
+        }
+        model.addAttribute("establecimiento", establecimiento);
+        return "layout";
+    }
 
-//    @PostMapping(value = "/form")
-//    public String createPersona(@ModelAttribute PersonaDto personaDto, Model model) {
-//        ResponseEntity<PersonaDto> response = personaController.createPersona(personaDto);
-//
-//        PersonaDto persona = response.getBody();
-//
-//        model.addAttribute("persona", persona);
-//
-//        return "redirect:/personas/list";
-//
-//    }
+    @PostMapping("/actualizar")
+    public String actualizarEstablecimiento(@ModelAttribute EstablecimientoSaveDTO establecimientoSaveDTO, RedirectAttributes redirectAttributes) {
+        try {
+            clientService.update(establecimientoSaveDTO); // Usamos clientService para actualizar el establecimiento
+            redirectAttributes.addFlashAttribute("mensaje", "Establecimiento actualizado exitosamente");
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("mensaje", "Error al actualizar el establecimiento: " + e.getMessage());
+        }
+        return "redirect:/establecimientos/listestablecimiento";
+    }
+
+    @GetMapping("/eliminar/{id}")
+    public String deleteEstablecimiento(@PathVariable("id") Long id, RedirectAttributes redirectAttributes) {
+        try {
+            EstablecimientoDTO establecimiento = clientService.getById(id);
+            if (establecimiento == null) {
+                redirectAttributes.addFlashAttribute("mensaje", "No se encontró el establecimiento con ID: " + id);
+                return "redirect:/establecimientos/listestablecimiento";
+            }
+            clientService.delete(id);
+            redirectAttributes.addFlashAttribute("mensaje", "Establecimiento eliminado exitosamente");
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("mensaje", "Error al eliminar el establecimiento: " + e.getMessage());
+        }
+        return "redirect:/establecimientos/listestablecimiento";
+    }
+
+
 
 
 }

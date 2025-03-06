@@ -955,6 +955,28 @@
 </script>
 
 
+<script>
+    $(document).on("click", ".editar-establecimiento", function () {
+        var id = $(this).data("id");
+        var institucionSistema = $(this).data("institucion-sistema");
+        var establecimientoSalud = $(this).data("establecimiento-salud");
+        var fechaCreacion = $(this).data("fecha-creacion");
+        var unicodigo = $(this).data("unicodigo");
+        var estado = $(this).data("estado");
+
+        // Asignar valores al modal
+        $("#establecimientoId").val(id);
+        $("#establecimientoInstitucionSistema").val(institucionSistema);
+        $("#establecimientoEstablecimientoSalud").val(establecimientoSalud);
+        $("#fechaCreacion").val(fechaCreacion);
+        $("#establecimientoUnicodigo").val(unicodigo);
+        $("#establecimientoEstado").val(estado);
+
+        $('#establecimientoFechaCreacion').datetimepicker({
+            format: 'L' // Puedes ajustar el formato de fecha según tus necesidades
+        });
+    });
+</script>
 
 
 
