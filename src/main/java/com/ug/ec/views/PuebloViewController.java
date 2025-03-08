@@ -5,10 +5,8 @@ import com.ug.ec.pojos.pueblo.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.List;
 
@@ -51,6 +49,44 @@ public class PuebloViewController {
         model.addAttribute("rows", pueblos);
 
         return "layout";
+    }
+
+    @GetMapping("/editar/{id}")
+    public String editarPueblo(@PathVariable("id") Long id, Model model) {
+        PuebloDTO pueblo = clientService.getById(id);
+        if (pueblo == null) {
+            model.addAttribute("mensaje", "No se encontró el pueblo con ID: " + id);
+            return "redirect:/pueblos/listpueblo";
+        }
+        model.addAttribute("pueblo", pueblo);
+        return "layout";
+    }
+
+    @PostMapping("/actualizar")
+    public String actualizarPueblo(@ModelAttribute PuebloSaveDTO puebloSaveDTO, RedirectAttributes redirectAttributes) {
+        try {
+            clientService.update(puebloSaveDTO);
+            redirectAttributes.addFlashAttribute("mensaje", "Pueblo actualizado exitosamente");
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("mensaje", "Error al actualizar el pueblo: " + e.getMessage());
+        }
+        return "redirect:/pueblos/listpueblo";
+    }
+
+    @PostMapping("/eliminar/{id}")
+    public String eliminarPueblo(@PathVariable("id") Long id, RedirectAttributes redirectAttributes) {
+        try {
+            PuebloDTO pueblo = clientService.getById(id);
+            if (pueblo == null) {
+                redirectAttributes.addFlashAttribute("mensaje", "No se encontró el pueblo con ID: " + id);
+                return "redirect:/pueblos/listpueblo";
+            }
+            clientService.delete(id);
+            redirectAttributes.addFlashAttribute("mensaje", "Pueblo eliminado exitosamente");
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("mensaje", "Error al eliminar el pueblo: " + e.getMessage());
+        }
+        return "redirect:/pueblos/listpueblo";
     }
 }
 

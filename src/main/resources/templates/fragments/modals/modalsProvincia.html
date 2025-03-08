@@ -1,0 +1,69 @@
+<div th:fragment="modalsProvincia">
+  <div class="modal fade" id="provinciaModal" tabindex="-1" role="dialog" aria-labelledby="provinciaModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <form th:action="@{/provincias/guardar}" method="POST" id="ValidacionesProvincia">
+          <div class="modal-header bg-info">
+            <h5 class="modal-title" id="provinciaModalLabel">Información de la Provincia</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+
+          <div class="modal-body">
+            <div class="form-group">
+              <label for="nombreProvincia">Nombre de la Provincia</label>
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <span class="input-group-text"><i class="fas fa-map"></i></span>
+                </div>
+                <select class="form-control" id="nombreProvincia" name="nombreProvincia" required>
+                  <option value="" disabled selected>Seleccione una provincia</option>
+                  <option value="Guayas">Guayas</option>
+                  <option value="Azuay">Azuay</option>
+                  <option value="Bolívar">Bolívar</option>
+                  <option value="Cañar">Cañar</option>
+                  <option value="Carchi">Carchi</option>
+                  <option value="Cotopaxi">Cotopaxi</option>
+                  <option value="Chimborazo">Chimborazo</option>
+                  <option value="El Oro">El Oro</option>
+                  <option value="Esmeraldas">Esmeraldas</option>
+                  <option value="Imbabura">Imbabura</option>
+                  <option value="Loja">Loja</option>
+                  <option value="Los Ríos">Los Ríos</option>
+                  <option value="Manabí">Manabí</option>
+                  <option value="Morona Santiago">Morona Santiago</option>
+                  <option value="Napo">Napo</option>
+                  <option value="Pastaza">Pastaza</option>
+                  <option value="Pichincha">Pichincha</option>
+                  <option value="Tungurahua">Tungurahua</option>
+                  <option value="Zamora Chinchipe">Zamora Chinchipe</option>
+                  <option value="Galápagos">Galápagos</option>
+                  <option value="Sucumbíos">Sucumbíos</option>
+                  <option value="Orellana">Orellana</option>
+                  <option value="Santo Domingo De Los Tsáchilas">Santo Domingo De Los Tsáchilas</option>
+                  <option value="Santa Elena">Santa Elena</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="estadoProvincia">Estado</label>
+              <select class="form-control" id="estadoProvincia" name="estado">
+                <option value="" disabled selected>Seleccione un estado</option>
+                <option value="A">Activo</option>
+                <option value="P">Pendiente</option>
+                <option value="C">Culminado</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn btn-info">Guardar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

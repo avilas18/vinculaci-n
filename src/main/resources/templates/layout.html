@@ -1019,12 +1019,33 @@
         $("#cantonId").val(id);
         $("#cantonNombre").val(nombreCanton);
         $("#cantonEstado").val(estado);
-        $("#cantonProvincia").val(nombreProvincia);  // Ahora asignamos el ID de la provincia
+        $("#cantonProvincia").val(nombreProvincia);
     });
 </script>
 
+<script>
+    $(document).on("click", ".editar-provincia", function () {
+        var id = $(this).data("id");
+        var nombreProvincia = $(this).data("nombre-provincia");
+        var estado = $(this).data("estado");
 
+        // Asignar valores al modal
+        $("#provinciaId").val(id);
+        $("#nombreProvincia").val(nombreProvincia);
+        $("#estadoProvincia").val(estado);
+    });
+</script>
 
+<script>
+    $(document).on("click", ".editar-pueblo", function () {
+        var id = $(this).data("id");
+        var nombrePueblo = $(this).data("nombre-pueblo");
+
+        // Asignar valores al modal
+        $("#puebloId").val(id);
+        $("#nombrePueblo").val(nombrePueblo);
+    });
+</script>
 
 
 <script>
