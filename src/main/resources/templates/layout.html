@@ -980,6 +980,53 @@
 </script>
 
 <script>
+    $(document).on("click", ".editar-canton", function () {
+        var id = $(this).data("id");
+        var nombreCanton = $(this).data("nombre-canton");
+        var estado = $(this).data("estado");
+        var nombreProvincia = $(this).data("nombre-provincia");
+
+        // Mapeo de los nombres de las provincias a sus respectivos IDs
+        var provincias = {
+            "Guayas": 1,
+            "Azuay": 2,
+            "Bolívar": 3,
+            "Cañar": 4,
+            "Carchi": 5,
+            "Cotopaxi": 6,
+            "Chimborazo": 7,
+            "El Oro": 8,
+            "Esmeraldas": 9,
+            "Imbabura": 10,
+            "Loja": 11,
+            "Los Ríos": 12,
+            "Manabí": 13,
+            "Morona Santiago": 14,
+            "Napo": 15,
+            "Pastaza": 16,
+            "Pichincha": 17,
+            "Tungurahua": 18,
+            "Zamora Chinchipe": 19,
+            "Galápagos": 20,
+            "Sucumbíos": 21,
+            "Orellana": 22
+        };
+
+        // Obtener el ID de la provincia basado en el nombre
+        var provinciaId = provincias[nombreProvincia];
+
+        // Asignar los valores a los campos del formulario
+        $("#cantonId").val(id);
+        $("#cantonNombre").val(nombreCanton);
+        $("#cantonEstado").val(estado);
+        $("#cantonProvincia").val(provinciaId);  // Ahora asignamos el ID de la provincia
+    });
+</script>
+
+
+
+
+<script>
     document.addEventListener("DOMContentLoaded", function() {
       var alerta = document.getElementById("alerta");
 

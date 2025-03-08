@@ -1,0 +1,105 @@
+<div th:fragment="modalsCanton">
+    <div class="modal fade" id="cantonModal" tabindex="-1" role="dialog" aria-labelledby="cantonModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <form th:action="@{/localidades/guardar}" method="POST" id="Validaciones">
+                    <div class="modal-header bg-info">
+                        <h5 class="modal-title" id="localidadModalLabel">Información de Localidad</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label for="nombreProvincia">Provincia</label>
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text"><i class="fas fa-map-marker-alt"></i></span>
+                                </div>
+                                <select class="form-control" id="nombreProvincia" name="nombreProvincia" required>
+                                    <option value="" disabled selected>Seleccione una provincia</option>
+                                    <option value="Guayas">Guayas</option>
+                                    <option value="Azuay">Azuay</option>
+                                    <option value="Bolívar">Bolívar</option>
+                                    <option value="Cañar">Cañar</option>
+                                    <option value="Carchi">Carchi</option>
+                                    <option value="Cotopaxi">Cotopaxi</option>
+                                    <option value="Chimborazo">Chimborazo</option>
+                                    <option value="El Oro">El Oro</option>
+                                    <option value="Esmeraldas">Esmeraldas</option>
+                                    <option value="Imbabura">Imbabura</option>
+                                    <option value="Loja">Loja</option>
+                                    <option value="Los Ríos">Los Ríos</option>
+                                    <option value="Manabí">Manabí</option>
+                                    <option value="Morona Santiago">Morona Santiago</option>
+                                    <option value="Napo">Napo</option>
+                                    <option value="Pastaza">Pastaza</option>
+                                    <option value="Pichincha">Pichincha</option>
+                                    <option value="Tungurahua">Tungurahua</option>
+                                    <option value="Zamora Chinchipe">Zamora Chinchipe</option>
+                                    <option value="Galápagos">Galápagos</option>
+                                    <option value="Sucumbíos">Sucumbíos</option>
+                                    <option value="Orellana">Orellana</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="nombreCanton">Cantón</label>
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text"><i class="fas fa-city"></i></span>
+                                </div>
+                                <select class="form-control" id="nombreCanton" name="nombreCanton" required>
+                                    <option value="" disabled selected>Seleccione un cantón</option>
+                                    <option value="Durán">Durán</option>
+                                    <option value="Guayaquil">Guayaquil</option>
+                                    <option value="El Empalme">El Empalme</option>
+                                    <option value="Balzar">Balzar</option>
+                                    <option value="Colimes">Colimes</option>
+                                    <option value="Palestina">Palestina</option>
+                                    <option value="Santa Lucía">Santa Lucía</option>
+                                    <option value="Pedro Carb">Pedro Carbo</option>
+                                    <option value="Isidro Ayora">Isidro Ayora</option>
+                                    <option value="Lomas de Sargentillo">Lomas de Sargentillo</option>
+                                    <option value="Nobol">Nobol</option>
+                                    <option value="Daule">Daule</option>
+                                    <option value="Sali">Salitre</option>
+                                    <option value="Samborondón">Samborondón</option>
+                                    <option value="San Jacinto de Yaguachi">San Jacinto de Yaguachi</option>
+                                    <option value="Alfredo Baquerizo Moreno">Alfredo Baquerizo Moreno</option>
+                                    <option value="Milagro">Milagro</option>
+                                    <option value="Bolívar">Bolívar</option>
+                                    <option value="Naranjito">Naranjito</option>
+                                    <option value="General Antonio Elizalde">General Antonio Elizalde</option>
+                                    <option value="Coronel Marcelino Maridueña">Coronel Marcelino Maridueña</option>
+                                    <option value="El Triunfo">El Triunfo</option>
+                                    <option value="Playas">Playas</option>
+                                    <option value="Naranjal">Naranjal</option>
+                                    <option value="Balao">Balao</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="estado">Estado</label>
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text"><i class="fas fa-check-circle"></i></span>
+                                </div>
+                                <select class="form-control" id="estado" name="estado" required>
+                                    <option value="" disabled selected>Seleccione un estado</option>
+                                    <option value="A">Activo</option>
+                                    <option value="P">Pendiente</option>
+                                    <option value="C">Culminado</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-info">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

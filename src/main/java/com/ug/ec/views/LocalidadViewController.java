@@ -47,7 +47,26 @@ public class  LocalidadViewController {
             CantonDTO cantonResponse = cantonService.create(cantonSaveDTO);
         }
 
-        return "redirect:/localidades/formLocalidad";
+        return "redirect:/cantones/listcanton";
     }
+
+    @PostMapping("/actualizar")
+    public String updateLocalidad(@ModelAttribute("provincia") ProvinciaSaveDTO provinciaSaveDTO,
+                                  @ModelAttribute("canton") CantonSaveDTO cantonSaveDTO) {
+
+        // Actualizar la provincia usando el servicio
+        ProvinciaDTO provinciaResponse = provinciaService.update(provinciaSaveDTO);
+
+        if (provinciaResponse != null) {
+            Long provinciaId = provinciaResponse.getId();
+            cantonSaveDTO.setProvincia(provinciaId);
+
+            // Actualizar el cantón usando el servicio
+            CantonDTO cantonResponse = cantonService.update(cantonSaveDTO);
+        }
+
+        return "redirect:/cantones/listcanton";
+    }
+
 }
 
