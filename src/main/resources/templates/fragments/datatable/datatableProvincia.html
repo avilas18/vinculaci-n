@@ -1,29 +1,59 @@
-<!-- src/main/resources/templates/fragments/datatable.html -->
 <div th:fragment="datatableProvincia(title, headers, items)">
   <div class="card">
     <div class="card-header">
       <h3 class="card-title" th:text="${title}"></h3>
-      <!-- Botón Nuevo -->
-      <a th:href="@{/provincias/formProvincia}" class="btn btn-info float-right">
-        <i class="fas fa-plus"></i> Nuevo
-      </a>
+      <div class="float-right">
+        <button type="button" class="btn btn-info" data-toggle="modal" data-target="#provinciaModal">
+          <i class="fas fa-plus"></i> Agregar Provincia
+        </button>
+      </div>
     </div>
     <div class="card-body">
+
+      <div th:if="${mensaje}" class="alert"
+           th:classappend="${mensaje.contains('Error') ? 'alert-danger' : 'alert-success'}"
+           role="alert" id="alerta">
+        <span th:text="${mensaje}"></span>
+      </div>
+
       <table id="example" class="table table-bordered table-striped">
         <thead>
         <tr>
-          <!-- Cabeceras dinámicas -->
           <th th:each="header : ${headers}" th:text="${header}"></th>
+          <th style="text-align: center;">Acciones</th>
         </tr>
         </thead>
         <tbody>
-        <!-- Filas dinámicas -->
         <tr th:each="item : ${items}">
           <td th:text="${item.id}"></td>
           <td th:text="${item.nombreProvincia}"></td>
+          <td th:text="${item.estado}"></td>
+          <td>
+            <div style="display: flex; justify-content: center; gap: 15px;">
+
+              <a href="#" class="btn btn-warning btn-sm editar-provincia"
+                 th:data-id="${item.id}"
+                 th:data-nombre-provincia="${item.nombreProvincia}"
+                 th:data-estado="${item.estado}"
+                 data-toggle="modal" data-target="#provinciaTableModal">
+                <i class="fas fa-edit"></i>
+              </a>
+
+
+              <form th:action="@{/provincias/eliminar/{id}(id=${item.id})}" method="post"
+                    onsubmit="return confirm('¿Estás seguro de eliminar esta provincia?');">
+                <button type="submit" class="btn btn-danger btn-sm">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </form>
+            </div>
+          </td>
         </tr>
         </tbody>
       </table>
     </div>
   </div>
+
+  <div th:replace="fragments/modals/modalsProvincia :: modalsProvincia"></div>
+  <div th:replace="fragments/modals/modalsTableProvincia :: modalsTableProvincia"></div>
 </div>
