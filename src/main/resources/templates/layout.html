@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>AdminLTE Dashboard</title>
+    <title>Caminando Juntos</title>
     <link rel="stylesheet" th:href="@{/dist/css/adminlte.min.css}">
     <!-- -->
     <!-- Google Font: Source Sans Pro -->
@@ -14,6 +14,23 @@
     <link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
     <!-- Tempusdominus Bootstrap 4 -->
     <link rel="stylesheet" th:href="@{../../plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css}">
+
+    <link rel="stylesheet" th:href="@{/css/sidebar.css}">
+
+
+    <!-- CSS Dependencies -->
+
+    <link rel="stylesheet" th:href="@{/plugins/fullcalendar/main.css}">
+
+
+    <!-- Core JS Dependencies - Load these first -->
+
+    <script th:src="@{/plugins/jquery-ui/jquery-ui.min.js}"></script>
+
+    <script th:src="@{/plugins/fullcalendar/main.js}"></script>
+
+
+
 
     <!-- iCheck for checkboxes and radio inputs -->
     <link rel="stylesheet" th:href="@{../../plugins/icheck-bootstrap/icheck-bootstrap.min.css}">
@@ -28,6 +45,10 @@
 
 
     <link rel="stylesheet" th:href="@{/plugins/datatables-bs4/css/dataTables.bootstrap4.min.css}">
+
+    <link rel="stylesheet" th:href="@{/plugins/fullcalendar/main.css}">
+
+
     <script th:src="@{/plugins/datatables/jquery.dataTables.min.js}"></script>
     <script th:src="@{/plugins/datatables-bs4/js/dataTables.bootstrap4.min.js}"></script>
 
@@ -81,12 +102,12 @@
     <div class="content-wrapper">
 
 
-        <section class="content">
+        <section class="content p-4">
 
 
             <div class="container-fluid">
 
-                <h1 th:text="${headerTitle}">Título de la Página</h1>
+<!--                <h1 th:text="${headerTitle}">Título de la Página</h1>-->
 
                 <!--
 
@@ -102,161 +123,162 @@
                   <div th:insert="dashboard :: content"></div>
               </i>
               <i th:case="personas" >
-                   <div th:insert="personas/form :: persona"></div>
+                   <div th:insert="formularios/personas/form :: persona"></div>
               </i>
-                    <!--              <i th:case="productos" class="fas fa-times yellow-text">-->
-                    <!--                  <div th:insert="productos/form :: producto"></div>-->
-                    <!--              </i>-->
+
               <i th:case="personaslist" >
-                  <div th:insert="personas/list :: personalist"></div>
+                  <div th:insert="formularios/personas/list :: personalist"></div>
               </i>
               <i th:case="formpaciente" >
-                  <div th:insert="pacientes/formPacientes :: formPacientes"></div>
+                  <div th:insert="formularios/pacientes/formPacientes :: formPacientes"></div>
               </i>
 
               <i th:case="pacienteslist" >
-                  <div th:insert="pacientes/listPacientes :: listPacientes"></div>
+                  <div th:insert="formularios/pacientes/listPacientes :: listPacientes"></div>
               </i>
               <i th:case="formrol" >
-                  <div th:insert="rol/formRoles :: formRoles"></div>
+                  <div th:insert="formularios/rol/formRoles :: formRoles"></div>
               </i>
               <i th:case="roleslist" >
-                  <div th:insert="rol/listRol :: listRol"></div>
+                  <div th:insert="formularios/rol/listRol :: listRol"></div>
               </i>
               <i th:case="formprovincia" >
-                  <div th:insert="provincia/formProvincia :: formProvincia"></div>
+                  <div th:insert="formularios/provincia/formProvincia :: formProvincia"></div>
               </i>
               <i th:case="provinciaslist" >
-                  <div th:insert="provincia/listProvincia :: listProvincia"></div>
+                  <div th:insert="formularios/provincia/listProvincia :: listProvincia"></div>
               </i>
               <i th:case="formpueblo" >
-                  <div th:insert="pueblo/formPueblo :: formPueblo"></div>
+                  <div th:insert="formularios/pueblo/formPueblo :: formPueblo"></div>
               </i>
               <i th:case="puebloslist" >
-                  <div th:insert="pueblo/listPueblo :: listPueblo"></div>
+                  <div th:insert="formularios/pueblo/listPueblo :: listPueblo"></div>
               </i>
 
                 <i th:case="formestablecimiento" >
-                  <div th:insert="establecimiento/formEstablecimiento :: formEstablecimiento"></div>
+                  <div th:insert="formularios/establecimiento/formEstablecimiento :: formEstablecimiento"></div>
               </i>
 
                 <i th:case="establecimientolist" >
-                  <div th:insert="establecimiento/listEstablecimiento :: listEstablecimiento"></div>
+                  <div th:insert="formularios/establecimiento/listEstablecimiento :: listEstablecimiento"></div>
               </i>
 
                 <i th:case="formmedico" >
-                  <div th:insert="medico/formMedico :: formmedico"></div>
+                  <div th:insert="formularios/medico/formMedico :: formmedico"></div>
               </i>
 
               <i th:case="medicolist" >
-                  <div th:insert="medico/listmedico:: medicolist"></div>
+                  <div th:insert="formularios/medico/listmedico:: medicolist"></div>
+              </i>
+              <i th:case="calendariomedico" >
+                  <div th:insert="formularios/medico/calendarioMedico:: calendariomedico"></div>
               </i>
 
               <i th:case="formProveedor" >
-                  <div th:insert="proveedor/formProveedor :: formProveedor"></div>
+                  <div th:insert="formularios/proveedor/formProveedor :: formProveedor"></div>
               </i>
 
               <i th:case="proveedorlist" >
-                  <div th:insert="proveedor/listProveedor :: listProveedor"></div>
+                  <div th:insert="formularios/proveedor/listProveedor :: listProveedor"></div>
               </i>
 
               <i th:case="formcatalogo" >
-                  <div th:insert="catalogo/formCatalogo :: formcatalogo"></div>
+                  <div th:insert="formularios/catalogo/formCatalogo :: formcatalogo"></div>
               </i>
 
               <i th:case="catalogolist" >
-                  <div th:insert="catalogo/listCatalogo :: listCatalogo"></div>
+                  <div th:insert="formularios/catalogo/listCatalogo :: listCatalogo"></div>
               </i>
 
                     <!-- despues de :: va el nombre del fragmento del formulario-->
               <i th:case="formcita" >
-                  <div th:insert="citaMedica/formCitaMedica :: formcita"></div>
+                  <div th:insert="formularios/citaMedica/formCitaMedica :: formcita"></div>
               </i>
 
               <i th:case="citamedicalist" >
-                  <div th:insert="/citaMedica/listCitaMedica :: listCitaMedica"></div>
+                  <div th:insert="formularios/citaMedica/listCitaMedica :: listCitaMedica"></div>
               </i>
 
               <i th:case="formreceta" >
-                  <div th:insert="receta/formReceta :: formreceta"></div>
+                  <div th:insert="formularios/receta/formReceta :: formreceta"></div>
               </i>
 
               <i th:case="recetalist" >
-                  <div th:insert="/receta/listReceta :: listReceta"></div>
+                  <div th:insert="formularios/receta/listReceta :: listReceta"></div>
               </i>
 
               <i th:case="medicamentolist" >
-                  <div th:insert="medicamento/listMedicamento :: listMedicamento"></div>
+                  <div th:insert="formularios/medicamento/listMedicamento :: listMedicamento"></div>
               </i>
 
               <i th:case="formagendamientoCita">
-                  <div th:insert="agendamientoCita/formAgendamientoCita :: formAgendamientoCita"></div>
+                  <div th:insert="formularios/agendamientoCita/formAgendamientoCita :: formAgendamientoCita"></div>
               </i>
               <i th:case="agendamientolist">
-                  <div th:insert="agendamientoCita/listAgendamientoCita :: listAgendamientoCita"></div>
+                  <div th:insert="formularios/agendamientoCita/listAgendamientoCita :: listAgendamientoCita"></div>
               </i>
 
               <i th:case="formexpediente">
-                <div th:insert="expediente/formExpedientes :: formExpedientes"></div>
+                <div th:insert="formularios/expediente/formExpedientes :: formExpedientes"></div>
               </i>
               <i th:case="expedienteslist">
-                 <div th:insert="expediente/listExpediente :: listExpediente"></div>
+                 <div th:insert="formularios/expediente/listExpediente :: listExpediente"></div>
               </i>
 
               <i th:case="formexpedienteDiagnostico">
-                 <div th:insert="expedienteDiagnostico/formExpedienteDiagnostico :: formExpedienteDiagnostico"></div>
+                 <div th:insert="formularios/expedienteDiagnostico/formExpedienteDiagnostico :: formExpedienteDiagnostico"></div>
               </i>
               <i th:case="expedientediagnosticolist">
-                 <div th:insert="expedienteDiagnostico/listExpedienteDiagnostico :: listExpedienteDiagnostico"></div>
+                 <div th:insert="formularios/expedienteDiagnostico/listExpedienteDiagnostico :: listExpedienteDiagnostico"></div>
               </i>
 
               <i th:case="medicamentostocklist">
-                 <div th:insert="StockMedi/listStockMedicamento :: listStockMedicamento"></div>
+                 <div th:insert="formularios/StockMedi/listStockMedicamento :: listStockMedicamento"></div>
               </i>
 
               <i th:case="nacionalidadeslist">
-                 <div th:insert="Nacionalidades/listNacionalidades:: listNacionalidades"></div>
+                 <div th:insert="formularios/Nacionalidades/listNacionalidades:: listNacionalidades"></div>
               </i>
 
               <!--3 ultimos-->
               <i th:case="formmedicamento">
-                <div th:insert="medicamento/formMedicamento :: formMedicamiento"></div>
+                <div th:insert="formularios/medicamento/formMedicamento :: formMedicamiento"></div>
               </i>
 
               <i th:case="formstockmedicamento">
-                <div th:insert="StockMedi/formStockMedicamento :: formStockMedicamento"></div>
+                <div th:insert="formularios/StockMedi/formStockMedicamento :: formStockMedicamento"></div>
               </i>
 
               <i th:case="formnacionalidades">
-                <div th:insert="Nacionalidades/formNacionalidades:: formNacionalidades"></div>
+                <div th:insert="formularios/Nacionalidades/formNacionalidades:: formNacionalidades"></div>
               </i>
 
               <i th:case="formparroquia">
-                <div th:insert="parroquia/formParroquia :: formParroquia"></div>
+                <div th:insert="formularios/parroquia/formParroquia :: formParroquia"></div>
               </i>
 
               <i th:case="parroquialist">
-                 <div th:insert="parroquia/listParroquia:: listParroquia"></div>
+                 <div th:insert="formularios/parroquia/listParroquia:: listParroquia"></div>
               </i>
 
               <i th:case="formregistroadmision">
-                <div th:insert="/registroAdmision/formRegistroadmision :: formregistroadmision"></div>
+                <div th:insert="formularios/registroAdmision/formRegistroadmision :: formregistroadmision"></div>
               </i>
 
               <i th:case="registroadmisionlist">
-                 <div th:insert="registroAdmision/listRegistroadmsion :: listRegistroadmsion"></div>
+                 <div th:insert="formularios/registroAdmision/listRegistroadmsion :: listRegistroadmsion"></div>
               </i>
 
                <i th:case="formlocalidad" >
-                  <div th:insert="localidad/formLocalidad :: formLocalidad"></div>
+                  <div th:insert="formularios/localidad/formLocalidad :: formLocalidad"></div>
                </i>
 
                <i th:case="cantonlist">
-                 <div th:insert="canton/listCanton:: listCanton"></div>
+                 <div th:insert="formularios/canton/listCanton:: listCanton"></div>
               </i>
 
                <i th:case="formpersonaregistro" >
-                   <div th:insert="personas/FormPersonaRegistro :: FormPersonaRegistro"></div>
+                   <div th:insert="formularios/personas/FormPersonaRegistro :: FormPersonaRegistro"></div>
               </i>
 
             </span>
@@ -271,6 +293,14 @@
 </div>
 <!-- JavaScript -->
 <script th:src="@{/plugins/jquery/jquery.min.js}"></script>
+<!-- Toastr CSS -->
+<link rel="stylesheet" th:href="@{/plugins/toastr/toastr.min.css}">
+<!-- Toastr JS -->
+<script th:src="@{/plugins/toastr/toastr.min.js}"></script>
+
+<link rel="stylesheet" th:href="@{/plugins/sweetalert2-theme-bootstrap-4/bootstrap-4.min.css}">
+<script th:src="@{/plugins/sweetalert2/sweetalert2.min.js}"></script>
+
 <script th:src="@{/plugins/bootstrap/js/bootstrap.bundle.min.js}"></script>
 <script th:src="@{/dist/js/adminlte.min.js}"></script>
 
@@ -303,6 +333,7 @@
 <script th:src="@{/plugins/datatables-responsive/js/responsive.bootstrap4.min.js}"></script>
 <script th:src="@{/plugins/datatables-buttons/js/dataTables.buttons.min.js}"></script>
 <script th:src="@{/plugins/datatables-buttons/js/buttons.bootstrap4.min.js}"></script>
+<script th:src="@{../../plugins/jszip/jszip.min.js}"></script>
 
 
 
@@ -319,6 +350,12 @@
 <!-- jquery-validation -->
 <script th:src="@{../../plugins/jquery-validation/jquery.validate.min.js}"></script>
 <script th:src="@{../../plugins/jquery-validation/additional-methods.min.js}"></script>
+<script th:src="@{../../plugins/pdfmake/pdfmake.min.js}"></script>
+<script th:src="@{../../plugins/pdfmake/vfs_fonts.js}"></script>
+<script th:src="@{../../plugins/datatables-buttons/js/buttons.html5.min.js}"></script>
+<script th:src="@{../../plugins/datatables-buttons/js/buttons.print.min.js}"></script>
+<script th:src="@{../../plugins/datatables-buttons/js/buttons.colVis.min.js}"></script>
+
 
 
 
@@ -343,10 +380,9 @@
     $(document).ready(function () {
 
      $('#example').DataTable({
-            "responsive": true,
-            "lengthChange": true,
-            "autoWidth": false
-        });
+      "responsive": true, "lengthChange": false, "autoWidth": false,
+      "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"]
+    }).buttons().container().appendTo('#example_wrapper .col-md-6:eq(0)');
 
       //Initialize Select2 Elements
       $('.select2').select2()
@@ -421,6 +457,8 @@
       $('#fechaModificaciondatatime').datetimepicker({ icons: { time: 'far fa-clock' } });
 
       //Date range picker
+
+
       $('#fechaModi').daterangepicker()
       //Date range picker with time picker
       $('#fechaModificaciontime').daterangepicker({
@@ -540,207 +578,137 @@
       }
     });
 
+    // Reglas y mensajes reutilizables
+    const reglaTexto = { required: true, minlength: 2, maxlength: 50, lettersonly: true };
+    const reglaSeleccion = { required: true };
+    const mensajeTexto = { required: "Este campo es obligatorio.", minlength: "Debe tener al menos 2 caracteres.", maxlength: "No puede tener más de 50 caracteres.", lettersonly: "Solo se permiten letras." };
+    const mensajeSeleccion = { required: "Campo obligatorio." };
+
+    // Reglas de validación
+    const reglas = {
+      nombreRol: { required: true, minlength: 3 },
+      descripcion: { required: true, maxlength: 200 },
+      motivoConsulta: { required: true, maxlength: 200 },
+      observaciones: { required: true, maxlength: 200 },
+      indicaciones: { required: true, maxlength: 200 },
+      condicionesEntrega: { required: true, maxlength: 200 },
+      cedula: { required: true, digits: true, minlength: 1, maxlength: 10 },
+      nombreNacionalidadEtnica: reglaSeleccion,
+      pueblo: reglaSeleccion,
+      primerNombre: reglaTexto,
+      segundoNombre: reglaTexto,
+      primerApellido: reglaTexto,
+      segundoApellido: reglaTexto,
+      nombreProveedor: reglaTexto,
+      ciudad: reglaTexto,
+      correoElectronico: { required: true, email: true },
+      correo: { required: true, email: true },
+      telefono: { required: true, phoneFormat: true },
+      celular: { required: true, phoneFormat: true },
+      ruc: { required: true, digits: true, minlength: 13, maxlength: 13 },
+      nombreParroquia: { required: true, minlength: 3, maxlength: 100, lettersonly: true },
+      direccion: { required: true, minlength: 5, maxlength: 200 },
+      nombreProvincia: reglaSeleccion,
+      nombrePueblo: reglaSeleccion,
+      nombreCanton: reglaSeleccion,
+      estado: reglaSeleccion,
+      institucionSistema: { required: true, minlength: 3, maxlength: 100 },
+      establecimientoSalud: { required: true, minlength: 3, maxlength: 100 },
+      unicodigo: { required: true, digits: true, minlength: 2, maxlength: 10 },
+      nombreCatalogo: reglaTexto,
+      especialidad: { required: true, minlength: 3, maxlength: 100 },
+      fechaModificacion: { required: true, date: true, maxDate: new Date() },
+      fechaAdmision: { required: true, date: true, maxDate: new Date() },
+      fechaCreacion: { required: true, date: true, maxDate: new Date() },
+      fechaAgendamiento: { required: true, date: true, maxDate: new Date() },
+      fechaCita: { required: true, date: true, minDate: new Date() },
+    };
+    // Mensajes de validación
+    const mensajes = {
+      nombreRol: { required: "Por favor, ingrese el nombre del rol", minlength: "Debe tener al menos 3 caracteres" },
+      descripcion: { required: "Por favor, ingrese la descripción", maxlength: "No puede exceder los 200 caracteres" },
+      motivoConsulta: { required: "Por favor, ingrese el motivo de consulta", maxlength: "No puede exceder los 200 caracteres" },
+      observaciones: { required: "Por favor, ingrese las observaciones", maxlength: "No puede exceder los 200 caracteres" },
+      indicaciones: { required: "Por favor, ingrese las indicaciones", maxlength: "No puede exceder los 200 caracteres" },
+      condicionesEntrega: { required: "Por favor, ingrese las condiciones de entrega", maxlength: "No puede exceder los 200 caracteres" },
+      cedula: { required: "La cédula es obligatoria.", digits: "Solo números.", minlength: "Debe tener 10 dígitos.", maxlength: "Debe tener 10 dígitos." },
+      primerNombre: mensajeTexto,
+      segundoNombre: mensajeTexto,
+      primerApellido: mensajeTexto,
+      segundoApellido: mensajeTexto,
+      nombreProveedor: mensajeTexto,
+      ciudad: mensajeTexto,
+      nombreNacionalidadEtnica: mensajeSeleccion,
+      pueblo: mensajeSeleccion,
+      correoElectronico: { required: "El correo es obligatorio.", email: "Ingrese un correo válido." },
+      correo: { required: "El correo es obligatorio.", email: "Ingrese un correo válido." },
+      telefono: { required: "El teléfono es obligatorio.", phoneFormat: "Ingrese un número válido (7-10 dígitos)." },
+      celular: { required: "Este campo es obligatorio.", phoneFormat: "Ingrese un número válido (7-10 dígitos)." },
+      ruc: { required: "El ruc es obligatorio.", digits: "Solo números.", minlength: "Debe tener 13 dígitos.", maxlength: "Debe tener máximo 13 dígitos." },
+      nombreParroquia: { required: "El nombre de la parroquia es obligatorio.", minlength: "Mínimo 3 caracteres.", maxlength: "Máximo 100 caracteres.", lettersonly: "Solo letras." },
+      direccion: { required: "La dirección es obligatoria.", minlength: "Mínimo 5 caracteres.", maxlength: "Máximo 200 caracteres." },
+      nombreProvincia: mensajeSeleccion,
+      nombrePueblo: mensajeSeleccion,
+      nombreCanton: mensajeSeleccion,
+      estado: mensajeSeleccion,
+      institucionSistema: { required: "Institución obligatoria.", minlength: "Mínimo 3 caracteres.", maxlength: "Máximo 100 caracteres." },
+      establecimientoSalud: { required: "Establecimiento obligatorio.", minlength: "Mínimo 3 caracteres.", maxlength: "Máximo 100 caracteres." },
+      unicodigo: { required: "Unicódigo obligatorio.", digits: "Solo números.", minlength: "Mínimo 2 dígitos.", maxlength: "Máximo 10 dígitos." },
+      nombreCatalogo: mensajeTexto,
+      especialidad: { required: "La especialidad es obligatoria.", minlength: "Debe tener al menos 3 caracteres.", maxlength: "No puede tener más de 100 caracteres." },
+      fechaModificacion: { required: "La fecha de modificación es obligatoria.", date: "Por favor, ingrese una fecha válida.", maxDate: "La fecha no puede ser posterior al día de hoy." },
+      fechaAdmision: { required: "La fecha de Admisión es obligatoria.", date: "Por favor, ingrese una fecha válida.", maxDate: "La fecha no puede ser posterior al día de hoy." },
+      fechaCreacion: { required: "La fecha de creación es obligatoria.", date: "Por favor, ingrese una fecha válida.", maxDate: "La fecha no puede ser posterior al día de hoy." },
+      fechaAgendamiento: { required: "La fecha de agendamiento es obligatoria.", date: "Ingrese una fecha válida.", maxDate: "La fecha no puede ser posterior al día de hoy." },
+      fechaCita: { required: "La fecha de la cita es obligatoria.", date: "Ingrese una fecha válida.", minDate: "La fecha debe ser a partir de hoy." },
+    };
+
     $('#Validaciones').validate({
-      rules: {
-      nombreRol: {
-        required: true,
-        minlength: 3
-      },
-      descripcion: {
-        required: true,
-        maxlength: 200
-      },
-      cedula: {
-        required: true,
-        digits: true,
-        minlength: 10,
-        maxlength: 10
-      },
-      nombreNacionalidadEtnica: {
-            required: true
-      },
-      primerNombre: {
-        required: true,
-        minlength: 2,
-        maxlength: 50,
-        lettersonly: true
-      },
-      segundoNombre: {
-        required: true,
-        minlength: 2,
-        maxlength: 50,
-        lettersonly: true
-      },
-      primerApellido: {
-        required: true,
-        minlength: 2,
-        maxlength: 50,
-        lettersonly: true
-      },
-      segundoApellido: {
-        required: true,
-        minlength: 2,
-        maxlength: 50,
-        lettersonly: true
-      },
-      correoElectronico: {
-        required: true,
-        email: true
-      },
-      telefono: {
-        required: true,
-        phoneFormat: true
-      },
-      nombreParroquia: {
-        required: true,
-        minlength: 3,
-        maxlength: 100,
-        lettersonly: true
-      },
-      direccion: {
-        required: true,
-        minlength: 5,
-        maxlength: 200
-      },
-      nombreProvincia: {
-            required: true
-      },
-      nombrePueblo: {
-            required: true
-      },
-      nombreCanton: {
-            required: true
-      },
-      estado: {
-            required: true
-      },
-      institucionSistema: {
-            required: true,
-            minlength: 3,
-            maxlength: 100
-      },
-      establecimientoSalud: {
-            required: true,
-            minlength: 3,
-            maxlength: 100
-      },
-      unicodigo: {
-            required: true,
-            digits: true,
-            minlength: 6,
-            maxlength: 10
-      }
-    },
-    messages: {
-      nombreRol: {
-        required: "Por favor, ingrese el nombre del rol",
-        minlength: "El nombre del rol debe tener al menos 3 caracteres"
-      },
-      descripcion: {
-        required: "Por favor, ingrese la descripción",
-        maxlength: "La descripción no puede exceder los 200 caracteres"
-      },
-      cedula: {
-        required: "La cédula es obligatoria.",
-        digits: "Solo se permiten números en la cédula.",
-        minlength: "La cédula debe tener 10 dígitos.",
-        maxlength: "La cédula debe tener 10 dígitos."
-      },
-      primerNombre: {
-        required: "El primer nombre es obligatorio.",
-        minlength: "Debe tener al menos 2 caracteres.",
-        maxlength: "No puede tener más de 50 caracteres.",
-        lettersonly: "Solo se permiten letras."
-      },
-      segundoNombre: {
-        required: "El Segundo nombre es obligatorio.",
-        minlength: "Debe tener al menos 2 caracteres.",
-        maxlength: "No puede tener más de 50 caracteres.",
-        lettersonly: "Solo se permiten letras."
-      },
-      primerApellido: {
-        required: "El apellido paterno es obligatorio.",
-        minlength: "Debe tener al menos 2 caracteres.",
-        maxlength: "No puede tener más de 50 caracteres.",
-        lettersonly: "Solo se permiten letras."
-      },
-      segundoApellido: {
-        required: "El apellido materno es obligatorio.",
-        minlength: "Debe tener al menos 2 caracteres.",
-        maxlength: "No puede tener más de 50 caracteres.",
-        lettersonly: "Solo se permiten letras."
-      },
-      nombreNacionalidadEtnica: {
-            required: "Debe seleccionar una opción."
-      },
-      correoElectronico: {
-        required: "El correo electrónico es obligatorio.",
-        email: "Ingrese un correo electrónico válido."
-      },
-      telefono: {
-        required: "El teléfono es obligatorio.",
-        phoneFormat: "Ingrese un número de teléfono válido (7-10 dígitos)."
-      },
-      nombreParroquia: {
-         required: "El nombre de la parroquia es obligatorio.",
-         minlength: "Debe tener al menos 3 caracteres.",
-         maxlength: "No puede tener más de 100 caracteres.",
-         lettersonly: "Solo se permiten letras."
-      },
-      direccion: {
-         required: "La dirección es obligatoria.",
-         minlength: "Debe tener al menos 5 caracteres.",
-         maxlength: "No puede tener más de 200 caracteres."
-      },
-      nombreProvincia:{
-         required: "Debe seleccionar una opción."
-      },
-      nombrePueblo:{
-         required: "Debe seleccionar una opción."
-      },
-      nombreCanton:{
-         required: "Debe seleccionar una opción."
-      },
-      estado:{
-         required: "Debe seleccionar un estado."
-      },
-      institucionSistema: {
-            required: "El campo Institución del Sistema es obligatorio.",
-            minlength: "Debe tener al menos 3 caracteres.",
-            maxlength: "No puede tener más de 100 caracteres."
-      },
-      establecimientoSalud: {
-            required: "El campo Establecimiento de Salud es obligatorio.",
-            minlength: "Debe tener al menos 3 caracteres.",
-            maxlength: "No puede tener más de 100 caracteres."
-      },
-      unicodigo: {
-            required: "El campo Unicódigo es obligatorio.",
-            digits: "Solo se permiten números.",
-            minlength: "Debe tener al menos 6 dígitos.",
-            maxlength: "No puede tener más de 10 dígitos."
-      }
-    },
-    errorElement: 'span',
-    errorPlacement: function (error, element) {
-      error.addClass('invalid-feedback');
-      element.closest('.form-group').append(error);
-    },
-    highlight: function (element, errorClass, validClass) {
-      $(element).addClass('is-invalid');
-    },
-    unhighlight: function (element, errorClass, validClass) {
-      $(element).removeClass('is-invalid');
-    }
+      rules: reglas,
+      messages: mensajes,
+      errorElement: 'span',
+      errorPlacement: (error, element) => error.addClass('invalid-feedback').appendTo(element.closest('.form-group')),
+      highlight: (element) => $(element).addClass("is-invalid").removeClass("is-valid"),
+      unhighlight: (element) => $(element).removeClass("is-invalid").addClass("is-valid")
     });
+
+    jQuery.validator.addMethod("maxDate", function(value, element, param) {
+      var inputDate = new Date(value);
+      var maxDate = param ? new Date(param) : new Date();
+      return this.optional(element) || inputDate <= maxDate;
+    }, "La fecha no puede ser posterior a la fecha actual.");
+
+<!--    jQuery.validator.addMethod("minDate", function(value, element, param) {-->
+<!--      var inputDate = new Date(value);-->
+<!--      var minDate = new Date(param);-->
+<!--      return this.optional(element) || inputDate >= minDate;-->
+<!--    }, "La fecha no puede ser anterior a la fecha actual.");-->
+    jQuery.validator.addMethod("minDate", function(value, element) {
+        var inputDate = new Date(value);
+        var today = new Date();
+
+        // Establecer la fecha de hoy sin hora para comparar solo la fecha
+        today.setHours(0, 0, 0, 0);
+        inputDate.setHours(0, 0, 0, 0);
+
+        return this.optional(element) || inputDate >= today;
+    }, "La fecha debe ser a partir de hoy.");
+
+    jQuery.validator.addMethod("timeFormat", function(value, element) {
+      return this.optional(element) || /^([01]?\d|2[0-3]):([0-5]\d)$/.test(value);
+    }, "Ingrese una hora válida en formato HH:MM.");
+
+    jQuery.validator.addMethod("phoneFormat", function(value, element) {
+      return this.optional(element) || /^[0-9]{7,10}$/.test(value);
+    }, "Ingrese un número de teléfono válido (7-10 dígitos).");
 
     jQuery.validator.addMethod("lettersonly", function(value, element) {
       return this.optional(element) || /^[a-zA-ZÀ-ÿ\s]+$/.test(value);
     }, "Solo se permiten letras.");
 
-    jQuery.validator.addMethod("phoneFormat", function(value, element) {
-      return this.optional(element) || /^[0-9]{7,10}$/.test(value);
-    }, "Ingrese un número de teléfono válido (7-10 dígitos).");
+    $('#Validaciones input, #Validaciones select, #Validaciones textarea').on('focusin', function () {
+      $(this).valid();
+    });
 
     //boton prueba
     $('#btnSubmit').click(function(e) {
@@ -818,11 +786,283 @@
 
 
 
+</script>
 
+<!-- Calendar Initialization Script -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        /* initialize the external events */
+        var containerEl = document.getElementById('external-events');
+        new FullCalendar.Draggable(containerEl, {
+            itemSelector: '.external-event',
+            eventData: function(eventEl) {
+                return {
+                    title: eventEl.innerText,
+                    backgroundColor: window.getComputedStyle(eventEl).getPropertyValue('background-color'),
+                    borderColor: window.getComputedStyle(eventEl).getPropertyValue('background-color'),
+                    textColor: window.getComputedStyle(eventEl).getPropertyValue('color'),
+                };
+            }
+        });
+
+        /* initialize the calendar */
+        var calendarEl = document.getElementById('calendar');
+        var calendar = new FullCalendar.Calendar(calendarEl, {
+            headerToolbar: {
+                left: 'prev,next today',
+                center: 'title',
+                right: 'dayGridMonth,timeGridWeek,timeGridDay'
+            },
+            themeSystem: 'bootstrap',
+            events: [],
+            editable: true,
+            droppable: true,
+            drop: function(info) {
+                if (document.getElementById('drop-remove').checked) {
+                    info.draggedEl.parentNode.removeChild(info.draggedEl);
+                }
+            }
+        });
+        calendar.render();
+
+        // Color chooser button
+        var currColor = '#3c8dbc';
+        $('#color-chooser > li > a').click(function(e) {
+            e.preventDefault();
+            currColor = $(this).css('color');
+            $('#add-new-event').css({
+                'background-color': currColor,
+                'border-color': currColor
+            });
+        });
+
+        $('#add-new-event').click(function(e) {
+            e.preventDefault();
+            var val = $('#new-event').val();
+            if (val.length == 0) {
+                return;
+            }
+            var event = $('<div />');
+            event.css({
+                'background-color': currColor,
+                'border-color': currColor,
+                'color': '#fff'
+            }).addClass('external-event');
+            event.text(val);
+            $('#external-events').prepend(event);
+            new FullCalendar.Draggable(event[0]);
+            $('#new-event').val('');
+        });
+    });
+</script>
+<script>
+    $(document).ready(function() {
+        // Configurar opciones de Toastr
+        toastr.options = {
+            "closeButton": true,
+            "progressBar": true,
+            "positionClass": "toast-top-right",
+            "timeOut": "3000"
+        };
+
+        // Validación al enviar el formulario
+        $('#Validaciones').on('submit', function(e) {
+            e.preventDefault(); // Evita el envío inmediato
+
+            // Obtener valores de los campos
+            var institucion = $('#institucionSistema').val().trim();
+            var establecimiento = $('#establecimientoSalud').val().trim();
+            var unicodigo = $('#unicodigo').val(); // Agregado
+            var estado = $('#estado').val();
+
+            // Validar campos obligatorios, incluyendo unicodigo
+            if (!institucion || !establecimiento || !unicodigo || !estado) {
+                toastr.error('Por favor, completa todos los campos obligatorios.');
+                return; // Detiene el proceso si falta algo
+            }
+
+            // Si todo está bien, mostrar éxito y enviar
+            toastr.success('¡Establecimiento guardado exitosamente!');
+            setTimeout(function() {
+                $('#Validaciones').off('submit').submit();
+            }, 1000);
+        });
+    });
+</script>
+
+<script>
+    document.getElementById("guardarBtn").addEventListener("click", function() {
+        // Obtener los valores de los campos
+        let cedula = document.getElementById("cedula").value;
+        let primerApellido = document.getElementById("primerApellido").value;
+        let segundoApellido = document.getElementById("segundoApellido").value;
+        let primerNombre = document.getElementById("primerNombre").value;
+        let segundoNombre = document.getElementById("segundoNombre").value;
+        let telefono = document.getElementById("telefono").value;
+        let direccion = document.getElementById("direccion").value;
+        let correoElectronico = document.getElementById("correoElectronico").value;
+        let estado = document.getElementById("estado").value;
+
+        // Verificar si todos los campos están llenos
+        if (cedula.trim() === "" || primerApellido.trim() === "" || segundoApellido.trim() === "" ||
+            primerNombre.trim() === "" || segundoNombre.trim() === "" || telefono.trim() === "" ||
+            direccion.trim() === "" || correoElectronico.trim() === "" || estado.trim() === "") {
+            Swal.fire({
+                title: "Error",
+                text: "Por favor llene todos los campos",
+                icon: "error",
+                confirmButtonText: "Aceptar"
+            });
+        } else {
+            Swal.fire({
+                title: "¡Éxito!",
+                text: "Se registró la persona correctamente",
+                icon: "success",
+                confirmButtonText: "Aceptar"
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Enviar el formulario después de la alerta
+                    document.getElementById("Validaciones").submit();
+                }
+            });
+        }
+    });
+</script>
+
+<script>
+    $(document).on("click", ".editar-persona", function () {
+        var id = $(this).data("id");
+        var primerApellido = $(this).data("primer-apellido");
+        var segundoApellido = $(this).data("segundo-apellido");
+        var primerNombre = $(this).data("primer-nombre");
+        var segundoNombre = $(this).data("segundo-nombre");
+        var cedula = $(this).data("cedula");
+        var telefono = $(this).data("telefono");
+        var direccion = $(this).data("direccion");
+        var correoElectronico = $(this).data("correo-electronico");
+        var estado = $(this).data("estado");
+
+        $("#personaId").val(id);
+        $("#personaPrimerApellido").val(primerApellido);
+        $("#personaSegundoApellido").val(segundoApellido);
+        $("#personaPrimerNombre").val(primerNombre);
+        $("#personaSegundoNombre").val(segundoNombre);
+        $("#personaCedula").val(cedula);
+        $("#personaTelefono").val(telefono);
+        $("#personaDireccion").val(direccion);
+        $("#personaCorreoElectronico").val(correoElectronico);
+        $("#personaEstado").val(estado);
+    });
 </script>
 
 
+<script>
+    $(document).on("click", ".editar-establecimiento", function () {
+        var id = $(this).data("id");
+        var institucionSistema = $(this).data("institucion-sistema");
+        var establecimientoSalud = $(this).data("establecimiento-salud");
+        var fechaCreacion = $(this).data("fecha-creacion");
+        var unicodigo = $(this).data("unicodigo");
+        var estado = $(this).data("estado");
+
+        // Asignar valores al modal
+        $("#establecimientoId").val(id);
+        $("#establecimientoInstitucionSistema").val(institucionSistema);
+        $("#establecimientoEstablecimientoSalud").val(establecimientoSalud);
+        $("#fechaCreacion").val(fechaCreacion);
+        $("#establecimientoUnicodigo").val(unicodigo);
+        $("#establecimientoEstado").val(estado);
+
+        $('#establecimientoFechaCreacion').datetimepicker({
+            format: 'L'
+        });
+    });
+</script>
+
+<script>
+    $(document).on("click", ".editar-canton", function () {
+        var id = $(this).data("id");
+        var nombreCanton = $(this).data("nombre-canton");
+        var estado = $(this).data("estado");
+        var nombreProvincia = $(this).data("nombre-provincia");
+
+        // Mapeo de los nombres de las provincias a sus respectivos IDs
+        var provincias = {
+            "Guayas": 1,
+            "Azuay": 2,
+            "Bolívar": 3,
+            "Cañar": 4,
+            "Carchi": 5,
+            "Cotopaxi": 6,
+            "Chimborazo": 7,
+            "El Oro": 8,
+            "Esmeraldas": 9,
+            "Imbabura": 10,
+            "Loja": 11,
+            "Los Ríos": 12,
+            "Manabí": 13,
+            "Morona Santiago": 14,
+            "Napo": 15,
+            "Pastaza": 16,
+            "Pichincha": 17,
+            "Tungurahua": 18,
+            "Zamora Chinchipe": 19,
+            "Galápagos": 20,
+            "Sucumbíos": 21,
+            "Orellana": 22
+        };
+
+        // Obtener el ID de la provincia basado en el nombre
+        var provinciaId = provincias[nombreProvincia];
+
+        // Asignar los valores a los campos del formulario
+        $("#cantonId").val(id);
+        $("#cantonNombre").val(nombreCanton);
+        $("#cantonEstado").val(estado);
+        $("#cantonProvincia").val(nombreProvincia);
+    });
+</script>
+
+<script>
+    $(document).on("click", ".editar-provincia", function () {
+        var id = $(this).data("id");
+        var nombreProvincia = $(this).data("nombre-provincia");
+        var estado = $(this).data("estado");
+
+        // Asignar valores al modal
+        $("#provinciaId").val(id);
+        $("#nombreProvincia").val(nombreProvincia);
+        $("#estadoProvincia").val(estado);
+    });
+</script>
+
+<script>
+    $(document).on("click", ".editar-pueblo", function () {
+        var id = $(this).data("id");
+        var nombrePueblo = $(this).data("nombre-pueblo");
+
+        // Asignar valores al modal
+        $("#puebloId").val(id);
+        $("#nombrePueblo").val(nombrePueblo);
+    });
+</script>
 
 
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+      var alerta = document.getElementById("alerta");
+
+      if (alerta) {
+        setTimeout(function() {
+          alerta.style.transition = "opacity 0.5s ease";
+          alerta.style.opacity = "0";
+
+          setTimeout(function() {
+            alerta.remove();
+          }, 500);
+        }, 3000);
+      }
+    });
+</script>
 </body>
 </html>
