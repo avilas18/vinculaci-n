@@ -1,27 +1,16 @@
-<!-- src/main/resources/templates/fragments/datatable.html -->
-<div th:fragment="datatable(title, headers, items)">
-  <div class="card">
-    <div class="card-header">
-      <h3 class="card-title" th:text="${title}"></h3>
-    </div>
-    <div class="card-body">
-      <table id="example" class="table table-bordered table-striped">
-        <thead>
-        <tr>
-          <!-- Cabeceras dinámicas -->
-          <th th:each="header : ${headers}" th:text="${header}"></th>
-        </tr>
-        </thead>
-        <tbody>
-        <!-- Filas dinámicas -->
-        <tr th:each="item : ${items}">
-          <td th:text="${item.id}"></td>
-          <td th:text="${item.primerNombre}"></td>
-          <td th:text="${item.segundoApellido}"></td>
-          <td th:text="${item.correoElectronico}"></td>
-        </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Title</title>
+</head>
+<body>
+<div th:fragment="datatable" class="card">
+  <!-- Card Header -->
+  <div th:replace="~{ fragments/datatable/components/card-header :: card-header }"></div>
+
+  <!-- Card Body -->
+  <div th:replace="~{ fragments/datatable/components/card-body :: card-body }"></div>
 </div>
+</body>
+</html>
