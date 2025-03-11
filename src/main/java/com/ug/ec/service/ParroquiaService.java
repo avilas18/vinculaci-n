@@ -2,14 +2,13 @@ package com.ug.ec.service;
 
 import com.ug.ec.config.ApiRoutes;
 import com.ug.ec.pojos.parroquia.*;
-
+import com.ug.ec.service.api.ApiService;
+import jakarta.servlet.http.HttpSession;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpEntity;
-import org.springframework.http.HttpMethod;
-import org.springframework.http.ResponseEntity;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.*;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
@@ -18,7 +17,9 @@ import java.util.List;
 import java.util.Objects;
 
 @Service
-public class ParroquiaService {
+public class ParroquiaService implements ApiService {
+    @Autowired
+    private HttpSession session;
 
     @Value("${api.base.url}")
     private String apiBaseUrl;
@@ -33,34 +34,77 @@ public class ParroquiaService {
     }
 
     public List<ParroquiaDTO> getAll() {
-        ResponseEntity<ParroquiaDTO[]> response = restTemplate.getForEntity(GET_URL(), ParroquiaDTO[].class);
-        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new ParroquiaDTO[0]));
+        ResponseEntity<ParroquiaDTO[]> response = executeRequest(
+                HttpMethod.GET,
+                GET_URL(),
+                null,
+                ParroquiaDTO[].class
+        );
+        return Arrays.asList(Objects.requireNonNull(response.getBody()));
     }
 
     public ParroquiaDTO getById(Long id) {
-        return restTemplate.getForObject(GET_URL() + "/{id}", ParroquiaDTO.class, id);
+        ResponseEntity<ParroquiaDTO> response = executeRequest(
+                HttpMethod.GET,
+                GET_URL() + "/{id}",
+                id,
+                ParroquiaDTO.class
+        );
+        return response.getBody();
     }
 
     public ParroquiaDTO create(ParroquiaSaveDTO dto) {
-        return restTemplate.exchange(
-                GET_URL(),
+        ResponseEntity<ParroquiaDTO> response = executeRequest(
                 HttpMethod.POST,
-                new HttpEntity<>(dto),
+                GET_URL(),
+                dto,
                 ParroquiaDTO.class
-        ).getBody();
+        );
+        return response.getBody();
     }
 
     public ParroquiaDTO update(ParroquiaSaveDTO dto) {
-        return restTemplate.exchange(
-                GET_URL(),
+        ResponseEntity<ParroquiaDTO> response = executeRequest(
                 HttpMethod.PUT,
-                new HttpEntity<>(dto),
+                GET_URL(),
+                dto,
                 ParroquiaDTO.class
-        ).getBody();
+        );
+        return response.getBody();
     }
 
     public void delete(Long id) {
-        restTemplate.delete(GET_URL() + "/" + id); // Realiza la solicitud DELETE
+        executeRequest(
+                HttpMethod.DELETE,
+                GET_URL() + "/" + id,
+                null,
+                Void.class);
+    }
+
+    private HttpHeaders createHeaders() {
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+
+        String token = (String) session.getAttribute("token");
+        if (token != null) {
+            headers.set("Authorization", "Bearer " + token);
+        }
+
+        return headers;
+    }
+
+    @Override
+    public <T> ResponseEntity<T> executeRequest(
+            HttpMethod method,
+            String url,
+            Object body,
+            Class<T> responseType
+    ) {
+        try {
+            HttpEntity<Object> entity = new HttpEntity<>(body, createHeaders());
+            return restTemplate.exchange(url, method, entity, responseType);
+        } catch (Exception e) {
+            throw new RuntimeException("Error al realizar la solicitud HTTP: " + e.getMessage(), e);
+        }
     }
 }
-
