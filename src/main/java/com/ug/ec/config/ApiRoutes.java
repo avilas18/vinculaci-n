@@ -4,6 +4,7 @@
 
     @Configuration
     public class ApiRoutes {
+        public static final String LOGIN = "/login";
         public static final String PROVINCIAS = "/api/provincias";
         public static final String PERSONAS = "/api/personas";
         public static final String ESTABLECIMIENTOS = "/api/establecimientos";
