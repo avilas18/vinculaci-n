@@ -9,10 +9,24 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import java.util.List;
+import java.util.Arrays;
 
 @Controller
 @RequestMapping("/medicos")
 public class MedicoViewController {
+
+    public static List<String> HEADER_TITLES = Arrays.asList(
+            "Especialidad",
+            "Medico",
+            "Usuario"
+    );
+
+    public static List<String> KEYS = Arrays.asList(
+            "especialidad",
+            "persona",
+            "usuario"
+    );
+
     @Autowired
     private MedicoService clientService;
 
@@ -41,17 +55,25 @@ public class MedicoViewController {
         return "layout";
     }
 
-//    @PostMapping(value = "/form")
-//    public String createPersona(@ModelAttribute PersonaDto personaDto, Model model) {
-//        ResponseEntity<PersonaDto> response = personaController.createPersona(personaDto);
-//
-//        PersonaDto persona = response.getBody();
-//
-//        model.addAttribute("persona", persona);
-//
-//        return "redirect:/personas/list";
-//
-//    }
+    @GetMapping
+    public String page(Model model) {
+        model.addAttribute("title", "Medicos");
+        model.addAttribute("activePage", "medico-page");
+
+        model.addAttribute("headerTitles", HEADER_TITLES);
+        model.addAttribute("keys", KEYS);
+        model.addAttribute("link", "/form");
+
+        model.addAttribute("items", clientService.getAll());
+
+        return "pages/medicos/medico-page";
+    }
+
+    @GetMapping("/form")
+    public String form(Model model) {
+        return "pages/medicos/form/medico-form";
+    }
+
 
     @GetMapping("/calendarioMedico")
     public String calendarioMedicos(Model model) {

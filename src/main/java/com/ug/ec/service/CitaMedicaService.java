@@ -1,14 +1,15 @@
+
 package com.ug.ec.service;
 
 import com.ug.ec.config.ApiRoutes;
 import com.ug.ec.pojos.citamedica.*;
+import com.ug.ec.service.api.ApiService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.http.HttpEntity;
-import org.springframework.http.HttpMethod;
-import org.springframework.http.ResponseEntity;
+import jakarta.servlet.http.HttpSession;
+import org.springframework.http.*;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
@@ -17,7 +18,7 @@ import java.util.List;
 import java.util.Objects;
 
 @Service
-public class CitaMedicaService {
+public class CitaMedicaService implements ApiService {
     @Value("${api.base.url}")
     private String apiBaseUrl;
 
@@ -25,6 +26,22 @@ public class CitaMedicaService {
 
     @Autowired
     private RestTemplate restTemplate;
+
+    @Autowired
+    private HttpSession session;
+
+    private HttpHeaders createHeaders() {
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+
+        // Agregar el token a los encabezados de la solicitud
+        String token = (String) session.getAttribute("token");
+        if (token != null) {
+            headers.set("Authorization", "Bearer " + token);
+        }
+
+        return headers;
+    }
 
     public String GET_URL() {
         return this.apiBaseUrl + ApiRoutes.CITAS_MEDICAS;
@@ -58,5 +75,10 @@ public class CitaMedicaService {
 
     public void delete(Long id) {
         restTemplate.delete(GET_URL() + "/" + id);
+    }
+
+    @Override
+    public <T> ResponseEntity<T> executeRequest(HttpMethod method, String url, Object body, Class<T> responseType) {
+        return null;
     }
 }
