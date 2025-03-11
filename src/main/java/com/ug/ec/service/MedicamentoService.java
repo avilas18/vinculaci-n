@@ -1,141 +1,65 @@
 package com.ug.ec.service;
 
-import com.ug.ec.dao.MedicamentoDao;
-import com.ug.ec.dao.ProveedorDao;
-import com.ug.ec.domain.Medicamento;
-import com.ug.ec.domain.Proveedor;
-import com.ug.ec.dto.medicamento.MedicamentoCreateDto;
-import com.ug.ec.dto.medicamento.MedicamentoDto;
-import com.ug.ec.dto.medicamento.MedicamentoSearchDto;
-import com.ug.ec.dto.medicamento.MedicamentoUpdateDto;
-import com.ug.ec.exception.CustomRuntimeException;
-import com.ug.ec.interfaces.IMedicamento;
-import com.ug.ec.mapper.MedicamentoMapper;
-import org.springframework.beans.BeanUtils;
+import com.ug.ec.pojos.medicamento.*;
+import com.ug.ec.config.ApiRoutes;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.client.RestTemplate;
 
+import java.util.Arrays;
 import java.util.List;
-import java.util.Optional;
+import java.util.Objects;
 
 @Service
-public class MedicamentoService implements IMedicamento {
-    @Autowired
-    private MedicamentoDao medicamentoDao;
+public class MedicamentoService {
+
+    @Value("${api.base.url}")
+    private String apiBaseUrl;
+
+    private static final Logger logger = LoggerFactory.getLogger(MedicamentoService.class);
 
     @Autowired
-    private ProveedorDao proveedorDao;
+    private RestTemplate restTemplate;
 
-    @Autowired
-    private MedicamentoMapper medicamentoMapper;
-
-    @Override
-    public List<MedicamentoDto> getAll() {
-        try {
-            List<Medicamento> medicamentos = medicamentoDao.findAll();
-            return medicamentoMapper.toDtos(medicamentos);
-
-        } catch (RuntimeException e) {
-            throw new CustomRuntimeException(
-                    e.getMessage(),
-                    HttpStatus.INTERNAL_SERVER_ERROR,
-                    "500"
-            );
-        }
+    public String GET_URL() {
+        return this.apiBaseUrl + ApiRoutes.MEDICAMENTOS;
     }
 
-    @Override
-    public MedicamentoSearchDto getById(Long id) {
-        Medicamento medicamento = medicamentoDao.findById(id)
-                .orElseThrow(() ->
-                        new CustomRuntimeException(
-                                "Registro no encontrado",
-                                HttpStatus.NOT_FOUND,
-                                "404"
-                        )
-                );
-
-        return medicamentoMapper.toSearchDto(medicamento);
+    public List<MedicamentoDTO> getAll() {
+        ResponseEntity<MedicamentoDTO[]> response = restTemplate.getForEntity(GET_URL(), MedicamentoDTO[].class);
+        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new MedicamentoDTO[0]));
     }
 
-    @Override
-    @Transactional
-    public MedicamentoDto create(MedicamentoCreateDto dto) {
-        Proveedor proveedor = proveedorDao.findById(dto.getProveedor())
-                .orElseThrow(() ->
-                        new CustomRuntimeException(
-                                "El proveedor ingresado no existe",
-                                HttpStatus.NOT_FOUND,
-                                "404"
-                        )
-                );
-
-        Medicamento medicamento = medicamentoMapper.toEntity(dto);
-        medicamento.setProveedor(proveedor);
-
-        Medicamento newMedicamento = medicamentoDao.save(medicamento);
-
-        return medicamentoMapper.toDto(newMedicamento);
+    public MedicamentoDTO getById(Long id) {
+        return restTemplate.getForObject(GET_URL() + "/{id}", MedicamentoDTO.class, id);
     }
 
-    @Override
-    @Transactional
-    public MedicamentoDto update(MedicamentoUpdateDto dto) {
-        Medicamento medicamentoSearch = medicamentoDao.findById(dto.getId())
-                .orElseThrow(() ->
-                        new CustomRuntimeException(
-                                "Registro no encontrado",
-                                HttpStatus.NOT_FOUND,
-                                "404"
-                        )
-                );
-
-        Medicamento beforeUpdate = new Medicamento();
-        BeanUtils.copyProperties(medicamentoSearch, beforeUpdate);
-
-        fieldsUpdate(medicamentoSearch, dto);
-
-        if(!medicamentoSearch.equals(beforeUpdate)) {
-            Medicamento medicamentoUpdate = medicamentoDao.save(medicamentoSearch);
-            return medicamentoMapper.toDto(medicamentoUpdate);
-        }
-
-        return medicamentoMapper.toDto(medicamentoSearch);
-
+    public MedicamentoDTO create(MedicamentoSaveDTO dto) {
+        return restTemplate.exchange(
+                GET_URL(),
+                HttpMethod.POST,
+                new HttpEntity<>(dto),
+                MedicamentoDTO.class
+        ).getBody();
     }
 
-    @Override
-    public void fieldsUpdate(Medicamento destino, MedicamentoUpdateDto origen) {
-        Optional.ofNullable(origen.getProveedor()).ifPresent(id -> {
-            destino.setProveedor(
-                    proveedorDao.findById(id).orElseThrow(() -> new CustomRuntimeException(
-                                    "El proveedor ingresado no existe",
-                                    HttpStatus.NOT_FOUND,
-                                    "404"
-                            )
-                    )
-            );
-        });
-
-        Optional.ofNullable(origen.getNombre()).ifPresent(destino::setNombre);
-        Optional.ofNullable(origen.getDescripcion()).ifPresent(destino::setDescripcion);
-        Optional.ofNullable(origen.getPrecio()).ifPresent(destino::setPrecio);
-
+    public MedicamentoDTO update(MedicamentoSaveDTO dto) {
+        return restTemplate.exchange(
+                GET_URL(),
+                HttpMethod.PUT,
+                new HttpEntity<>(dto),
+                MedicamentoDTO.class
+        ).getBody();
     }
 
-    @Override
     public void delete(Long id) {
-        Medicamento medicamento = medicamentoDao.findById(id)
-                .orElseThrow(() ->
-                        new CustomRuntimeException(
-                                "Registro no encontrado",
-                                HttpStatus.NOT_FOUND,
-                                "404"
-                        )
-                );
-
-        medicamentoDao.delete(medicamento);
+        restTemplate.delete(GET_URL() + "/" + id); // Realiza la solicitud DELETE
     }
 }
+

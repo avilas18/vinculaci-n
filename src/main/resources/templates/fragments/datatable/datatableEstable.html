@@ -1,28 +1,64 @@
-<!-- src/main/resources/templates/fragments/datatable.html -->
 <div th:fragment="datatableestable(title, headers, items)">
   <div class="card">
     <div class="card-header">
       <h3 class="card-title" th:text="${title}"></h3>
+      <div class="float-right">
+        <button type="button" class="btn btn-info" data-toggle="modal" data-target="#establecimientoModal">
+          <i class="fas fa-plus"></i> Agregar Establecimiento
+        </button>
+      </div>
     </div>
     <div class="card-body">
+      <!-- Mostrar mensajes de éxito o error -->
+      <div th:if="${mensaje}" class="alert"
+           th:classappend="${mensaje.contains('Error') ? 'alert-danger' : 'alert-success'}"
+           role="alert" id="alerta">
+        <span th:text="${mensaje}"></span>
+      </div>
+
       <table id="example" class="table table-bordered table-striped">
         <thead>
         <tr>
-          <!-- Cabeceras dinámicas -->
           <th th:each="header : ${headers}" th:text="${header}"></th>
+          <th>Acciones</th>
         </tr>
         </thead>
         <tbody>
-        <!-- Filas dinámicas -->
         <tr th:each="item : ${items}">
           <td th:text="${item.id}"></td>
           <td th:text="${item.institucionSistema}"></td>
           <td th:text="${item.establecimientoSalud}"></td>
+          <td th:text="${item.fechaCreacion}"></td>
           <td th:text="${item.unicodigo}"></td>
           <td th:text="${item.estado}"></td>
+          <td>
+            <div style="display: flex; gap: 10px;">
+              <!-- Botón Editar -->
+              <a href="#" class="btn btn-warning btn-sm editar-establecimiento"
+                 th:data-id="${item.id}"
+                 th:data-institucion-sistema="${item.institucionSistema}"
+                 th:data-establecimiento-salud="${item.establecimientoSalud}"
+                 th:data-fecha-creacion="${item.fechaCreacion}"
+                 th:data-unicodigo="${item.unicodigo}"
+                 th:data-estado="${item.estado}"
+                 data-toggle="modal" data-target="#establecimientoTableModal">
+                <i class="fas fa-edit"></i>
+              </a>
+
+              <!-- Botón Eliminar -->
+              <form th:action="@{/establecimientos/eliminar/{id}(id=${item.id})}" method="post" onsubmit="return confirm('¿Estás seguro de eliminar este registro?');">
+                <button type="submit" class="btn btn-danger btn-sm">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </form>
+            </div>
+          </td>
         </tr>
         </tbody>
       </table>
     </div>
   </div>
+
+  <div th:replace="fragments/modals/modalsEstablecimiento :: modalsEstablecimiento"></div>
+  <div th:replace="fragments/modals/modalsTableEstablecimiento :: modalsTableEstablecimiento"></div>
 </div>

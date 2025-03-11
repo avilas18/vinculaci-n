@@ -6,13 +6,13 @@
     </div>
     <!-- /.card-header -->
     <!-- form start -->
-    <form class="form-horizontal">
+    <form class="form-horizontal" id="Validaciones">
 
       <div class="card-body">
         <div class="form-group" >
           <div class="form-group">
             <label for="nombreCatalogo">Nombre Catalogo</label>
-            <input type="tEXT" class="form-control" id="nombreCatalogo">
+            <input type="tEXT" class="form-control" id="nombreCatalogo" name="nombreCatalogo">
           </div>
         </div>
 
@@ -21,7 +21,7 @@
             <div class="form-group">
               <label>Fecha de Creación:</label>
               <div class="input-group date" id="fechaCreacion" data-target-input="nearest">
-                <input type="text" class="form-control datetimepicker-input" data-target="#reservationdate"/>
+                <input type="text" name="fechaCreacion" class="form-control datetimepicker-input" data-target="#reservationdate"/>
                 <div class="input-group-append" data-target="#fechaCreacion" data-toggle="datetimepicker">
                   <div class="input-group-text"><i class="fa fa-calendar"></i></div>
                 </div>
@@ -33,7 +33,7 @@
           <div class="form-group">
               <label>Fecha de Modificacion:</label>
             <div class="input-group date" id="fechaModificacion" data-target-input="nearest">
-              <input type="text" class="form-control datetimepicker-input" data-target="#reservationdate"/>
+              <input type="text" name="fechaModificacion" class="form-control datetimepicker-input" data-target="#reservationdate"/>
               <div class="input-group-append" data-target="#fechaModificacion" data-toggle="datetimepicker">
                 <div class="input-group-text"><i class="fa fa-calendar"></i></div>
               </div>
@@ -54,7 +54,7 @@
       </div>
       <!-- /.card-body -->
       <div class="card-footer">
-        <button type="submit" class="btn btn-info">Grabar</button>
+        <button type="submit" id="btnSubmit" class="btn btn-info">Grabar</button>
         <button type="submit" class="btn btn-default float-right">Cancelar</button>
       </div>
       <!-- /.card-footer -->

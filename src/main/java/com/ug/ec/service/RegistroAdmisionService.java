@@ -1,153 +1,69 @@
 package com.ug.ec.service;
 
-import com.ug.ec.dao.EstablecimientoDao;
-import com.ug.ec.dao.RegistroAdmisionDao;
-import com.ug.ec.dao.UsuarioDao;
-import com.ug.ec.domain.Establecimiento;
-import com.ug.ec.domain.RegistroAdmision;
-import com.ug.ec.domain.Usuario;
-import com.ug.ec.dto.registro_admision.RegistroAdmisionCreateDto;
-import com.ug.ec.dto.registro_admision.RegistroAdmisionDto;
-import com.ug.ec.dto.registro_admision.RegistroAdmisionSearchDto;
-import com.ug.ec.dto.registro_admision.RegistroAdmisionUpdateDto;
-import com.ug.ec.exception.CustomRuntimeException;
-import com.ug.ec.interfaces.IRegistroAdmision;
-import com.ug.ec.mapper.RegistroAdmisionMapper;
-import org.springframework.beans.BeanUtils;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
+import com.ug.ec.config.ApiRoutes;
+import com.ug.ec.pojos.registroadmision.*;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
+
+import java.util.Arrays;
 import java.util.List;
-import java.util.Optional;
+import java.util.Objects;
 
 @Service
-public class RegistroAdmisionService implements IRegistroAdmision {
-    @Autowired
-    private RegistroAdmisionDao registroAdmisionDao;
+public class RegistroAdmisionService {
+
+    @Value("${api.base.url}")
+    private String apiBaseUrl;
+
+    private static final Logger logger = LoggerFactory.getLogger(RegistroAdmisionService.class);
 
     @Autowired
-    private EstablecimientoDao establecimientoDao;
+    private RestTemplate restTemplate;
 
-    @Autowired
-    private UsuarioDao usuarioDao;
-
-    @Autowired
-    private RegistroAdmisionMapper registroAdmisionMapper;
-
-    @Override
-    public List<RegistroAdmisionDto> getAll() {
-        try {
-            List<RegistroAdmision> registros = registroAdmisionDao.findAll();
-            return registroAdmisionMapper.toDtos(registros);
-
-        } catch (RuntimeException e) {
-            throw new CustomRuntimeException(
-                    e.getMessage(),
-                    HttpStatus.INTERNAL_SERVER_ERROR,
-                    "500"
-            );
-        }
+    public String GET_URL() {
+        return this.apiBaseUrl + ApiRoutes.REGISTRO_ADMISIONES;
     }
 
-    @Override
-    public RegistroAdmisionSearchDto getById(Long id) {
-        RegistroAdmision registro = registroAdmisionDao.findById(id)
-                .orElseThrow(() -> new CustomRuntimeException(
-                        "Registro no encontrado",
-                        HttpStatus.NOT_FOUND,
-                        "404"
-                ));
-
-        return registroAdmisionMapper.toSearchDto(registro);
+    public List<RegistroAdmisionDTO> getAll() {
+        ResponseEntity<RegistroAdmisionDTO[]> response = restTemplate.getForEntity(GET_URL(), RegistroAdmisionDTO[].class);
+        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new RegistroAdmisionDTO[0]));
     }
 
-    @Override
-    @Transactional
-    public RegistroAdmisionDto create(RegistroAdmisionCreateDto dto) {
-        Establecimiento establecimiento = establecimientoDao.findById(dto.getEstablecimiento())
-                .orElseThrow(() -> new CustomRuntimeException(
-                        "El establecimiento ingresado no existe",
-                        HttpStatus.NOT_FOUND,
-                        "404"
-                ));
-
-        Usuario usuario = usuarioDao.findById(dto.getUsuario())
-                .orElseThrow(() -> new CustomRuntimeException(
-                        "El usuario ingresado no existe",
-                        HttpStatus.NOT_FOUND,
-                        "404"
-                ));
-
-        RegistroAdmision registro = registroAdmisionMapper.toEntity(dto);
-        registro.setEstablecimiento(establecimiento);
-        registro.setUsuario(usuario);
-
-        RegistroAdmision savedRegistro = registroAdmisionDao.save(registro);
-        return registroAdmisionMapper.toDto(savedRegistro);
+    public RegistroAdmisionDTO getById(Long id) {
+        return restTemplate.getForObject(
+                GET_URL() + "/{id}",
+                RegistroAdmisionDTO.class,
+                id
+        );
     }
 
-    @Override
-    @Transactional
-    public RegistroAdmisionDto update(RegistroAdmisionUpdateDto dto) {
-        RegistroAdmision registroAdmisionSearch = registroAdmisionDao.findById(dto.getId())
-                .orElseThrow(() -> new CustomRuntimeException(
-                        "Registro no encontrado",
-                        HttpStatus.NOT_FOUND,
-                        "404"
-                ));
-
-        RegistroAdmision beforeUpdate = new RegistroAdmision();
-        BeanUtils.copyProperties(registroAdmisionSearch, beforeUpdate);
-
-        fieldsUpdate(registroAdmisionSearch, dto);
-
-        if(!registroAdmisionSearch.equals(beforeUpdate)) {
-            RegistroAdmision registroAdmisionUpdate = registroAdmisionDao.save(registroAdmisionSearch);
-            return registroAdmisionMapper.toDto(registroAdmisionUpdate);
-        }
-
-        return registroAdmisionMapper.toDto(registroAdmisionSearch);
+    public RegistroAdmisionDTO create(RegistroAdmisionSaveDTO pojo) {
+        return restTemplate.exchange(
+                GET_URL(),
+                HttpMethod.POST,
+                new HttpEntity<>(pojo),
+                RegistroAdmisionDTO.class
+        ).getBody();
     }
 
-    @Override
-    public void fieldsUpdate(RegistroAdmision destino, RegistroAdmisionUpdateDto origen) {
-        Optional.ofNullable(origen.getEstablecimiento()).ifPresent(id -> {
-            destino.setEstablecimiento(
-                    establecimientoDao.findById(id).orElseThrow(() -> new CustomRuntimeException(
-                                    "El establecimiento ingresado no existe",
-                                    HttpStatus.NOT_FOUND,
-                                    "404"
-                            )
-                    )
-            );
-        });
-
-        Optional.ofNullable(origen.getUsuario()).ifPresent(id -> {
-            destino.setUsuario(
-                    usuarioDao.findById(id).orElseThrow(() -> new CustomRuntimeException(
-                                    "El usuario ingresado no existe",
-                                    HttpStatus.NOT_FOUND,
-                                    "404"
-                            )
-                    )
-            );
-        });
-
-        Optional.ofNullable(origen.getFechaAdmision()).ifPresent(destino::setFechaAdmision);
-        Optional.ofNullable(origen.getObservacion()).ifPresent(destino::setObservacion);
+    public RegistroAdmisionDTO update(RegistroAdmisionSaveDTO pojo) {
+        return restTemplate.exchange(
+                GET_URL(),
+                HttpMethod.PUT,
+                new HttpEntity<>(pojo),
+                RegistroAdmisionDTO.class
+        ).getBody();
     }
 
-    @Override
     public void delete(Long id) {
-        RegistroAdmision registro = registroAdmisionDao.findById(id)
-                .orElseThrow(() -> new CustomRuntimeException(
-                        "Registro no encontrado",
-                        HttpStatus.NOT_FOUND,
-                        "404"
-                ));
-
-        registroAdmisionDao.delete(registro);
+        restTemplate.delete(GET_URL() + "/" + id);
     }
 }

@@ -3,6 +3,10 @@
   <div class="card">
     <div class="card-header">
       <h3 class="card-title" th:text="${title}"></h3>
+      <!-- Botón Nuevo -->
+      <a th:href="@{/agendamiento_citas/formAgendamientoCita}" class="btn btn-info float-right">
+        <i class="fas fa-plus"></i> Nuevo
+      </a>
     </div>
     <div class="card-body">
       <table id="example" class="table table-bordered table-striped">
@@ -16,12 +20,12 @@
         <!-- Filas dinámicas -->
         <tr th:each="item : ${items}">
           <td th:text="${item.id}"></td>
-          <td th:text="${item.idCitaMedica}"></td>
-          <td th:text="${item.idMedico}"></td>
-          <td th:text="${item.idPaciente}"></td>
           <td th:text="${item.fechaAgendamiento}"></td>
           <td th:text="${item.fechaCita}"></td>
           <td th:text="${item.hora}"></td>
+          <td th:text="${item.citaMedica.id}"></td>
+          <td th:text="${item.medico.id}"></td>
+          <td th:text="${item.paciente.id}"></td>
         </tr>
         </tbody>
       </table>

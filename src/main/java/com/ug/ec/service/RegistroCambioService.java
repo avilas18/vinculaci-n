@@ -1,80 +1,62 @@
 package com.ug.ec.service;
 
-import com.ug.ec.dao.RegistroCambioDao;
-import com.ug.ec.domain.RegistroCambio;
-import com.ug.ec.dto.registro_cambio.RegistroCambioDto;
-import com.ug.ec.interfaces.IRegistroCambio;
-import com.ug.ec.mapper.RegistroCambioMapper;
+import com.ug.ec.config.ApiRoutes;
+import com.ug.ec.pojos.registrocambio.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
 
+import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 
 @Service
-public class RegistroCambioService implements IRegistroCambio {
-    @Autowired
-    private RegistroCambioDao registroCambioDao;
+public class RegistroCambioService {
+    @Value("${api.base.url}")
+    private String apiBaseUrl;
+
+    private static final Logger logger = LoggerFactory.getLogger(RegistroCambioService.class);
 
     @Autowired
-    private RegistroCambioMapper registroCambioMapper;
+    private RestTemplate restTemplate;
 
-    @Override
-    public List<RegistroCambioDto> getAll() {
-        List<RegistroCambio> registros = registroCambioDao.findAll();
-        return registroCambioMapper.toRegistroCambioDtos(registros);
+    public String GET_URL() {
+        return this.apiBaseUrl + ApiRoutes.REGISTROCAMBIO;
     }
 
-    @Override
-    public RegistroCambioDto getById(Long id) {
-        RegistroCambio registro = registroCambioDao.findById(id).orElse(null);
-        return (registro != null) ? registroCambioMapper.toRegistroCambioDto(registro) : null;
+    public List<RegistroCambioDTO> getAll() {
+        ResponseEntity<RegistroCambioDTO[]> response = restTemplate.getForEntity(GET_URL(), RegistroCambioDTO[].class);
+        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new RegistroCambioDTO[0]));
     }
 
-    @Override
-    public RegistroCambioDto create(RegistroCambioDto registroCambioDto) {
-        RegistroCambio registro = registroCambioMapper.toRegistroCambio(registroCambioDto);
-        RegistroCambio savedRegistro = registroCambioDao.save(registro);
-        return registroCambioMapper.toRegistroCambioDto(savedRegistro);
+    public RegistroCambioDTO getById(Long id) {
+        return restTemplate.getForObject(
+                GET_URL() + "/{id}",
+                RegistroCambioDTO.class,
+                id
+        );
     }
 
-    @Override
-    public RegistroCambioDto update(RegistroCambioDto registroCambioDto) {
-        RegistroCambio registroExistente = registroCambioDao.findById(
-                registroCambioDto.getId()
-        ).orElse(null);
-        if (registroExistente != null) {
-            registroExistente.setFechaRegistro(registroCambioDto.getFechaRegistro());
-            registroExistente.setTelefono(registroCambioDto.getTelefono());
-            registroExistente.setIdProvincia(registroCambioDto.getIdProvincia());
-            registroExistente.setIdCanton(registroCambioDto.getIdCanton());
-            registroExistente.setIdParroquia(registroCambioDto.getIdParroquia());
-            registroExistente.setIdBarrio(registroCambioDto.getIdBarrio());
-            registroExistente.setCallePrincipal(registroCambioDto.getCallePrincipal());
-            registroExistente.setCalleSecundaria(registroCambioDto.getCalleSecundaria());
-            registroExistente.setReferenciaLugar(registroCambioDto.getReferenciaLugar());
-            registroExistente.setIdSexo(registroCambioDto.getIdSexo());
-            registroExistente.setIdNacionalidad(registroCambioDto.getIdNacionalidad());
-            registroExistente.setIdNacionalidadEtnica(registroCambioDto.getIdNacionalidadEtnica());
-            registroExistente.setIdAutoidentificacionEtnica(registroCambioDto.getIdAutoidentificacionEtnica());
-            registroExistente.setIdPueblo(registroCambioDto.getIdPueblo());
-            registroExistente.setIdTipoIdentificacion(registroCambioDto.getIdTipoIdentificacion());
-            registroExistente.setIdEstadoCivil(registroCambioDto.getIdEstadoCivil());
-            registroExistente.setIdEstadoNivelEducacion(registroCambioDto.getIdEstadoNivelEducacion());
-            registroExistente.setIdNivelEducacion(registroCambioDto.getIdNivelEducacion());
-            registroExistente.setIdTipoEmpresaTrabajo(registroCambioDto.getIdTipoEmpresaTrabajo());
-            registroExistente.setIdSeguroSaludPrincipal(registroCambioDto.getIdSeguroSaludPrincipal());
-            registroExistente.setIdTipoBonoRecibe(registroCambioDto.getIdTipoBonoRecibe());
-            registroExistente.setFechaCambio(registroCambioDto.getFechaCambio());
-            registroExistente.setMotivoCambio(registroCambioDto.getMotivoCambio());
-
-            RegistroCambio updatedRegistro = registroCambioDao.save(registroExistente);
-            return registroCambioMapper.toRegistroCambioDto(updatedRegistro);
-        }
-        return null;
+    public RegistroCambioDTO create(RegistroCambioDTO pojo) {
+        return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), RegistroCambioDTO.class).getBody();
     }
 
-    @Override
+    public RegistroCambioDTO update(RegistroCambioDTO pojo) {
+        return restTemplate.exchange(
+                GET_URL(),
+                HttpMethod.PUT,
+                new HttpEntity<>(pojo),
+                RegistroCambioDTO.class
+        ).getBody();
+    }
+
     public void delete(Long id) {
-        registroCambioDao.deleteById(id);
+        restTemplate.delete(GET_URL() + "/" + id); // Realiza la solicitud DELETE
     }
 }

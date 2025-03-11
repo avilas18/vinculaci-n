@@ -1,140 +1,62 @@
 package com.ug.ec.service;
 
-import com.ug.ec.dao.ExpedienteDao;
-import com.ug.ec.dao.PacienteDao;
-import com.ug.ec.domain.Expediente;
-import com.ug.ec.domain.Paciente;
-import com.ug.ec.dto.expediente.ExpedienteCreateDto;
-import com.ug.ec.dto.expediente.ExpedienteDto;
-import com.ug.ec.dto.expediente.ExpedienteSearchDto;
-import com.ug.ec.dto.expediente.ExpedienteUpdateDto;
-import com.ug.ec.exception.CustomRuntimeException;
-import com.ug.ec.interfaces.IExpediente;
-import com.ug.ec.mapper.ExpedienteMapper;
-import com.ug.ec.config.ApiUrlsConfig; // Importando la configuración de las URLs
-import org.springframework.beans.BeanUtils;
+import com.ug.ec.config.ApiRoutes;
+import com.ug.ec.pojos.expediente.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.client.RestTemplate;
 
+import java.util.Arrays;
 import java.util.List;
-import java.util.Optional;
+import java.util.Objects;
 
 @Service
-public class ExpedienteService implements IExpediente {
-    @Autowired
-    private ExpedienteDao expedienteDao;
+public class ExpedienteService {
+    @Value("${api.base.url}")
+    private String apiBaseUrl;
+
+    private static final Logger logger = LoggerFactory.getLogger(ExpedienteService.class);
 
     @Autowired
-    private PacienteDao pacienteDao;
+    private RestTemplate restTemplate;
 
-    @Autowired
-    private ExpedienteMapper expedienteMapper;
-
-    private static final String API_EXPEDIENTE_URL = ApiUrlsConfig.API_EXPEDIENTE_URL;  // Usando la base URL configurada
-
-    @Override
-    public List<ExpedienteDto> getAll() {
-        try {
-            List<Expediente> expedientes = expedienteDao.findAll();
-            return expedienteMapper.toDtos(expedientes);
-
-        } catch (RuntimeException e) {
-            throw new CustomRuntimeException(
-                    e.getMessage(),
-                    HttpStatus.INTERNAL_SERVER_ERROR,
-                    "500"
-            );
-        }
+    public String GET_URL() {
+        return this.apiBaseUrl + ApiRoutes.EXPEDIENTE;
     }
 
-    @Override
-    public ExpedienteSearchDto getById(Long id) {
-        Expediente expediente = expedienteDao.findById(id)
-                .orElseThrow(() ->
-                        new CustomRuntimeException(
-                                "Registro no encontrado",
-                                HttpStatus.NOT_FOUND,
-                                "404"
-                        )
-                );
-
-        return expedienteMapper.toSearchDto(expediente);
+    public List<ExpedienteDTO> getAll() {
+        ResponseEntity<ExpedienteDTO[]> response = restTemplate.getForEntity(GET_URL(), ExpedienteDTO[].class);
+        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new ExpedienteDTO[0]));
     }
 
-    @Override
-    @Transactional
-    public ExpedienteDto create(ExpedienteCreateDto dto) {
-        Paciente paciente = pacienteDao.findById(dto.getPaciente())
-                .orElseThrow(() ->
-                        new CustomRuntimeException(
-                                "El paciente ingresado no existe",
-                                HttpStatus.NOT_FOUND,
-                                "404"
-                        )
-                );
-
-        Expediente expediente = expedienteMapper.toEntity(dto);
-        expediente.setPaciente(paciente);
-
-        Expediente newExpediente = expedienteDao.save(expediente);
-
-        return expedienteMapper.toDto(newExpediente);
+    public ExpedienteDTO getById(Long id) {
+        return restTemplate.getForObject(
+                GET_URL() + "/{id}",
+                ExpedienteDTO.class,
+                id
+        );
     }
 
-    @Override
-    @Transactional
-    public ExpedienteDto update(ExpedienteUpdateDto dto) {
-        Expediente expedienteSearch = expedienteDao.findById(dto.getId())
-                .orElseThrow(() ->
-                        new CustomRuntimeException(
-                                "Registro no encontrado",
-                                HttpStatus.NOT_FOUND,
-                                "404"
-                        )
-                );
-
-        Expediente beforeUpdate = new Expediente();
-        BeanUtils.copyProperties(expedienteSearch, beforeUpdate);
-
-        fieldUpdate(expedienteSearch, dto);
-
-        if(!expedienteSearch.equals(beforeUpdate)) {
-            Expediente expedienteUpdate = expedienteDao.save(expedienteSearch);
-            return expedienteMapper.toDto(expedienteUpdate);
-        }
-
-        return expedienteMapper.toDto(expedienteSearch);
+    public ExpedienteDTO create(ExpedienteSaveDTO pojo) {
+        return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), ExpedienteDTO.class).getBody();
     }
 
-    @Override
-    public void fieldUpdate(Expediente destino, ExpedienteUpdateDto origen) {
-        Optional.ofNullable(origen.getPaciente()).ifPresent(id -> {
-            destino.setPaciente(
-                    pacienteDao.findById(id).orElseThrow(() -> new CustomRuntimeException(
-                                    "El paciente ingresado no existe",
-                                    HttpStatus.NOT_FOUND,
-                                    "404"
-                            )
-                    )
-            );
-        });
-        Optional.ofNullable(origen.getObservaciones()).ifPresent(destino::setObservaciones);
-        Optional.ofNullable(origen.getEstado()).ifPresent(destino::setEstado);
+    public ExpedienteDTO update(ExpedienteSaveDTO pojo) {
+        return restTemplate.exchange(
+                GET_URL(),
+                HttpMethod.PUT,
+                new HttpEntity<>(pojo),
+                ExpedienteDTO.class
+        ).getBody();
     }
 
-    @Override
     public void delete(Long id) {
-        Expediente expediente = expedienteDao.findById(id)
-                .orElseThrow(() ->
-                        new CustomRuntimeException(
-                                "Registro no encontrado",
-                                HttpStatus.NOT_FOUND,
-                                "404"
-                        )
-                );
-
-        expedienteDao.delete(expediente);
+        restTemplate.delete(GET_URL() + "/" + id);
     }
 }

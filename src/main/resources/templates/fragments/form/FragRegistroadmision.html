@@ -5,14 +5,14 @@
     </div>
     <!-- /.card-header -->
     <!-- form start -->
-    <form class="form-horizontal">
+    <form class="form-horizontal" id="Validaciones">
 
       <div class="card-body">
 
         <div class="form-row">
           <div class="form-group col-md-6">
             <label for="observaciones">Observaciones</label>
-            <textarea class="form-control" id="observaciones" rows="3"></textarea>
+            <textarea class="form-control" id="observaciones" name="observaciones" rows="3"></textarea>
           </div>
         </div>
 
@@ -20,7 +20,7 @@
           <div class="form-group col-md-6">
             <label for="fechaAdmision">Fecha de Admision</label>
             <div class="input-group date" id="fechaAdmision" data-target-input="nearest">
-              <input type="text" class="form-control datetimepicker-input" data-target="#reservationdate"/>
+              <input type="text" name="fechaAdmision" class="form-control datetimepicker-input" data-target="#reservationdate"/>
               <div class="input-group-append" data-target="#fechaAdmision" data-toggle="datetimepicker">
                 <div class="input-group-text"><i class="fa fa-calendar"></i></div>
               </div>

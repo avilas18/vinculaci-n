@@ -1,133 +1,62 @@
 package com.ug.ec.service;
 
-import com.ug.ec.config.ApiUrlsConfig;  // Importamos la clase ApiUrlsConfig
-import com.ug.ec.dao.CitaMedicaDao;
-import com.ug.ec.domain.CitaMedica;
-import com.ug.ec.dto.cita_medica.CitaMedicaDto;
-import com.ug.ec.exception.CustomRuntimeException;
-import com.ug.ec.interfaces.ICitaMedica;
-import com.ug.ec.mapper.CitaMedicaMapper;
-import org.springframework.beans.BeanUtils;
+import com.ug.ec.config.ApiRoutes;
+import com.ug.ec.pojos.citamedica.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.client.RestTemplate;
 
+import java.util.Arrays;
 import java.util.List;
-import java.util.Optional;
+import java.util.Objects;
 
 @Service
-public class CitaMedicaService implements ICitaMedica {
+public class CitaMedicaService {
+    @Value("${api.base.url}")
+    private String apiBaseUrl;
+
+    private static final Logger logger = LoggerFactory.getLogger(CitaMedicaService.class);
 
     @Autowired
-    private CitaMedicaDao citaMedicaDao;
+    private RestTemplate restTemplate;
 
-    @Autowired
-    private CitaMedicaMapper citaMedicaMapper;
-
-    @Autowired
-    private RestTemplate restTemplate;  // Inyectamos RestTemplate
-
-    @Override
-    public List<CitaMedicaDto> getAll() {
-        try {
-            List<CitaMedica> citaMedicas = citaMedicaDao.findAll();
-
-            return citaMedicaMapper.toDtos(citaMedicas);
-
-        } catch (RuntimeException e) {
-            throw new CustomRuntimeException(
-                    e.getMessage(),
-                    HttpStatus.INTERNAL_SERVER_ERROR,
-                    "500"
-            );
-        }
+    public String GET_URL() {
+        return this.apiBaseUrl + ApiRoutes.CITAS_MEDICAS;
     }
 
-    @Override
-    public CitaMedicaDto getById(Long id) {
-        CitaMedica citaMedica = citaMedicaDao.findById(id)
-                .orElseThrow(() -> new CustomRuntimeException(
-                        "Registro no encontrado",
-                        HttpStatus.NOT_FOUND,
-                        "404"
-                ));
-
-        return citaMedicaMapper.toDto(citaMedica);
+    public List<CitaMedicaDTO> getAll() {
+        ResponseEntity<CitaMedicaDTO[]> response = restTemplate.getForEntity(GET_URL(), CitaMedicaDTO[].class);
+        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new CitaMedicaDTO[0]));
     }
 
-    @Override
-    @Transactional
-    public CitaMedicaDto create(CitaMedicaDto dto) {
-        try {
-            CitaMedica citaMedica = citaMedicaMapper.toEntity(dto);
-            CitaMedica newCitaMedica = citaMedicaDao.save(citaMedica);
-
-            return citaMedicaMapper.toDto(newCitaMedica);
-
-        } catch (RuntimeException e) {
-            throw new CustomRuntimeException(
-                    e.getMessage(),
-                    HttpStatus.INTERNAL_SERVER_ERROR,
-                    "500"
-            );
-        }
+    public CitaMedicaDTO create(CitaMedicaSaveDTO pojo) {
+        return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), CitaMedicaDTO.class).getBody();
     }
 
-    @Override
-    @Transactional
-    public CitaMedicaDto update(CitaMedicaDto dto) {
-        CitaMedica citaMedicaSearch = citaMedicaDao.findById(dto.getId())
-                .orElseThrow(() -> new CustomRuntimeException(
-                        "Registro no encontrado",
-                        HttpStatus.NOT_FOUND,
-                        "404"
-                ));
-
-        CitaMedica beforeUpdate = new CitaMedica();
-        BeanUtils.copyProperties(citaMedicaSearch, beforeUpdate);
-
-        fieldsUpdate(citaMedicaSearch, dto);
-
-        if (!citaMedicaSearch.equals(beforeUpdate)) {
-            CitaMedica citaMedicaUpdate = citaMedicaDao.save(citaMedicaSearch);
-            return citaMedicaMapper.toDto(citaMedicaUpdate);
-        }
-
-        return citaMedicaMapper.toDto(citaMedicaSearch);
+    public CitaMedicaDTO getById(Long id) {
+        return restTemplate.getForObject(
+                GET_URL() + "/{id}",
+                CitaMedicaDTO.class,
+                id
+        );
     }
 
-    @Override
-    public void fieldsUpdate(CitaMedica destino, CitaMedicaDto origen) {
-        Optional.ofNullable(origen.getMotivoConsulta()).ifPresent(destino::setMotivoConsulta);
-        Optional.ofNullable(origen.getFechaCita()).ifPresent(destino::setFechaCita);
-        Optional.ofNullable(origen.getEstado()).ifPresent(destino::setEstado);
+    public CitaMedicaDTO update(CitaMedicaSaveDTO pojo) {
+        return restTemplate.exchange(
+                GET_URL(),
+                HttpMethod.PUT,
+                new HttpEntity<>(pojo),
+                CitaMedicaDTO.class
+        ).getBody();
     }
 
-    @Override
     public void delete(Long id) {
-        CitaMedica citaMedica = citaMedicaDao.findById(id)
-                .orElseThrow(() -> new CustomRuntimeException(
-                        "Registro no encontrado",
-                        HttpStatus.NOT_FOUND,
-                        "404"
-                ));
-
-        citaMedicaDao.delete(citaMedica);
-    }
-
-    // Método para obtener las citas médicas desde una API externa usando RestTemplate
-    private List<CitaMedicaDto> getCitasMedicasFromApi() {
-        try {
-            String url = ApiUrlsConfig.API_CITAMEDICA_URL;  // Usamos la URL de la API para citas médicas
-            return restTemplate.getForObject(url, List.class);
-        } catch (Exception e) {
-            throw new CustomRuntimeException(
-                    "Error al obtener las citas médicas desde la API externa",
-                    HttpStatus.INTERNAL_SERVER_ERROR,
-                    "500"
-            );
-        }
+        restTemplate.delete(GET_URL() + "/" + id);
     }
 }

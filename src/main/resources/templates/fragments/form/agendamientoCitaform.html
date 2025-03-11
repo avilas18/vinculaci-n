@@ -13,7 +13,7 @@
     </div>
 
     <!-- Formulario funcional -->
-    <form class="form-horizontal">
+    <form class="form-horizontal" id="Validaciones">
       <div class="card-body">
         <div class="row">
           <!-- Campo para Fecha de Agendamiento -->
@@ -21,7 +21,7 @@
             <div class="form-group">
               <label>Fecha de Agendamiento:</label>
               <div class="input-group date" id="fechaAgendamiento" data-target-input="nearest">
-                <input type="text" class="form-control datetimepicker-input" data-target="#fechaAgendamiento" placeholder="Seleccionar fecha" />
+                <input type="text" name="fechaAgendamiento" class="form-control datetimepicker-input" data-target="#fechaAgendamiento" placeholder="Seleccionar fecha" />
                 <div class="input-group-append" data-target="#fechaAgendamiento" data-toggle="datetimepicker">
                   <div class="input-group-text"><i class="fa fa-calendar"></i></div>
                 </div>
@@ -34,7 +34,7 @@
             <div class="form-group">
               <label>Fecha de Cita:</label>
               <div class="input-group date" id="fechaCita" data-target-input="nearest">
-                <input type="text" class="form-control datetimepicker-input" data-target="#fechaCita" placeholder="Seleccionar fecha" />
+                <input type="text" name="fechaCita" class="form-control datetimepicker-input" data-target="#fechaCita" placeholder="Seleccionar fecha" />
                 <div class="input-group-append" data-target="#fechaCita" data-toggle="datetimepicker">
                   <div class="input-group-text"><i class="fa fa-calendar"></i></div>
                 </div>
@@ -48,7 +48,7 @@
               <label>Hora de la Cita:</label>
               <div class="bootstrap-timepicker">
                 <div class="input-group date" id="timepicker" data-target-input="nearest">
-                  <input type="text" class="form-control datetimepicker-input" data-target="#timepicker" placeholder="Seleccionar hora" />
+                  <input type="text"  name="timepicker" class="form-control datetimepicker-input" data-target="#timepicker" placeholder="Seleccionar hora" />
                   <div class="input-group-append" data-target="#timepicker" data-toggle="datetimepicker">
                     <div class="input-group-text"><i class="far fa-clock"></i></div>
                   </div>

@@ -1,108 +1,62 @@
 package com.ug.ec.service;
 
-import java.util.List;
-import java.util.Optional;
-
-import com.ug.ec.dao.ProveedorDao;
-import com.ug.ec.domain.Proveedor;
-import com.ug.ec.dto.proveedor.ProveedorDto;
-import com.ug.ec.dto.proveedor.ProveedorNameDto;
-import com.ug.ec.exception.CustomRuntimeException;
-import com.ug.ec.interfaces.IProveedor;
-import com.ug.ec.mapper.ProveedorMapper;
-import org.springframework.beans.BeanUtils;
+import com.ug.ec.config.ApiRoutes;
+import com.ug.ec.pojos.proveedor.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.client.RestTemplate;
+
+import java.util.Arrays;
+import java.util.List;
+import java.util.Objects;
 
 @Service
-public class ProveedorService implements IProveedor {
-	@Autowired
-	private ProveedorDao proveedorDao;
+public class ProveedorService {
+    @Value("${api.base.url}")
+    private String apiBaseUrl;
 
-	@Autowired
-	private ProveedorMapper proveedorMapper;
+    private static final Logger logger = LoggerFactory.getLogger(ProveedorService.class);
 
-	@Override
-	public List<ProveedorDto> getAll() {
-		try {
-			List<Proveedor> proveedores = proveedorDao.findAll();
-			return proveedorMapper.toDtos(proveedores);
+    @Autowired
+    private RestTemplate restTemplate;
 
-		} catch (RuntimeException e) {
-			throw new CustomRuntimeException(
-					e.getMessage(),
-					HttpStatus.INTERNAL_SERVER_ERROR,
-					"500"
-			);
-		}
-	}
+    public String GET_URL() {
+        return this.apiBaseUrl + ApiRoutes.PROVEEDORES;
+    }
 
-	@Override
-	public ProveedorNameDto getById(Long id) {
-		Proveedor proveedor = proveedorDao.findById(id)
-				.orElseThrow(() -> new CustomRuntimeException(
-						"Registro no encontrado",
-						HttpStatus.NOT_FOUND,
-						"404"
-				));
+    public List<ProveedorDTO> getAll() {
+        ResponseEntity<ProveedorDTO[]> response = restTemplate.getForEntity(GET_URL(), ProveedorDTO[].class);
+        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new ProveedorDTO[0]));
+    }
 
-		return proveedorMapper.toSearchDto(proveedor);
-	}
+    public ProveedorDTO getById(Long id) {
+        return restTemplate.getForObject(
+                GET_URL() + "/{id}",
+                ProveedorDTO.class,
+                id
+        );
+    }
 
-	@Override
-	@Transactional
-	public ProveedorDto create(ProveedorDto dto) {
-		Proveedor proveedor = proveedorMapper.toEntity(dto);
-		Proveedor newProveedor = proveedorDao.save(proveedor);
-		return proveedorMapper.toDto(newProveedor);
-	}
+    public ProveedorDTO create(ProveedorSaveDTO pojo) {
+        return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), ProveedorDTO.class).getBody();
+    }
 
-	@Override
-	@Transactional
-	public ProveedorDto update(ProveedorDto dto) {
-		Proveedor proveedorSearch = proveedorDao.findById(dto.getId())
-				.orElseThrow(() -> new CustomRuntimeException(
-						"Registro no encontrado",
-						HttpStatus.NOT_FOUND,
-						"404"
-				));
+    public ProveedorDTO update(ProveedorSaveDTO pojo) {
+        return restTemplate.exchange(
+                GET_URL(),
+                HttpMethod.PUT,
+                new HttpEntity<>(pojo),
+                ProveedorDTO.class
+        ).getBody();
+    }
 
-		Proveedor beforeUpdate = new Proveedor();
-		BeanUtils.copyProperties(proveedorSearch, beforeUpdate);
-
-		fieldsUpdate(proveedorSearch, dto);
-
-		if(!proveedorSearch.equals(beforeUpdate)) {
-			Proveedor proveedorUpdate = proveedorDao.save(proveedorSearch);
-			return proveedorMapper.toDto(proveedorUpdate);
-		}
-
-		return proveedorMapper.toDto(proveedorSearch);
-
-	}
-
-	@Override
-	public void fieldsUpdate(Proveedor destino, ProveedorDto origen) {
-		Optional.ofNullable(origen.getDireccion()).ifPresent(destino::setDireccion);
-		Optional.ofNullable(origen.getRuc()).ifPresent(destino::setRuc);
-		Optional.ofNullable(origen.getCorreo()).ifPresent(destino::setCorreo);
-		Optional.ofNullable(origen.getNombreProveedor()).ifPresent(destino::setNombreProveedor);
-		Optional.ofNullable(origen.getCelular()).ifPresent(destino::setCelular);
-		Optional.ofNullable(origen.getCondicionesEntrega()).ifPresent(destino::setCondicionesEntrega);
-		Optional.ofNullable(origen.getTelefonoVendedor()).ifPresent(destino::setTelefonoVendedor);
-	}
-
-	@Override
-	public void delete(Long id) {
-		Proveedor proveedor = proveedorDao.findById(id)
-				.orElseThrow(() -> new CustomRuntimeException(
-						"Registro no encontrado",
-						HttpStatus.NOT_FOUND,
-						"404"
-				));
-
-		proveedorDao.delete(proveedor);
-	}
+    public void delete(Long id) {
+        restTemplate.delete(GET_URL() + "/" + id); // Realiza la solicitud DELETE
+    }
 }

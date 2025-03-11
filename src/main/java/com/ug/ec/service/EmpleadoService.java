@@ -1,160 +1,63 @@
 package com.ug.ec.service;
 
-import com.ug.ec.dao.EmpleadoDao;
-import com.ug.ec.dao.PersonaDao;
-import com.ug.ec.dao.UsuarioDao;
-import com.ug.ec.domain.Empleado;
-import com.ug.ec.domain.Persona;
-import com.ug.ec.domain.Usuario;
-import com.ug.ec.dto.empleado.EmpleadoCreateDto;
-import com.ug.ec.dto.empleado.EmpleadoDto;
-import com.ug.ec.dto.empleado.EmpleadoSearchDto;
-import com.ug.ec.dto.empleado.EmpleadoUpdateDto;
-import com.ug.ec.exception.CustomRuntimeException;
-import com.ug.ec.interfaces.IEmpleado;
-import com.ug.ec.mapper.EmpleadoMapper;
-import org.springframework.beans.BeanUtils;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
+import com.ug.ec.config.ApiRoutes;
+import com.ug.ec.pojos.empleado.*;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
+
+import java.util.Arrays;
 import java.util.List;
-import java.util.Optional;
+import java.util.Objects;
 
 @Service
-public class EmpleadoService implements IEmpleado {
-    @Autowired
-    private EmpleadoDao empleadoDao;
+public class EmpleadoService {
+    @Value("${api.base.url}")
+    private String apiBaseUrl;
+
+    private static final Logger logger = LoggerFactory.getLogger(EmpleadoService.class);
 
     @Autowired
-    private PersonaDao personaDao;
+    private RestTemplate restTemplate;
 
-    @Autowired
-    private UsuarioDao usuarioDao;
-
-    @Autowired
-    private EmpleadoMapper empleadoMapper;
-
-    @Override
-    public List<EmpleadoDto> getAll() {
-        try {
-            List<Empleado> empleados = empleadoDao.findAll();
-
-            return empleadoMapper.toDtos(empleados);
-
-        } catch (RuntimeException e) {
-            throw new CustomRuntimeException(
-                    e.getMessage(),
-                    HttpStatus.INTERNAL_SERVER_ERROR,
-                    "500"
-            );
-        }
+    public String GET_URL() {
+        return this.apiBaseUrl + ApiRoutes.EMPLEADOS;
     }
 
-    @Override
-    public EmpleadoSearchDto getById(Long id) {
-        Empleado empleado = empleadoDao.findById(id)
-                .orElseThrow(() ->
-                        new CustomRuntimeException(
-                                "Registro no encontrado",
-                                HttpStatus.NOT_FOUND,
-                                "404"
-                        )
-                );
-
-        return empleadoMapper.toSearchDto(empleado);
+    public List<EmpleadoDTO> getAll() {
+        ResponseEntity<EmpleadoDTO[]> response = restTemplate.getForEntity(GET_URL(), EmpleadoDTO[].class);
+        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new EmpleadoDTO[0]));
     }
 
-    @Override
-    @Transactional
-    public EmpleadoDto create(EmpleadoCreateDto dto) {
-        Persona persona = personaDao.findById(dto.getPersona())
-                .orElseThrow(() ->
-                        new CustomRuntimeException(
-                                "La persona ingresada no existe",
-                                HttpStatus.NOT_FOUND,
-                                "404"
-                        )
-                );
-
-        Usuario usuario = usuarioDao.findById(dto.getUsuario())
-                .orElseThrow(() ->
-                        new CustomRuntimeException(
-                                "El usuario ingresado no existe",
-                                HttpStatus.NOT_FOUND,
-                                "404"
-                        )
-                );
-
-        Empleado empleado = empleadoMapper.toEntity(dto);
-        empleado.setPersona(persona);
-        empleado.setUsuario(usuario);
-
-        Empleado newEmpleado = empleadoDao.save(empleado);
-        return empleadoMapper.toDto(newEmpleado);
+    public EmpleadoDTO getById(Long id) {
+        return restTemplate.getForObject(
+                GET_URL() + "/{id}",
+                EmpleadoDTO.class,
+                id
+        );
     }
 
-    @Override
-    @Transactional
-    public EmpleadoDto update(EmpleadoUpdateDto dto) {
-        Empleado empleadoSearch = empleadoDao.findById(dto.getId())
-                .orElseThrow(() ->
-                        new CustomRuntimeException(
-                                "Registro no encontrado",
-                                HttpStatus.NOT_FOUND,
-                                "404"
-                        )
-                );
-
-        Empleado beforeUpdate = new Empleado();
-        BeanUtils.copyProperties(empleadoSearch, beforeUpdate);
-
-        fieldsUpdate(empleadoSearch, dto);
-
-        if(!empleadoSearch.equals(beforeUpdate)) {
-            Empleado empleadoUpdate = empleadoDao.save(empleadoSearch);
-            return empleadoMapper.toDto(empleadoUpdate);
-        }
-
-        return empleadoMapper.toDto(empleadoSearch);
+    public EmpleadoDTO create(EmpleadoSaveDTO pojo) {
+        return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), EmpleadoDTO.class).getBody();
     }
 
-    @Override
-    public void fieldsUpdate(Empleado destino, EmpleadoUpdateDto origen) {
-        Optional.ofNullable(origen.getPersona()).ifPresent(id -> {
-            destino.setPersona(
-                    personaDao.findById(id).orElseThrow(() -> new CustomRuntimeException(
-                                    "La persona ingresada no existe",
-                                    HttpStatus.NOT_FOUND,
-                                    "404"
-                            )
-                    )
-            );
-        });
-        Optional.ofNullable(origen.getUsuario()).ifPresent(id -> {
-            destino.setUsuario(
-                    usuarioDao.findById(id).orElseThrow(() -> new CustomRuntimeException(
-                                    "El usuario ingresado no existe",
-                                    HttpStatus.NOT_FOUND,
-                                    "404"
-                            )
-                    )
-            );
-        });
+    public EmpleadoDTO update(EmpleadoSaveDTO pojo) {
+        return restTemplate.exchange(
+                GET_URL(),
+                HttpMethod.PUT,
+                new HttpEntity<>(pojo),
+                EmpleadoDTO.class
+        ).getBody();
     }
 
-    @Override
     public void delete(Long id) {
-        Empleado empleado = empleadoDao.findById(id)
-                .orElseThrow(() ->
-                        new CustomRuntimeException(
-                                "Registro no encontrado",
-                                HttpStatus.NOT_FOUND,
-                                "404"
-                        )
-                );
-
-        empleadoDao.delete(empleado);
+        restTemplate.delete(GET_URL() + "/" + id); // Realiza la solicitud DELETE
     }
 }

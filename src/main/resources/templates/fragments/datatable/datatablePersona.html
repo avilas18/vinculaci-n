@@ -3,17 +3,26 @@
   <div class="card">
     <div class="card-header">
       <h3 class="card-title" th:text="${title}"></h3>
+      <a th:href="@{/personas/form}" class="btn btn-info float-right">
+        <i class="fas fa-plus"></i> Nuevo
+      </a>
     </div>
     <div class="card-body">
+      <!-- Mostrar mensajes de éxito o error -->
+      <div th:if="${mensaje}" class="alert"
+           th:classappend="${mensaje.contains('Error') ? 'alert-danger' : 'alert-success'}"
+           role="alert" id="alerta">
+        <span th:text="${mensaje}"></span>
+      </div>
+
       <table id="example" class="table table-bordered table-striped">
         <thead>
         <tr>
-          <!-- Cabeceras dinámicas -->
           <th th:each="header : ${headers}" th:text="${header}"></th>
+          <th>Acciones</th>
         </tr>
         </thead>
         <tbody>
-        <!-- Filas dinámicas -->
         <tr th:each="item : ${items}">
           <td th:text="${item.id}"></td>
           <td th:text="${item.primerApellido}"></td>
@@ -24,9 +33,37 @@
           <td th:text="${item.telefono}"></td>
           <td th:text="${item.direccion}"></td>
           <td th:text="${item.correoElectronico}"></td>
+          <td th:text="${item.estado}"></td>
+          <td>
+            <div style="display: flex; gap: 10px;">
+              <!-- Botón Editar -->
+              <a href="#" class="btn btn-warning btn-sm editar-persona"
+                 th:data-id="${item.id}"
+                 th:data-primer-apellido="${item.primerApellido}"
+                 th:data-segundo-apellido="${item.segundoApellido}"
+                 th:data-primer-nombre="${item.primerNombre}"
+                 th:data-segundo-nombre="${item.segundoNombre}"
+                 th:data-cedula="${item.cedula}"
+                 th:data-telefono="${item.telefono}"
+                 th:data-direccion="${item.direccion}"
+                 th:data-correo-electronico="${item.correoElectronico}"
+                 th:data-estado="${item.estado}"
+                 data-toggle="modal" data-target="#personaModal">
+                <i class="fas fa-edit"></i>
+              </a>
+
+              <!-- Formulario para eliminar persona -->
+              <form th:action="@{/personas/eliminar/{id}(id=${item.id})}" method="post" onsubmit="return confirm('¿Estás seguro de eliminar este registro?');">
+                <button type="submit" class="btn btn-danger btn-sm">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </form>
+            </div>
+          </td>
         </tr>
         </tbody>
       </table>
     </div>
   </div>
+  <div th:replace="fragments/modals/modalsPersona :: modalsPersona"></div>
 </div>

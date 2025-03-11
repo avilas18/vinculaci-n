@@ -1,5 +1,5 @@
 <div th:fragment="parroquiaform">
-  <form th:action="@{/parroquias/guardar}" method="POST">
+  <form th:action="@{/parroquias/guardar}" method="POST" id="Validaciones">
     <div class="card card-info">
       <div class="card-header">
         <h3 class="card-title">INFORMACION DE LA PARROQUIA</h3>
@@ -25,7 +25,7 @@
           <div class="col-md-6">
             <div class="form-group">
               <label for="canton">Cantón</label>
-              <select class="form-control" id="canton" name="canton.nombreCanton" required>
+              <select class="form-control" id="canton" name="nombreCanton" required>
                 <option value="" disabled selected>Seleccione un cantón</option>
                 <option value="Durán">Durán</option>
                 <option value="Guayaquil">Guayaquil</option>

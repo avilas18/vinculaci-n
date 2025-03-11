@@ -1,5 +1,5 @@
 <div th:fragment="Fraglocalidad">
-    <form th:action="@{/localidades/guardar}" method="POST">
+    <form th:action="@{/localidades/guardar}" method="POST" id="Validaciones">
         <div class="card card-info">
             <div class="card-header">
                 <h3 class="card-title">Información de Localidad</h3>
@@ -15,7 +15,7 @@
                 <div class="form-row">
                     <div class="form-group col-md-6">
                         <label for="nombreProvincia">Provincia</label>
-                        <select class="form-control select2" id="nombreProvincia" name="nombreProvincia" style="width: 100%;" required>
+                        <select class="form-control" id="nombreProvincia" name="nombreProvincia" style="width: 100%;" required>
                             <option value="" disabled selected>Seleccione una provincia</option>
                             <option value="Guayas">Guayas</option>
                             <option value="Azuay">Azuay</option>

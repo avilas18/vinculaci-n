@@ -1,90 +1,204 @@
 
-<div th:fragment="medicoform">
-  <div class="card card-info">
-    <div class="card-header">
-      <h3 class="card-title">Informacion de los medicos</h3>
-    </div>
-    <!-- /.card-header -->
-    <!-- form start -->
-    <form class="form-horizontal">
-
+<div th:fragment="medicoform" style="max-width: 980px; margin: 0 auto;">
+  <form th:action="@{/personas/guardar}" method="POST" id="Validaciones">
+    <div class="card card-info">
+      <div class="card-header">
+        <h3 class="card-title">INFORMACIÓN GENERAL MÉDICOS</h3>
+        <div class="card-tools">
+          <button type="button" class="btn btn-tool" data-card-widget="collapse">
+            <i class="fas fa-minus"></i>
+          </button>
+        </div>
+      </div>
+      <!-- /.card-header -->
       <div class="card-body">
-        <div class="form-group" >
-          <div class="form-group">
-            <label for="especialidad">Especialidad</label>
-            <input type="text" class="form-control" id="especialidad" placeholder="Especialidad">
-          </div>
-
-
-        <div class="form-row">
-          <div class="form-group col-md-6">
-            <label for="fechaCreacion">Fecha de Creación</label>
-            <div class="input-group date" id="fechaCreacion" data-target-input="nearest">
-              <input type="text" class="form-control datetimepicker-input" data-target="#reservationdate"/>
-              <div class="input-group-append" data-target="#reservationdate" data-toggle="datetimepicker">
-                <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+        <div class="row">
+          <div class="col-md-6">
+            <div class="form-group">
+              <label for="cedula" class="form-label">Cédula de Identidad</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="fas fa-id-card"></i></span>
+                <input id="cedula" name="cedula" class="form-control" type="text" placeholder="Ingresar cédula" required>
+                <button type="button" class="btn btn-info">Buscar</button>
               </div>
             </div>
           </div>
-
-          <div class="form-group col-md-6">
-            <label for="fechaModificacion">Fecha de Modificación</label>
-            <div class="input-group date" id="fechaModificacion" data-target-input="nearest">
-              <input type="text" class="form-control datetimepicker-input" data-target="#reservationdate"/>
-              <div class="input-group-append" data-target="#reservationdate" data-toggle="datetimepicker">
-                <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+          <div class="col-md-6">
+            <!-- Campo adicional si lo necesitas -->
+          </div>
+          <div class="col-md-6">
+            <div class="form-group">
+              <label for="primerNombre">Primer Nombre</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="fas fa-user"></i></span>
+                <input id="primerNombre" name="primerNombre" class="form-control" type="text" placeholder="Ingresar primer nombre" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="primerApellido">Apellido Paterno</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="fas fa-user"></i></span>
+                <input id="primerApellido" name="primerApellido" class="form-control" type="text" placeholder="Ingresar apellido paterno" required>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-group">
+              <label for="segundoNombre">Segundo Nombre</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="fas fa-user"></i></span>
+                <input id="segundoNombre" name="segundoNombre" class="form-control" type="text" placeholder="Ingresar segundo nombre" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="segundoApellido">Apellido Materno</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="fas fa-user"></i></span>
+                <input id="segundoApellido" name="segundoApellido" class="form-control" type="text" placeholder="Ingresar apellido materno" required>
               </div>
             </div>
           </div>
         </div>
 
-        <!--sellos y firmas/verificar si esto va o no-->
-        <div class="form-row mt-3 " >
-          <div class="form-group col-md-6">
-            <!-- Imagen con ajuste al contenedor -->
-            <div class="d-flex justify-content-center align-items-center">
-              <img class="img-fluid h-100" style="object-fit: contain;" id="previewImg" >
+        <div class="row">
+          <div class="col-12 col-sm-6">
+            <div class="form-group">
+              <label for="correoElectronico">Correo Electrónico</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                <input id="correoElectronico" name="correoElectronico" type="email" class="form-control" placeholder="Ingresar correo electrónico" required>
+              </div>
             </div>
-            <!-- Entrada para subir archivos -->
-            <div class="input-group">
-              <input type="file" class="form-control" accept="image/*" id="fileInput" multiple >
-              <button class="btn btn-outline-secondary" type="button" id="clearFiles">Limpiar</button>
-            </div>
-            <label class="form-label d-block mb-3 text-center">Ingrese Firma</label>
           </div>
-
-          <!--SELLO-->
-          <div class="form-group col-md-6">
-            <!-- Imagen con ajuste al contenedor -->
-            <div class="d-flex justify-content-center align-items-center">
-              <img class="img-fluid h-100" style="object-fit: contain;" id="previewImg2" >
+          <div class="col-12 col-sm-6">
+            <div class="form-group">
+              <label for="telefono">Teléfono</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="fas fa-phone"></i></span>
+                <input id="telefono" name="telefono" class="form-control" type="text" placeholder="Ingresar teléfono" required>
+              </div>
             </div>
-            <!-- Entrada para subir archivos -->
-            <div class="input-group">
-              <input type="file" class="form-control" accept="image/*" id="fileInput2" multiple >
-              <button class="btn btn-outline-secondary" type="button" id="clearsellos">Limpiar</button>
-            </div>
-            <label class="form-label d-block mb-3 text-center">Ingrese Sello</label>
           </div>
         </div>
 
-        <!-- Estado Switch -->
-        <div class="form-group row">
-          <div class="col-12 col-md-6">
-            <div class="custom-control custom-switch">
-              <input type="checkbox" class="custom-control-input" id="customSwitch1">
-              <label class="custom-control-label" for="customSwitch1">Estado</label>
+        <div class="row">
+          <div class="col-md-12">
+            <div class="form-group">
+              <label for="direccion">Dirección General</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="fas fa-map-marker-alt"></i></span>
+                <input id="direccion" name="direccion" class="form-control" type="text" placeholder="Ingresar dirección" required>
+              </div>
             </div>
           </div>
         </div>
+
+        <div class="form-group mb-3">
+          <label for="estado">Estado</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="fas fa-info-circle"></i></span>
+            <select class="form-control" id="estado" name="estado">
+              <option value="" disabled selected>Seleccione un estado</option>
+              <option value="A">Activo</option>
+              <option value="P">Pendiente</option>
+              <option value="C">Culminado</option>
+            </select>
+          </div>
+        </div>
       </div>
-      <!-- /.card-body -->
-      <div class="card-footer">
-        <button type="submit" class="btn btn-info">Grabar</button>
-        <button type="submit" class="btn btn-default float-right">Cancelar</button>
+    </div>
+    <!------------------------------------------------------------------------------------>
+    <div class="card card-info">
+      <div class="card-header">
+        <h3 class="card-title">Informacion de los medicos</h3>
+        <div class="card-tools">
+          <button type="button" class="btn btn-tool" data-card-widget="collapse">
+            <i class="fas fa-minus"></i>
+          </button>
+        </div>
       </div>
-      <!-- /.card-footer -->
-    </form>
-  </div>
+
+      <form class="form-horizontal">
+        <div class="card-body">
+          <div class="form-group" >
+            <div class="form-group">
+              <label for="especialidad">Especialidad</label>
+              <input type="text" class="form-control" id="especialidad" placeholder="Especialidad" name="especialidad">
+            </div>
+
+
+            <div class="form-row">
+              <div class="form-group col-md-6">
+                <label for="fechaCreacion">Fecha de Creación</label>
+                <div class="input-group date" id="fechaCreacion" data-target-input="nearest">
+                  <input type="text" name="fechaCreacion" class="form-control datetimepicker-input" data-target="#fechaCita" requiered/>
+                  <div class="input-group-append" data-target="#fechaCita" data-toggle="datetimepicker">
+                    <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group col-md-6">
+                <label for="fechaModificacion">Fecha de Modificación</label>
+                <div class="input-group date" id="fechaModificacion" data-target-input="nearest">
+                  <input type="text" name="fechaModificacion" class="form-control datetimepicker-input" data-target="#reservationdate"/>
+                  <div class="input-group-append" data-target="#reservationdate" data-toggle="datetimepicker">
+                    <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row mt-3 " >
+
+              <div class="form-group col-md-6">
+<!--                <div class="d-flex justify-content-center align-items-center">-->
+<!--                  <img class="img-fluid h-100" style="object-fit: contain;" id="previewImg3" >-->
+<!--                </div>-->
+                <div class="input-group">
+                  <!--agregar accept="image/*"-->
+                  <input type="file" class="form-control" accept="" id="fileInput3" multiple >
+                  <button class="btn btn-outline-secondary" type="button" id="clearFiles3">Limpiar</button>
+                </div>
+                <label class="form-label d-block mb-3 text-center">Ingrese Firma</label>
+              </div>
+
+              <div class="form-group col-md-6">
+<!--                <div class="d-flex justify-content-center align-items-center">-->
+<!--                  <img class="img-fluid h-100" style="object-fit: contain;" id="previewImg2" >-->
+<!--                </div>-->
+                <div class="input-group">
+                  <input type="file" class="form-control" accept="" id="fileInput2" multiple >
+                  <button class="btn btn-outline-secondary" type="button" id="clearsellos">Limpiar</button>
+                </div>
+                <label class="form-label d-block mb-3 text-center">Ingrese Sello</label>
+              </div>
+
+
+            </div>
+
+            <!-- Estado Switch -->
+            <!--            <div class="form-group row">-->
+            <!--              <div class="col-12 col-md-6">-->
+            <!--                <div class="custom-control custom-switch">-->
+            <!--                  <input type="checkbox" class="custom-control-input" id="customSwitch1">-->
+            <!--                  <label class="custom-control-label" for="customSwitch1">Estado</label>-->
+            <!--                </div>-->
+            <!--              </div>-->
+            <!--            </div>-->
+
+            <div class="card-footer">
+              <button type="submit" class="btn btn-info">
+                <i class="fas fa-save"></i> Guardar
+              </button>
+              <button type="reset" class="btn btn-danger float-right">
+                <i class="fas fa-times"></i> Cancelar
+              </button>
+            </div>
+          </div>
+      </form>
+    </div>
+  </form>
+
 </div>
 

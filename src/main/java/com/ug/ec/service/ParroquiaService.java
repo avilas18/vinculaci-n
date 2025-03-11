@@ -1,155 +1,66 @@
 package com.ug.ec.service;
 
-import com.ug.ec.config.ApiUrlsConfig;
-import com.ug.ec.dao.ParroquiaDao;
-import com.ug.ec.dao.CantonDao;
-import com.ug.ec.domain.Parroquia;
-import com.ug.ec.domain.Canton;
-import com.ug.ec.dto.parroquia.ParroquiaCreateDto;
-import com.ug.ec.dto.parroquia.ParroquiaDto;
-import com.ug.ec.dto.parroquia.ParroquiaSearchDto;
-import com.ug.ec.dto.parroquia.ParroquiaUpdateDto;
-import com.ug.ec.exception.CustomRuntimeException;
-import com.ug.ec.interfaces.IParroquia;
-import com.ug.ec.mapper.ParroquiaMapper;
-import org.springframework.beans.BeanUtils;
+import com.ug.ec.config.ApiRoutes;
+import com.ug.ec.pojos.parroquia.*;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.client.RestTemplate;
 
+import java.util.Arrays;
 import java.util.List;
-import java.util.Optional;
+import java.util.Objects;
 
 @Service
-public class ParroquiaService implements IParroquia {
+public class ParroquiaService {
 
-    @Autowired
-    private ParroquiaDao parroquiaDao;
+    @Value("${api.base.url}")
+    private String apiBaseUrl;
 
-    @Autowired
-    private CantonDao cantonDao;
-
-    @Autowired
-    private ParroquiaMapper parroquiaMapper;
+    private static final Logger logger = LoggerFactory.getLogger(ParroquiaService.class);
 
     @Autowired
     private RestTemplate restTemplate;
 
-    @Override
-    public List<ParroquiaDto> getAll() {
-        try {
-            List<Parroquia> parroquias = parroquiaDao.findAll();
-            return parroquiaMapper.toDtos(parroquias);
-        } catch (RuntimeException e) {
-            throw new CustomRuntimeException(
-                    "Error al obtener las parroquias",
-                    HttpStatus.INTERNAL_SERVER_ERROR,
-                    "500"
-            );
-        }
+    public String GET_URL() {
+        return this.apiBaseUrl + ApiRoutes.PARROQUIAS;
     }
 
-    @Override
-    public ParroquiaSearchDto getById(Long id) {
-        Parroquia parroquia = parroquiaDao.findById(id)
-                .orElseThrow(() -> new CustomRuntimeException(
-                        "Registro no encontrado",
-                        HttpStatus.NOT_FOUND,
-                        "404"
-                ));
-
-        return parroquiaMapper.toSearchDto(parroquia); // Asegúrate de que el mapper lo convierta a ParroquiaSearchDto
+    public List<ParroquiaDTO> getAll() {
+        ResponseEntity<ParroquiaDTO[]> response = restTemplate.getForEntity(GET_URL(), ParroquiaDTO[].class);
+        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new ParroquiaDTO[0]));
     }
 
-
-    @Override
-    @Transactional
-    public ParroquiaDto create(ParroquiaCreateDto dto) {
-        try {
-            Canton canton = cantonDao.findById(dto.getCanton())
-                    .orElseThrow(() -> new CustomRuntimeException(
-                            "El cantón ingresado no existe",
-                            HttpStatus.NOT_FOUND,
-                            "404"
-                    ));
-
-            Parroquia parroquia = parroquiaMapper.toEntity(dto);
-            parroquia.setCanton(canton);
-            Parroquia newParroquia = parroquiaDao.save(parroquia);
-
-            return parroquiaMapper.toDto(newParroquia);
-        } catch (RuntimeException e) {
-            throw new CustomRuntimeException(
-                    "Error al crear la parroquia",
-                    HttpStatus.INTERNAL_SERVER_ERROR,
-                    "500"
-            );
-        }
+    public ParroquiaDTO getById(Long id) {
+        return restTemplate.getForObject(GET_URL() + "/{id}", ParroquiaDTO.class, id);
     }
 
-    @Override
-    @Transactional
-    public ParroquiaDto update(ParroquiaUpdateDto dto) {
-        Parroquia parroquiaSearch = parroquiaDao.findById(dto.getId())
-                .orElseThrow(() -> new CustomRuntimeException(
-                        "Registro no encontrado",
-                        HttpStatus.NOT_FOUND,
-                        "404"
-                ));
-
-        Parroquia beforeUpdate = new Parroquia();
-        BeanUtils.copyProperties(parroquiaSearch, beforeUpdate);
-
-        fieldsUpdate(parroquiaSearch, dto);
-
-        if (!parroquiaSearch.equals(beforeUpdate)) {
-            Parroquia parroquiaUpdate = parroquiaDao.save(parroquiaSearch);
-            return parroquiaMapper.toDto(parroquiaUpdate);
-        }
-
-        return parroquiaMapper.toDto(parroquiaSearch);
+    public ParroquiaDTO create(ParroquiaSaveDTO dto) {
+        return restTemplate.exchange(
+                GET_URL(),
+                HttpMethod.POST,
+                new HttpEntity<>(dto),
+                ParroquiaDTO.class
+        ).getBody();
     }
 
-    @Override
-    public void fieldsUpdate(Parroquia destino, ParroquiaUpdateDto origen) {
-        Optional.ofNullable(origen.getNombreParroquia()).ifPresent(destino::setNombreParroquia);
-        Optional.ofNullable(origen.getEstado()).ifPresent(destino::setEstado);
-        Optional.ofNullable(origen.getCanton()).ifPresent(id -> {
-            destino.setCanton(
-                    cantonDao.findById(id).orElseThrow(() -> new CustomRuntimeException(
-                            "El cantón ingresado no existe",
-                            HttpStatus.NOT_FOUND,
-                            "404"
-                    ))
-            );
-        });
+    public ParroquiaDTO update(ParroquiaSaveDTO dto) {
+        return restTemplate.exchange(
+                GET_URL(),
+                HttpMethod.PUT,
+                new HttpEntity<>(dto),
+                ParroquiaDTO.class
+        ).getBody();
     }
 
-    @Override
     public void delete(Long id) {
-        Parroquia parroquia = parroquiaDao.findById(id)
-                .orElseThrow(() -> new CustomRuntimeException(
-                        "Registro no encontrado",
-                        HttpStatus.NOT_FOUND,
-                        "404"
-                ));
-
-        parroquiaDao.delete(parroquia);
-    }
-
-    // Método para obtener las parroquias desde una API externa usando RestTemplate
-    public List<ParroquiaDto> getParroquiasFromApi() {
-        try {
-            String url = ApiUrlsConfig.API_PARROQUIAS_URL;
-            return restTemplate.getForObject(url, List.class);
-        } catch (Exception e) {
-            throw new CustomRuntimeException(
-                    "Error al obtener las parroquias desde la API externa",
-                    HttpStatus.INTERNAL_SERVER_ERROR,
-                    "500"
-            );
-        }
+        restTemplate.delete(GET_URL() + "/" + id); // Realiza la solicitud DELETE
     }
 }
+

@@ -1,156 +1,63 @@
 package com.ug.ec.service;
 
-import com.ug.ec.dao.ExpedienteDiagnosticoDao;
-import com.ug.ec.dao.PacienteDao;
-import com.ug.ec.dao.RecetaDao;
-import com.ug.ec.domain.ExpedienteDiagnostico;
-import com.ug.ec.domain.Paciente;
-import com.ug.ec.domain.Receta;
-import com.ug.ec.dto.receta.RecetaCreateDto;
-import com.ug.ec.dto.receta.RecetaDto;
-import com.ug.ec.dto.receta.RecetaSearchDto;
-import com.ug.ec.dto.receta.RecetaUpdateDto;
-import com.ug.ec.exception.CustomRuntimeException;
-import com.ug.ec.interfaces.IReceta;
-import com.ug.ec.mapper.RecetaMapper;
-import org.springframework.beans.BeanUtils;
+import com.ug.ec.config.ApiRoutes;
+import com.ug.ec.pojos.receta.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.client.RestTemplate;
 
+import java.util.Arrays;
 import java.util.List;
-import java.util.Optional;
+import java.util.Objects;
 
 @Service
-public class RecetaService implements IReceta {
-    @Autowired
-    private RecetaDao recetaDao;
+public class RecetaService {
+
+    @Value("${api.base.url}")
+    private String apiBaseUrl;
+
+    private static final Logger logger = LoggerFactory.getLogger(RecetaService.class);
 
     @Autowired
-    private PacienteDao pacienteDao;
+    private RestTemplate restTemplate;
 
-    @Autowired
-    private ExpedienteDiagnosticoDao expedienteDiagnosticoDao;
-
-    @Autowired
-    private RecetaMapper recetaMapper;
-
-    @Override
-    public List<RecetaDto> getAll() {
-        try {
-            List<Receta> recetas = recetaDao.findAll();
-            return recetaMapper.toDtos(recetas);
-
-        } catch (RuntimeException e) {
-            throw new CustomRuntimeException(
-                    e.getMessage(),
-                    HttpStatus.INTERNAL_SERVER_ERROR,
-                    "500"
-            );
-        }
+    public String GET_URL() {
+        return this.apiBaseUrl + ApiRoutes.RECETAS;
     }
 
-    @Override
-    public RecetaSearchDto getById(Long id) {
-        Receta receta = recetaDao.findById(id)
-                .orElseThrow(() -> new CustomRuntimeException(
-                        "Registro no encontrado",
-                        HttpStatus.NOT_FOUND,
-                        "404"
-                ));
-
-        return recetaMapper.toSearchDto(receta);
+    public List<RecetaDTO> getAll() {
+        ResponseEntity<RecetaDTO[]> response = restTemplate.getForEntity(GET_URL(), RecetaDTO[].class);
+        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new RecetaDTO[0]));
     }
 
-    @Override
-    @Transactional
-    public RecetaDto create(RecetaCreateDto dto) {
-        Paciente paciente = pacienteDao.findById(dto.getPaciente())
-                .orElseThrow(() -> new CustomRuntimeException(
-                        "El paciente ingresado no existe",
-                        HttpStatus.NOT_FOUND,
-                        "404"
-                ));
-
-        ExpedienteDiagnostico expedienteDiagnostico = expedienteDiagnosticoDao.findById(
-                dto.getExpedienteDiagnostico()
-        ).orElseThrow(() -> new CustomRuntimeException(
-                "El diagnostico de expediente ingresado no existe",
-                HttpStatus.NOT_FOUND,
-                "404"
-        ));
-
-        Receta receta = recetaMapper.toEntity(dto);
-        receta.setExpedienteDiagnostico(expedienteDiagnostico);
-        receta.setPaciente(paciente);
-
-        Receta savedReceta = recetaDao.save(receta);
-        return recetaMapper.toDto(savedReceta);
+    public RecetaDTO getById(Long id) {
+        return restTemplate.getForObject(
+                GET_URL() + "/{id}",
+                RecetaDTO.class,
+                id
+        );
     }
 
-    @Override
-    @Transactional
-    public RecetaDto update(RecetaUpdateDto dto) {
-        Receta recetaSeach = recetaDao.findById(dto.getId())
-                .orElseThrow(() -> new CustomRuntimeException(
-                        "Registro no encontrado",
-                        HttpStatus.NOT_FOUND,
-                        "404"
-                ));
-
-        Receta beforeUpdate = new Receta();
-        BeanUtils.copyProperties(recetaSeach, beforeUpdate);
-
-        fieldsUpdate(recetaSeach, dto);
-
-        if(!recetaSeach.equals(beforeUpdate)) {
-            Receta recetaUpdate = recetaDao.save(recetaSeach);
-            return recetaMapper.toDto(recetaUpdate);
-        }
-
-        return recetaMapper.toDto(recetaSeach);
-
+    public RecetaDTO create(RecetaSaveDTO pojo) {
+        return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), RecetaDTO.class).getBody();
     }
 
-    @Override
-    public void fieldsUpdate(Receta destino, RecetaUpdateDto origen) {
-        Optional.ofNullable(origen.getPaciente()).ifPresent(id -> {
-            destino.setPaciente(
-                    pacienteDao.findById(id).orElseThrow(() -> new CustomRuntimeException(
-                                    "El paciente ingresado no existe",
-                                    HttpStatus.NOT_FOUND,
-                                    "404"
-                            )
-                    )
-            );
-        });
-
-        Optional.ofNullable(origen.getExpedienteDiagnostico()).ifPresent(id -> {
-            destino.setExpedienteDiagnostico(
-                    expedienteDiagnosticoDao.findById(id).orElseThrow(() -> new CustomRuntimeException(
-                                    "El diagnostico de expediente ingresado no existe",
-                                    HttpStatus.NOT_FOUND,
-                                    "404"
-                            )
-                    )
-            );
-        });
-
-        Optional.ofNullable(origen.getEstado()).ifPresent(destino::setEstado);
-        Optional.ofNullable(origen.getObservaciones()).ifPresent(destino::setObservaciones);
-        Optional.ofNullable(origen.getIndicaciones()).ifPresent(destino::setIndicaciones);
+    public RecetaDTO update(RecetaSaveDTO pojo) {
+        return restTemplate.exchange(
+                GET_URL(),
+                HttpMethod.PUT,
+                new HttpEntity<>(pojo),
+                RecetaDTO.class
+        ).getBody();
     }
 
-    @Override
     public void delete(Long id) {
-        Receta receta = recetaDao.findById(id)
-                .orElseThrow(() -> new CustomRuntimeException(
-                        "Registro no encontrado",
-                        HttpStatus.NOT_FOUND,
-                        "404"
-                ));
-
-        recetaDao.delete(receta);
+        restTemplate.delete(GET_URL() + "/" + id);
     }
 }

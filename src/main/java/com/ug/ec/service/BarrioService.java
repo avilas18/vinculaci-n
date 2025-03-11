@@ -1,140 +1,62 @@
 package com.ug.ec.service;
 
-import com.ug.ec.dao.BarrioDao;
-import com.ug.ec.dao.ParroquiaDao;
-import com.ug.ec.domain.Barrio;
-import com.ug.ec.domain.Parroquia;
-import com.ug.ec.dto.barrio.BarrioCreateDto;
-import com.ug.ec.dto.barrio.BarrioDto;
-import com.ug.ec.dto.barrio.BarrioUpdateDto;
-import com.ug.ec.exception.CustomRuntimeException;
-import com.ug.ec.interfaces.IBarrio;
-import com.ug.ec.mapper.BarrioMapper;
-import org.springframework.beans.BeanUtils;
+import com.ug.ec.config.ApiRoutes;
+import com.ug.ec.pojos.barrio.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.client.RestTemplate;
 
+import java.util.Arrays;
 import java.util.List;
-import java.util.Optional;
+import java.util.Objects;
 
 @Service
-public class BarrioService implements IBarrio {
+public class BarrioService {
+    @Value("${api.base.url}")
+    private String apiBaseUrl;
+
+    private static final Logger logger = LoggerFactory.getLogger(BarrioService.class);
 
     @Autowired
-    private BarrioDao barrioDao;
-    @Autowired
-    private ParroquiaDao parroquiaDao;
+    private RestTemplate restTemplate;
 
-    @Autowired
-    private BarrioMapper barrioMapper;
-
-    @Override
-    public List<BarrioDto> getAll() {
-        try {
-            List<Barrio> barrios = barrioDao.findAll();
-
-            return barrioMapper.toDtos(barrios);
-
-        } catch (RuntimeException e) {
-            throw new CustomRuntimeException(
-                    e.getMessage(),
-                    HttpStatus.INTERNAL_SERVER_ERROR,
-                    "500"
-            );
-        }
-
+    public String GET_URL() {
+        return this.apiBaseUrl + ApiRoutes.BARRIOS;
     }
 
-    @Override
-    public BarrioDto getById(Long id) {
-        Barrio barrio = barrioDao.findById(id)
-                .orElseThrow(
-                        () -> new CustomRuntimeException(
-                                "Registro no encontrado",
-                                HttpStatus.NOT_FOUND,
-                                "404"
-                        )
-                );
-
-        return barrioMapper.toDto(barrio);
+    public List<BarrioDTO> getAll() {
+        ResponseEntity<BarrioDTO[]> response = restTemplate.getForEntity(GET_URL(), BarrioDTO[].class);
+        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new BarrioDTO[0]));
     }
 
-    @Override
-    @Transactional
-    public BarrioDto create(BarrioCreateDto dto) {
-        Parroquia parroquia = parroquiaDao.findById(
-                dto.getParroquia()
-        ).orElseThrow(
-                () -> new CustomRuntimeException(
-                        "La parroquia ingresada no existe",
-                        HttpStatus.NOT_FOUND,
-                        "404"
-                )
+    public BarrioDTO getById(Long id) {
+        return restTemplate.getForObject(
+                GET_URL() + "/{id}",
+                BarrioDTO.class,
+                id
         );
-
-        Barrio barrio = barrioMapper.toEntity(dto);
-
-        barrio.setParroquia(parroquia);
-
-        Barrio newBarrio = barrioDao.save(barrio);
-        return barrioMapper.toDto(newBarrio);
     }
 
-    @Override
-    @Transactional
-    public BarrioDto update(BarrioUpdateDto dto) {
-        Barrio barrioSearch = barrioDao.findById(dto.getId())
-                .orElseThrow(
-                        () -> new CustomRuntimeException(
-                                "Registro no encontrado",
-                                HttpStatus.NOT_FOUND,
-                                "404"
-                        )
-                );
-
-        Barrio beforeUpdate = new Barrio();
-        BeanUtils.copyProperties(barrioSearch, beforeUpdate);
-
-        fieldsUpdate(barrioSearch, dto);
-
-        if(!barrioSearch.equals(beforeUpdate)) {
-            Barrio barrioUpdate = barrioDao.save(barrioSearch);
-
-            return barrioMapper.toDto(barrioUpdate);
-        }
-
-        return barrioMapper.toDto(barrioSearch);
+    public BarrioDTO create(BarrioSaveDTO pojo) {
+        return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), BarrioDTO.class).getBody();
     }
 
-    @Override
-    public void fieldsUpdate(Barrio destino, BarrioUpdateDto origen) {
-        Optional.ofNullable(origen.getParroquia()).ifPresent(id -> {
-            destino.setParroquia(
-                    parroquiaDao.findById(id).orElseThrow(() -> new CustomRuntimeException(
-                            "La parroquia ingresada no existe",
-                            HttpStatus.NOT_FOUND,
-                            "404"
-                            )
-                    )
-            );
-        });
-        Optional.ofNullable(origen.getEstado()).ifPresent(destino::setEstado);
-        Optional.ofNullable(origen.getNombreBarrio()).ifPresent(destino::setNombreBarrio);
+    public BarrioDTO update(BarrioSaveDTO pojo) {
+        return restTemplate.exchange(
+                GET_URL(),
+                HttpMethod.PUT,
+                new HttpEntity<>(pojo),
+                BarrioDTO.class
+        ).getBody();
     }
 
-    @Override
     public void delete(Long id) {
-        Barrio barrio = barrioDao.findById(id)
-                .orElseThrow(
-                        () -> new CustomRuntimeException(
-                                "Registro no encontrado",
-                                HttpStatus.NOT_FOUND,
-                                "404"
-                        )
-                );
-
-        barrioDao.delete(barrio);
+        restTemplate.delete(GET_URL() + "/" + id); // Realiza la solicitud DELETE
     }
 }

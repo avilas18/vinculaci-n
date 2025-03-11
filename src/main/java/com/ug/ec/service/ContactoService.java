@@ -1,162 +1,64 @@
 package com.ug.ec.service;
 
-import com.ug.ec.dao.ContactoDao;
-import com.ug.ec.dao.PacienteDao;
-import com.ug.ec.dao.PersonaDao;
-import com.ug.ec.domain.Contacto;
-import com.ug.ec.domain.Paciente;
-import com.ug.ec.domain.Persona;
-import com.ug.ec.dto.contacto.ContactoCreateDto;
-import com.ug.ec.dto.contacto.ContactoDto;
-import com.ug.ec.dto.contacto.ContactoSearchDto;
-import com.ug.ec.dto.contacto.ContactoUpdateDto;
-import com.ug.ec.exception.CustomRuntimeException;
-import com.ug.ec.interfaces.IContacto;
-import com.ug.ec.mapper.ContactoMapper;
-import org.springframework.beans.BeanUtils;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
+import com.ug.ec.config.ApiRoutes;
+import com.ug.ec.pojos.contacto.*;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
+
+import java.util.Arrays;
 import java.util.List;
-import java.util.Optional;
+import java.util.Objects;
 
 @Service
-public class ContactoService implements IContacto {
-    @Autowired
-    private ContactoDao contactoDao;
+public class ContactoService {
+    @Value("${api.base.url}")
+    private String apiBaseUrl;
+
+    private static final Logger logger = LoggerFactory.getLogger(ContactoService.class);
 
     @Autowired
-    private PersonaDao personaDao;
+    private RestTemplate restTemplate;
 
-    @Autowired
-    private PacienteDao pacienteDao;
-
-    @Autowired
-    private ContactoMapper contactoMapper;
-
-    @Override
-    public List<ContactoDto> getAll() {
-        try {
-            List<Contacto> contactos = contactoDao.findAll();
-
-            return contactoMapper.toDtos(contactos);
-
-        } catch (RuntimeException e) {
-            throw new CustomRuntimeException(
-                    e.getMessage(),
-                    HttpStatus.INTERNAL_SERVER_ERROR,
-                    "500"
-            );
-        }
+    public String GET_URL() {
+        return this.apiBaseUrl + ApiRoutes.CONTACTO;
     }
 
-    @Override
-    public ContactoSearchDto getById(Long id) {
-        Contacto contacto = contactoDao.findById(id)
-                .orElseThrow(
-                        () -> new CustomRuntimeException(
-                                "Registro no encontrado",
-                                HttpStatus.NOT_FOUND,
-                                "404"
-                        )
-                );
-
-        return contactoMapper.toSearchDto(contacto);
+    public List<ContactoDTO> getAll() {
+        ResponseEntity<ContactoDTO[]> response = restTemplate.getForEntity(GET_URL(), ContactoDTO[].class);
+        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new ContactoDTO[0]));
     }
 
-    @Override
-    @Transactional
-    public ContactoDto create(ContactoCreateDto dto) {
-        Persona persona = personaDao.findById(dto.getPersona())
-                .orElseThrow(
-                        () -> new CustomRuntimeException(
-                                "La persona ingresada no existe",
-                                HttpStatus.NOT_FOUND,
-                                "404"
-                        )
-                );
-
-        Paciente paciente = pacienteDao.findById(dto.getPaciente())
-                .orElseThrow(
-                        () -> new CustomRuntimeException(
-                                "El paciente ingresado no existe",
-                                HttpStatus.NOT_FOUND,
-                                "404"
-                        )
-                );
-
-        Contacto contacto = contactoMapper.toEntity(dto);
-        contacto.setPaciente(paciente);
-        contacto.setPersona(persona);
-
-        Contacto newContacto = contactoDao.save(contacto);
-
-        return contactoMapper.toDto(newContacto);
+    public ContactoDTO getById(Long id) {
+        return restTemplate.getForObject(
+                GET_URL() + "/{id}",
+                ContactoDTO.class,
+                id
+        );
     }
 
-    @Override
-    @Transactional
-    public ContactoDto update(ContactoUpdateDto dto) {
-        Contacto contactoSearch = contactoDao.findById(dto.getId())
-                .orElseThrow(
-                        () -> new CustomRuntimeException(
-                                "Registro no encontrado",
-                                HttpStatus.NOT_FOUND,
-                                "404"
-                        )
-                );
-
-        Contacto beforeUpdate = new Contacto();
-        BeanUtils.copyProperties(contactoSearch, beforeUpdate);
-
-        fieldsUpdate(contactoSearch, dto);
-
-        if(!contactoSearch.equals(beforeUpdate)) {
-            Contacto contactoUpdate = contactoDao.save(contactoSearch);
-            return contactoMapper.toDto(contactoUpdate);
-        }
-
-        return contactoMapper.toDto(contactoSearch);
+    public ContactoDTO create(ContactoSaveDTO pojo) {
+        return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), ContactoDTO.class).getBody();
     }
 
-    @Override
-    public void fieldsUpdate(Contacto destino, ContactoUpdateDto origen) {
-        Optional.ofNullable(origen.getParentezco()).ifPresent(destino::setParentezco);
-        Optional.ofNullable(origen.getPersona()).ifPresent(id -> {
-            destino.setPersona(
-                    personaDao.findById(id).orElseThrow(() -> new CustomRuntimeException(
-                            "La persona ingresada no existe",
-                            HttpStatus.NOT_FOUND,
-                            "404"
-                            )
-                    )
-            );
-        });
-        Optional.ofNullable(origen.getPaciente()).ifPresent(id -> {
-            destino.setPaciente(
-                    pacienteDao.findById(id).orElseThrow(() -> new CustomRuntimeException(
-                            "El paciente ingresado no existe",
-                            HttpStatus.NOT_FOUND,
-                            "404"
-                            )
-                    )
-            );
-        });
+    public ContactoDTO update(ContactoSaveDTO pojo) {
+        return restTemplate.exchange(
+                GET_URL(),
+                HttpMethod.PUT,
+                new HttpEntity<>(pojo),
+                ContactoDTO.class
+        ).getBody();
     }
 
-    @Override
     public void delete(Long id) {
-        Contacto contacto = contactoDao.findById(id)
-                .orElseThrow(
-                        () -> new CustomRuntimeException(
-                                "Registro no encontrado",
-                                HttpStatus.NOT_FOUND,
-                                "404"
-                        )
-                );
-
-        contactoDao.delete(contacto);
+        restTemplate.delete(GET_URL() + "/" + id); // Realiza la solicitud DELETE
     }
 }
+
