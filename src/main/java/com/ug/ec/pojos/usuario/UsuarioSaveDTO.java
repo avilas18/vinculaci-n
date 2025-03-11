@@ -15,10 +15,10 @@ public class UsuarioSaveDTO {
     @NotNull(message = "es obligatorio")
     private String password;
 
-    @NotNull(message = "es obligatorio")
+    //    @NotNull(message = "es obligatorio")
     private Long establecimiento;
 
-    @NotNull(message = "es obligatorio")
+    //    @NotNull(message = "es obligatorio")
     private Set<Long> roles;
 
 }

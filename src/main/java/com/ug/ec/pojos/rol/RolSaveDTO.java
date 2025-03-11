@@ -14,6 +14,6 @@ public class RolSaveDTO implements Serializable {
     @NotNull(message = "es obligatorio")
     private RolEnum name;
 
-    @NotNull(message = "es obligatorio")
+    //    @NotNull(message = "es obligatorio")
     private Set<Long> permisos;
 }

@@ -1,4 +1,17 @@
-/* Sidebar más elegante con un fondo menos pesado */
+.custom-sidebar-v2 {
+    padding-left: 18px; /* Desplaza todo el contenido un poco a la derecha */
+}
+.brand-logo-fix {
+    margin-left: -15px; /* Ajuste hacia la izquierda para compensar el movimiento del sidebar */
+}
+.custom-sidebar-v2 {
+    min-width: 120px; /* Asegura que el sidebar tenga un ancho mínimo */
+    width: 120px; /* Ancho más grande por defecto */
+    transition: width 0.3s ease-in-out;
+}
+
+
+
 
 
 /* Botones con un color más ligero */
@@ -6,24 +19,13 @@
     color: #ffffff !important;
     font-weight: bold;
     font-size: 16px;
-    background: #518db0 !important; /* Azul más claro y menos saturado */
+    background: #5F9EA0 !important; /* Azul más claro y menos saturado */
     margin: 5px;
     border-radius: 8px;
     transition: transform  0.3s ease-in-out, transform 0.2s ease, box-shadow 0.3s;
     text-shadow: 0.5px 0.5px 1px rgba(0, 0, 0, 0.5), -0.5px -0.5px 1px rgba(0, 0, 0, 0.5), 0.5px -0.5px 1px rgba(0, 0, 0, 0.5), -0.5px 0.5px 1px rgba(0, 0, 0, 0.5); /* Sombra más fina */
 }
 
-.custom-sidebar-v2 .nav-link1 {
-    color: #ffffff !important;
-    font-weight: bold;
-    font-size: 16px;
-    background: #518db0 !important; /* Azul más claro y menos saturado */
-    margin: 5px;
-    border-radius: 8px;
-    transition: transform  0.3s ease-in-out, transform 0.2s ease, box-shadow 0.3s;
-    text-shadow: 0.5px 0.5px 1px rgba(0, 0, 0, 0.5), -0.5px -0.5px 1px rgba(0, 0, 0, 0.5), 0.5px -0.5px 1px rgba(0, 0, 0, 0.5), -0.5px 0.5px 1px rgba(0, 0, 0, 0.5); /* Sombra más fina */
-        width: 100%;  /* Ancho fijo */
-}
 
 /* Efecto al pasar el mouse sin cambiar el fondo a negro */
 .custom-sidebar-v2 .nav-link:hover {
@@ -53,4 +55,5 @@
     padding-top: 5px;  /* Espacio arriba */
     padding-bottom: 5px;  /* Espacio abajo */
     color: #EAEAEA; /* Un gris claro para suavizar el contraste */
+
 }
