@@ -1,15 +1,14 @@
 package com.ug.ec.service;
 
 import com.ug.ec.pojos.medicamentostock.*;
-
 import com.ug.ec.config.ApiRoutes;
+import com.ug.ec.service.api.ApiService;
+import jakarta.servlet.http.HttpSession;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.http.HttpEntity;
-import org.springframework.http.HttpMethod;
-import org.springframework.http.ResponseEntity;
+import org.springframework.http.*;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
@@ -18,7 +17,7 @@ import java.util.List;
 import java.util.Objects;
 
 @Service
-public class MedicamentoStockService {
+public class MedicamentoStockService implements ApiService {
 
     @Value("${api.base.url}")
     private String apiBaseUrl;
@@ -28,38 +27,92 @@ public class MedicamentoStockService {
     @Autowired
     private RestTemplate restTemplate;
 
+    @Autowired
+    private HttpSession session;
+
     public String GET_URL() {
         return this.apiBaseUrl + ApiRoutes.MEDICAMENTOS_STOCK;
     }
 
     public List<MedicamentoStockDTO> getAll() {
-        ResponseEntity<MedicamentoStockDTO[]> response = restTemplate.getForEntity(GET_URL(), MedicamentoStockDTO[].class);
+        ResponseEntity<MedicamentoStockDTO[]> response = executeRequest(
+                HttpMethod.GET,
+                GET_URL(),
+                null,
+                MedicamentoStockDTO[].class
+        );
         return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new MedicamentoStockDTO[0]));
     }
 
     public MedicamentoStockDTO getById(Long id) {
-        return restTemplate.getForObject(
+        ResponseEntity<MedicamentoStockDTO> response = executeRequest(
+                HttpMethod.GET,
                 GET_URL() + "/{id}",
-                MedicamentoStockDTO.class,
-                id
+                id,
+                MedicamentoStockDTO.class
         );
+        return response.getBody();
     }
 
     public MedicamentoStockDTO create(MedicamentoStockSaveDTO dto) {
-        return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(dto), MedicamentoStockDTO.class).getBody();
+        ResponseEntity<MedicamentoStockDTO> response = executeRequest(
+                HttpMethod.POST,
+                GET_URL(),
+                dto,
+                MedicamentoStockDTO.class
+        );
+        return response.getBody();
     }
 
     public MedicamentoStockDTO update(MedicamentoStockSaveDTO dto) {
-        return restTemplate.exchange(
-                GET_URL(),
+        ResponseEntity<MedicamentoStockDTO> response = executeRequest(
                 HttpMethod.PUT,
-                new HttpEntity<>(dto),
+                GET_URL(),
+                dto,
                 MedicamentoStockDTO.class
-        ).getBody();
+        );
+        return response.getBody();
     }
 
     public void delete(Long id) {
-        restTemplate.delete(GET_URL() + "/" + id); // Realiza la solicitud DELETE
+        executeRequest(
+                HttpMethod.DELETE,
+                GET_URL() + "/" + id,
+                null,
+                Void.class
+        );
+    }
+
+    private HttpHeaders createHeaders() {
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+
+        // Agregar el token a los encabezados de la solicitud
+        String token = (String) session.getAttribute("token");
+        if (token != null) {
+            headers.set("Authorization", "Bearer " + token);
+        }
+
+        return headers;
+    }
+
+    @Override
+    public <T> ResponseEntity<T> executeRequest(
+            HttpMethod method,
+            String url,
+            Object body,
+            Class<T> responseType
+    ) {
+        try {
+            // Crear HttpEntity con los datos (si hay) y encabezados
+            HttpEntity<Object> entity = new HttpEntity<>(body, createHeaders());
+
+            // Realizar la solicitud con RestTemplate
+            return restTemplate.exchange(url, method, entity, responseType);
+        } catch (Exception e) {
+            // Manejar excepciones
+            logger.error("Error al realizar la solicitud HTTP", e);
+            throw new RuntimeException("Error al realizar la solicitud HTTP: " + e.getMessage(), e);
+        }
     }
 }
-
