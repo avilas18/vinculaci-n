@@ -62,7 +62,7 @@ public class ProvinciaViewController {
         return "layout/layout";
     }
 
-    @PostMapping("/actualizar")
+    @PutMapping("/actualizar")
     public String actualizarProvincia(@ModelAttribute ProvinciaSaveDTO provinciaSaveDTO, RedirectAttributes redirectAttributes) {
         try {
             clientService.update(provinciaSaveDTO);
@@ -73,14 +73,9 @@ public class ProvinciaViewController {
         return "redirect:/provincias/listprovincia";
     }
 
-    @PostMapping("/eliminar/{id}")
+    @DeleteMapping("/eliminar/{id}")
     public String eliminarProvincia(@PathVariable("id") Long id, RedirectAttributes redirectAttributes) {
         try {
-            ProvinciaDTO provincia = clientService.getById(id);
-            if (provincia == null) {
-                redirectAttributes.addFlashAttribute("mensaje", "No se encontró la provincia con ID: " + id);
-                return "redirect:/provincias/listprovincia";
-            }
             clientService.delete(id);
             redirectAttributes.addFlashAttribute("mensaje", "Provincia eliminada exitosamente");
         } catch (Exception e) {

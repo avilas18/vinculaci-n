@@ -62,7 +62,7 @@ public class PuebloViewController {
         return "layout/layout";
     }
 
-    @PostMapping("/actualizar")
+    @PutMapping("/actualizar")
     public String actualizarPueblo(@ModelAttribute PuebloSaveDTO puebloSaveDTO, RedirectAttributes redirectAttributes) {
         try {
             clientService.update(puebloSaveDTO);
@@ -73,14 +73,9 @@ public class PuebloViewController {
         return "redirect:/pueblos/listpueblo";
     }
 
-    @PostMapping("/eliminar/{id}")
+    @DeleteMapping("/eliminar/{id}")
     public String eliminarPueblo(@PathVariable("id") Long id, RedirectAttributes redirectAttributes) {
         try {
-            PuebloDTO pueblo = clientService.getById(id);
-            if (pueblo == null) {
-                redirectAttributes.addFlashAttribute("mensaje", "No se encontró el pueblo con ID: " + id);
-                return "redirect:/pueblos/listpueblo";
-            }
             clientService.delete(id);
             redirectAttributes.addFlashAttribute("mensaje", "Pueblo eliminado exitosamente");
         } catch (Exception e) {
