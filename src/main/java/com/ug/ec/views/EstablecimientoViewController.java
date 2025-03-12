@@ -60,10 +60,10 @@ public class EstablecimientoViewController {
         return "layout/layout";
     }
 
-    @PostMapping("/actualizar")
+    @PutMapping("/actualizar")
     public String actualizarEstablecimiento(@ModelAttribute EstablecimientoSaveDTO establecimientoSaveDTO, RedirectAttributes redirectAttributes) {
         try {
-            clientService.update(establecimientoSaveDTO); // Usamos clientService para actualizar el establecimiento
+            clientService.update(establecimientoSaveDTO);
             redirectAttributes.addFlashAttribute("mensaje", "Establecimiento actualizado exitosamente");
         } catch (Exception e) {
             redirectAttributes.addFlashAttribute("mensaje", "Error al actualizar el establecimiento: " + e.getMessage());
@@ -71,14 +71,10 @@ public class EstablecimientoViewController {
         return "redirect:/establecimientos/listestablecimiento";
     }
 
-    @PostMapping("/eliminar/{id}")
+
+    @DeleteMapping("/eliminar/{id}")
     public String deleteEstablecimiento(@PathVariable("id") Long id, RedirectAttributes redirectAttributes) {
         try {
-            EstablecimientoDTO establecimiento = clientService.getById(id);
-            if (establecimiento == null) {
-                redirectAttributes.addFlashAttribute("mensaje", "No se encontró el establecimiento con ID: " + id);
-                return "redirect:/establecimientos/listestablecimiento";
-            }
             clientService.delete(id);
             redirectAttributes.addFlashAttribute("mensaje", "Establecimiento eliminado exitosamente");
         } catch (Exception e) {
@@ -86,6 +82,8 @@ public class EstablecimientoViewController {
         }
         return "redirect:/establecimientos/listestablecimiento";
     }
+
+
 
 
 
