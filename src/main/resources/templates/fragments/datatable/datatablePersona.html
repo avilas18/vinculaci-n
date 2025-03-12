@@ -54,6 +54,7 @@
 
               <!-- Formulario para eliminar persona -->
               <form th:action="@{/personas/eliminar/{id}(id=${item.id})}" method="post" onsubmit="return confirm('¿Estás seguro de eliminar este registro?');">
+                <input type="hidden" name="_method" value="delete"/>
                 <button type="submit" class="btn btn-danger btn-sm">
                   <i class="fas fa-trash"></i>
                 </button>
@@ -65,5 +66,5 @@
       </table>
     </div>
   </div>
-  <div th:replace="fragments/modals/modalsPersona :: modalsPersona"></div>
+  <div th:replace="fragments/modals/modalsUpdatePersona :: modalsUpdatePersona"></div>
 </div>

@@ -84,37 +84,26 @@ public class PersonaViewController {
         return "layout/layout";
     }
 
-    @PostMapping("/actualizar")
+    @PutMapping("/actualizar")
     public String actualizarPersona(@ModelAttribute PersonaSaveDTO personaSaveDTO, RedirectAttributes redirectAttributes) {
         try {
             clientService.update(personaSaveDTO);
             redirectAttributes.addFlashAttribute("mensaje", "Persona actualizada exitosamente");
         } catch (Exception e) {
-            redirectAttributes.addFlashAttribute("mensaje", "Error al actualizar la persona: ");
+            redirectAttributes.addFlashAttribute("mensaje", "Error al actualizar la persona: " + e.getMessage());
         }
         return "redirect:/personas/listpersona";
     }
 
-
-    @PostMapping("/eliminar/{id}")
+    @DeleteMapping("/eliminar/{id}")
     public String deletePersona(@PathVariable("id") Long id, RedirectAttributes redirectAttributes) {
         try {
-            PersonaDTO persona = clientService.getById(id);
-            if (persona == null) {
-                redirectAttributes.addFlashAttribute("mensaje", "No se encontró la persona con ID: " + id);
-                return "redirect:/personas/listpersona";
-            }
             clientService.delete(id);
             redirectAttributes.addFlashAttribute("mensaje", "Persona eliminada exitosamente");
         } catch (Exception e) {
-            redirectAttributes.addFlashAttribute("mensaje", "Error al eliminar la persona: ");
+            redirectAttributes.addFlashAttribute("mensaje", "Error al eliminar la persona: " + e.getMessage());
         }
         return "redirect:/personas/listpersona";
     }
-
-
-
-
-
 
 }
