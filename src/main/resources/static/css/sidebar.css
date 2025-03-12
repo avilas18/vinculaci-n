@@ -1,15 +1,22 @@
 .custom-sidebar-v2 {
-    padding-left: 18px; /* Desplaza todo el contenido un poco a la derecha */
+    padding-left: 19px; /* Desplaza todo el contenido un poco a la derecha */
 }
 .brand-logo-fix {
-    margin-left: -15px; /* Ajuste hacia la izquierda para compensar el movimiento del sidebar */
+    margin-left: -16px; /* Ajuste hacia la izquierda para compensar el movimiento del sidebar */
 }
 .custom-sidebar-v2 {
     min-width: 120px; /* Asegura que el sidebar tenga un ancho mínimo */
     width: 120px; /* Ancho más grande por defecto */
     transition: width 0.3s ease-in-out;
 }
-
+/* Mantiene el header fijo */
+.header-fixed {
+    position: relative;
+    width: calc(100% - 100px); /* Ajuste cuando el sidebar está expandido */
+    left: 40px; /* Asegurar que no se sobreponga */
+    transition: left 0.3s ease-in-out, width 0.3s ease-in-out;
+    z-index:1030;
+}
 
 
 

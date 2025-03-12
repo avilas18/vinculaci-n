@@ -23,7 +23,7 @@ public class PuebloViewController {
         model.addAttribute("title", "Formulario Pueblo");
         model.addAttribute("headerTitle", "Gestionar Pueblo");
         model.addAttribute("content", "pueblo/formPueblo :: content");
-        return "layout";
+        return "layout/layout";
     }
     @PostMapping("/guardar")
     public String createPueblo(@ModelAttribute PuebloSaveDTO puebloSaveDTO) {
@@ -48,7 +48,7 @@ public class PuebloViewController {
         model.addAttribute("headers", headers);
         model.addAttribute("rows", pueblos);
 
-        return "layout";
+        return "layout/layout";
     }
 
     @GetMapping("/editar/{id}")
@@ -59,7 +59,7 @@ public class PuebloViewController {
             return "redirect:/pueblos/listpueblo";
         }
         model.addAttribute("pueblo", pueblo);
-        return "layout";
+        return "layout/layout";
     }
 
     @PostMapping("/actualizar")

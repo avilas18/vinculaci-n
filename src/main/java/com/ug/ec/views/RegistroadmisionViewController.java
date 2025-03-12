@@ -23,7 +23,7 @@ public class RegistroadmisionViewController {
         model.addAttribute("title", "Formulario de Registro Admision");
         model.addAttribute("headerTitle", "Gestionar Registro Admision");
         model.addAttribute("content", "/registroAdmision/formRegistroadmision:: content");
-        return "layout";
+        return "layout/layout";
     }
 
     @GetMapping("/listregistroadmision")
@@ -43,6 +43,6 @@ public class RegistroadmisionViewController {
         model.addAttribute("headers", headers);
         model.addAttribute("rows", registros_admision);
 
-        return "layout";
+        return "layout/layout";
     }
 }

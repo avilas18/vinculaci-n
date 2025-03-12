@@ -29,7 +29,7 @@ public class  LocalidadViewController {
         model.addAttribute("title", "Formulario Localidad");
         model.addAttribute("headerTitle", "Gestionar Localidad");
         model.addAttribute("content", "Localidad/formLocalidad :: content");
-        return "layout";
+        return "layout/layout";
     }
 
     @PostMapping("/guardar")

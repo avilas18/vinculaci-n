@@ -22,7 +22,7 @@ public class MedicamentoStockViewController {
         model.addAttribute("title", "Formulario Stock Medicamento");
         model.addAttribute("headerTitle", "Gestionar Stock Medicamento");
         model.addAttribute("content", "StockMedi/formStockMedicamento :: content");
-        return "layout";
+        return "layout/layout";
     }
 
     @GetMapping("/listmedicamentostock")
@@ -42,7 +42,7 @@ public class MedicamentoStockViewController {
         model.addAttribute("headers", headers);
         model.addAttribute("rows", medicamentos_stock);
 
-        return "layout";
+        return "layout/layout";
 
     }
 

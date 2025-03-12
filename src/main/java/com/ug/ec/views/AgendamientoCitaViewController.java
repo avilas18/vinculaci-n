@@ -23,7 +23,7 @@ public class AgendamientoCitaViewController {
         model.addAttribute("title", "Formulario Agendamiento Cita");
 //        model.addAttribute("headerTitle", "Gestionar Agendamientos de Citas");
         model.addAttribute("content", "agendamientoCita/formAgendamientoCita :: content");
-        return "layout";
+        return "layout/layout";
     }
 
     @GetMapping("/listagendamientocita")
@@ -42,7 +42,7 @@ public class AgendamientoCitaViewController {
         model.addAttribute("headers", headers);
         model.addAttribute("rows", agendamiento_citas);
 
-        return "layout";
+        return "layout/layout";
     }
 
 }

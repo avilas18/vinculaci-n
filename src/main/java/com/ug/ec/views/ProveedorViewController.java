@@ -22,7 +22,7 @@ public class ProveedorViewController {
         model.addAttribute("title", "Proveedor");
         model.addAttribute("headerTitle", "Formulario Proveedores");
 
-        return "layout"; // Se renderiza el layout principal
+        return "layout/layout";
     }
 
 
@@ -41,7 +41,7 @@ public class ProveedorViewController {
         model.addAttribute("headers", headers);
         model.addAttribute("rows", proveedores);
 
-        return "layout";
+        return "layout/layout";
 
     }
 }

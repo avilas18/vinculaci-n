@@ -54,12 +54,16 @@ public class PersonaService implements ApiService {
     }
 
     public PersonaDTO getByCedula(String cedula) {
-        ResponseEntity<PersonaDTO> response = executeRequest(
+        String url = GET_URL() + "/cedula/{cedula}";
+
+        ResponseEntity<PersonaDTO> response = restTemplate.exchange(
+                url,
                 HttpMethod.GET,
-                GET_URL() + "/cedula/{cedula}",
-                cedula,
-                PersonaDTO.class
+                new HttpEntity<>(createHeaders()),
+                PersonaDTO.class,
+                cedula // Aquí se pasa como parámetro
         );
+
         return response.getBody();
     }
 

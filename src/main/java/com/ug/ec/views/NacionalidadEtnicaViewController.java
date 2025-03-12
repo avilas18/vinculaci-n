@@ -22,7 +22,7 @@ public class NacionalidadEtnicaViewController {
         model.addAttribute("title", "Formulario Nacionalidades etnicas");
         model.addAttribute("headerTitle", "Gestionar Nacionalidades etnicas");
         model.addAttribute("content", "Nacionalidades/formNacionalidades :: content");
-        return "layout";
+        return "layout/layout";
     }
 
     @GetMapping("/listnacionalidades")
@@ -38,7 +38,7 @@ public class NacionalidadEtnicaViewController {
         model.addAttribute("headers", headers);
         model.addAttribute("rows", nacionalidades_etnicas);
 
-        return "layout";
+        return "layout/layout";
 
     }
 

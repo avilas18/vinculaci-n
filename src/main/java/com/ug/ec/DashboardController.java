@@ -14,7 +14,7 @@ public class DashboardController {
         String content="dashboard :: content";
         model.addAttribute("content",content);
         model.addAttribute("tipo", "dashboard");
-        return "layout";
+        return "layout/layout";
     }
 
     /*@GetMapping("/personas/form")

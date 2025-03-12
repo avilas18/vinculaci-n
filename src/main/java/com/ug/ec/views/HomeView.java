@@ -11,7 +11,7 @@ public class HomeView {
     public String home(Model model) {
         model.addAttribute("activePage", "home-page");
         model.addAttribute("title", "Home");
-        return "layout";
+        return "layout/layout";
     }
 
 }

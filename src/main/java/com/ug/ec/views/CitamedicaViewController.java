@@ -26,7 +26,7 @@ public class CitamedicaViewController {
         model.addAttribute("title", "Formulario de Cita Medica");
 //        model.addAttribute("headerTitle", "Gestionar Cita Medica");
         model.addAttribute("content", "/citaMedica/formCitaMedica :: content");
-        return "layout";
+        return "layout/layout";
     }
 
     @PostMapping("/guardar")
@@ -51,6 +51,6 @@ public class CitamedicaViewController {
         model.addAttribute("headers", headers);
         model.addAttribute("rows", citasMedicas);
 
-        return "layout";
+        return "layout/layout";
     }
 }

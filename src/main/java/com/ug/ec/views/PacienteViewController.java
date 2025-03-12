@@ -24,7 +24,7 @@ public class PacienteViewController {
         model.addAttribute("headerTitle", "Gestionar Paciente");
         model.addAttribute("content", "pacientes/formPacientes :: content");
 
-        return "layout";
+        return "layout/layout";
     }
 
     @GetMapping("/list")
@@ -45,6 +45,6 @@ public class PacienteViewController {
         model.addAttribute("headers", headers);
         model.addAttribute("rows", pacientes);
 
-        return "layout";
+        return "layout/layout";
     }
 }

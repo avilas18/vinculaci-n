@@ -31,7 +31,7 @@ public class ParroquiaViewController {
         model.addAttribute("title", "Formulario Parroquia");
         model.addAttribute("headerTitle", "Gestionar Parroquias");
         model.addAttribute("content", "parroquia/formParroquia :: content");
-        return "layout";
+        return "layout/layout";
     }
 
 //    @PostMapping("/guardar")
@@ -62,7 +62,7 @@ public class ParroquiaViewController {
         model.addAttribute("headers", headers);
         model.addAttribute("rows", parroquias);  // Cambia de "rows" a "items"
 
-        return "layout";
+        return "layout/layout";
     }
 
 

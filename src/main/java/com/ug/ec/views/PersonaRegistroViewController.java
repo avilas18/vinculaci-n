@@ -23,7 +23,7 @@ public class PersonaRegistroViewController {
         model.addAttribute("title", "Formulario Registro de Personas");
         model.addAttribute("headerTitle", "Gestionar Registro de Personas");
         model.addAttribute("content", "personas/FormPersonaRegistro :: content");
-        return "layout";
+        return "layout/layout";
     }
 
 

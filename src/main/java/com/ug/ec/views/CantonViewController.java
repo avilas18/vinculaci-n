@@ -23,7 +23,7 @@ public class CantonViewController {
         model.addAttribute("title", "Formulario Canton");
         model.addAttribute("headerTitle", "Gestionar Cantones");
         model.addAttribute("content", "canton/formCanton :: content");
-        return "layout";
+        return "layout/layout";
     }
 
 
@@ -42,7 +42,7 @@ public class CantonViewController {
         model.addAttribute("headers", headers);
         model.addAttribute("rows", cantones);
 
-        return "layout";
+        return "layout/layout";
     }
 
     @GetMapping("/editar/{id}")
@@ -53,7 +53,7 @@ public class CantonViewController {
             return "redirect:/cantones/listcanton";
         }
         model.addAttribute("canton", canton);
-        return "layout";
+        return "layout/layout";
     }
 
     @PostMapping("/actualizar")

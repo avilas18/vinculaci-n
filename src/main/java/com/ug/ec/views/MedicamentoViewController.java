@@ -22,7 +22,7 @@ public class MedicamentoViewController {
         model.addAttribute("title", "Formulario de medicamentos");
         model.addAttribute("headerTitle", "Gestionar Medicamentos");
         model.addAttribute("content", "medicamento/formMedicamento :: content");
-        return "layout";
+        return "layout/layout";
     }
 
     @GetMapping("/listmedicamento")
@@ -39,7 +39,7 @@ public class MedicamentoViewController {
         model.addAttribute("headers", headers);
         model.addAttribute("rows", medicamentos);
 
-        return "layout";
+        return "layout/layout";
 
     }
 

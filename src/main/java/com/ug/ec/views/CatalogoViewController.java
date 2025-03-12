@@ -25,7 +25,7 @@ public class CatalogoViewController {
         model.addAttribute("title", "Formulario de Catalogo");
         model.addAttribute("headerTitle", "Gestionar Catalogo");
         model.addAttribute("content", "/catalogo/formCatalogo :: content");
-        return "layout";
+        return "layout/layout";
     }
 
     @PostMapping("/guardar")
@@ -51,7 +51,7 @@ public class CatalogoViewController {
         model.addAttribute("headers", headers);
         model.addAttribute("rows", catalogos);
 
-        return "layout";
+        return "layout/layout";
     }
 
 }

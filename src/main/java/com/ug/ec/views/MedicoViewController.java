@@ -36,7 +36,7 @@ public class MedicoViewController {
         model.addAttribute("title", "Formulario de Medicos");
         model.addAttribute("headerTitle", "Gestionar Medicos");
         model.addAttribute("content", "medico/formMedico :: content");
-        return "layout";
+        return "layout/layout";
     }
 
     @GetMapping("/listMedico")
@@ -52,7 +52,7 @@ public class MedicoViewController {
         model.addAttribute("headers", headers);
         model.addAttribute("rows", medicos);
 
-        return "layout";
+        return "layout/layout";
     }
 
     @GetMapping
@@ -81,7 +81,7 @@ public class MedicoViewController {
         model.addAttribute("title", "Calendario de Médicos");
         model.addAttribute("headerTitle", "Horarios Disponibles");
         model.addAttribute("content", "medico/calendarioMedico :: content");
-        return "layout";
+        return "layout/layout";
     }
 
 }

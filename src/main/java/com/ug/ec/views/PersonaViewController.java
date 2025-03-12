@@ -23,7 +23,7 @@ public class PersonaViewController {
         model.addAttribute("title", "Formulario Persona");
 //        model.addAttribute("headerTitle", "Gestionar Persona");
         model.addAttribute("content", "personas/form :: content");
-        return "layout";
+        return "layout/layout";
     }
 
     @PostMapping("/guardar")
@@ -52,7 +52,7 @@ public class PersonaViewController {
         model.addAttribute("headers", headers);
         model.addAttribute("rows", personas);
 
-        return "layout";
+        return "layout/layout";
     }
 
     // En tu metodo buscarPersona
@@ -81,7 +81,7 @@ public class PersonaViewController {
             return "redirect:/personas/listpersona";
         }
         model.addAttribute("persona", persona);
-        return "layout"; // Aquí carga el modal con los datos
+        return "layout/layout";
     }
 
     @PostMapping("/actualizar")

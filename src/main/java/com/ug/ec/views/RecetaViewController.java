@@ -23,7 +23,7 @@ public class RecetaViewController {
         model.addAttribute("title", "Formulario de Recetas");
         model.addAttribute("headerTitle", "Gestionar Recetas");
         model.addAttribute("content", "/receta/formReceta :: content");
-        return "layout";
+        return "layout/layout";
     }
 
     @GetMapping("/listreceta")
@@ -43,6 +43,6 @@ public class RecetaViewController {
         model.addAttribute("headers", headers);
         model.addAttribute("rows", recetas);
 
-        return "layout";
+        return "layout/layout";
     }
 }

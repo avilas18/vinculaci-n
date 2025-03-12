@@ -25,7 +25,7 @@ public class ExpedienteDiagnosticoViewController {
         model.addAttribute("title", "Formulario Expediente Diagnóstico");
         model.addAttribute("headerTitle", "Gestionar Expediente Diagnóstico");
         model.addAttribute("content", "expedienteDiagnostico/formExpedienteDiagnostico :: content");
-        return "layout";
+        return "layout/layout";
     }
 
     @PostMapping("/guardar")
@@ -53,6 +53,6 @@ public class ExpedienteDiagnosticoViewController {
         model.addAttribute("headers", headers);
         model.addAttribute("rows", expedientes_diagnosticos);
 
-        return "layout";
+        return "layout/layout";
     }
 }

@@ -26,7 +26,7 @@ public class ExpedienteViewController {
         model.addAttribute("title", "Formulario Expediente");
         model.addAttribute("headerTitle", "Gestionar Expediente");
         model.addAttribute("content", "expediente/formExpedientes :: content");
-        return "layout";
+        return "layout/layout";
     }
 
     @PostMapping("/guardar")
@@ -51,6 +51,6 @@ public class ExpedienteViewController {
         model.addAttribute("headers", headers);
         model.addAttribute("rows", expedientesValue);
 
-        return "layout";
+        return "layout/layout";
     }
 }

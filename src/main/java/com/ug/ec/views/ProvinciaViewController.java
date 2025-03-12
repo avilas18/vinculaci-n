@@ -23,7 +23,7 @@ public class ProvinciaViewController {
         model.addAttribute("title", "Formulario Provincia");
         model.addAttribute("headerTitle", "Gestionar Localidad");
         model.addAttribute("content", "provincia/formProvincia :: content");
-        return "layout";
+        return "layout/layout";
     }
 
     @PostMapping("/guardar")
@@ -48,7 +48,7 @@ public class ProvinciaViewController {
         model.addAttribute("headers", headers);
         model.addAttribute("rows", provincias);
 
-        return "layout";  // Retorna la vista con los datos
+        return "layout/layout";
     }
 
     @GetMapping("/editar/{id}")
@@ -59,7 +59,7 @@ public class ProvinciaViewController {
             return "redirect:/provincias/listprovincia";
         }
         model.addAttribute("provincia", provincia);
-        return "layout";
+        return "layout/layout";
     }
 
     @PostMapping("/actualizar")

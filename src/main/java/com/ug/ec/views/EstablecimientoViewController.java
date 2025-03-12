@@ -23,7 +23,7 @@ public class EstablecimientoViewController {
         model.addAttribute("title", "Formulario Establecimiento");
         model.addAttribute("headerTitle", "Gestionar Establecimiento");
         model.addAttribute("content", "establecimiento/formEstablecimiento :: content");
-        return "layout";
+        return "layout/layout";
     }
 
     @PostMapping("/guardar")
@@ -46,7 +46,7 @@ public class EstablecimientoViewController {
         model.addAttribute("headers", headers);
         model.addAttribute("rows", establecimientos);
 
-        return "layout";
+        return "layout/layout";
 
     }
     @GetMapping("/editar/{id}")
@@ -57,7 +57,7 @@ public class EstablecimientoViewController {
             return "redirect:/establecimientos/listestablecimiento";
         }
         model.addAttribute("establecimiento", establecimiento);
-        return "layout";
+        return "layout/layout";
     }
 
     @PostMapping("/actualizar")

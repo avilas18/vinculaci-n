@@ -23,7 +23,7 @@ public class RolViewController {
         model.addAttribute("title", "Formulario Rol");
         model.addAttribute("headerTitle", "Gestionar Rol");
         model.addAttribute("content", "rol/formRoles :: content");
-        return "layout";
+        return "layout/layout";
     }
 
     @GetMapping("/listrol")
@@ -42,6 +42,6 @@ public class RolViewController {
         model.addAttribute("headers", headers);
         model.addAttribute("rows", roles);
 
-        return "layout";
+        return "layout/layout";
     }
 }
