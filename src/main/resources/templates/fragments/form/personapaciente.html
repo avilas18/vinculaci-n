@@ -1,110 +1,192 @@
 <div th:fragment="personapaciente">
-<div class="card card-info">
-  <div class="card-header">
-    <h3 class="card-title">Datos del Paciente</h3>
+  <div class="card card-info">
+    <div class="card-header">
+      <h3 class="card-title">Datos del Paciente</h3>
+    </div>
+
+    <form class="form-horizontal" id="Validaciones" th:action="@{/pacientes/guardar}" method="post">
+      <div class="card-body">
+        <div class="row">
+          <!-- Fecha de Nacimiento -->
+          <div class="col-12 col-sm-6">
+            <div class="form-group">
+              <label>Fecha de Nacimiento:</label>
+              <div class="input-group date" id="reservationdate" data-target-input="nearest">
+                <div class="input-group-prepend">
+                  <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                </div>
+                <input type="text" class="form-control datetimepicker-input" name="fechaNacimiento"
+                       data-target="#reservationdate" required />
+                <div class="input-group-append" data-target="#reservationdate"
+                     data-toggle="datetimepicker">
+                  <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lugar de Nacimiento -->
+          <div class="col-12 col-sm-6">
+            <div class="form-group">
+              <label>Lugar de Nacimiento</label>
+              <select class="form-control select2" name="lugarNacimiento" style="width: 100%;">
+                <option selected="selected">Azuay</option>
+                <option>Bolívar</option>
+                <option>Cañar</option>
+                <option>Carchi</option>
+                <option>Chimborazo</option>
+                <option>Cotopaxi</option>
+                <option>El Oro</option>
+                <option>Esmeraldas</option>
+                <option>Galápagos</option>
+                <option>Guayas</option>
+                <option>Imbabura</option>
+                <option>Loja</option>
+                <option>Los Ríos</option>
+                <option>Manabí</option>
+                <option>Morona Santiago</option>
+                <option>Napo</option>
+                <option>Orellana</option>
+                <option>Pastaza</option>
+                <option>Pichincha</option>
+                <option>Santa Elena</option>
+                <option>Santo Domingo de los Tsáchilas</option>
+                <option>Sucumbíos</option>
+                <option>Tungurahua</option>
+                <option>Zamora Chinchipe</option>
+              </select>
+            </div>
+          </div>
+
+
+
+          <!-- Edad -->
+          <div class="col-12 col-sm-6">
+            <div class="form-group">
+              <label>Edad</label>
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <span class="input-group-text"><i class="fa fa-user"></i></span>
+                </div>
+                <input type="number" class="form-control" name="edad" required>
+              </div>
+            </div>
+          </div>
+
+          <!-- Calle Principal -->
+          <div class="col-12 col-sm-6">
+            <div class="form-group">
+              <label>Calle Principal</label>
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <span class="input-group-text"><i class="fa fa-road"></i></span>
+                </div>
+                <input type="text" class="form-control" name="callePrincipal" required>
+              </div>
+            </div>
+          </div>
+
+          <!-- Calle Secundaria -->
+          <div class="col-12 col-sm-6">
+            <div class="form-group">
+              <label>Calle Secundaria</label>
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <span class="input-group-text"><i class="fa fa-road"></i></span>
+                </div>
+                <input type="text" class="form-control" name="calleSecundaria">
+              </div>
+            </div>
+          </div>
+
+          <!-- Referencia del Lugar -->
+          <div class="col-12 col-sm-6">
+            <div class="form-group">
+              <label>Referencia del Lugar</label>
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <span class="input-group-text"><i class="fa fa-map-signs"></i></span>
+                </div>
+                <input type="text" class="form-control" name="referenciaLugar">
+              </div>
+            </div>
+          </div>
+
+          <!-- Usuario -->
+          <div class="col-12 col-sm-6">
+            <div class="form-group">
+              <label>Usuario</label>
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <span class="input-group-text"><i class="fa fa-user-circle"></i></span>
+                </div>
+                <select class="form-control" id="usuario" name="usuario.id" required>
+                  <option value="">Seleccione un usuario</option>
+                  <option th:each="usuario : ${usuarios}" th:value="${usuario.id}" th:text="${usuario.username}"></option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Persona -->
+          <div class="col-12 col-sm-6">
+            <div class="form-group">
+              <label>Persona</label>
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <span class="input-group-text"><i class="fa fa-user"></i></span>
+                </div>
+                <select class="form-control" id="persona" name="persona.id" required>
+                  <option value="">Seleccione una persona</option>
+                  <option th:each="persona : ${personas}" th:value="${persona.id}" th:text="|${persona.primerNombre} ${persona.segundoNombre} ${persona.primerApellido} ${persona.segundoApellido}|"></option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Nacionalidad Étnica -->
+          <div class="col-12 col-sm-6">
+            <div class="form-group">
+              <label>Nacionalidad Étnica</label>
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <span class="input-group-text"><i class="fa fa-flag"></i></span>
+                </div>
+                <select class="form-control" id="nacionalidadEtnica" name="nacionalidadEtnica.id" required>
+                  <option value="">Seleccione una nacionalidad</option>
+                  <option th:each="nacionalidad : ${nacionalidadesEtnicas}" th:value="${nacionalidad.id}" th:text="${nacionalidad.nombreNacionalidadEtnica}"></option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Barrio -->
+          <div class="col-12 col-sm-6">
+            <div class="form-group">
+              <label>Barrio</label>
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <span class="input-group-text"><i class="fa fa-home"></i></span>
+                </div>
+                <select class="form-control" id="barrio" name="barrio.id" required>
+                  <option value="">Seleccione un barrio</option>
+                  <option th:each="barrio : ${barrios}" th:value="${barrio.id}" th:text="${barrio.nombreBarrio}"></option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <button type="submit" class="btn btn-info" id="guardarBtn">
+          <i class="fas fa-save"></i> Guardar
+        </button>
+        <button type="reset" class="btn btn-danger float-right">
+          <i class="fas fa-times"></i> Cancelar
+        </button>
+      </div>
+    </form>
   </div>
-  <!-- /.card-header -->
-  <!-- form start -->
-  <form class="form-horizontal" id="Validaciones">
-    <div class="card-body">
-      <div class="row">
-            <div class="col-12 col-sm-6">
-                <div class="form-group">
-                  <label>Fecha de Nacimiento:</label>
-                  <div class="input-group date" id="reservationdate" data-target-input="nearest">
-                    <input type="text" class="form-control datetimepicker-input" data-target="#reservationdate"/>
-                    <div class="input-group-append" data-target="#reservationdate" data-toggle="datetimepicker">
-                      <div class="input-group-text"><i class="fa fa-calendar"></i></div>
-                    </div>
-                  </div>
-                </div>
-            </div>
-
-            <div class="col-12 col-sm-6">
-                <div class="form-group">
-                  <label>Lugar de Nacimiento</label>
-                  <select class="form-control select2" style="width: 100%;">
-                    <option selected="selected">Alabama</option>
-                    <option>Alaska</option>
-                    <option disabled="disabled">California (disabled)</option>
-                    <option>Delaware</option>
-                    <option>Tennessee</option>
-                    <option>Texas</option>
-                    <option>Washington</option>
-                  </select>
-                </div>
-            </div>
-      </div>
-
-
-      <div class="row">
-        <div class="col-12 col-sm-6">
-          <div class="form-group">
-            <label>Nacionalidad Etnic</label>
-            <select class="form-control select2" style="width: 100%;">
-              <option selected="selected">indígenas</option>
-              <option>afroecuatorianos</option>
-              <option>mestizos</option>
-              <option>montubios</option>
-              <option>blancos</option>
-
-            </select>
-          </div>
-        </div>
-
-        <div class="col-12 col-sm-6">
-          <div class="form-group">
-            <label>Barrios</label>
-            <select class="form-control select2" style="width: 100%;">
-              <option selected="selected">Garay</option>
-              <option>Las Peñas</option>
-              <option>Colinas del Norte</option>
-              <option>Centenario</option>
-              <option>Suburbios</option>
-              <option>Washington</option>
-            </select>
-          </div>
-        </div>
-      </div>
-
-      <div class="form-group row">
-        <label for="inputEmail3" class="col-sm-2 col-form-label">Calle Principal</label>
-        <div class="col-sm-10">
-          <input type="text" class="form-control" id="inputEmail3" placeholder="calle Principal">
-        </div>
-      </div>
-      <div class="form-group row">
-        <label for="inputPassword3" class="col-sm-2 col-form-label">Calle Secundaria</label>
-        <div class="col-sm-10">
-          <input type="text" class="form-control" id="inputPassword4" placeholder="calle Secundaria">
-        </div>
-      </div>
-      <div class="form-group row">
-        <label for="inputPassword3" class="col-sm-2 col-form-label">Referencia</label>
-        <div class="col-sm-10">
-          <input type="text" class="form-control" id="inputPassword5" placeholder="calle Secundaria">
-        </div>
-      </div>
-      <div class="form-group row">
-        <div class="offset-sm-2 col-sm-10">
-          <div class="custom-control custom-switch">
-            <input type="checkbox" class="custom-control-input" id="customSwitch1">
-            <label class="custom-control-label" for="customSwitch1">Estado</label>
-          </div>
-        </div>
-      </div>
-
-
-
-      
-
-    </div>
-    <!-- /.card-body -->
-    <div class="card-footer">
-      <button type="submit" id="" class="btn btn-info">Grabar</button>
-      <button type="submit" class="btn btn-default float-right">Cancelar</button>
-    </div>
-    <!-- /.card-footer -->
-  </form>
-</div>
 </div>

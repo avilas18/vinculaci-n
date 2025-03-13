@@ -3,21 +3,25 @@
   <div class="card">
     <div class="card-header">
       <h3 class="card-title" th:text="${title}"></h3>
-      <!-- Botón Nuevo -->
       <a th:href="@{/pacientes/formPacientes}" class="btn btn-info float-right">
         <i class="fas fa-plus"></i> Nuevo
       </a>
     </div>
     <div class="card-body">
+      <div th:if="${mensaje}" class="alert"
+           th:classappend="${mensaje.contains('Error') ? 'alert-danger' : 'alert-success'}"
+           role="alert" id="alerta">
+        <span th:text="${mensaje}"></span>
+      </div>
+
       <table id="example" class="table table-bordered table-striped">
         <thead>
         <tr>
-          <!-- Cabeceras dinámicas -->
           <th th:each="header : ${headers}" th:text="${header}"></th>
+          <th>Acciones</th>
         </tr>
         </thead>
         <tbody>
-        <!-- Filas dinámicas -->
         <tr th:each="item : ${items}">
           <td th:text="${item.id}"></td>
           <td th:text="${item.fechaNacimiento}"></td>
@@ -30,9 +34,36 @@
           <td th:text="${item.persona.id}"></td>
           <td th:text="${item.nacionalidadEtnica.id}"></td>
           <td th:text="${item.barrio.id}"></td>
+          <td>
+            <div style="display: flex; gap: 10px;">
+              <a href="#" class="btn btn-warning btn-sm editar-paciente"
+                 th:data-id="${item.id}"
+                 th:data-fecha-nacimiento="${item.fechaNacimiento}"
+                 th:data-lugar-nacimiento="${item.lugarNacimiento}"
+                 th:data-edad="${item.edad}"
+                 th:data-calle-principal="${item.callePrincipal}"
+                 th:data-calle-secundaria="${item.calleSecundaria}"
+                 th:data-referencia-lugar="${item.referenciaLugar}"
+                 th:data-usuario="${item.usuario != null ? item.usuario.id : 'Sin usuario'}"
+                 th:data-persona="${item.persona.id}"
+                 th:data-nacionalidad-etnica="${item.nacionalidadEtnica.id}"
+                 th:data-barrio="${item.barrio.id}"
+                 data-toggle="modal" data-target="#pacienteModal">
+                <i class="fas fa-edit"></i>
+              </a>
+
+              <form th:action="@{/pacientes/eliminar/{id}(id=${item.id})}" method="post" onsubmit="return confirm('¿Estás seguro de eliminar este registro?');">
+                <input type="hidden" name="_method" value="delete"/>
+                <button type="submit" class="btn btn-danger btn-sm">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </form>
+            </div>
+          </td>
         </tr>
         </tbody>
       </table>
     </div>
   </div>
+  <div th:replace="fragments/modals/modalsUpdatePaciente :: modalsUpdatePaciente"></div>
 </div>

@@ -1,7 +1,11 @@
 package com.ug.ec.views;
 
 import com.ug.ec.pojos.agendamientocita.*;
+import com.ug.ec.pojos.medico.MedicoDTO;
+import com.ug.ec.pojos.paciente.PacienteDTO;
 import com.ug.ec.service.AgendamientoCitaService;
+import com.ug.ec.service.MedicoService;
+import com.ug.ec.service.PacienteService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -17,12 +21,26 @@ public class AgendamientoCitaViewController {
     @Autowired
     private AgendamientoCitaService clientService;
 
+    @Autowired
+    private PacienteService pacienteService;
+
+    @Autowired
+    private MedicoService medicoService;
+
     @GetMapping("/formAgendamientoCita")
     public String AgendamientoCitaForm(Model model) {
         model.addAttribute("tipo", "formagendamientoCita");
         model.addAttribute("title", "Formulario Agendamiento Cita");
-//        model.addAttribute("headerTitle", "Gestionar Agendamientos de Citas");
         model.addAttribute("content", "agendamientoCita/formAgendamientoCita :: content");
+
+        // 🔹 Obtener la lista de pacientes desde el servicio y enviarla al modelo
+        List<PacienteDTO> pacientes = pacienteService.getAll();
+        model.addAttribute("pacientes", pacientes);
+
+        // Obtener la lista de médicos
+        List<MedicoDTO> medicos = medicoService.getAll(); // Obtener médicos
+        model.addAttribute("medicos", medicos); // Agregar al modelo
+
         return "layout/layout";
     }
 

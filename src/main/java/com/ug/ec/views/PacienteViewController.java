@@ -1,12 +1,16 @@
 package com.ug.ec.views;
 
+import com.ug.ec.pojos.barrio.BarrioDTO;
+import com.ug.ec.pojos.nacionalidadetnica.NacionalidadEtnicaDTO;
 import com.ug.ec.pojos.paciente.*;
-import com.ug.ec.service.PacienteService;
+import com.ug.ec.pojos.persona.PersonaDTO;
+import com.ug.ec.pojos.usuario.UsuarioDTO;
+import com.ug.ec.service.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.List;
 
@@ -17,6 +21,18 @@ public class PacienteViewController {
     @Autowired
     private PacienteService clientService;
 
+    @Autowired
+    private PersonaService personaService;
+
+    @Autowired
+    private UsuarioService usuarioService;
+
+    @Autowired
+    private NacionalidadEtnicaService nacionalidadEtnicaService;
+
+    @Autowired
+    private BarrioService barrioService;
+
     @GetMapping("/formPacientes")
     public String personaPacienteForm(Model model) {
         model.addAttribute("tipo", "formpaciente");
@@ -24,7 +40,29 @@ public class PacienteViewController {
         model.addAttribute("headerTitle", "Gestionar Paciente");
         model.addAttribute("content", "pacientes/formPacientes :: content");
 
+        // Obtener la lista de personas desde el servicio y enviarla al modelo
+        List<PersonaDTO> personas = personaService.getAll();
+        model.addAttribute("personas", personas);
+
+        // Obtener la lista de usuarios
+        List<UsuarioDTO> usuarios = usuarioService.getAll();
+        model.addAttribute("usuarios", usuarios);
+
+        // Obtener la lista de nacionalidades étnicas
+        List<NacionalidadEtnicaDTO> nacionalidadesEtnicas = nacionalidadEtnicaService.getAll();
+        model.addAttribute("nacionalidadesEtnicas", nacionalidadesEtnicas);
+
+        List<BarrioDTO> barrios = barrioService.getAll();
+        model.addAttribute("barrios", barrios);
+
         return "layout/layout";
+    }
+
+
+    @PostMapping("/guardar")
+    public String createPaciente(@ModelAttribute PacienteSaveDTO pacienteSaveDTO) {
+        clientService.create(pacienteSaveDTO);
+        return "redirect:/pacientes/list";
     }
 
     @GetMapping("/list")
@@ -46,5 +84,41 @@ public class PacienteViewController {
         model.addAttribute("rows", pacientes);
 
         return "layout/layout";
+    }
+
+    // Editar paciente
+    @GetMapping("/editar/{id}")
+    public String editarPaciente(@PathVariable("id") Long id, Model model) {
+        PacienteDTO paciente = clientService.getById(id);
+        if (paciente == null) {
+            model.addAttribute("mensaje", "No se encontró el paciente con ID: " + id);
+            return "redirect:/pacientes/list";
+        }
+        model.addAttribute("paciente", paciente);
+        return "layout/layout";
+    }
+
+    // Actualizar paciente
+    @PutMapping("/actualizar")
+    public String actualizarPaciente(@ModelAttribute PacienteSaveDTO pacienteSaveDTO, RedirectAttributes redirectAttributes) {
+        try {
+            clientService.update(pacienteSaveDTO);
+            redirectAttributes.addFlashAttribute("mensaje", "Paciente actualizado exitosamente");
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("mensaje", "Error al actualizar el paciente: " + e.getMessage());
+        }
+        return "redirect:/pacientes/list";
+    }
+
+    // Eliminar paciente
+    @DeleteMapping("/eliminar/{id}")
+    public String deletePaciente(@PathVariable("id") Long id, RedirectAttributes redirectAttributes) {
+        try {
+            clientService.delete(id);
+            redirectAttributes.addFlashAttribute("mensaje", "Paciente eliminado exitosamente");
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("mensaje", "Error al eliminar el paciente: " + e.getMessage());
+        }
+        return "redirect:/pacientes/list";
     }
 }

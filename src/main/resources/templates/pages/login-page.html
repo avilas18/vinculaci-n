@@ -15,66 +15,107 @@
     <link rel="stylesheet" th:href="@{/dist/css/adminlte.min.css}">
 </head>
 <body class="hold-transition login-page">
-<div class="login-box">
-    <!-- /.login-logo -->
-    <div class="card card-outline card-primary">
-        <div class="card-header text-center">
-            <a th:href="@{/}" class="h1"><b>Admin</b>LTE</a>
-        </div>
-        <div class="card-body">
-            <p class="login-box-msg">Sign in to start your session</p>
+<section class="vh-100">
+    <div class="container py-2 h-50">
+        <div class="row d-flex justify-content-center align-items-center h-100">
+            <div class="col col-xl-10">
+                <div class="card" style="border-radius: 1rem;">
+                    <div class="row g-0">
+                        <div class="col-md-6 col-lg-5 d-none d-md-block">
+                            <img src="https://scontent.fgye30-1.fna.fbcdn.net/v/t39.30808-6/469514153_122139997106366037_1821606348006630880_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=669761&_nc_ohc=_BSTzMnc8YgQ7kNvgH10e-L&_nc_oc=AdgU_3UI5zbqSvJTkJhXWX3AUdMyDpekJg20pYwkWjaNU8UyYa4C8r5V9jvF-5lililnUSpLn8rXjZKKSUb0Sxjf&_nc_zt=23&_nc_ht=scontent.fgye30-1.fna&_nc_gid=AGqEP4mfvphssHuU6rPm1Xv&oh=00_AYGsXTm7jTdyb7bgyDY8M_WCU5LmjJnmWORjYYI182B6qA&oe=67D794C7"
+                                 alt="login form" class="img-fluid" style="border-radius: 1rem 0 0 1rem;" />
+                        </div>
+                        <div class="col-md-6 col-lg-7 d-flex align-items-center">
+                            <div class="card-body p-4 p-lg-5 text-black">
+                                <form th:action="@{/login}" method="post" id="Validaciones">
+                                    <div class="mb-3 mt-0 mx-auto text-center">
+                                        <img th:src="@{/dist/img/caminando.png}" alt="Caminando Juntos Logo" class="brand-image img-fluid rounded-circle" style="opacity: .8; max-width: 60px;">
+                                        <span class="h3 fw-bold mb-0 ms-2"><strong>Caminando Juntos</strong></span>
+                                    </div>
 
-            <form th:action="@{/login}" method="post">
-                <div class="input-group mb-3">
-                    <input type="text" name="username" class="form-control" placeholder="Username" required>
-                    <div class="input-group-append">
-                        <div class="input-group-text">
-                            <span class="fas fa-envelope"></span>
-                        </div>
-                    </div>
-                </div>
-                <div class="input-group mb-3">
-                    <input type="password" name="password" class="form-control" placeholder="Password" required>
-                    <div class="input-group-append">
-                        <div class="input-group-text">
-                            <span class="fas fa-lock"></span>
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-8">
-                        <div class="icheck-primary">
-                            <input type="checkbox" id="remember-me" name="remember-me">
-                            <label for="remember-me">
-                                Remember Me
-                            </label>
-                        </div>
-                    </div>
-                    <div class="col-4">
-                        <button type="submit" class="btn btn-primary btn-block">Sign In</button>
-                    </div>
-                </div>
-            </form>
+                                    <h5 class="fw-normal mb-2 pb-3" style="letter-spacing: 1px;">Inicia sesión en tu cuenta</h5>
 
-            <!-- Mensaje de error si las credenciales son incorrectas -->
-            <div th:if="${error}" class="alert alert-danger mt-3">
-                <span th:text="${error}"></span>
+                                    <div class="form-group">
+                                        <label for="username">Usuario</label>
+                                        <div data-mdb-input-init class="form-outline mb-2">
+                                            <input type="text" id="username" name="username" class="form-control form-control-lg" placeholder="Usuario" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label">Contraseña</label>
+                                        <div class="input-group">
+                                            <input type="password" id="password" name="password" class="form-control form-control-lg" placeholder="Contraseña" required />
+                                            <div class="input-group-append">
+                                                <button type="button" class="btn btn-outline-secondary" id="togglePassword">
+                                                    <i class="fas fa-eye-slash"></i>  <!-- Ícono inicial tachado -->
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row mb-4">
+                                        <div class="col d-flex justify-content-center">
+                                            <!-- Checkbox -->
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" value="" id="form2Example31" checked />
+                                                <label class="form-check-label" for="form2Example31"> Recuérdame </label>
+                                            </div>
+                                        </div>
+
+                                        <div class="col">
+                                            <!-- Simple link -->
+                                            <a href="#!">¿Olvidaste tu contraseña?</a>
+                                        </div>
+                                    </div>
+
+                                    <!--                                    &lt;!&ndash; Mensaje de error si las credenciales son incorrectas &ndash;&gt;-->
+                                    <!--                                    <div th:if="${error}" class="alert alert-danger mt-3" id="errorMessage">-->
+                                    <!--                                        <span th:text="${error}"></span>-->
+                                    <!--                                    </div>-->
+
+                                    <div class="pt-1 mb-4 text-center pt-1 mb-5 pb-1" >
+                                        <button data-mdb-button-init data-mdb-ripple-init class="btn btn-dark btn-lg btn-block" type="submit">Iniciar sesión</button>
+                                    </div>
+
+                                    <div class="d-flex align-items-center justify-content-center pb-2">
+                                        <p class="mb-0 me-2">¿No tienes una cuenta?</p>
+                                        <button  type="button" data-mdb-button-init data-mdb-ripple-init class="btn btn-outline-danger" >Regístrate</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <!--                    aqui va el footer-->
+                    <div class="d-flex flex-column flex-md-row text-center text-md-start justify-content-between py-4 px-4 px-xl-5 bg-primary">
+                        <!-- Copyright -->
+                        <div class="text-white mb-3 mb-md-0">
+                            Copyright © 2020. CAMINANDO JUNTOS.
+                        </div>
+                        <!-- Copyright -->
+
+                        <!-- Right -->
+                        <div class="w-50 d-flex justify-content-between px-0">
+                            <a href="https://www.facebook.com/caminandosjuntos.ec/" class="text-white" target="_blank">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="https://www.instagram.com/caminandosjuntos.ec/" class="text-white" target="_blank">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="https://x.com/caminajuntos_ec" class="text-white" target="_blank">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="https://www.tiktok.com/@caminandojuntos.ec" class="text-white" target="_blank">
+                                <i class="fab fa-tiktok"></i>
+                            </a>
+                        </div>
+                        <!-- Right -->
+                    </div>
+                </div>
             </div>
-
-            <!-- /.social-auth-links -->
-
-            <p class="mb-1">
-                <a th:href="@{/}">I forgot my password</a>
-            </p>
-            <p class="mb-0">
-                <a th:href="@{/}" class="text-center">Register a new membership</a>
-            </p>
         </div>
-        <!-- /.card-body -->
     </div>
-    <!-- /.card -->
-</div>
-<!-- /.login-box -->
+</section>
 
 <!-- jQuery -->
 <script th:src="@{/plugins/jquery/jquery.min.js}"></script>
@@ -82,5 +123,79 @@
 <script th:src="@{/plugins/bootstrap/js/bootstrap.bundle.min.js}"></script>
 <!-- AdminLTE App -->
 <script th:src="@{/dist/js/adminlte.min.js}"></script>
+<!-- jquery-validation -->
+<script th:src="@{../../plugins/jquery-validation/jquery.validate.min.js}"></script>
+<script th:src="@{../../plugins/jquery-validation/additional-methods.min.js}"></script>
+
+<script>
+    window.onload = function() {
+    var errorMessage = document.getElementById('errorMessage');
+
+    if (errorMessage) {
+        // Oculta el mensaje después de 3 segundos (3000 ms)
+        setTimeout(function() {
+            errorMessage.style.display = 'none';
+        }, 3000);
+    }
+};
+
+    //validaciones
+    $.validator.setDefaults({
+      submitHandler: function (form) {
+        form.submit();
+      }
+    });
+
+    // Reglas de validación
+    const reglas = {
+      username: { required: true, minlength: 3 },
+<!--      password: { required: true, minlength: 6, pattern: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).+$/ }-->
+    };
+    // Mensajes de validación
+    const mensajes = {
+      username: { required: "Ingrese su usuario.", minlength: "El nombre de usuario debe tener al menos 3 caracteres." },
+<!--      password: { required: "La contraseña es obligatoria.", minlength: "La contraseña debe tener al menos 6 caracteres.", pattern: "La contraseña debe contener al menos una letra mayúscula, una letra minúscula y un número." }-->
+    };
+
+    $('#Validaciones').validate({
+      rules: reglas,
+      messages: mensajes,
+      errorElement: 'span',
+      errorPlacement: (error, element) => error.addClass('invalid-feedback').appendTo(element.closest('.form-group')),
+      highlight: (element) => $(element).addClass("is-invalid").removeClass("is-valid"),
+      unhighlight: (element) => $(element).removeClass("is-invalid").addClass("is-valid")
+    });
+
+    $('#Validaciones input, #Validaciones select, #Validaciones textarea').on('focusin', function () {
+      $(this).valid();
+    });
+
+    //boton prueba
+    $('#btnSubmit').click(function(e) {
+         // Prevenir el envío del formulario por defecto
+         e.preventDefault(); // Evita que el formulario se envíe automáticamente
+
+         if ($('#Validaciones').valid()) {
+           // Enviar el formulario si es válido
+            $('#Validaciones')[0].submit();
+         }
+    });
+
+    //script que muestra la contraseña
+    document.getElementById('togglePassword').addEventListener('click', function() {
+        var passwordField = document.getElementById('password');
+        var icon = this.querySelector('i');
+
+        if (passwordField.type === 'password') {
+            passwordField.type = 'text';
+            icon.classList.remove('fa-eye-slash');  // Quitar el ojo tachado
+            icon.classList.add('fa-eye');           // Poner el ojo abierto
+        } else {
+            passwordField.type = 'password';
+            icon.classList.remove('fa-eye');        // Quitar el ojo abierto
+            icon.classList.add('fa-eye-slash');     // Poner el ojo tachado
+        }
+    });
+</script>
 </body>
 </html>
