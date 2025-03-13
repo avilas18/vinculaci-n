@@ -12,49 +12,51 @@
             <div class="form-group">
               <label>Fecha de Nacimiento:</label>
               <div class="input-group date" id="reservationdate" data-target-input="nearest">
-                <div class="input-group-prepend">
-                  <span class="input-group-text"><i class="fa fa-calendar"></i></span>
-                </div>
-                <input type="text" class="form-control datetimepicker-input" name="fechaNacimiento"
-                       data-target="#reservationdate" required />
                 <div class="input-group-append" data-target="#reservationdate"
                      data-toggle="datetimepicker">
                   <div class="input-group-text"><i class="fa fa-calendar"></i></div>
                 </div>
+                <input type="text" class="form-control datetimepicker-input" name="fechaNacimiento"
+                       data-target="#reservationdate" required />
               </div>
             </div>
           </div>
 
-          <!-- Lugar de Nacimiento -->
           <div class="col-12 col-sm-6">
             <div class="form-group">
               <label>Lugar de Nacimiento</label>
-              <select class="form-control select2" name="lugarNacimiento" style="width: 100%;">
-                <option selected="selected">Azuay</option>
-                <option>Bolívar</option>
-                <option>Cañar</option>
-                <option>Carchi</option>
-                <option>Chimborazo</option>
-                <option>Cotopaxi</option>
-                <option>El Oro</option>
-                <option>Esmeraldas</option>
-                <option>Galápagos</option>
-                <option>Guayas</option>
-                <option>Imbabura</option>
-                <option>Loja</option>
-                <option>Los Ríos</option>
-                <option>Manabí</option>
-                <option>Morona Santiago</option>
-                <option>Napo</option>
-                <option>Orellana</option>
-                <option>Pastaza</option>
-                <option>Pichincha</option>
-                <option>Santa Elena</option>
-                <option>Santo Domingo de los Tsáchilas</option>
-                <option>Sucumbíos</option>
-                <option>Tungurahua</option>
-                <option>Zamora Chinchipe</option>
-              </select>
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <span class="input-group-text"><i class="fa fa-user-circle"></i></span>
+                </div>
+                <select class="form-control" id="lugarNacimiento" name="lugarNacimiento" required>
+                  <option value="" disabled selected>Seleccione Lugar de Nacimiento</option>
+                  <option>Azuay</option>
+                  <option>Bolívar</option>
+                  <option>Cañar</option>
+                  <option>Carchi</option>
+                  <option>Chimborazo</option>
+                  <option>Cotopaxi</option>
+                  <option>El Oro</option>
+                  <option>Esmeraldas</option>
+                  <option>Galápagos</option>
+                  <option>Guayas</option>
+                  <option>Imbabura</option>
+                  <option>Loja</option>
+                  <option>Los Ríos</option>
+                  <option>Manabí</option>
+                  <option>Morona Santiago</option>
+                  <option>Napo</option>
+                  <option>Orellana</option>
+                  <option>Pastaza</option>
+                  <option>Pichincha</option>
+                  <option>Santa Elena</option>
+                  <option>Santo Domingo de los Tsáchilas</option>
+                  <option>Sucumbíos</option>
+                  <option>Tungurahua</option>
+                  <option>Zamora Chinchipe</option>
+                </select>
+              </div>
             </div>
           </div>
 
@@ -120,7 +122,7 @@
                 <div class="input-group-prepend">
                   <span class="input-group-text"><i class="fa fa-user-circle"></i></span>
                 </div>
-                <select class="form-control" id="usuario" name="usuario.id" required>
+                <select class="form-control" id="usuario" name="usuario" required>
                   <option value="">Seleccione un usuario</option>
                   <option th:each="usuario : ${usuarios}" th:value="${usuario.id}" th:text="${usuario.username}"></option>
                 </select>
@@ -136,7 +138,7 @@
                 <div class="input-group-prepend">
                   <span class="input-group-text"><i class="fa fa-user"></i></span>
                 </div>
-                <select class="form-control" id="persona" name="persona.id" required>
+                <select class="form-control" id="persona" name="persona" required>
                   <option value="">Seleccione una persona</option>
                   <option th:each="persona : ${personas}" th:value="${persona.id}" th:text="|${persona.primerNombre} ${persona.segundoNombre} ${persona.primerApellido} ${persona.segundoApellido}|"></option>
                 </select>
@@ -152,7 +154,7 @@
                 <div class="input-group-prepend">
                   <span class="input-group-text"><i class="fa fa-flag"></i></span>
                 </div>
-                <select class="form-control" id="nacionalidadEtnica" name="nacionalidadEtnica.id" required>
+                <select class="form-control" id="nacionalidadEtnica" name="nacionalidadEtnica" required>
                   <option value="">Seleccione una nacionalidad</option>
                   <option th:each="nacionalidad : ${nacionalidadesEtnicas}" th:value="${nacionalidad.id}" th:text="${nacionalidad.nombreNacionalidadEtnica}"></option>
                 </select>
@@ -168,7 +170,7 @@
                 <div class="input-group-prepend">
                   <span class="input-group-text"><i class="fa fa-home"></i></span>
                 </div>
-                <select class="form-control" id="barrio" name="barrio.id" required>
+                <select class="form-control" id="barrio" name="barrio" required>
                   <option value="">Seleccione un barrio</option>
                   <option th:each="barrio : ${barrios}" th:value="${barrio.id}" th:text="${barrio.nombreBarrio}"></option>
                 </select>
