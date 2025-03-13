@@ -22,7 +22,8 @@
 .custom-sidebar-v2 .nav-link {
     color: #ffffff !important;
     font-weight: bold;
-    font-size: 16px;
+    font-weight: 800;
+    font-size: 17px;
     background: #5F9EA0 !important; /* Azul más claro y menos saturado */
     margin: 5px;
     border-radius: 8px;
@@ -80,3 +81,6 @@
   transition: none; /* Evita cualquier transición que cause un desplazamiento */
 }
 
+.form-control::placeholder {
+    color: #888888 !important;
+}
