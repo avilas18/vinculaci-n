@@ -5,14 +5,12 @@
     <div class="card-header">
       <h3 class="card-title">Información de Cita Médica</h3>
       <div class="card-tools">
-        <!-- Botón para minimizar (colapsar) la tarjeta -->
         <button type="button" class="btn btn-tool" data-card-widget="collapse" aria-expanded="false">
           <i class="fas fa-minus"></i>
         </button>
       </div>
     </div>
 
-    <!-- Formulario funcional -->
     <form class="form-horizontal" id="Validaciones">
       <div class="card-body">
         <div class="row">
@@ -48,7 +46,7 @@
               <label>Hora de la Cita:</label>
               <div class="bootstrap-timepicker">
                 <div class="input-group date" id="timepicker" data-target-input="nearest">
-                  <input type="text"  name="timepicker" class="form-control datetimepicker-input" data-target="#timepicker" placeholder="Seleccionar hora" />
+                  <input type="text" name="hora" class="form-control datetimepicker-input" data-target="#timepicker" placeholder="Seleccionar hora" />
                   <div class="input-group-append" data-target="#timepicker" data-toggle="datetimepicker">
                     <div class="input-group-text"><i class="far fa-clock"></i></div>
                   </div>
@@ -57,10 +55,34 @@
             </div>
           </div>
 
+          <!-- Campo para Médico -->
+<!--          <div class="col-12 col-md-6">-->
+<!--            <div class="form-group">-->
+<!--              <label>Médico:</label>-->
+<!--              <select name="medico" class="form-control">-->
+<!--                <option value="">Seleccione un médico</option>-->
+<!--                <option th:each="medico : ${medicos}" th:value="${medico.id}" th:text="${medico.nombre}"></option>-->
+<!--              </select>-->
+<!--            </div>-->
+<!--          </div>-->
+
+          <!-- Campo para Paciente -->
+          <div class="col-12 col-md-6">
+            <div class="form-group">
+              <label>Paciente:</label>
+              <select name="paciente" class="form-control">
+                <option value="">Seleccione un paciente</option>
+                <option th:each="paciente : ${pacientes}" th:value="${paciente.id}" th:text="${paciente.persona.primerNombre + ' ' + paciente.persona.primerApellido + ' ' + paciente.persona.segundoApellido}"></option>
+              </select>
+            </div>
+          </div>
+
+<!--          &lt;!&ndash; Campo oculto para Cita Médica &ndash;&gt;-->
+<!--          <input type="hidden" name="citaMedica" th:value="${citaMedica.id}" />-->
+
         </div>
       </div>
 
-      <!-- Card Footer con botones -->
       <div class="card-footer">
         <button type="submit" class="btn btn-info">Agendar Cita</button>
         <button type="reset" class="btn btn-default float-right">Cancelar</button>
