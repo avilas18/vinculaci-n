@@ -76,16 +76,4 @@
   transition: none; /* Evita cualquier transición que cause un desplazamiento */
 }
 
-.form-control::placeholder {
-    color: #686868 !important;
-}
 
-.content-wrapper {
-  width: 90% !important; /* Ajusta el ancho según lo necesites */
-  margin: 0 auto; /* Centra el contenido si es necesario */
-}
-.input-group {
-  width: 90% !important; /* Mantiene un ancho fijo */
-  min-width: 240px; /* Ajusta según el diseño */
-  max-width: 90%; /* Evita que se reduzca demasiado */
-}
