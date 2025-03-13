@@ -2,6 +2,7 @@ package com.ug.ec.pojos.paciente;
 
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import java.io.Serializable;
 import java.time.LocalDate;
@@ -11,6 +12,7 @@ public class PacienteSaveDTO implements Serializable {
     private Long id;
 
     @NotNull(message = "es obligatorio")
+    @DateTimeFormat(pattern = "MM/dd/yyyy")
     private LocalDate fechaNacimiento;
 
     @NotNull(message = "es obligatorio")
