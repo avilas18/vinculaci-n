@@ -24,8 +24,12 @@
           <td th:text="${item.fechaCita}"></td>
           <td th:text="${item.hora}"></td>
           <td th:text="${item.citaMedica.id}"></td>
-          <td th:text="${item.medico.id}"></td>
-          <td th:text="${item.paciente.id}"></td>
+          <td th:text="${item.medico.persona.primerNombre}
+                        + ' ' + ${item.medico.persona.primerApellido}
+                        + ' ' + ${item.medico.persona.segundoApellido}"></td>
+          <td th:text="${item.paciente.persona.primerNombre}
+                        + ' ' + ${item.paciente.persona.primerApellido}
+                        + ' ' + ${item.paciente.persona.segundoApellido}"></td>
         </tr>
         </tbody>
       </table>

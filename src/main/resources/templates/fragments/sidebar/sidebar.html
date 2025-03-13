@@ -87,57 +87,87 @@
                     <!-- MEDICOS -->
                     <li class="nav-header text-white p-2 fs-5"><strong>MÉDICOS</strong></li>
                     <li class="nav-item">
-                        <a th:href="@{/medicos/formMedico}" class="nav-link">
-                            <i class="nav-icon fas fa-user-md"></i>
-                            <p>Registro De Médico</p>
+
+                        <a href="#" class="nav-link">
+                            <i class="nav-icon fas fa-user"></i>
+                            <p>
+                                Medicos
+                                <i class="fas fa-angle-left right"></i>
+                            </p>
                         </a>
-                    </li>
-                    <li class="nav-item">
-                        <a th:href="@{/medicos/listMedico}" class="nav-link">
-                            <i class="nav-icon fas fa-stethoscope"></i>
-                            <p>Lista De Médicos</p>
-                        </a>
+
+                        <ul class="nav nav-treeview">
+
+                            <li class="nav-item">
+                                <a th:href="@{/medicos/formMedico}" class="nav-link">
+                                    <i class="nav-icon fas fa-user-md"></i>
+                                    <p>Registro De Médico</p>
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a th:href="@{/medicos/listMedico}" class="nav-link">
+                                    <i class="nav-icon fas fa-stethoscope"></i>
+                                    <p>Lista De Médicos</p>
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a th:href="@{/medicos/calendarioMedico}" class="nav-link">
+                                    <i class="nav-icon fas fa-calendar-alt"></i>
+                                    <p>Horarios Disponibles</p>
+                                </a>
+                            </li>
+                        </ul>
                     </li>
 
-                    <li class="nav-item">
-                        <a th:href="@{/medicos/calendarioMedico}" class="nav-link">
-                            <i class="nav-icon fas fa-calendar-alt"></i>
-                            <p>Horarios Disponibles</p>
-                        </a>
-                    </li>
+
+
 
                     <!-- CITAS MEDICAS -->
-                    <li class="nav-header text-white p-2 fs-5"><strong>CITAS MÉDICAS</strong></li>
+                    <li class="nav-header text-white p-2 fs-5"><strong>MANEJO CITAS MÉDICAS</strong></li>
 
                     <li class="nav-item">
-                        <a th:href="@{/citas_medicas/formCitaMedica}" class="nav-link">
-                            <i class="nav-icon fas fa-calendar-check"></i>
-                            <p>Registro De Citas</p>
-                        </a>
-                    </li>
 
-                    <li class="nav-item">
-                        <a th:href="@{/citas_medicas/listcitamedica}" class="nav-link">
-                            <i class="nav-icon fas fa-file-alt"></i>
-                            <p>Lista De Citas</p>
+                        <a href="#" class="nav-link">
+                            <i class="nav-icon fas fa-user"></i>
+                            <p>
+                                Control de Citas
+                                <i class="fas fa-angle-left right"></i>
+                            </p>
                         </a>
-                    </li>
 
-                    <!-- AGENDAMIENTO CITAS -->
-                    <li class="nav-header text-white p-2 fs-5"><strong>AGENDAMIENTO CITAS</strong></li>
+                        <ul class="nav nav-treeview">
 
-                    <li class="nav-item">
-                        <a th:href="@{/agendamiento_citas/formAgendamientoCita}" class="nav-link">
-                            <i class="nav-icon fas fa-calendar-plus"></i>
-                            <p>Agendar Citas</p>
-                        </a>
-                    </li>
+                            <li class="nav-item">
+                                <a th:href="@{/citas_medicas/formCitaMedica}" class="nav-link">
+                                    <i class="nav-icon fas fa-calendar-check"></i>
+                                    <p>Registrar Citas Médicas</p>
+                                </a>
+                            </li>
 
-                    <li class="nav-item">
-                        <a th:href="@{/agendamiento_citas/listagendamientocita}" class="nav-link">
-                            <i class="nav-icon fas fa-clipboard-list"></i>
-                            <p>Lista De Agendamiento</p>
-                        </a>
+                            <li class="nav-item">
+                                <a th:href="@{/citas_medicas/listcitamedica}" class="nav-link">
+                                    <i class="nav-icon fas fa-file-alt"></i>
+                                    <p>Lista De Citas</p>
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a th:href="@{/agendamiento_citas/formAgendamientoCita}" class="nav-link">
+                                    <i class="nav-icon fas fa-calendar-plus"></i>
+                                    <p>Agendar Citas Médicas</p>
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a th:href="@{/agendamiento_citas/listagendamientocita}" class="nav-link">
+                                    <i class="nav-icon fas fa-clipboard-list"></i>
+                                    <p>Citas Agendadas</p>
+                                </a>
+                            </li>
+
+                        </ul>
                     </li>
 
                     <!-- ESTABLECIMIENTO -->
@@ -153,110 +183,164 @@
                     <li class="nav-item">
                         <a th:href="@{/establecimientos/listestablecimiento}" class="nav-link">
                             <i class="nav-icon fas fa-map-marker-alt"></i>
-                            <p>Lista De Establecimiento</p>
+                            <p>Establecimientos</p>
                         </a>
                     </li>
 
                     <!-- EXPEDIENTES -->
-                    <li class="nav-header text-white p-2 fs-5"><strong>EXPEDIENTES</strong></li>
+                    <li class="nav-header text-white p-2 fs-5"><strong>EXPEDIENTES CLÍNICOS</strong></li>
 
                     <li class="nav-item">
-                        <a th:href="@{/expedientes/formExpedientes}" class="nav-link">
-                            <i class="nav-icon fas fa-file-medical"></i>
-                            <p>Registro Expedientes</p>
-                        </a>
-                    </li>
 
-                    <li class="nav-item">
-                        <a th:href="@{/expedientes/listexpediente}" class="nav-link">
-                            <i class="nav-icon fas fa-folder-open"></i>
-                            <p>Lista De Expedientes</p>
+                        <a href="#" class="nav-link">
+                            <i class="nav-icon fas fa-user"></i>
+                            <p>
+                                Historiales Médicos
+                                <i class="fas fa-angle-left right"></i>
+                            </p>
                         </a>
-                    </li>
-                    <!-- EXPEDIENTES DIAGNOSTICO -->
-                    <li class="nav-header text-white p-2 fs-5"><strong>EXPEDIENTES DIAGNOSTICO</strong></li>
 
-                    <li class="nav-item">
-                        <a th:href="@{/expedientes_diagnosticos/formExpedienteDiagnostico}" class="nav-link">
-                            <i class="nav-icon fas fa-plus-square"></i>
-                            <p>Registro Expedientes Diagnóstico</p>
-                        </a>
-                    </li>
+                        <ul class="nav nav-treeview">
 
+                            <li class="nav-item">
+                                <a th:href="@{/expedientes/formExpedientes}" class="nav-link">
+                                    <i class="nav-icon fas fa-file-medical"></i>
+                                    <p>Registro Expedientes</p>
+                                </a>
+                            </li>
 
-                    <li class="nav-item">
-                        <a th:href="@{/expedientes_diagnosticos/listexpedientediagnostico}" class="nav-link">
-                            <i class="nav-icon fas fa-file-medical-alt"></i>
-                            <p>Lista De Expedientes Diagnóstico</p>
-                        </a>
+                            <li class="nav-item">
+                                <a th:href="@{/expedientes/listexpediente}" class="nav-link">
+                                    <i class="nav-icon fas fa-folder-open"></i>
+                                    <p>Lista De Expedientes</p>
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a th:href="@{/expedientes_diagnosticos/formExpedienteDiagnostico}" class="nav-link">
+                                    <i class="nav-icon fas fa-plus-square"></i>
+                                    <p>Registro Diagnósticos</p>
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a th:href="@{/expedientes_diagnosticos/listexpedientediagnostico}" class="nav-link">
+                                    <i class="nav-icon fas fa-file-medical-alt"></i>
+                                    <p>Historial de Diagnósticos</p>
+                                </a>
+                            </li>
+                        </ul>
                     </li>
 
                     <!-- RECETAS -->
-                    <li class="nav-header text-white p-2 fs-5"><strong>RECETAS</strong></li>
+                    <li class="nav-header text-white p-2 fs-5"><strong>RECETAS MÉDICAS</strong></li>
 
                     <li class="nav-item">
-                        <a th:href="@{/recetas/formReceta}" class="nav-link">
-                            <i class="nav-icon fas fa-file-signature"></i>
-                            <p>Registro Recetas</p>
+
+                        <a href="#" class="nav-link">
+                            <i class="nav-icon fas fa-user"></i>
+                            <p>
+                                Gestión de Recetas
+                                <i class="fas fa-angle-left right"></i>
+                            </p>
                         </a>
+
+                        <ul class="nav nav-treeview">
+
+                            <li class="nav-item">
+                                <a th:href="@{/recetas/formReceta}" class="nav-link">
+                                    <i class="nav-icon fas fa-file-signature"></i>
+                                    <p>Registro de Recetas</p>
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a th:href="@{/recetas/listreceta}" class="nav-link">
+                                    <i class="nav-icon fas fa-prescription-bottle-alt"></i>
+                                    <p>Lista De Recetas</p>
+                                </a>
+                            </li>
+                        </ul>
                     </li>
-                    <li class="nav-item">
-                        <a th:href="@{/recetas/listreceta}" class="nav-link">
-                            <i class="nav-icon fas fa-prescription-bottle-alt"></i>
-                            <p>Lista De Recetas</p>
-                        </a>
-                    </li>
+
 
                     <!-- MEDICAMENTOS -->
-                    <li class="nav-header text-white p-2 fs-5"><strong>MEDICAMENTOS</strong></li>
+                    <li class="nav-header text-white p-2 fs-5"><strong>CONTROL DE MEDICAMENTOS</strong></li>
 
                     <li class="nav-item">
-                        <a th:href="@{/medicamentos/formMedicamento}" class="nav-link">
-                            <i class="nav-icon fas fa-pills"></i>
-                            <p>Registro Medicamentos</p>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a th:href="@{/medicamentos/listmedicamento}" class="nav-link">
-                            <i class="nav-icon fas fa-list-alt"></i>
-                            <p>Lista De Medicamentos</p>
-                        </a>
-                    </li>
 
-                    <!-- MEDICAMENTOS STOCK-->
-                    <li class="nav-header text-white p-2 fs-5"><strong>MEDICAMENTOS STOCK</strong></li>
+                        <a href="#" class="nav-link">
+                            <i class="nav-icon fas fa-user"></i>
+                            <p>
+                                Medicamentos
+                                <i class="fas fa-angle-left right"></i>
+                            </p>
+                        </a>
 
-                    <li class="nav-item">
-                        <a th:href="@{/medicamentos_stock/formStockMedicamento}" class="nav-link">
-                            <i class="nav-icon fas fa-box-open"></i>
-                            <p>Registro Medicamentos Stock</p>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a th:href="@{/medicamentos_stock/listmedicamentostock}" class="nav-link">
-                            <i class="nav-icon fas fa-cogs"></i>
-                            <p>Stock de Medicamentos</p>
-                        </a>
+                        <ul class="nav nav-treeview">
+
+                            <li class="nav-item">
+                                <a th:href="@{/medicamentos/formMedicamento}" class="nav-link">
+                                    <i class="nav-icon fas fa-pills"></i>
+                                    <p>Registro Medicamentos</p>
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a th:href="@{/medicamentos/listmedicamento}" class="nav-link">
+                                    <i class="nav-icon fas fa-list-alt"></i>
+                                    <p>Lista De Medicamentos</p>
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a th:href="@{/medicamentos_stock/formStockMedicamento}" class="nav-link">
+                                    <i class="nav-icon fas fa-box-open"></i>
+                                    <p>Registro Medicamentos Stock</p>
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a th:href="@{/medicamentos_stock/listmedicamentostock}" class="nav-link">
+                                    <i class="nav-icon fas fa-cogs"></i>
+                                    <p>Stock de Medicamentos</p>
+                                </a>
+                            </li>
+                        </ul>
                     </li>
 
                     <!-- PROVEEEDOR-->
-                    <li class="nav-header text-white p-2 fs-5"><strong>PROVEEDOR</strong></li>
+                    <li class="nav-header text-white p-2 fs-5"><strong>PROVEEDORES</strong></li>
 
                     <li class="nav-item">
-                        <a th:href="@{/proveedores/formProveedor}" class="nav-link">
-                            <i class="nav-icon fas fa-truck"></i>
-                            <p>Registro De Proveedores</p>
+
+                        <a href="#" class="nav-link">
+                            <i class="nav-icon fas fa-user"></i>
+                            <p>
+                                Gestión proveedores
+                                <i class="fas fa-angle-left right"></i>
+                            </p>
                         </a>
-                    </li>
-                    <li class="nav-item">
-                        <a th:href="@{/proveedores/listproveedor}" class="nav-link">
-                            <i class="nav-icon fas fa-briefcase"></i>
-                            <p>Lista De Proveedores</p>
-                        </a>
+
+                        <ul class="nav nav-treeview">
+
+                            <li class="nav-item">
+                                <a th:href="@{/proveedores/formProveedor}" class="nav-link">
+                                    <i class="nav-icon fas fa-truck"></i>
+                                    <p>Registro De Proveedores</p>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a th:href="@{/proveedores/listproveedor}" class="nav-link">
+                                    <i class="nav-icon fas fa-briefcase"></i>
+                                    <p>Lista De Proveedores</p>
+                                </a>
+                            </li>
+                        </ul>
                     </li>
 
                     <!-- LOCALIDADES-->
-                    <li class="nav-header text-white p-2 fs-5"><strong>LOCALIDADES</strong></li>
+                    <li class="nav-header text-white p-2 fs-5"><strong>DATOS DE LOCALIZACIÓN</strong></li>
 
                     <!--<li class="nav-item">
                         <a th:href="@{/localidades/formLocalidad}" class="nav-link">
@@ -271,39 +355,53 @@
                         </a>
                     </li> -->
 
-                    <li class="nav-item">
-                        <a th:href="@{/provincias/listprovincia}" class="nav-link">
-                            <i class="nav-icon fas fa-map"></i>
-                            <p>Lista De Provincias</p>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a th:href="@{/cantones/listcanton}" class="nav-link">
-                            <i class="nav-icon fas fa-city"></i>
-                            <p>Lista De Cantones</p>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a th:href="@{/pueblos/listpueblo}" class="nav-link">
-                            <i class="nav-icon fas fa-users"></i>
-                            <p>Lista De Pueblos</p>
-                        </a>
-                    </li>
-                    <!-- PARROQUIAS-->
-                    <li class="nav-header text-white p-2 fs-5"><strong>PARROQUIAS</strong></li>
+<!--                    <li class="nav-item">-->
+<!--                        <a th:href="@{/parroquias/formParroquia}" class="nav-link">-->
+<!--                            <i class="nav-icon fas fa-edit"></i>-->
+<!--                            <p>Registro De Parroquias</p>-->
+<!--                        </a>-->
+<!--                    </li>-->
 
                     <li class="nav-item">
-                        <a th:href="@{/parroquias/formParroquia}" class="nav-link">
-                            <i class="nav-icon fas fa-edit"></i>
-                            <p>Registro De Parroquias</p>
-                        </a>
-                    </li>
 
-                    <li class="nav-item">
-                        <a th:href="@{/parroquias/listparroquia}" class="nav-link">
-                            <i class="nav-icon fas fa-globe"></i>
-                            <p>Lista De Parroquias</p>
+                        <a href="#" class="nav-link">
+                            <i class="nav-icon fas fa-user"></i>
+                            <p>
+                                localidades
+                                <i class="fas fa-angle-left right"></i>
+                            </p>
                         </a>
+
+                        <ul class="nav nav-treeview">
+
+                            <li class="nav-item">
+                                <a th:href="@{/provincias/listprovincia}" class="nav-link">
+                                    <i class="nav-icon fas fa-map"></i>
+                                    <p>Lista De Provincias</p>
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a th:href="@{/cantones/listcanton}" class="nav-link">
+                                    <i class="nav-icon fas fa-city"></i>
+                                    <p>Lista De Cantones</p>
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a th:href="@{/pueblos/listpueblo}" class="nav-link">
+                                    <i class="nav-icon fas fa-users"></i>
+                                    <p>Lista De Pueblos</p>
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a th:href="@{/parroquias/listparroquia}" class="nav-link">
+                                    <i class="nav-icon fas fa-globe"></i>
+                                    <p>Lista De Parroquias</p>
+                                </a>
+                            </li>
+                        </ul>
                     </li>
 
                     <!-- NACIONALIDADES ETNICAS-->
