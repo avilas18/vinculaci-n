@@ -1,7 +1,11 @@
 package com.ug.ec.views;
 
+import com.ug.ec.pojos.barrio.BarrioDTO;
+import com.ug.ec.pojos.nacionalidadetnica.NacionalidadEtnicaDTO;
 import com.ug.ec.pojos.paciente.*;
-import com.ug.ec.service.PacienteService;
+import com.ug.ec.pojos.persona.PersonaDTO;
+import com.ug.ec.pojos.usuario.UsuarioDTO;
+import com.ug.ec.service.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -17,6 +21,18 @@ public class PacienteViewController {
     @Autowired
     private PacienteService clientService;
 
+    @Autowired
+    private PersonaService personaService;
+
+    @Autowired
+    private UsuarioService usuarioService;
+
+    @Autowired
+    private NacionalidadEtnicaService nacionalidadEtnicaService;
+
+    @Autowired
+    private BarrioService barrioService;
+
     @GetMapping("/formPacientes")
     public String personaPacienteForm(Model model) {
         model.addAttribute("tipo", "formpaciente");
@@ -24,8 +40,24 @@ public class PacienteViewController {
         model.addAttribute("headerTitle", "Gestionar Paciente");
         model.addAttribute("content", "pacientes/formPacientes :: content");
 
+        // Obtener la lista de personas desde el servicio y enviarla al modelo
+        List<PersonaDTO> personas = personaService.getAll();
+        model.addAttribute("personas", personas);
+
+        // Obtener la lista de usuarios
+        List<UsuarioDTO> usuarios = usuarioService.getAll();
+        model.addAttribute("usuarios", usuarios);
+
+        // Obtener la lista de nacionalidades étnicas
+        List<NacionalidadEtnicaDTO> nacionalidadesEtnicas = nacionalidadEtnicaService.getAll();
+        model.addAttribute("nacionalidadesEtnicas", nacionalidadesEtnicas);
+
+        List<BarrioDTO> barrios = barrioService.getAll();
+        model.addAttribute("barrios", barrios);
+
         return "layout/layout";
     }
+
 
     @PostMapping("/guardar")
     public String createPaciente(@ModelAttribute PacienteSaveDTO pacienteSaveDTO) {

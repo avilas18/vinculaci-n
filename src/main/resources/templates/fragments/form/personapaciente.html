@@ -120,10 +120,9 @@
                 <div class="input-group-prepend">
                   <span class="input-group-text"><i class="fa fa-user-circle"></i></span>
                 </div>
-                <select class="form-control select2" name="usuario.id">
-                  <option value="">Seleccionar Usuario</option>
-                  <option th:each="usuario : ${usuarios}" th:value="${usuario.id}"
-                          th:text="${usuario.nombre}"></option>
+                <select class="form-control" id="usuario" name="usuario.id" required>
+                  <option value="">Seleccione un usuario</option>
+                  <option th:each="usuario : ${usuarios}" th:value="${usuario.id}" th:text="${usuario.username}"></option>
                 </select>
               </div>
             </div>
@@ -137,10 +136,9 @@
                 <div class="input-group-prepend">
                   <span class="input-group-text"><i class="fa fa-user"></i></span>
                 </div>
-                <select class="form-control select2" name="persona.id">
-                  <option value="">Seleccionar Persona</option>
-                  <option th:each="persona : ${personas}" th:value="${persona.id}"
-                          th:text="${persona.nombre}"></option>
+                <select class="form-control" id="persona" name="persona.id" required>
+                  <option value="">Seleccione una persona</option>
+                  <option th:each="persona : ${personas}" th:value="${persona.id}" th:text="|${persona.primerNombre} ${persona.segundoNombre} ${persona.primerApellido} ${persona.segundoApellido}|"></option>
                 </select>
               </div>
             </div>
@@ -154,10 +152,9 @@
                 <div class="input-group-prepend">
                   <span class="input-group-text"><i class="fa fa-flag"></i></span>
                 </div>
-                <select class="form-control select2" name="nacionalidadEtnica.id">
-                  <option value="">Seleccionar Nacionalidad</option>
-                  <option th:each="nacionalidad : ${nacionalidades}" th:value="${nacionalidad.id}"
-                          th:text="${nacionalidad.nombreNacionalidadEtnica}"></option>
+                <select class="form-control" id="nacionalidadEtnica" name="nacionalidadEtnica.id" required>
+                  <option value="">Seleccione una nacionalidad</option>
+                  <option th:each="nacionalidad : ${nacionalidadesEtnicas}" th:value="${nacionalidad.id}" th:text="${nacionalidad.nombreNacionalidadEtnica}"></option>
                 </select>
               </div>
             </div>
@@ -171,10 +168,9 @@
                 <div class="input-group-prepend">
                   <span class="input-group-text"><i class="fa fa-home"></i></span>
                 </div>
-                <select class="form-control select2" name="barrio.id">
-                  <option value="">Seleccionar Barrio</option>
-                  <option th:each="barrio : ${barrios}" th:value="${barrio.id}"
-                          th:text="${barrio.nombre}"></option>
+                <select class="form-control" id="barrio" name="barrio.id" required>
+                  <option value="">Seleccione un barrio</option>
+                  <option th:each="barrio : ${barrios}" th:value="${barrio.id}" th:text="${barrio.nombreBarrio}"></option>
                 </select>
               </div>
             </div>
