@@ -43,6 +43,7 @@
 
                             <!-- Botón Eliminar -->
                             <form th:action="@{/cantones/eliminar/{id}(id=${item.id})}" method="post" onsubmit="return confirm('¿Estás seguro de eliminar este registro?');">
+                                <input type="hidden" name="_method" value="delete"/>
                                 <button type="submit" class="btn btn-danger btn-sm">
                                     <i class="fas fa-trash"></i>
                                 </button>
@@ -56,5 +57,5 @@
     </div>
 
     <div th:replace="fragments/modals/modalsCanton :: modalsCanton"></div>
-    <div th:replace="fragments/modals/modalsTableCanton :: modalsTableCanton"></div>
+    <div th:replace="fragments/modals/modalsUpdateCanton :: modalsUpdateCanton"></div>
 </div>

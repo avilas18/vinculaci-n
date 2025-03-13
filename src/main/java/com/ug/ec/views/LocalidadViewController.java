@@ -7,10 +7,8 @@ import com.ug.ec.service.ProvinciaService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 
 @Controller
@@ -50,19 +48,16 @@ public class  LocalidadViewController {
         return "redirect:/cantones/listcanton";
     }
 
-    @PostMapping("/actualizar")
+    @PutMapping("/actualizar")
     public String updateLocalidad(@ModelAttribute("provincia") ProvinciaSaveDTO provinciaSaveDTO,
-                                  @ModelAttribute("canton") CantonSaveDTO cantonSaveDTO) {
+                                  @ModelAttribute("canton") CantonSaveDTO cantonSaveDTO, RedirectAttributes redirectAttributes) {
+        try {
+            provinciaService.update(provinciaSaveDTO);
+            cantonService.update(cantonSaveDTO);
 
-        // Actualizar la provincia usando el servicio
-        ProvinciaDTO provinciaResponse = provinciaService.update(provinciaSaveDTO);
-
-        if (provinciaResponse != null) {
-            Long provinciaId = provinciaResponse.getId();
-            cantonSaveDTO.setProvincia(provinciaId);
-
-            // Actualizar el cantón usando el servicio
-            CantonDTO cantonResponse = cantonService.update(cantonSaveDTO);
+            redirectAttributes.addFlashAttribute("mensaje", "Localidad actualizada exitosamente");
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("mensaje", "Error al actualizar la localidad: " + e.getMessage());
         }
 
         return "redirect:/cantones/listcanton";

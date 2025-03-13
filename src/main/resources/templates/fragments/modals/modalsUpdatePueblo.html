@@ -1,8 +1,11 @@
-<div th:fragment="modalsTablePueblo">
+<div th:fragment="modalsUpdatePueblo">
   <div class="modal fade" id="puebloTableModal" tabindex="-1" role="dialog" aria-labelledby="puebloTableModalLabel" aria-hidden="true">
     <div class="modal-dialog" role="document">
       <div class="modal-content">
         <form th:action="@{/pueblos/actualizar}" method="POST" id="Validaciones">
+          <input type="hidden" name="_method" value="put"/>
+          <input type="hidden" name="id" id="puebloId">
+
           <div class="modal-header bg-info">
             <h5 class="modal-title" id="puebloTableModalLabel">Actualizar Información del Pueblo</h5>
             <button type="button" class="close" data-dismiss="modal" aria-label="Close">
@@ -11,8 +14,6 @@
           </div>
 
           <div class="modal-body">
-            <input type="hidden" name="id" id="puebloId">
-
             <div class="form-group">
               <label for="nombrePueblo">Nombre del Pueblo</label>
               <div class="input-group">
@@ -36,7 +37,6 @@
                 </select>
               </div>
             </div>
-
           </div>
 
           <div class="modal-footer">
@@ -48,5 +48,3 @@
     </div>
   </div>
 </div>
-
-

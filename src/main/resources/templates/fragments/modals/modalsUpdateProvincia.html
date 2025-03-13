@@ -1,8 +1,11 @@
-<div th:fragment="modalsTableProvincia">
+<div th:fragment="modalsUpdateProvincia">
     <div class="modal fade" id="provinciaTableModal" tabindex="-1" role="dialog" aria-labelledby="provinciaTableModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <form th:action="@{/provincias/actualizar}" method="POST" id="Validaciones">
+                    <input type="hidden" name="_method" value="put"/>
+                    <input type="hidden" name="id" id="provinciaId">
+
                     <div class="modal-header bg-info">
                         <h5 class="modal-title" id="provinciaTableModalLabel">Actualizar Información de la Provincia</h5>
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
@@ -11,9 +14,6 @@
                     </div>
 
                     <div class="modal-body">
-                        <input type="hidden" name="id" id="provinciaId">
-
-
                         <div class="form-group">
                             <label for="nombreProvincia">Nombre de la Provincia</label>
                             <div class="input-group">

@@ -47,10 +47,12 @@
 
               <!-- Botón Eliminar -->
               <form th:action="@{/establecimientos/eliminar/{id}(id=${item.id})}" method="post" onsubmit="return confirm('¿Estás seguro de eliminar este registro?');">
+                <input type="hidden" name="_method" value="delete"/>
                 <button type="submit" class="btn btn-danger btn-sm">
                   <i class="fas fa-trash"></i>
                 </button>
               </form>
+
             </div>
           </td>
         </tr>
@@ -60,5 +62,5 @@
   </div>
 
   <div th:replace="fragments/modals/modalsEstablecimiento :: modalsEstablecimiento"></div>
-  <div th:replace="fragments/modals/modalsTableEstablecimiento :: modalsTableEstablecimiento"></div>
+  <div th:replace="fragments/modals/modalsUpdateEstablecimiento :: modalsUpdateEstablecimiento"></div>
 </div>

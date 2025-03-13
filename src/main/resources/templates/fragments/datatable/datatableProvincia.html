@@ -40,12 +40,13 @@
               </a>
 
 
-              <form th:action="@{/provincias/eliminar/{id}(id=${item.id})}" method="post"
-                    onsubmit="return confirm('¿Estás seguro de eliminar esta provincia?');">
+              <form th:action="@{/provincias/eliminar/{id}(id=${item.id})}" method="post" onsubmit="return confirm('¿Estás seguro de eliminar este registro?');">
+                <input type="hidden" name="_method" value="delete"/>
                 <button type="submit" class="btn btn-danger btn-sm">
                   <i class="fas fa-trash"></i>
                 </button>
               </form>
+
             </div>
           </td>
         </tr>
@@ -55,5 +56,5 @@
   </div>
 
   <div th:replace="fragments/modals/modalsProvincia :: modalsProvincia"></div>
-  <div th:replace="fragments/modals/modalsTableProvincia :: modalsTableProvincia"></div>
+  <div th:replace="fragments/modals/modalsUpdateProvincia :: modalsUpdateProvincia"></div>
 </div>
