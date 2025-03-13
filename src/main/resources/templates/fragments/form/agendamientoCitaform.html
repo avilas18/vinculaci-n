@@ -56,23 +56,27 @@
           </div>
 
           <!-- Campo para Médico -->
-<!--          <div class="col-12 col-md-6">-->
-<!--            <div class="form-group">-->
-<!--              <label>Médico:</label>-->
-<!--              <select name="medico" class="form-control">-->
-<!--                <option value="">Seleccione un médico</option>-->
-<!--                <option th:each="medico : ${medicos}" th:value="${medico.id}" th:text="${medico.nombre}"></option>-->
-<!--              </select>-->
-<!--            </div>-->
-<!--          </div>-->
+          <div class="col-12 col-md-6">
+            <div class="form-group">
+              <label>Medico:</label>
+              <select name="medico" class="form-control">
+                <option value="" disabled selected>Seleccione un medico</option>
+                <option th:each="medico : ${medicos}"
+                        th:value="${medico.id}"
+                        th:text="${medico.persona.primerNombre + ' ' + medico.persona.primerApellido + ' ' + medico.persona.segundoApellido}"></option>
+              </select>
+            </div>
+          </div>
 
           <!-- Campo para Paciente -->
           <div class="col-12 col-md-6">
             <div class="form-group">
               <label>Paciente:</label>
               <select name="paciente" class="form-control">
-                <option value="">Seleccione un paciente</option>
-                <option th:each="paciente : ${pacientes}" th:value="${paciente.id}" th:text="${paciente.persona.primerNombre + ' ' + paciente.persona.primerApellido + ' ' + paciente.persona.segundoApellido}"></option>
+                <option value="" disabled selected>Seleccione un paciente</option>
+                <option th:each="paciente : ${pacientes}"
+                        th:value="${paciente.id}"
+                        th:text="${paciente.persona.primerNombre + ' ' + paciente.persona.primerApellido + ' ' + paciente.persona.segundoApellido}"></option>
               </select>
             </div>
           </div>
