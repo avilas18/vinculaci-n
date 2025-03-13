@@ -984,6 +984,34 @@
     });
 </script>
 
+<script>
+    $(document).on("click", ".editar-paciente", function () {
+        var id = $(this).data("id");
+        var fechaNacimiento = $(this).data("fecha-nacimiento");
+        var lugarNacimiento = $(this).data("lugar-nacimiento");
+        var edad = $(this).data("edad");
+        var callePrincipal = $(this).data("calle-principal");
+        var calleSecundaria = $(this).data("calle-secundaria");
+        var referenciaLugar = $(this).data("referencia-lugar");
+        var usuario = $(this).data("usuario");
+        var persona = $(this).data("persona");
+        var nacionalidadEtnica = $(this).data("nacionalidad-etnica");
+        var barrio = $(this).data("barrio");
+
+        // Rellenar los campos del modal con los datos
+        $("#pacienteId").val(id);
+        $("#pacienteFechaNacimiento").val(fechaNacimiento);
+        $("#pacienteLugarNacimiento").val(lugarNacimiento);
+        $("#pacienteEdad").val(edad);
+        $("#pacienteCallePrincipal").val(callePrincipal);
+        $("#pacienteCalleSecundaria").val(calleSecundaria);
+        $("#pacienteReferenciaLugar").val(referenciaLugar);
+        $("#pacienteUsuario").val(usuario === "Sin usuario" ? "" : usuario);
+        $("#pacientePersona").val(persona);
+        $("#pacienteNacionalidadEtnica").val(nacionalidadEtnica);
+        $("#pacienteBarrio").val(barrio);
+    });
+</script>
 
 <script>
     $(document).on("click", ".editar-establecimiento", function () {
