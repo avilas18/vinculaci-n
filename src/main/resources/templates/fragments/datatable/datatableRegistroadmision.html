@@ -2,30 +2,60 @@
   <div class="card">
     <div class="card-header">
       <h3 class="card-title" th:text="${title}"></h3>
-      <!-- Botón Nuevo -->
-      <a th:href="@{/registros_admision/formRegistroadmision}" class="btn btn-info float-right">
-        <i class="fas fa-plus"></i> Nuevo
-      </a>
+      <div class="float-right">
+        <button type="button" class="btn btn-info" data-toggle="modal" data-target="#registroAdmisionModal">
+          <i class="fas fa-plus"></i> Nuevo Registro de Admisión
+        </button>
+      </div>
     </div>
     <div class="card-body">
+      <!-- Mostrar mensajes de éxito o error -->
+      <div th:if="${mensaje}" class="alert"
+           th:classappend="${mensaje.contains('Error') ? 'alert-danger' : 'alert-success'}"
+           role="alert" id="alerta">
+        <span th:text="${mensaje}"></span>
+      </div>
+
       <table id="example" class="table table-bordered table-striped">
         <thead>
         <tr>
-          <!-- Cabeceras dinámicas -->
           <th th:each="header : ${headers}" th:text="${header}"></th>
+          <th>Acciones</th>
         </tr>
         </thead>
         <tbody>
-        <!-- Filas dinámicas -->
         <tr th:each="item : ${items}">
           <td th:text="${item.id}"></td>
           <td th:text="${item.fechaAdmision}"></td>
           <td th:text="${item.observacion}"></td>
-          <td th:text="${item.establecimiento.id}"></td> <!-- Suponiendo que 'nombre' es un atributo de EstablecimientoSimpleDTO -->
-        </tr>
+          <td th:text="${item.establecimiento.id}"></td>
 
+          <td>
+            <div style="display: flex; gap: 10px;">
+              <!-- Botón Editar -->
+              <a href="#" class="btn btn-warning btn-sm editar-registro-admision"
+                 th:data-id="${item.id}"
+                 th:data-fecha-admision="${item.fechaAdmision}"
+                 th:data-observacion="${item.observacion}"
+                 th:data-establecimiento-id="${item.establecimiento.id}"
+                 data-toggle="modal" data-target="#registroAdmisionModal">
+                <i class="fas fa-edit"></i>
+              </a>
+
+              <!-- Botón Eliminar -->
+              <form th:action="@{/registros_admision/eliminar/{id}(id=${item.id})}" method="post" onsubmit="return confirm('¿Estás seguro de eliminar este registro?');">
+                <input type="hidden" name="_method" value="delete"/>
+                <button type="submit" class="btn btn-danger btn-sm">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </form>
+            </div>
+          </td>
+        </tr>
         </tbody>
       </table>
     </div>
   </div>
+
+  <div th:replace="fragments/modals/modalsRegistroAdmision :: modalsRegistroAdmision"></div>
 </div>
