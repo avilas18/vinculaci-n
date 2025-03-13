@@ -1,27 +1,5 @@
 <div th:fragment="personaform" style="max-width: 980px; margin: 0 auto;">
     <!-- Formulario para buscar por ID -->
-    <form th:action="@{/personas/buscar}" method="POST">
-        <div class="card card-info">
-            <div class="card-header">
-                <h3 class="card-title">INFORMACIÓN GENERAL</h3>
-            </div>
-            <div class="card-body">
-                <div class="row">
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label for="cedula">Busqueda por cedula</label>
-                            <div class="input-group">
-                                <input id="cedula" name="cedula" class="form-control" type="text" placeholder="Ingresar cedula" required>
-                                <button type="submit" class="btn btn-info">
-                                    <i class="fas fa-search"></i> Buscar
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </form>
 
     <form th:action="@{/personas/guardar}" method="POST" id="Validaciones">
         <div class="card card-info">
@@ -36,13 +14,16 @@
             <!-- /.card-header -->
             <div class="card-body">
                 <div class="row">
-                    <div class="col-md-6">
+                    <div id="buscar-form" th:action="@{/personas/buscar}" method="POST" class="col-md-6">
                         <div class="form-group">
-                            <label for="cedula">Cedula Identidad</label>
+                            <label for="cedula">Cédula Identidad</label>
                             <div class="input-group">
                                 <span class="input-group-text"><i class="fas fa-user"></i></span>
                                 <input id="cedula" name="cedula" class="form-control" type="text"
-                                       placeholder="Ingresar la cedula " th:value="${persona?.cedula}" required>
+                                       placeholder="Ingresar la cédula" th:value="${persona?.cedula}" required>
+                                <button type="button" class="btn btn-info" id="buscar-btn">
+                                    <i class="fas fa-search"></i> Buscar
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -143,5 +124,5 @@
                 </button>
             </div>
         </div>
-        </form>
+    </form>
 </div>
