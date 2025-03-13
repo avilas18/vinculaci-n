@@ -7,19 +7,19 @@
             <span class="brand-text font-weight-light">Caminando Juntos</span>
         </a>
 
+
+
+
+
         <!-- Sidebar -->
         <div class="sidebar overflow-auto p-1">
-            <!-- Sidebar user (optional)
-            <div class="user-panel mt-3 pb-3 mb-3 d-flex align-items-center">
-                <div class="image">
-                    <i class="fas fa-home text-white"></i>
-                </div>
-                <div class="info">
-                    <a href="#" class="d-block">Dashboard</a>
-                </div>
-            </div> -->
+            <!-- Sidebar user panel (optional) -->
+            <div th:replace="~{ fragments/sidebar/components/user-panel :: user-panel }"></div>
 
-            <!-- Sidebar Menu -->
+            <!-- SidebarSearch Form -->
+            <div th:replace="~{ fragments/sidebar/components/search-bar :: search-bar }"></div>
+
+
             <nav class="mt-2">
                 <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
 
@@ -372,29 +372,6 @@
                             <p>Lista De Admisiones</p>
                         </a>
                     </li>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

@@ -18,9 +18,6 @@
     z-index:1030;
 }
 
-
-
-
 /* Botones con un color más ligero */
 .custom-sidebar-v2 .nav-link {
     color: #ffffff !important;
@@ -64,3 +61,22 @@
     color: #EAEAEA; /* Un gris claro para suavizar el contraste */
 
 }
+
+/* Ajustar la barra de búsqueda */
+.input-group {
+    margin-right: 35px; /* Espacio a la derecha */
+    width: calc(100% - 20px); /* Ancho total menos márgenes */
+}
+
+.user-panel {
+    border-bottom: 1px solid #ccc; /* Asegúrate de que el color sea el mismo */
+    width: calc(100% - 25px); /* Ajusta el ancho para evitar que llegue hasta el borde */
+    margin-left: -8px; /* Espacio a la izquierda */
+}
+
+/* Aseguramos que el tamaño no cambie al hacer focus */
+.form-control {
+  box-sizing: border-box; /* Evita que el borde y padding alteren el tamaño */
+  transition: none; /* Evita cualquier transición que cause un desplazamiento */
+}
+

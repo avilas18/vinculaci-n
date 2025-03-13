@@ -40,9 +40,9 @@
     <!-- Theme style -->
     <script th:src="@{/dist/js/adminlte.min.js}"></script>
     <script th:src="@{/dist/js/scroll.js}"></script>
-
-    <!-- overlayScrollbars -->
     <link rel="stylesheet" th:href="@{plugins/overlayScrollbars/css/OverlayScrollbars.min.css}">
+    <script th:src="@{plugins/overlayScrollbars/js/jquery.overlayScrollbars.min.js}"></script>
+
 
 
     <link rel="stylesheet" th:href="@{/plugins/datatables-bs4/css/dataTables.bootstrap4.min.css}">
@@ -97,7 +97,7 @@
     <div th:insert="fragments/header/header :: header"></div>
 
     <!-- Sidebar -->
-    <div th:insert="fragments/sidebar :: sidebar"></div>
+    <div th:insert="fragments/sidebar/sidebar :: sidebar"></div>
 
     <!-- Contenido Principal -->
     <div class="content-wrapper">
