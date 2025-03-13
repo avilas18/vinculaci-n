@@ -44,8 +44,13 @@
 
                                     <div class="form-group">
                                         <label class="form-label">Contraseña</label>
-                                        <div data-mdb-input-init class="form-outline mb-2">
-                                            <input type="password" name="password" class="form-control form-control-lg" placeholder="Contraseña" required />
+                                        <div class="input-group">
+                                            <input type="password" id="password" name="password" class="form-control form-control-lg" placeholder="Contraseña" required />
+                                            <div class="input-group-append">
+                                                <button type="button" class="btn btn-outline-secondary" id="togglePassword">
+                                                    <i class="fas fa-eye-slash"></i>  <!-- Ícono inicial tachado -->
+                                                </button>
+                                            </div>
                                         </div>
                                     </div>
 
@@ -148,7 +153,7 @@
     };
     // Mensajes de validación
     const mensajes = {
-      username: { required: "Por favor, ingrese un nombre de usuario.", minlength: "El nombre de usuario debe tener al menos 3 caracteres." },
+      username: { required: "Ingrese su usuario.", minlength: "El nombre de usuario debe tener al menos 3 caracteres." },
 <!--      password: { required: "La contraseña es obligatoria.", minlength: "La contraseña debe tener al menos 6 caracteres.", pattern: "La contraseña debe contener al menos una letra mayúscula, una letra minúscula y un número." }-->
     };
 
@@ -174,6 +179,22 @@
            // Enviar el formulario si es válido
             $('#Validaciones')[0].submit();
          }
+    });
+
+    //script que muestra la contraseña
+    document.getElementById('togglePassword').addEventListener('click', function() {
+        var passwordField = document.getElementById('password');
+        var icon = this.querySelector('i');
+
+        if (passwordField.type === 'password') {
+            passwordField.type = 'text';
+            icon.classList.remove('fa-eye-slash');  // Quitar el ojo tachado
+            icon.classList.add('fa-eye');           // Poner el ojo abierto
+        } else {
+            passwordField.type = 'password';
+            icon.classList.remove('fa-eye');        // Quitar el ojo abierto
+            icon.classList.add('fa-eye-slash');     // Poner el ojo tachado
+        }
     });
 </script>
 </body>
