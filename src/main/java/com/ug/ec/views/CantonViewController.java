@@ -1,7 +1,9 @@
 package com.ug.ec.views;
 
 import com.ug.ec.pojos.canton.*;
+import com.ug.ec.pojos.provincia.*; // DTO de Provincia
 import com.ug.ec.service.CantonService;
+import com.ug.ec.service.ProvinciaService;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,13 +19,36 @@ public class CantonViewController {
     @Autowired
     private CantonService cantonService;
 
+    @Autowired
+    private ProvinciaService provinciaService;
+
     @GetMapping("/formCanton")
     public String cantonForm(Model model) {
         model.addAttribute("tipo", "formcanton");
         model.addAttribute("title", "Formulario Cantón");
         model.addAttribute("headerTitle", "Gestionar Cantón");
         model.addAttribute("content", "canton/formCanton :: content");
+
+        // 🔹 Obtener la lista de provincias desde el servicio y enviarla al modelo
+        List<ProvinciaDTO> provincias = provinciaService.getAll();
+        model.addAttribute("provincias", provincias);
+
         return "layout/layout";
+    }
+
+    @PostMapping("/guardar")
+    public String createLocalidad(@ModelAttribute("provincia") ProvinciaSaveDTO provinciaSaveDTO,
+                                  @ModelAttribute("canton") CantonSaveDTO cantonSaveDTO)   {
+
+        // Crear la provincia usando el servicio
+        ProvinciaDTO provinciaResponse = provinciaService.create(provinciaSaveDTO);
+
+        if (provinciaResponse != null) {
+            Long provinciaId = provinciaResponse.getId();
+            cantonSaveDTO.setProvincia(provinciaId);
+        }
+
+        return "redirect:/cantones/listcanton";
     }
 
     @GetMapping("/listcanton")

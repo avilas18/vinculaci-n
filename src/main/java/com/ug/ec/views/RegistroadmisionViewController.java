@@ -1,6 +1,9 @@
 package com.ug.ec.views;
 
+import com.ug.ec.pojos.establecimiento.EstablecimientoDTO;
+import com.ug.ec.pojos.persona.PersonaDTO;
 import com.ug.ec.pojos.registroadmision.*;
+import com.ug.ec.service.EstablecimientoService;
 import com.ug.ec.service.RegistroAdmisionService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -17,12 +20,20 @@ public class RegistroadmisionViewController {
     @Autowired
     private RegistroAdmisionService registroAdmisionService;
 
+    @Autowired
+    private EstablecimientoService establecimientoService;
+
     @GetMapping("/formRegistroadmision")
     public String formReceta(Model model) {
         model.addAttribute("tipo", "formregistroadmision");
         model.addAttribute("title", "Formulario de Registro Admision");
         model.addAttribute("headerTitle", "Gestionar Registro Admision");
         model.addAttribute("content", "/registroAdmision/formRegistroadmision:: content");
+
+        // Obtener la lista de personas desde el servicio y enviarla al modelo
+        List<EstablecimientoDTO> establecimientos = establecimientoService.getAll();
+        model.addAttribute("establecimientos", establecimientos);
+
         return "layout/layout";
     }
 

@@ -28,7 +28,6 @@ public class PacienteViewController {
     @Autowired
     private ProvinciaService provinciaService;
 
-
     @Autowired
     private UsuarioService usuarioService;
 

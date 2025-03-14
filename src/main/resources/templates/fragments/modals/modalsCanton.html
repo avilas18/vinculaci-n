@@ -11,32 +11,16 @@
                     </div>
                     <div class="modal-body">
                         <div class="form-group">
-                            <label for="nombreProvincia">Provincia</label>
-                            <div class="input-group">
-                                <div class="input-group-prepend">
-                                    <span class="input-group-text"><i class="fas fa-map-marker-alt"></i></span>
-                                </div>
-                                <select class="form-control" id="nombreProvincia" name="nombreProvincia" required>
-                                    <option value="" disabled selected>Seleccione una provincia</option>
-                                    <option value="Guayas">Guayas</option>
-                                    <option value="Pichincha">Pichincha</option>
-                                    <option value="Manabí">Manabí</option>
-                                    <option value="Cotopaxi">Cotopaxi</option>
-                                    <option value="El Oro">El Oro</option>
-                                    <option value="Imbabura">Imbabura</option>
-                                    <option value="Bolívar">Bolívar</option>
-                                    <option value="Santa Elena">Santa Elena</option>
-                                    <option value="Azuay">Azuay</option>
-                                    <option value="Orellana">Orellana</option>
-                                    <option value="Esmeraldas">Esmeraldas</option>
-                                    <option value="Cañar">Cañar</option>
-                                    <option value="Carchi">Carchi</option>
-                                    <option value="Loja">Loja</option>
-
-
-                                </select>
-                            </div>
+                            <label>Provincia:</label>
+                            <select name="nombreProvincia" id="provincia" class="form-control" required>
+                                <option value="">Seleccione una provincia</option>
+                                <option th:each="provincia : ${provincias}"
+                                        th:value="${provincia.nombreProvincia}"
+                                        th:text="${provincia.nombreProvincia}">
+                                </option>
+                            </select>
                         </div>
+
                         <div class="form-group">
                             <label for="nombreCanton">Cantón</label>
                             <div class="input-group">

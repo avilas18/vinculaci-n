@@ -1,14 +1,75 @@
 <div th:fragment="Fragregistroadmision">
+<!--  //formulario de establecimiento-->
   <div class="card card-info">
     <div class="card-header">
-      <h3 class="card-title">Informacion de Registro de Admision</h3>
+      <h3 class="card-title">Datos Establecimiento</h3>
+    </div>
+
+    <form class="form-horizontal" method="post">
+      <div class="card-body">
+        <div class="row">
+          <!-- Primer Select -->
+          <div class="col-12 col-sm-6 col-md-4">
+            <div class="form-group">
+              <label>Institución del sistema</label>
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <span class="input-group-text"><i class="fa fa-building"></i></span>
+                </div>
+                <select class="form-control" id="establecimiento" name="establecimiento" required>
+                  <option value="" disabled selected>Seleccione Institución</option>
+                  <option th:each="establecimiento : ${establecimientos}"
+                          th:value="${establecimiento.id}"
+                          th:text="${establecimiento.institucionSistema}"></option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Segundo Select -->
+          <div class="col-12 col-sm-6 col-md-4">
+            <div class="form-group">
+              <label>Institución del sistema</label>
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <span class="input-group-text"><i class="fa fa-building"></i></span>
+                </div>
+                <select class="form-control" name="establecimiento" required>
+                  <option value="" disabled selected>Seleccione Establecimiento</option>
+                  <option th:each="establecimiento : ${establecimientos}"
+                          th:value="${establecimiento.id}"
+                          th:text="${establecimiento.establecimientoSalud}"></option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Primer Input Text -->
+          <div class="col-9 col-sm-5 col-md-3">
+            <div class="form-group">
+              <label>Unicódigo</label>
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <span class="input-group-text"><i class="fa fa-info-circle"></i></span>
+                </div>
+                <input type="number" class="form-control" id="nombreSistema" name="nombreSistema" placeholder="Unicódigo" required>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+
+  </div>
+
+  <div class="card card-info">
+    <div class="card-header">
+      <h3 class="card-title">Registro de Admision</h3>
     </div>
     <!-- /.card-header -->
     <!-- form start -->
-    <form class="form-horizontal" id="Validaciones">
-
+    <form class="form-horizontal" method="post">
       <div class="card-body">
-
         <div class="form-row">
           <div class="form-group col-md-6">
             <label for="observaciones">Observaciones</label>
