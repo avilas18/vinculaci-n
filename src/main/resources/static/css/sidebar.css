@@ -46,10 +46,10 @@
 }
 
 /* Títulos de las secciones más elegantes */
-.custom-sidebar-v2 .nav-header1 {
+.custom-sidebar-v2 .nav-sidebar {
     font-size: 15px;
     font-weight: bold;
-    padding-left: 5px; /* Desplazar hacia la derecha */
+    padding-right: 10px; /* Desplazar hacia la derecha */
     padding-top: 5px;  /* Espacio arriba */
     padding-bottom: 5px;  /* Espacio abajo */
     color: #EAEAEA; /* Un gris claro para suavizar el contraste */
@@ -84,4 +84,16 @@
   width: 90% !important; /* Mantiene un ancho fijo */
   min-width: 240px; /* Ajusta según el diseño */
   max-width: 90%; /* Evita que se reduzca demasiado */
+}
+/* Asegurar un ancho específico cuando la barra está colapsada */
+/* Ajustar el ancho y permitir que el texto se divida en varias líneas */
+.sidebar-mini.sidebar-collapse .nav-link1 {
+    width: 30px !important; /* Ajusta el ancho según lo que necesites */
+    display: flex; /* Para manejar mejor el contenido */
+    flex-wrap: wrap; /* Permitir que el texto baje a la siguiente línea */
+    font-size: 11px; /* Reducir el tamaño del texto */
+    text-align: left; /* Centrar el texto */
+    line-height: 1.2; /* Ajustar el espacio entre líneas */
+    padding: 5px 0; /* Ajustar el espaciado interno */
+    white-space: normal; /* Permitir saltos de línea */
 }
