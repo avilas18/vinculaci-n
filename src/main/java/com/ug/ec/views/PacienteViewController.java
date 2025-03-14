@@ -4,6 +4,7 @@ import com.ug.ec.pojos.barrio.BarrioDTO;
 import com.ug.ec.pojos.nacionalidadetnica.NacionalidadEtnicaDTO;
 import com.ug.ec.pojos.paciente.*;
 import com.ug.ec.pojos.persona.PersonaDTO;
+import com.ug.ec.pojos.provincia.ProvinciaDTO;
 import com.ug.ec.pojos.usuario.UsuarioDTO;
 import com.ug.ec.service.*;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,6 +26,10 @@ public class PacienteViewController {
     private PersonaService personaService;
 
     @Autowired
+    private ProvinciaService provinciaService;
+
+
+    @Autowired
     private UsuarioService usuarioService;
 
     @Autowired
@@ -43,6 +48,11 @@ public class PacienteViewController {
         // Obtener la lista de personas desde el servicio y enviarla al modelo
         List<PersonaDTO> personas = personaService.getAll();
         model.addAttribute("personas", personas);
+
+        // 🔹 Obtener la lista de provincias y enviarla a la vista
+        List<ProvinciaDTO> provincias = provinciaService.getAll();
+        model.addAttribute("provincias", provincias);
+
 
         // Obtener la lista de usuarios
         List<UsuarioDTO> usuarios = usuarioService.getAll();

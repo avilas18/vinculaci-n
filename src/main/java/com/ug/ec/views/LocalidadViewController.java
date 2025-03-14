@@ -10,6 +10,8 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.util.List;
+
 
 @Controller
 @RequestMapping("/localidades")
@@ -27,6 +29,10 @@ public class  LocalidadViewController {
         model.addAttribute("title", "Formulario Localidad");
         model.addAttribute("headerTitle", "Gestionar Localidad");
         model.addAttribute("content", "Localidad/formLocalidad :: content");
+        // 🔹 Obtener la lista de provincias y enviarla a la vista
+        List<ProvinciaDTO> provincias = provinciaService.getAll();
+        model.addAttribute("provincias", provincias);
+
         return "layout/layout";
     }
 
