@@ -20,8 +20,10 @@
         <!-- Filas dinámicas -->
         <tr th:each="item : ${items}">
           <td th:text="${item.id}"></td>
-          <td th:text="${item.persona.id}"></td>
-          <td th:text="${item.usuario != null ? item.usuario.id : 'Sin usuario'}"></td>
+          <td th:text="${item.persona.primerNombre}
+                        + ' ' + ${item.persona.primerApellido}
+                        + ' ' + ${item.persona.segundoApellido}"></td>
+          <td th:text="${item.usuario != null ? item.usuario.username : 'Sin usuario'}"></td>
           <td th:text="${item.especialidad}"></td>
           <td th:text="${item.firma}"></td>
           <td th:text="${item.sello}"></td>

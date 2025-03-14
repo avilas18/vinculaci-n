@@ -7,8 +7,59 @@
     <form class="form-horizontal" id="Validaciones" th:action="@{/pacientes/guardar}" method="post">
       <div class="card-body">
         <div class="row">
+
+          <!-- Persona -->
+          <div class="col-12 col-sm-6">
+            <div class="form-group">
+              <label>Persona</label>
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <span class="input-group-text"><i class="fa fa-user"></i></span>
+                </div>
+                <select class="form-control" id="persona" name="persona" required>
+                  <option value="">Seleccione una persona</option>
+                  <option th:each="persona : ${personas}" th:value="${persona.id}" th:text="|${persona.primerNombre} ${persona.segundoNombre} ${persona.primerApellido} ${persona.segundoApellido}|"></option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Usuario -->
+          <div class="col-12 col-sm-6">
+            <div class="form-group">
+              <label>Usuario</label>
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <span class="input-group-text"><i class="fa fa-user-circle"></i></span>
+                </div>
+                <select class="form-control" id="usuario" name="usuario" required>
+                  <option value="">Seleccione un usuario</option>
+                  <option th:each="usuario : ${usuarios}"
+                          th:value="${usuario.id}"
+                          th:text="${usuario.username}"></option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Nacionalidad Étnica -->
+          <div class="col-12 col-sm-6">
+            <div class="form-group">
+              <label>Nacionalidad Étnica</label>
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <span class="input-group-text"><i class="fa fa-flag"></i></span>
+                </div>
+                <select class="form-control" id="nacionalidadEtnica" name="nacionalidadEtnica" required>
+                  <option value="">Seleccione una nacionalidad</option>
+                  <option th:each="nacionalidad : ${nacionalidadesEtnicas}" th:value="${nacionalidad.id}" th:text="${nacionalidad.nombreNacionalidadEtnica}"></option>
+                </select>
+              </div>
+            </div>
+          </div>
+
           <!-- Fecha de Nacimiento -->
-          <div q>
+          <div class="col-12 col-sm-6">
             <div class="form-group">
               <label>Fecha de Nacimiento:</label>
               <div class="input-group date" id="reservationdate" data-target-input="nearest">
@@ -22,43 +73,43 @@
             </div>
           </div>
 
-<!--          <div class="col-12 col-sm-6">-->
-<!--            <div class="form-group">-->
-<!--              <label>Lugar de Nacimiento</label>-->
-<!--              <div class="input-group">-->
-<!--                <div class="input-group-prepend">-->
-<!--                  <span class="input-group-text"><i class="fa fa-user-circle"></i></span>-->
-<!--                </div>-->
-<!--                <select class="form-control" id="lugarNacimiento" name="lugarNacimiento" required>-->
-<!--                  <option value="" disabled selected>Seleccione Lugar de Nacimiento</option>-->
-<!--                  <option>Azuay</option>-->
-<!--                  <option>Bolívar</option>-->
-<!--                  <option>Cañar</option>-->
-<!--                  <option>Carchi</option>-->
-<!--                  <option>Chimborazo</option>-->
-<!--                  <option>Cotopaxi</option>-->
-<!--                  <option>El Oro</option>-->
-<!--                  <option>Esmeraldas</option>-->
-<!--                  <option>Galápagos</option>-->
-<!--                  <option>Guayas</option>-->
-<!--                  <option>Imbabura</option>-->
-<!--                  <option>Loja</option>-->
-<!--                  <option>Los Ríos</option>-->
-<!--                  <option>Manabí</option>-->
-<!--                  <option>Morona Santiago</option>-->
-<!--                  <option>Napo</option>-->
-<!--                  <option>Orellana</option>-->
-<!--                  <option>Pastaza</option>-->
-<!--                  <option>Pichincha</option>-->
-<!--                  <option>Santa Elena</option>-->
-<!--                  <option>Santo Domingo de los Tsáchilas</option>-->
-<!--                  <option>Sucumbíos</option>-->
-<!--                  <option>Tungurahua</option>-->
-<!--                  <option>Zamora Chinchipe</option>-->
-<!--                </select>-->
-<!--              </div>-->
-<!--            </div>-->
-<!--          </div>-->
+          <div class="col-12 col-sm-6">
+            <div class="form-group">
+              <label>Lugar de Nacimiento</label>
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <span class="input-group-text"><i class="fa fa-user-circle"></i></span>
+                </div>
+                <select class="form-control" id="lugarNacimiento" name="lugarNacimiento" required>
+                  <option value="" disabled selected>Seleccione Lugar de Nacimiento</option>
+                  <option>Azuay</option>
+                  <option>Bolívar</option>
+                  <option>Cañar</option>
+                  <option>Carchi</option>
+                  <option>Chimborazo</option>
+                  <option>Cotopaxi</option>
+                  <option>El Oro</option>
+                  <option>Esmeraldas</option>
+                  <option>Galápagos</option>
+                  <option>Guayas</option>
+                  <option>Imbabura</option>
+                  <option>Loja</option>
+                  <option>Los Ríos</option>
+                  <option>Manabí</option>
+                  <option>Morona Santiago</option>
+                  <option>Napo</option>
+                  <option>Orellana</option>
+                  <option>Pastaza</option>
+                  <option>Pichincha</option>
+                  <option>Santa Elena</option>
+                  <option>Santo Domingo de los Tsáchilas</option>
+                  <option>Sucumbíos</option>
+                  <option>Tungurahua</option>
+                  <option>Zamora Chinchipe</option>
+                </select>
+              </div>
+            </div>
+          </div>
 
           <!-- Edad -->
           <div class="col-12 col-sm-6">
@@ -112,53 +163,61 @@
             </div>
           </div>
 
-          <!-- Usuario -->
-          <div class="col-12 col-sm-6">
-            <div class="form-group">
-              <label>Usuario</label>
-              <div class="input-group">
-                <div class="input-group-prepend">
-                  <span class="input-group-text"><i class="fa fa-user-circle"></i></span>
-                </div>
-                <select class="form-control" id="usuario" name="usuario" required>
-                  <option value="">Seleccione un usuario</option>
-                  <option th:each="usuario : ${usuarios}" th:value="${usuario.id}" th:text="${usuario.username}"></option>
-                </select>
-              </div>
-            </div>
-          </div>
+<!--          <div class="col-12 col-sm-6">-->
+<!--            <div class="form-group">-->
+<!--              <label>Provincia</label>-->
+<!--              <div class="input-group">-->
+<!--                <div class="input-group-prepend">-->
+<!--                  <span class="input-group-text"><i class="fa fa-home"></i></span>-->
+<!--                </div>-->
+<!--                <select name="nombreProvincia" id="provincia" class="form-control" required>-->
+<!--                  <option value="">Seleccione una provincia</option>-->
+<!--                  <option th:each="provincia : ${provincias}"-->
+<!--                          th:value="${provincia.id}"-->
+<!--                          th:text="${provincia.nombreProvincia}">-->
+<!--                  </option>-->
+<!--                </select>-->
+<!--              </div>-->
+<!--            </div>-->
+<!--          </div>-->
 
-          <!-- Persona -->
-          <div class="col-12 col-sm-6">
-            <div class="form-group">
-              <label>Persona</label>
-              <div class="input-group">
-                <div class="input-group-prepend">
-                  <span class="input-group-text"><i class="fa fa-user"></i></span>
-                </div>
-                <select class="form-control" id="persona" name="persona" required>
-                  <option value="">Seleccione una persona</option>
-                  <option th:each="persona : ${personas}" th:value="${persona.id}" th:text="|${persona.primerNombre} ${persona.segundoNombre} ${persona.primerApellido} ${persona.segundoApellido}|"></option>
-                </select>
-              </div>
-            </div>
-          </div>
 
-          <!-- Nacionalidad Étnica -->
-          <div class="col-12 col-sm-6">
-            <div class="form-group">
-              <label>Nacionalidad Étnica</label>
-              <div class="input-group">
-                <div class="input-group-prepend">
-                  <span class="input-group-text"><i class="fa fa-flag"></i></span>
-                </div>
-                <select class="form-control" id="nacionalidadEtnica" name="nacionalidadEtnica" required>
-                  <option value="">Seleccione una nacionalidad</option>
-                  <option th:each="nacionalidad : ${nacionalidadesEtnicas}" th:value="${nacionalidad.id}" th:text="${nacionalidad.nombreNacionalidadEtnica}"></option>
-                </select>
-              </div>
-            </div>
-          </div>
+<!--          <div class="col-12 col-sm-6">-->
+<!--            <div class="form-group">-->
+<!--              <label>Cantón</label>-->
+<!--              <div class="input-group">-->
+<!--                <div class="input-group-prepend">-->
+<!--                  <span class="input-group-text"><i class="fa fa-map-marker"></i></span>-->
+<!--                </div>-->
+<!--                <select name="nombreCanton" id="canton" class="form-control" required>-->
+<!--                  <option value="">Seleccione un cantón</option>-->
+<!--                  <option th:each="canton : ${cantones}"-->
+<!--                          th:value="${canton.id}"-->
+<!--                          th:text="${canton.nombreCanton}">-->
+<!--                  </option>-->
+<!--                </select>-->
+<!--              </div>-->
+<!--            </div>-->
+<!--          </div>-->
+
+<!--          <div class="col-12 col-sm-6">-->
+<!--            <div class="form-group">-->
+<!--              <label>Parroquia</label>-->
+<!--              <div class="input-group">-->
+<!--                <div class="input-group-prepend">-->
+<!--                  <span class="input-group-text"><i class="fa fa-map-pin"></i></span>-->
+<!--                </div>-->
+<!--                <select class="form-control" required>-->
+<!--                  <option value="">Seleccione una parroquia</option>-->
+<!--                  <option th:each="parroquia : ${parroquias}"-->
+<!--                          th:value="${parroquia.id}"-->
+<!--                          th:text="${parroquia.nombreParroquia}">-->
+<!--                  </option>-->
+<!--                </select>-->
+<!--              </div>-->
+<!--            </div>-->
+<!--          </div>-->
+
 
           <!-- Barrio -->
           <div class="col-12 col-sm-6">
@@ -175,21 +234,6 @@
               </div>
             </div>
           </div>
-
-          <div class="col-12 col-sm-6">
-            <div class="form-group">
-              <label>Provincia:</label>
-              <select name="nombreProvincia" id="provincia" class="form-control" required>
-                <option value="">Seleccione una provincia</option>
-                <option th:each="provincia : ${provincias}"
-                        th:value="${provincia.id}"
-                        th:text="${provincia.nombreProvincia}">
-                </option>
-
-              </select>
-            </div>
-          </div>
-
         </div>
       </div>
 

@@ -17,7 +17,9 @@
         <tr th:each="item : ${items}">
           <td th:text="${item.id}"></td>
           <td th:text="${item.observaciones}"></td>
-          <td th:text="${item.paciente.id}"></td>
+          <td th:text="${item.paciente.persona.primerNombre}
+                        + ' ' + ${item.paciente.persona.primerApellido}
+                        + ' ' + ${item.paciente.persona.segundoApellido}"></td>
           <td th:text="${item.estado}"></td>
 <!--          <td th:text="${item.fechaModificacion}"></td>-->
 <!--          <td th:text="${item.idPaciente}"></td>-->

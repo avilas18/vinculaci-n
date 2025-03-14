@@ -1,8 +1,10 @@
 package com.ug.ec.views;
 
 import com.ug.ec.pojos.barrio.BarrioDTO;
+import com.ug.ec.pojos.canton.CantonDTO;
 import com.ug.ec.pojos.nacionalidadetnica.NacionalidadEtnicaDTO;
 import com.ug.ec.pojos.paciente.*;
+import com.ug.ec.pojos.parroquia.ParroquiaDTO;
 import com.ug.ec.pojos.persona.PersonaDTO;
 import com.ug.ec.pojos.provincia.ProvinciaDTO;
 import com.ug.ec.pojos.usuario.UsuarioDTO;
@@ -27,6 +29,10 @@ public class PacienteViewController {
 
     @Autowired
     private ProvinciaService provinciaService;
+    @Autowired
+    private CantonService cantonService;
+    @Autowired
+    private ParroquiaService parroquiaService;
 
     @Autowired
     private UsuarioService usuarioService;
@@ -52,6 +58,13 @@ public class PacienteViewController {
         List<ProvinciaDTO> provincias = provinciaService.getAll();
         model.addAttribute("provincias", provincias);
 
+        // 🔹 Obtener la lista de provincias y enviarla a la vista
+        List<CantonDTO> cantones = cantonService.getAll();
+        model.addAttribute("cantones", cantones);
+
+        // 🔹 Obtener la lista de provincias y enviarla a la vista
+        List<ParroquiaDTO> parroquias = parroquiaService.getAll();
+        model.addAttribute("parroquias", parroquias);
 
         // Obtener la lista de usuarios
         List<UsuarioDTO> usuarios = usuarioService.getAll();

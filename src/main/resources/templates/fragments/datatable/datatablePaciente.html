@@ -30,10 +30,12 @@
           <td th:text="${item.callePrincipal}"></td>
           <td th:text="${item.calleSecundaria}"></td>
           <td th:text="${item.referenciaLugar}"></td>
-          <td th:text="${item.usuario != null ? item.usuario.id : 'Sin usuario'}"></td>
-          <td th:text="${item.persona.id}"></td>
-          <td th:text="${item.nacionalidadEtnica.id}"></td>
-          <td th:text="${item.barrio.id}"></td>
+          <td th:text="${item.usuario != null ? item.usuario.username : 'Sin usuario'}"></td>
+          <td th:text="${item.persona.primerNombre}
+                        + ' ' + ${item.persona.primerApellido}
+                        + ' ' + ${item.persona.segundoApellido}"></td>
+          <td th:text="${item.nacionalidadEtnica.nombreNacionalidadEtnica}"></td>
+          <td th:text="${item.barrio.nombreBarrio}"></td>
           <td>
             <div style="display: flex; gap: 10px;">
               <a href="#" class="btn btn-warning btn-sm editar-paciente"

@@ -20,8 +20,10 @@
           <td th:text="${item.peso}"></td>
           <td th:text="${item.altura}"></td>
           <td th:text="${item.presionArterial}"></td>
-          <td th:text="${item.medico.id}"></td>
-          <td th:text="${item.expediente.id}"></td>
+          <td th:text="${item.medico.persona.primerNombre}
+                        + ' ' + ${item.medico.persona.primerApellido}
+                        + ' ' + ${item.medico.persona.segundoApellido}"></td>
+          <td th:text="${item.expediente.observaciones}"></td>
         </tr>
         </tbody>
       </table>
