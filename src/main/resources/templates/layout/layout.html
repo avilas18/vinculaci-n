@@ -613,6 +613,11 @@
       nombrePueblo: reglaSeleccion,
       nombreCanton: reglaSeleccion,
       estado: reglaSeleccion,
+      lugarNacimiento: reglaSeleccion,
+      usuario: reglaSeleccion,
+      persona: reglaSeleccion,
+      nacionalidadEtnica: reglaSeleccion,
+      barrio: reglaSeleccion,
       institucionSistema: { required: true, minlength: 3, maxlength: 100 },
       establecimientoSalud: { required: true, minlength: 3, maxlength: 100 },
       unicodigo: { required: true, digits: true, minlength: 2, maxlength: 10 },
@@ -623,6 +628,11 @@
       fechaCreacion: { required: true, date: true, maxDate: new Date() },
       fechaAgendamiento: { required: true, date: true, maxDate: new Date() },
       fechaCita: { required: true, date: true, minDate: new Date() },
+      fechaNacimiento: { required: true, date: true, maxDate: new Date() },
+      edad: { required: true, digits: true, min: 0, max: 120, validateAgeWithDOB: true },
+      callePrincipal: { required: true, maxlength: 100 },
+      calleSecundaria:{ required: true, maxlength: 100 },
+      referenciaLugar:{ required: true, maxlength: 100 }
     };
     // Mensajes de validación
     const mensajes = {
@@ -652,6 +662,11 @@
       nombrePueblo: mensajeSeleccion,
       nombreCanton: mensajeSeleccion,
       estado: mensajeSeleccion,
+      lugarNacimiento: mensajeSeleccion,
+      usuario: mensajeSeleccion,
+      persona: mensajeSeleccion,
+      nacionalidadEtnica: mensajeSeleccion,
+      barrio: mensajeSeleccion,
       institucionSistema: { required: "Institución obligatoria.", minlength: "Mínimo 3 caracteres.", maxlength: "Máximo 100 caracteres." },
       establecimientoSalud: { required: "Establecimiento obligatorio.", minlength: "Mínimo 3 caracteres.", maxlength: "Máximo 100 caracteres." },
       unicodigo: { required: "Unicódigo obligatorio.", digits: "Solo números.", minlength: "Mínimo 2 dígitos.", maxlength: "Máximo 10 dígitos." },
@@ -662,6 +677,11 @@
       fechaCreacion: { required: "La fecha de creación es obligatoria.", date: "Por favor, ingrese una fecha válida.", maxDate: "La fecha no puede ser posterior al día de hoy." },
       fechaAgendamiento: { required: "La fecha de agendamiento es obligatoria.", date: "Ingrese una fecha válida.", maxDate: "La fecha no puede ser posterior al día de hoy." },
       fechaCita: { required: "La fecha de la cita es obligatoria.", date: "Ingrese una fecha válida.", minDate: "La fecha debe ser a partir de hoy." },
+      fechaNacimiento: { required: "Ingrese la fecha de nacimiento.", date: "Ingrese una fecha válida.", maxDate: "La fecha no puede ser posterior a hoy." },
+      edad: { required: "Ingrese la edad.", digits: "Solo se permiten números.", min: "Debe ser un número positivo.", max: "Ingrese una edad válida (0-120).", validateAgeWithDOB: "La edad no coincide con la fecha de nacimiento." },
+      callePrincipal: { required: "Ingrese Calle principal", maxlength: "No puede exceder los 100 caracteres" },
+      calleSecundaria: { required: "Ingrese Calle secundaria", maxlength: "No puede exceder los 100 caracteres" },
+      referenciaLugar: { required: "Ingrese referencia", maxlength: "No puede exceder los 100 caracteres" }
     };
 
     $('#Validaciones').validate({
@@ -679,11 +699,6 @@
       return this.optional(element) || inputDate <= maxDate;
     }, "La fecha no puede ser posterior a la fecha actual.");
 
-<!--    jQuery.validator.addMethod("minDate", function(value, element, param) {-->
-<!--      var inputDate = new Date(value);-->
-<!--      var minDate = new Date(param);-->
-<!--      return this.optional(element) || inputDate >= minDate;-->
-<!--    }, "La fecha no puede ser anterior a la fecha actual.");-->
     jQuery.validator.addMethod("minDate", function(value, element) {
         var inputDate = new Date(value);
         var today = new Date();
@@ -702,6 +717,19 @@
     jQuery.validator.addMethod("phoneFormat", function(value, element) {
       return this.optional(element) || /^[0-9]{7,10}$/.test(value);
     }, "Ingrese un número de teléfono válido (7-10 dígitos).");
+
+    jQuery.validator.addMethod("validateAgeWithDOB", function(value, element) {
+      const dob = $("#fechaNacimiento").val();
+      if (!dob) return true;
+      const birthDate = new Date(dob);
+      const today = new Date();
+      let age = today.getFullYear() - birthDate.getFullYear();
+      const monthDiff = today.getMonth() - birthDate.getMonth();
+      if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+        age--;
+      }
+      return parseInt(value, 10) === age;
+    }, "La edad no coincide con la fecha de nacimiento.");
 
     jQuery.validator.addMethod("lettersonly", function(value, element) {
       return this.optional(element) || /^[a-zA-ZÀ-ÿ\s]+$/.test(value);
@@ -956,6 +984,34 @@
     });
 </script>
 
+<script>
+    $(document).on("click", ".editar-paciente", function () {
+        var id = $(this).data("id");
+        var fechaNacimiento = $(this).data("fecha-nacimiento");
+        var lugarNacimiento = $(this).data("lugar-nacimiento");
+        var edad = $(this).data("edad");
+        var callePrincipal = $(this).data("calle-principal");
+        var calleSecundaria = $(this).data("calle-secundaria");
+        var referenciaLugar = $(this).data("referencia-lugar");
+        var usuario = $(this).data("usuario");
+        var persona = $(this).data("persona");
+        var nacionalidadEtnica = $(this).data("nacionalidad-etnica");
+        var barrio = $(this).data("barrio");
+
+        // Rellenar los campos del modal con los datos
+        $("#pacienteId").val(id);
+        $("#pacienteFechaNacimiento").val(fechaNacimiento);
+        $("#pacienteLugarNacimiento").val(lugarNacimiento);
+        $("#pacienteEdad").val(edad);
+        $("#pacienteCallePrincipal").val(callePrincipal);
+        $("#pacienteCalleSecundaria").val(calleSecundaria);
+        $("#pacienteReferenciaLugar").val(referenciaLugar);
+        $("#pacienteUsuario").val(usuario === "Sin usuario" ? "" : usuario);
+        $("#pacientePersona").val(persona);
+        $("#pacienteNacionalidadEtnica").val(nacionalidadEtnica);
+        $("#pacienteBarrio").val(barrio);
+    });
+</script>
 
 <script>
     $(document).on("click", ".editar-establecimiento", function () {

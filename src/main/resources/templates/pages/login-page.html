@@ -16,7 +16,7 @@
 </head>
 <body class="hold-transition login-page">
 <section class="vh-100">
-    <div class="container py-2 h-50">
+    <div class="container py-2 h-100">
         <div class="row d-flex justify-content-center align-items-center h-100">
             <div class="col col-xl-10">
                 <div class="card" style="border-radius: 1rem;">
@@ -69,31 +69,24 @@
                                         </div>
                                     </div>
 
-                                    <!--                                    &lt;!&ndash; Mensaje de error si las credenciales son incorrectas &ndash;&gt;-->
-                                    <!--                                    <div th:if="${error}" class="alert alert-danger mt-3" id="errorMessage">-->
-                                    <!--                                        <span th:text="${error}"></span>-->
-                                    <!--                                    </div>-->
-
-                                    <div class="pt-1 mb-4 text-center pt-1 mb-5 pb-1" >
+                                    <div class="pt-1 mb-4 text-center pt-1 mb-5 pb-1">
                                         <button data-mdb-button-init data-mdb-ripple-init class="btn btn-dark btn-lg btn-block" type="submit">Iniciar sesión</button>
                                     </div>
 
                                     <div class="d-flex align-items-center justify-content-center pb-2">
                                         <p class="mb-0 me-2">¿No tienes una cuenta?</p>
-                                        <button  type="button" data-mdb-button-init data-mdb-ripple-init class="btn btn-outline-danger" >Regístrate</button>
+                                        <button type="button" data-mdb-button-init data-mdb-ripple-init class="btn btn-outline-danger">Regístrate</button>
                                     </div>
                                 </form>
                             </div>
                         </div>
                     </div>
-                    <!--                    aqui va el footer-->
+                    <!-- Footer -->
                     <div class="d-flex flex-column flex-md-row text-center text-md-start justify-content-between py-4 px-4 px-xl-5 bg-primary">
                         <!-- Copyright -->
                         <div class="text-white mb-3 mb-md-0">
                             Copyright © 2020. CAMINANDO JUNTOS.
                         </div>
-                        <!-- Copyright -->
-
                         <!-- Right -->
                         <div class="w-50 d-flex justify-content-between px-0">
                             <a href="https://www.facebook.com/caminandosjuntos.ec/" class="text-white" target="_blank">
@@ -116,7 +109,6 @@
         </div>
     </div>
 </section>
-
 <!-- jQuery -->
 <script th:src="@{/plugins/jquery/jquery.min.js}"></script>
 <!-- Bootstrap 4 -->
