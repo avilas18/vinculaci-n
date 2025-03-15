@@ -1,0 +1,86 @@
+<div th:fragment="modalVerPacientes">
+    <div class="modal fade" id="modalVerPacientes" tabindex="-1" role="dialog" aria-labelledby="verPacienteModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-custom-width" role="document">
+            <div class="modal-content shadow-lg border-0 modal-custom-content">
+                <div class="modal-header bg-info text-white modal-custom-header">
+                    <h6 class="modal-title font-weight-bold modal-custom-title">
+                        <i class="fas fa-user-circle mr-2"></i>Detalles del Paciente
+                    </h6>
+                    <button type="button" class="close text-white modal-custom-close" data-dismiss="modal" aria-label="Cerrar">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-light p-4 modal-custom-body">
+                    <div class="row">
+                        <!-- Columna 1 -->
+                        <div class="col-md-6">
+                            <!-- ID -->
+                            <div class="form-group">
+                                <label class="font-weight-semibold text-muted"><i class="fas fa-id-badge mr-2"></i>ID:</label>
+                                <p id="ver-paciente-id" class="form-control-plaintext border-bottom p-2"></p>
+                            </div>
+                            <!-- Persona -->
+                            <div class="form-group">
+                                <label class="font-weight-semibold text-muted"><i class="fas fa-user mr-2"></i>Persona:</label>
+                                <p id="ver-paciente-persona" class="form-control-plaintext border-bottom p-2"></p>
+                            </div>
+                            <!-- Usuario -->
+                            <div class="form-group">
+                                <label class="font-weight-semibold text-muted"><i class="fas fa-user-circle mr-2"></i>Usuario:</label>
+                                <p id="ver-paciente-usuario" class="form-control-plaintext border-bottom p-2"></p>
+                            </div>
+                            <!-- Nacionalidad Étnica -->
+                            <div class="form-group">
+                                <label class="font-weight-semibold text-muted"><i class="fas fa-flag mr-2"></i>Nacionalidad Étnica:</label>
+                                <p id="ver-paciente-nacionalidad-etnica" class="form-control-plaintext border-bottom p-2"></p>
+                            </div>
+                            <!-- Barrio -->
+                            <div class="form-group">
+                                <label class="font-weight-semibold text-muted"><i class="fas fa-home mr-2"></i>Barrio:</label>
+                                <p id="ver-paciente-barrio" class="form-control-plaintext border-bottom p-2"></p>
+                            </div>
+                            <!-- Referencia del Lugar -->
+                            <div class="form-group">
+                                <label class="font-weight-semibold text-muted"><i class="fas fa-map-signs mr-2"></i>Referencia del Lugar:</label>
+                                <p id="ver-paciente-referencia-lugar" class="form-control-plaintext border-bottom p-2"></p>
+                            </div>
+                        </div>
+                        <!-- Columna 2 -->
+                        <div class="col-md-6">
+                            <!-- Fecha de Nacimiento -->
+                            <div class="form-group">
+                                <label class="font-weight-semibold text-muted"><i class="fas fa-calendar mr-2"></i>Fecha de Nacimiento:</label>
+                                <p id="ver-paciente-fecha-nacimiento" class="form-control-plaintext border-bottom p-2"></p>
+                            </div>
+                            <!-- Lugar de Nacimiento -->
+                            <div class="form-group">
+                                <label class="font-weight-semibold text-muted"><i class="fas fa-map-marker-alt mr-2"></i>Lugar de Nacimiento:</label>
+                                <p id="ver-paciente-lugar-nacimiento" class="form-control-plaintext border-bottom p-2"></p>
+                            </div>
+                            <!-- Edad -->
+                            <div class="form-group">
+                                <label class="font-weight-semibold text-muted"><i class="fas fa-user mr-2"></i>Edad:</label>
+                                <p id="ver-paciente-edad" class="form-control-plaintext border-bottom p-2"></p>
+                            </div>
+                            <!-- Calle Principal -->
+                            <div class="form-group">
+                                <label class="font-weight-semibold text-muted"><i class="fas fa-road mr-2"></i>Calle Principal:</label>
+                                <p id="ver-paciente-calle-principal" class="form-control-plaintext border-bottom p-2"></p>
+                            </div>
+                            <!-- Calle Secundaria -->
+                            <div class="form-group">
+                                <label class="font-weight-semibold text-muted"><i class="fas fa-road mr-2"></i>Calle Secundaria:</label>
+                                <p id="ver-paciente-calle-secundaria" class="form-control-plaintext border-bottom p-2"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light modal-custom-footer">
+                    <button type="button" class="btn btn-outline-danger shadow-sm btn-custom-action" data-dismiss="modal">
+                        <i class="fas fa-times mr-2"></i>Cerrar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

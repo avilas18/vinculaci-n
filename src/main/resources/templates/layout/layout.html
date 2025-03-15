@@ -1119,6 +1119,43 @@
     });
 </script>
 
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // Manejar el clic en el botón "Ver" para pacientes
+      const verBotones = document.querySelectorAll('.ver-paciente');
+      verBotones.forEach(boton => {
+        boton.addEventListener('click', function () {
+          // Obtener los datos del botón
+          const id = this.getAttribute('data-id');
+          const fechaNacimiento = this.getAttribute('data-fecha-nacimiento');
+          const lugarNacimiento = this.getAttribute('data-lugar-nacimiento');
+          const edad = this.getAttribute('data-edad');
+          const callePrincipal = this.getAttribute('data-calle-principal');
+          const calleSecundaria = this.getAttribute('data-calle-secundaria');
+          const referenciaLugar = this.getAttribute('data-referencia-lugar');
+          const usuario = this.getAttribute('data-usuario');
+          const persona = this.getAttribute('data-persona');
+          const nacionalidadEtnica = this.getAttribute('data-nacionalidad-etnica');
+          const barrio = this.getAttribute('data-barrio');
+
+          // Rellenar los campos del modal
+          document.getElementById('ver-paciente-id').textContent = id || 'N/A';
+          document.getElementById('ver-paciente-fecha-nacimiento').textContent = fechaNacimiento || 'N/A';
+          document.getElementById('ver-paciente-lugar-nacimiento').textContent = lugarNacimiento || 'N/A';
+          document.getElementById('ver-paciente-edad').textContent = edad || 'N/A';
+          document.getElementById('ver-paciente-calle-principal').textContent = callePrincipal || 'N/A';
+          document.getElementById('ver-paciente-calle-secundaria').textContent = calleSecundaria || 'N/A';
+          document.getElementById('ver-paciente-referencia-lugar').textContent = referenciaLugar || 'N/A';
+          document.getElementById('ver-paciente-usuario').textContent = usuario === 'Sin usuario' ? 'Sin usuario' : usuario || 'N/A';
+          document.getElementById('ver-paciente-persona').textContent = persona || 'N/A';
+          document.getElementById('ver-paciente-nacionalidad-etnica').textContent = nacionalidadEtnica || 'N/A';
+          document.getElementById('ver-paciente-barrio').textContent = barrio || 'N/A';
+        });
+      });
+    });
+</script>
+
 <script>
     $(document).on("click", ".editar-paciente", function () {
         var id = $(this).data("id");
