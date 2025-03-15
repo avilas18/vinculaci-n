@@ -958,6 +958,40 @@
 </script>
 
 <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // Manejar el clic en el botón "Ver"
+      const verBotones = document.querySelectorAll('.ver-persona');
+      verBotones.forEach(boton => {
+        boton.addEventListener('click', function () {
+          // Obtener los datos del botón
+          const id = this.getAttribute('data-id');
+          const primerApellido = this.getAttribute('data-primer-apellido');
+          const segundoApellido = this.getAttribute('data-segundo-apellido');
+          const primerNombre = this.getAttribute('data-primer-nombre');
+          const segundoNombre = this.getAttribute('data-segundo-nombre');
+          const cedula = this.getAttribute('data-cedula');
+          const telefono = this.getAttribute('data-telefono');
+          const direccion = this.getAttribute('data-direccion');
+          const correoElectronico = this.getAttribute('data-correo-electronico');
+          const estado = this.getAttribute('data-estado');
+
+          // Rellenar los campos del modal
+          document.getElementById('ver-id').textContent = id || 'N/A';
+          document.getElementById('ver-primer-apellido').textContent = primerApellido || 'N/A';
+          document.getElementById('ver-segundo-apellido').textContent = segundoApellido || 'N/A';
+          document.getElementById('ver-primer-nombre').textContent = primerNombre || 'N/A';
+          document.getElementById('ver-segundo-nombre').textContent = segundoNombre || 'N/A';
+          document.getElementById('ver-cedula').textContent = cedula || 'N/A';
+          document.getElementById('ver-telefono').textContent = telefono || 'N/A';
+          document.getElementById('ver-direccion').textContent = direccion || 'N/A';
+          document.getElementById('ver-correo-electronico').textContent = correoElectronico || 'N/A';
+          document.getElementById('ver-estado').textContent = estado || 'N/A';
+        });
+      });
+    });
+</script>
+
+<script>
     $(document).on("click", ".editar-persona", function () {
         var id = $(this).data("id");
         var primerApellido = $(this).data("primer-apellido");
@@ -980,6 +1014,94 @@
         $("#personaDireccion").val(direccion);
         $("#personaCorreoElectronico").val(correoElectronico);
         $("#personaEstado").val(estado);
+    });
+</script>
+
+<!-- Meta tags para CSRF -->
+<meta name="_csrf" th:content="${_csrf.token}" th:if="${_csrf}"/>
+<meta name="_csrf_header" th:content="${_csrf.headerName}" th:if="${_csrf}"/>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const buscarBtn = document.getElementById('buscar-btn');
+
+        buscarBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+
+            const cedula = document.getElementById('cedula').value;
+
+            if (!cedula) {
+                alert('Por favor ingrese una cédula');
+                return;
+            }
+
+            const csrfToken = document.querySelector('meta[name="_csrf"]')?.content;
+            const csrfHeader = document.querySelector('meta[name="_csrf_header"]')?.content;
+
+            fetch('/personas/buscar', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                    [csrfHeader]: csrfToken // Soporte para CSRF
+                },
+                body: 'cedula=' + encodeURIComponent(cedula)
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Error HTTP: ' + response.status);
+                }
+                return response.text();
+            })
+            .then(html => {
+                // Parsear el HTML devuelto
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(html, 'text/html');
+
+
+                const persona = {
+                    primerNombre: doc.querySelector('#primerNombre')?.value || '',
+                    segundoNombre: doc.querySelector('#segundoNombre')?.value || '',
+                    primerApellido: doc.querySelector('#primerApellido')?.value || '',
+                    segundoApellido: doc.querySelector('#segundoApellido')?.value || '',
+                    correoElectronico: doc.querySelector('#correoElectronico')?.value || '',
+                    telefono: doc.querySelector('#telefono')?.value || '',
+                    direccion: doc.querySelector('#direccion')?.value || '',
+                    estado: doc.querySelector('#estado')?.value || ''
+                };
+
+                // Verificar si se encontraron datos
+                if (!persona.primerNombre && !persona.primerApellido) {
+                    alert('No se encontró persona con esa cédula');
+                    limpiarCampos();
+                } else {
+                    // Rellenar los campos en el modal
+                    document.getElementById('primerNombre').value = persona.primerNombre;
+                    document.getElementById('segundoNombre').value = persona.segundoNombre;
+                    document.getElementById('primerApellido').value = persona.primerApellido;
+                    document.getElementById('segundoApellido').value = persona.segundoApellido;
+                    document.getElementById('correoElectronico').value = persona.correoElectronico;
+                    document.getElementById('telefono').value = persona.telefono;
+                    document.getElementById('direccion').value = persona.direccion;
+                    document.getElementById('estado').value = persona.estado;
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Ocurrió un error al buscar la persona: ' + error.message);
+                limpiarCampos();
+            });
+        });
+
+        function limpiarCampos() {
+            document.getElementById('primerNombre').value = '';
+            document.getElementById('segundoNombre').value = '';
+            document.getElementById('primerApellido').value = '';
+            document.getElementById('segundoApellido').value = '';
+            document.getElementById('correoElectronico').value = '';
+            document.getElementById('telefono').value = '';
+            document.getElementById('direccion').value = '';
+            document.getElementById('estado').value = '';
+        }
     });
 </script>
 
@@ -1102,92 +1224,6 @@
       }
     });
 </script>
-<!-- Meta tags para CSRF -->
-<meta name="_csrf" th:content="${_csrf.token}" th:if="${_csrf}"/>
-<meta name="_csrf_header" th:content="${_csrf.headerName}" th:if="${_csrf}"/>
 
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const buscarBtn = document.getElementById('buscar-btn');
-
-        buscarBtn.addEventListener('click', function(e) {
-            e.preventDefault();
-
-            const cedula = document.getElementById('cedula').value;
-
-            if (!cedula) {
-                alert('Por favor ingrese una cédula');
-                return;
-            }
-
-            const csrfToken = document.querySelector('meta[name="_csrf"]')?.content;
-            const csrfHeader = document.querySelector('meta[name="_csrf_header"]')?.content;
-
-            fetch('/personas/buscar', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded',
-                    [csrfHeader]: csrfToken // Soporte para CSRF
-                },
-                body: 'cedula=' + encodeURIComponent(cedula)
-            })
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error('Error HTTP: ' + response.status);
-                }
-                return response.text();
-            })
-            .then(html => {
-                // Parsear el HTML devuelto
-                const parser = new DOMParser();
-                const doc = parser.parseFromString(html, 'text/html');
-
-
-                const persona = {
-                    primerNombre: doc.querySelector('#primerNombre')?.value || '',
-                    segundoNombre: doc.querySelector('#segundoNombre')?.value || '',
-                    primerApellido: doc.querySelector('#primerApellido')?.value || '',
-                    segundoApellido: doc.querySelector('#segundoApellido')?.value || '',
-                    correoElectronico: doc.querySelector('#correoElectronico')?.value || '',
-                    telefono: doc.querySelector('#telefono')?.value || '',
-                    direccion: doc.querySelector('#direccion')?.value || '',
-                    estado: doc.querySelector('#estado')?.value || ''
-                };
-
-                // Verificar si se encontraron datos
-                if (!persona.primerNombre && !persona.primerApellido) {
-                    alert('No se encontró persona con esa cédula');
-                    limpiarCampos();
-                } else {
-                    // Rellenar los campos en el modal
-                    document.getElementById('primerNombre').value = persona.primerNombre;
-                    document.getElementById('segundoNombre').value = persona.segundoNombre;
-                    document.getElementById('primerApellido').value = persona.primerApellido;
-                    document.getElementById('segundoApellido').value = persona.segundoApellido;
-                    document.getElementById('correoElectronico').value = persona.correoElectronico;
-                    document.getElementById('telefono').value = persona.telefono;
-                    document.getElementById('direccion').value = persona.direccion;
-                    document.getElementById('estado').value = persona.estado;
-                }
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                alert('Ocurrió un error al buscar la persona: ' + error.message);
-                limpiarCampos();
-            });
-        });
-
-        function limpiarCampos() {
-            document.getElementById('primerNombre').value = '';
-            document.getElementById('segundoNombre').value = '';
-            document.getElementById('primerApellido').value = '';
-            document.getElementById('segundoApellido').value = '';
-            document.getElementById('correoElectronico').value = '';
-            document.getElementById('telefono').value = '';
-            document.getElementById('direccion').value = '';
-            document.getElementById('estado').value = '';
-        }
-    });
-</script>
 </body>
 </html>
