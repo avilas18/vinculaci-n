@@ -733,6 +733,7 @@
       return this.optional(element) || /^[a-zA-ZÀ-ÿ\s]+$/.test(value);
     }, "Solo se permiten letras.");
 
+    //permite ver las validaciones cuando estan en Foco
     $('#Validaciones input, #Validaciones select, #Validaciones textarea').on('focusin', function () {
       $(this).valid();
     });
