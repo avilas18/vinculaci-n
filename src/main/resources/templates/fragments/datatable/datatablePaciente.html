@@ -3,9 +3,9 @@
   <div class="card">
     <div class="card-header">
       <h3 class="card-title" th:text="${title}"></h3>
-      <a th:href="@{/pacientes/formPacientes}" class="btn btn-info float-right">
+      <button type="button" class="btn btn-info float-right" data-toggle="modal" data-target="#pacienteformModal">
         <i class="fas fa-plus"></i> Nuevo
-      </a>
+      </button>
     </div>
     <div class="card-body">
       <div th:if="${mensaje}" class="alert"
@@ -38,6 +38,23 @@
 <!--          <td th:text="${item.referenciaLugar}"></td>-->
           <td>
             <div style="display: flex; gap: 10px;">
+              <!-- Botón Ver -->
+              <a href="#" class="btn btn-info btn-sm ver-paciente"
+                 th:data-id="${item.id}"
+                 th:data-fecha-nacimiento="${item.fechaNacimiento}"
+                 th:data-lugar-nacimiento="${item.lugarNacimiento}"
+                 th:data-edad="${item.edad}"
+                 th:data-calle-principal="${item.callePrincipal}"
+                 th:data-calle-secundaria="${item.calleSecundaria}"
+                 th:data-referencia-lugar="${item.referenciaLugar}"
+                 th:data-usuario="${item.usuario != null ? item.usuario.id : 'Sin usuario'}"
+                 th:data-persona="${item.persona.id}"
+                 th:data-nacionalidad-etnica="${item.nacionalidadEtnica.id}"
+                 th:data-barrio="${item.barrio.id}"
+                 data-toggle="modal" data-target="#modalVerPacientes">
+                <i class="fas fa-eye"></i>
+              </a>
+
               <a href="#" class="btn btn-warning btn-sm editar-paciente"
                  th:data-id="${item.id}"
                  th:data-fecha-nacimiento="${item.fechaNacimiento}"
@@ -67,5 +84,6 @@
       </table>
     </div>
   </div>
+</div><div th:replace="fragments/modals/pacientes/modalformPacientes :: modalformPacientes"></div>
   <div th:replace="fragments/modals/pacientes/modalsUpdatePaciente :: modalsUpdatePaciente"></div>
 </div>
