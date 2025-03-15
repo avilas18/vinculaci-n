@@ -24,11 +24,15 @@
         </thead>
         <tbody>
         <tr th:each="item : ${items}">
-          <td th:text="${item.id}"></td>
-          <td th:text="${item.primerApellido}"></td>
-          <td th:text="${item.segundoApellido}"></td>
-          <td th:text="${item.primerNombre}"></td>
-          <td th:text="${item.segundoNombre}"></td>
+<!--          <td th:text="${item.id}"></td>-->
+          <td th:text="${item.primerApellido}
+                        + ' ' + ${item.segundoApellido}
+                        + ' ' + ${item.primerNombre}
+                        + ' ' + ${item.segundoNombre}"></td>
+ <!--          <td th:text="${item.primerApellido}"></td>-->
+<!--          <td th:text="${item.segundoApellido}"></td>-->
+<!--          <td th:text="${item.primerNombre}"></td>-->
+<!--          <td th:text="${item.segundoNombre}"></td>-->
           <td th:text="${item.cedula}"></td>
           <td th:text="${item.telefono}"></td>
           <td th:text="${item.direccion}"></td>

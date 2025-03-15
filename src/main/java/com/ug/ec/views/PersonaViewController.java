@@ -43,8 +43,7 @@ public class PersonaViewController {
         model.addAttribute("headerTitle", "Consultar Personas");
 
         // Cabeceras de la tabla
-        List<String> headers = List.of("ID", "Primer Apellido", "Segundo Apellido", "Primer Nombre", "Segundo Nombre",
-                "Cédula", "Teléfono", "Dirección", "Correo Electrónico", "Estado");
+        List<String> headers = List.of("Nombre completo", "Cédula", "Teléfono", "Dirección", "Correo Electrónico", "Estado");
 
 
         List<PersonaDTO> personas = clientService.getAll();
