@@ -34,8 +34,6 @@
           <td th:text="${item.lugarNacimiento}"></td>
           <td th:text="${#lists.isEmpty(item.contactos) ? 'Sin contacto' : item.contactos.iterator().next().parentezco}"></td>
           <td th:text="${#lists.isEmpty(item.expedientes) ? 'Sin expediente' : item.expedientes.iterator().next().observaciones}"></td>
-          <!--          <td th:text="${item.calleSecundaria}"></td>-->
-<!--          <td th:text="${item.referenciaLugar}"></td>-->
           <td>
             <div style="display: flex; gap: 10px;">
               <!-- Botón Ver -->
@@ -54,7 +52,7 @@
                  data-toggle="modal" data-target="#modalVerPacientes">
                 <i class="fas fa-eye"></i>
               </a>
-
+              <!-- Botón Editar -->
               <a href="#" class="btn btn-warning btn-sm editar-paciente"
                  th:data-id="${item.id}"
                  th:data-fecha-nacimiento="${item.fechaNacimiento}"
@@ -70,7 +68,7 @@
                  data-toggle="modal" data-target="#pacienteModal">
                 <i class="fas fa-edit"></i>
               </a>
-
+              <!-- Formulario para eliminar paciente -->
               <form th:action="@{/pacientes/eliminar/{id}(id=${item.id})}" method="post" onsubmit="return confirm('¿Estás seguro de eliminar este registro?');">
                 <input type="hidden" name="_method" value="delete"/>
                 <button type="submit" class="btn btn-danger btn-sm">
@@ -84,6 +82,6 @@
       </table>
     </div>
   </div>
-</div><div th:replace="fragments/modals/pacientes/modalformPacientes :: modalformPacientes"></div>
+  <div th:replace="fragments/modals/pacientes/modalformPacientes :: modalformPacientes"></div>
   <div th:replace="fragments/modals/pacientes/modalsUpdatePaciente :: modalsUpdatePaciente"></div>
 </div>
