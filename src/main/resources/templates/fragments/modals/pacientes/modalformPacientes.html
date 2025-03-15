@@ -35,7 +35,8 @@
                     <span class="input-group-text input-custom-text"><i class="fas fa-user-circle"></i></span>
                     <select class="form-control input-custom-field" id="usuario" name="usuario" required>
                       <option value="">Seleccione un usuario</option>
-                      <option th:each="usuario : ${usuarios}" th:value="${usuario.id}" th:text="${usuario.username}"></option>
+                      <option th:each="usuario : ${usuarios}" th:value="${usuario.id}"
+                              th:text="${usuario.username}"></option>
                     </select>
                   </div>
                 </div>
@@ -157,7 +158,8 @@
                     <span class="input-group-text input-custom-text"><i class="fas fa-home"></i></span>
                     <select class="form-control input-custom-field" id="barrio" name="barrio" required>
                       <option value="">Seleccione un barrio</option>
-                      <option th:each="barrio : ${barrios}" th:value="${barrio.id}" th:text="${barrio.nombreBarrio}"></option>
+                      <option th:each="barrio : ${barrios}" th:value="${barrio.id}"
+                              th:text="${barrio.nombreBarrio}"></option>
                     </select>
                   </div>
                 </div>
