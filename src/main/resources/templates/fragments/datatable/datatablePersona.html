@@ -3,9 +3,9 @@
   <div class="card">
     <div class="card-header">
       <h3 class="card-title" th:text="${title}"></h3>
-      <a th:href="@{/personas/form}" class="btn btn-info float-right">
+      <button type="button" class="btn btn-info float-right" data-toggle="modal" data-target="#personaformModal">
         <i class="fas fa-plus"></i> Nuevo
-      </a>
+      </button>
     </div>
     <div class="card-body">
       <!-- Mostrar mensajes de éxito o error -->
@@ -66,5 +66,6 @@
       </table>
     </div>
   </div>
+  <div th:replace="fragments/form/personaform :: personaform"></div>
   <div th:replace="fragments/modals/modalsUpdatePersona :: modalsUpdatePersona"></div>
 </div>

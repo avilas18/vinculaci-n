@@ -1,128 +1,134 @@
-<div th:fragment="personaform" style="max-width: 980px; margin: 0 auto;">
-    <!-- Formulario para buscar por ID -->
+<div th:fragment="personaform">
+    <!-- Modal -->
+    <div class="modal fade" id="personaformModal" tabindex="-1" role="dialog" aria-labelledby="personaModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-custom-width">
+            <div class="modal-content modal-custom-content">
+                <form th:action="@{/personas/guardar}" method="POST" id="Validaciones">
+                    <div class="modal-header bg-info text-white modal-custom-header">
+                        <h5 class="modal-title modal-custom-title" id="personaModalLabel">INFORMACIÓN GENERAL</h5>
+                        <button type="button" class="close modal-custom-close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">×</span>
+                        </button>
+                    </div>
 
-    <form th:action="@{/personas/guardar}" method="POST" id="Validaciones">
-        <div class="card card-info">
-            <div class="card-header">
-                <h3 class="card-title">INFORMACIÓN GENERAL</h3>
-                <div class="card-tools">
-                    <button type="button" class="btn btn-tool" data-card-widget="collapse">
-                        <i class="fas fa-minus"></i>
-                    </button>
-                </div>
-            </div>
-            <!-- /.card-header -->
-            <div class="card-body">
-                <div class="row">
-                    <div id="buscar-form" th:action="@{/personas/buscar}" method="POST" class="col-md-6">
-                        <div class="form-group">
-                            <label for="cedula">Cédula Identidad</label>
-                            <div class="input-group">
-                                <span class="input-group-text"><i class="fas fa-user"></i></span>
-                                <input id="cedula" name="cedula" class="form-control" type="text"
-                                       placeholder="Ingresar la cédula" th:value="${persona?.cedula}" required>
-                                <button type="button" class="btn btn-info" id="buscar-btn">
-                                    <i class="fas fa-search"></i> Buscar
-                                </button>
+                    <div class="modal-body modal-custom-body">
+                        <div class="row">
+                            <div id="buscar-form" th:action="@{/personas/buscar}" method="POST" class="col-md-6">
+                                <div class="form-group">
+                                    <label for="cedula" class="form-custom-label">Cédula Identidad</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-custom-text"><i class="fas fa-user"></i></span>
+                                        <input id="cedula" name="cedula" class="form-control input-custom-field" type="text"
+                                               placeholder="Ingresar la cédula" th:value="${persona?.cedula}" required>
+                                        <button type="button" class="btn btn-info btn-custom-search" id="buscar-btn">
+                                            <i class="fas fa-search"></i> Buscar
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="primerNombre" class="form-custom-label">Primer Nombre</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-custom-text"><i class="fas fa-user"></i></span>
+                                        <input id="primerNombre" name="primerNombre" class="form-control input-custom-field" type="text"
+                                               placeholder="Ingresar primer nombre" th:value="${persona?.primerNombre}" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="primerApellido" class="form-custom-label">Apellido Paterno</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-custom-text"><i class="fas fa-user"></i></span>
+                                        <input id="primerApellido" name="primerApellido" class="form-control input-custom-field" type="text"
+                                               placeholder="Ingresar apellido paterno" th:value="${persona?.primerApellido}" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="segundoNombre" class="form-custom-label">Segundo Nombre</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-custom-text"><i class="fas fa-user"></i></span>
+                                        <input id="segundoNombre" name="segundoNombre" class="form-control input-custom-field" type="text"
+                                               placeholder="Ingresar segundo nombre" th:value="${persona?.segundoNombre}" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="segundoApellido" class="form-custom-label">Apellido Materno</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-custom-text"><i class="fas fa-user"></i></span>
+                                        <input id="segundoApellido" name="segundoApellido" class="form-control input-custom-field" type="text"
+                                               placeholder="Ingresar apellido materno" th:value="${persona?.segundoApellido}" required>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="col-md-6">
-                        <!-- Campo adicional si lo necesitas -->
-                    </div>
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label for="primerNombre">Primer Nombre</label>
-                            <div class="input-group">
-                                <span class="input-group-text"><i class="fas fa-user"></i></span>
-                                <input id="primerNombre" name="primerNombre" class="form-control" type="text"
-                                       placeholder="Ingresar primer nombre" th:value="${persona?.primerNombre}" required>                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label for="primerApellido">Apellido Paterno</label>
-                            <div class="input-group">
-                                <span class="input-group-text"><i class="fas fa-user"></i></span>
 
-                                <input id="primerApellido" name="primerApellido" class="form-control" type="text"
-                                       placeholder="Ingresar apellido paterno" th:value="${persona?.primerApellido}" required>                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label for="segundoNombre">Segundo Nombre</label>
-                            <div class="input-group">
-                                <span class="input-group-text"><i class="fas fa-user"></i></span>
-                                <input id="segundoNombre" name="segundoNombre" class="form-control" type="text"
-                                       placeholder="Ingresar segundo nombre" th:value="${persona?.segundoNombre}" required>                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label for="segundoApellido">Apellido Materno</label>
-                            <div class="input-group">
-                                <span class="input-group-text"><i class="fas fa-user"></i></span>
-                                <input id="segundoApellido" name="segundoApellido" class="form-control" type="text"
-                                       placeholder="Ingresar apellido materno" th:value="${persona?.segundoApellido}" required>
+                        <div class="row">
+                            <div class="col-12 col-sm-6">
+                                <div class="form-group">
+                                    <label for="correoElectronico" class="form-custom-label">Correo Electrónico</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-custom-text"><i class="fas fa-envelope"></i></span>
+                                        <input id="correoElectronico" name="correoElectronico" type="email" class="form-control input-custom-field"
+                                               placeholder="Ingresar correo electrónico" th:value="${persona?.correoElectronico}" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-sm-6">
+                                <div class="form-group">
+                                    <label for="telefono" class="form-custom-label">Teléfono</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-custom-text"><i class="fas fa-phone"></i></span>
+                                        <input id="telefono" name="telefono" class="form-control input-custom-field" type="text"
+                                               placeholder="Ingresar teléfono" th:value="${persona?.telefono}" required>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                </div>
 
-                <div class="row">
-                    <div class="col-12 col-sm-6">
-                        <div class="form-group">
-                            <label for="correoElectronico">Correo Electrónico</label>
-                            <div class="input-group">
-                                <span class="input-group-text"><i class="fas fa-envelope"></i></span>
-                                <input id="correoElectronico" name="correoElectronico" type="email" class="form-control" placeholder="Ingresar correo electrónico" th:value="${persona?.correoElectronico}"required>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label for="direccion" class="form-custom-label">Dirección General</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-custom-text"><i class="fas fa-map-marker-alt"></i></span>
+                                        <input id="direccion" name="direccion" class="form-control input-custom-field" type="text"
+                                               placeholder="Ingresar dirección" th:value="${persona?.direccion}" required>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="col-12 col-sm-6">
-                        <div class="form-group">
-                            <label for="telefono">Teléfono</label>
+
+                        <div class="form-group mb-3">
+                            <label for="estado" class="form-custom-label">Estado Civil</label>
                             <div class="input-group">
-                                <span class="input-group-text"><i class="fas fa-phone"></i></span>
-                                <input id="telefono" name="telefono" class="form-control" type="text" placeholder="Ingresar teléfono" th:value="${persona?.telefono}"required>
+                                <span class="input-group-text input-custom-text"><i class="fas fa-info-circle"></i></span>
+                                <select class="form-control input-custom-field" id="estado" name="estado">
+                                    <option value="" disabled selected>Seleccione un estado civil</option>
+                                    <option value="C" th:selected="${'C' == persona?.estado}">Casado/a</option>
+                                    <option value="V" th:selected="${'V' == persona?.estado}">Viudo/a</option>
+                                    <option value="D" th:selected="${'D' == persona?.estado}">Divorciado/a</option>
+                                    <option value="U" th:selected="${'U' == persona?.estado}">Unión Libre</option>
+                                </select>
                             </div>
                         </div>
+
                     </div>
-                </div>
 
-                <div class="row">
-                    <div class="col-md-12">
-                        <div class="form-group">
-                            <label for="direccion">Dirección General</label>
-                            <div class="input-group">
-                                <span class="input-group-text"><i class="fas fa-map-marker-alt"></i></span>
-                                <input id="direccion" name="direccion" class="form-control" type="text" placeholder="Ingresar dirección" th:value="${persona?.direccion}"required>
-                            </div>
-                        </div>
+                    <div class="modal-footer modal-custom-footer">
+                        <button type="submit" class="btn btn-info btn-custom-action" id="guardarBtn">
+                            <i class="fas fa-save"></i> Guardar
+                        </button>
+                        <button type="reset" class="btn btn-danger btn-custom-action" data-dismiss="modal">
+                            <i class="fas fa-times"></i> Cancelar
+                        </button>
                     </div>
-                </div>
-
-                <div class="form-group mb-3">
-                    <label for="estado">Estado Civil</label>
-                    <div class="input-group">
-                        <span class="input-group-text"><i class="fas fa-info-circle"></i></span>
-                        <select class="form-control" id="estado" name="estado">
-                            <option value="" disabled selected>Seleccione un estado</option>
-                            <option value="A" th:selected="${'A' == persona?.estado}">Activo</option>
-                            <option value="P" th:selected="${'P' == persona?.estado}">Pendiente</option>
-                        </select>
-                    </div>
-                </div>
-
-
-
-            </div>
-
-            <div class="card-footer">
-                <button type="submit" class="btn btn-info" id="guardarBtn">
-                    <i class="fas fa-save"></i> Guardar
-                </button>
-                <button type="reset" class="btn btn-danger float-right">
-                    <i class="fas fa-times"></i> Cancelar
-                </button>
+                </form>
             </div>
         </div>
-    </form>
+    </div>
 </div>
