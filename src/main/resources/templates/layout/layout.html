@@ -933,6 +933,15 @@
 </script>
 
 <script>
+    $('#fechaAdmision').datetimepicker({
+  format: 'YYYY-MM-DD HH:mm',  // El formato de fecha y hora
+  useCurrent: false
+});
+
+</script>
+
+///ESTE SCRIPT ES DE PERSONA AL GUARDAR
+<script>
     document.getElementById("guardarBtn").addEventListener("click", function() {
         // Obtener los valores de los campos
         let cedula = document.getElementById("cedula").value;
@@ -970,6 +979,8 @@
         }
     });
 </script>
+
+
 
 <script>
     document.addEventListener('DOMContentLoaded', function () {
@@ -1119,6 +1130,47 @@
     });
 </script>
 
+///ESTE SCRIPT ES DE PACIENTES AL GUARDAR
+<script>
+    document.getElementById("guardarBtn").addEventListener("click", function(event) {
+        // Prevenir el envío automático del formulario
+        event.preventDefault();
+
+        // Obtener los valores de los campos
+        let persona = document.getElementById("persona").value;
+        let usuario = document.getElementById("usuario").value;
+        let nacionalidadEtnica = document.getElementById("nacionalidadEtnica").value;
+        let fechaNacimiento = document.getElementById("reservationdate").querySelector("input").value;
+        let lugarNacimiento = document.getElementById("lugarNacimiento").value;
+        let edad = document.getElementById("edad").value;
+        let callePrincipal = document.getElementById("callePrincipal").value;
+        let barrio = document.getElementById("barrio").value;
+
+        // Verificar si todos los campos obligatorios están llenos
+        if (persona.trim() === "" || usuario.trim() === "" || nacionalidadEtnica.trim() === "" ||
+            fechaNacimiento.trim() === "" || lugarNacimiento.trim() === "" || edad.trim() === "" ||
+            callePrincipal.trim() === "" || barrio.trim() === "") {
+            Swal.fire({
+                title: "Error",
+                text: "Por favor llene todos los campos obligatorios",
+                icon: "error",
+                confirmButtonText: "Aceptar"
+            });
+        } else {
+            Swal.fire({
+                title: "¡Éxito!",
+                text: "Se registró el paciente correctamente",
+                icon: "success",
+                confirmButtonText: "Aceptar"
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Enviar el formulario después de la alerta
+                    document.getElementById("Validaciones").submit();
+                }
+            });
+        }
+    });
+</script>
 
 <script>
     document.addEventListener('DOMContentLoaded', function () {
@@ -1250,15 +1302,9 @@
         $("#nombrePueblo").val(nombrePueblo);
     });
 </script>
-<script>
-    $('#fechaAdmision').datetimepicker({
-  format: 'YYYY-MM-DD HH:mm',  // El formato de fecha y hora
-  useCurrent: false
-});
-
-</script>
 
 
+// ALERTAS PARA LAS TABLAS (ACTUALIZAR Y ELIMINAR)
 <script>
     document.addEventListener("DOMContentLoaded", function() {
       var alerta = document.getElementById("alerta");
