@@ -40,6 +40,21 @@
           <td th:text="${item.estado}"></td>
           <td>
             <div style="display: flex; gap: 10px;">
+              <!-- Botón Ver -->
+              <a href="#" class="btn btn-info btn-sm ver-persona"
+                 th:data-id="${item.id}"
+                 th:data-primer-apellido="${item.primerApellido}"
+                 th:data-segundo-apellido="${item.segundoApellido}"
+                 th:data-primer-nombre="${item.primerNombre}"
+                 th:data-segundo-nombre="${item.segundoNombre}"
+                 th:data-cedula="${item.cedula}"
+                 th:data-telefono="${item.telefono}"
+                 th:data-direccion="${item.direccion}"
+                 th:data-correo-electronico="${item.correoElectronico}"
+                 th:data-estado="${item.estado}"
+                 data-toggle="modal" data-target="#modalVerPersonas">
+                <i class="fas fa-eye"></i>
+              </a>
               <!-- Botón Editar -->
               <a href="#" class="btn btn-warning btn-sm editar-persona"
                  th:data-id="${item.id}"
@@ -71,5 +86,6 @@
     </div>
   </div>
   <div th:replace="fragments/form/personaform :: personaform"></div>
-  <div th:replace="fragments/modals/modalsUpdatePersona :: modalsUpdatePersona"></div>
+  <div th:replace="fragments/modals/personas/modalVerPersonas :: modalVerPersonas"></div>
+  <div th:replace="fragments/modals/personas/modalsUpdatePersona :: modalsUpdatePersona"></div>
 </div>
