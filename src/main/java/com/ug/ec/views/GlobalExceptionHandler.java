@@ -17,7 +17,7 @@ public class GlobalExceptionHandler {
     @ResponseStatus(HttpStatus.UNAUTHORIZED)  // Status 401
     public String handleJWTExpirationException(RuntimeException ex, Model model) {
         logger.error("JWT Expired: " + ex.getMessage());
-        model.addAttribute("message", "Tu sesión ha caducado. Por favor, vuelve a iniciar sesión.");
+        model.addAttribute("toastMessage", "Tu sesión ha caducado. Por favor, vuelve a iniciar sesión.");
         return "pages/login-page"; // Redirige al login con mensaje
     }
 
