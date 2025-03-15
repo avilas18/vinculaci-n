@@ -94,16 +94,25 @@ public class PacienteViewController {
         model.addAttribute("title", "Pacientes");
         model.addAttribute("headerTitle", "Consultar Pacientes");
 
-        // Cabeceras de la tabla
+
         List<String> headers = List.of("Cedula", "Paciente", "Usuario", "Edad","Origen Étnico","Fecha Nacimiento",
                 "Lugar Nacimiento", "Parentezco", "Observaciones");
 
-        // Obtener datos del API
+
         List<PacienteDTO> pacientes = clientService.getAll();
 
-        // Agregar los datos al modelo
+
         model.addAttribute("headers", headers);
         model.addAttribute("rows", pacientes);
+
+
+        model.addAttribute("personas", personaService.getAll());
+        model.addAttribute("usuarios", usuarioService.getAll());
+        model.addAttribute("nacionalidadesEtnicas", nacionalidadEtnicaService.getAll());
+        model.addAttribute("barrios", barrioService.getAll());
+        model.addAttribute("provincias", provinciaService.getAll());
+        model.addAttribute("cantones", cantonService.getAll());
+        model.addAttribute("parroquias", parroquiaService.getAll());
 
         return "layout/layout";
     }

@@ -60,10 +60,13 @@
               <!-- Fecha de Nacimiento -->
               <div class="col-12 col-sm-6">
                 <div class="form-group">
-                  <label for="fechaNacimiento" class="form-custom-label">Fecha de Nacimiento</label>
+                  <label>Fecha de Nacimiento:</label>
                   <div class="input-group date" id="reservationdate" data-target-input="nearest">
-                    <span class="input-group-text input-custom-text"><i class="fas fa-calendar"></i></span>
-                    <input type="text" class="form-control input-custom-field datetimepicker-input" name="fechaNacimiento"
+                    <div class="input-group-append" data-target="#reservationdate"
+                         data-toggle="datetimepicker">
+                      <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                    </div>
+                    <input type="text" class="form-control datetimepicker-input" name="fechaNacimiento"
                            data-target="#reservationdate" required />
                   </div>
                 </div>
