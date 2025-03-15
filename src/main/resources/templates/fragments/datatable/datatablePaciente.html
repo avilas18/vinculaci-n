@@ -23,19 +23,19 @@
         </thead>
         <tbody>
         <tr th:each="item : ${items}">
-          <td th:text="${item.id}"></td>
-          <td th:text="${item.fechaNacimiento}"></td>
-          <td th:text="${item.lugarNacimiento}"></td>
-          <td th:text="${item.edad}"></td>
-          <td th:text="${item.callePrincipal}"></td>
-          <td th:text="${item.calleSecundaria}"></td>
-          <td th:text="${item.referenciaLugar}"></td>
-          <td th:text="${item.usuario != null ? item.usuario.username : 'Sin usuario'}"></td>
+          <td th:text="${item.persona.cedula}"></td>
           <td th:text="${item.persona.primerNombre}
                         + ' ' + ${item.persona.primerApellido}
                         + ' ' + ${item.persona.segundoApellido}"></td>
+          <td th:text="${item.usuario != null ? item.usuario.username : 'Sin usuario'}"></td>
+          <td th:text="${item.edad}"></td>
           <td th:text="${item.nacionalidadEtnica.nombreNacionalidadEtnica}"></td>
-          <td th:text="${item.barrio.nombreBarrio}"></td>
+          <td th:text="${item.fechaNacimiento}"></td>
+          <td th:text="${item.lugarNacimiento}"></td>
+          <td th:text="${#lists.isEmpty(item.contactos) ? 'Sin contacto' : item.contactos.iterator().next().parentezco}"></td>
+          <td th:text="${#lists.isEmpty(item.expedientes) ? 'Sin expediente' : item.expedientes.iterator().next().observaciones}"></td>
+          <!--          <td th:text="${item.calleSecundaria}"></td>-->
+<!--          <td th:text="${item.referenciaLugar}"></td>-->
           <td>
             <div style="display: flex; gap: 10px;">
               <a href="#" class="btn btn-warning btn-sm editar-paciente"
