@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Caminando Juntos</title>
     <link rel="stylesheet" th:href="@{/dist/css/adminlte.min.css}">
+    <link rel="stylesheet" th:href="@{/css/estilos-modal.css}" href="/css/estilos-modal.css">
     <!-- -->
     <!-- Google Font: Source Sans Pro -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
@@ -1100,24 +1101,91 @@
         }, 3000);
       }
     });
+</script>
+<!-- Meta tags para CSRF -->
+<meta name="_csrf" th:content="${_csrf.token}" th:if="${_csrf}"/>
+<meta name="_csrf_header" th:content="${_csrf.headerName}" th:if="${_csrf}"/>
 
-    document.getElementById("buscar-btn").addEventListener("click", function() {
-        let cedula = document.getElementById("cedula").value;
-        if (cedula.trim() !== "") {
-            let form = document.createElement("form");
-            form.method = "POST";
-            form.action = "/personas/buscar";
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const buscarBtn = document.getElementById('buscar-btn');
 
-            let input = document.createElement("input");
-            input.type = "hidden";
-            input.name = "cedula";
-            input.value = cedula;
+        buscarBtn.addEventListener('click', function(e) {
+            e.preventDefault();
 
-            form.appendChild(input);
-            document.body.appendChild(form);
-            form.submit();
-        } else {
-            alert("Por favor, ingrese una cédula.");
+            const cedula = document.getElementById('cedula').value;
+
+            if (!cedula) {
+                alert('Por favor ingrese una cédula');
+                return;
+            }
+
+            const csrfToken = document.querySelector('meta[name="_csrf"]')?.content;
+            const csrfHeader = document.querySelector('meta[name="_csrf_header"]')?.content;
+
+            fetch('/personas/buscar', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                    [csrfHeader]: csrfToken // Soporte para CSRF
+                },
+                body: 'cedula=' + encodeURIComponent(cedula)
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Error HTTP: ' + response.status);
+                }
+                return response.text();
+            })
+            .then(html => {
+                // Parsear el HTML devuelto
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(html, 'text/html');
+
+
+                const persona = {
+                    primerNombre: doc.querySelector('#primerNombre')?.value || '',
+                    segundoNombre: doc.querySelector('#segundoNombre')?.value || '',
+                    primerApellido: doc.querySelector('#primerApellido')?.value || '',
+                    segundoApellido: doc.querySelector('#segundoApellido')?.value || '',
+                    correoElectronico: doc.querySelector('#correoElectronico')?.value || '',
+                    telefono: doc.querySelector('#telefono')?.value || '',
+                    direccion: doc.querySelector('#direccion')?.value || '',
+                    estado: doc.querySelector('#estado')?.value || ''
+                };
+
+                // Verificar si se encontraron datos
+                if (!persona.primerNombre && !persona.primerApellido) {
+                    alert('No se encontró persona con esa cédula');
+                    limpiarCampos();
+                } else {
+                    // Rellenar los campos en el modal
+                    document.getElementById('primerNombre').value = persona.primerNombre;
+                    document.getElementById('segundoNombre').value = persona.segundoNombre;
+                    document.getElementById('primerApellido').value = persona.primerApellido;
+                    document.getElementById('segundoApellido').value = persona.segundoApellido;
+                    document.getElementById('correoElectronico').value = persona.correoElectronico;
+                    document.getElementById('telefono').value = persona.telefono;
+                    document.getElementById('direccion').value = persona.direccion;
+                    document.getElementById('estado').value = persona.estado;
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Ocurrió un error al buscar la persona: ' + error.message);
+                limpiarCampos();
+            });
+        });
+
+        function limpiarCampos() {
+            document.getElementById('primerNombre').value = '';
+            document.getElementById('segundoNombre').value = '';
+            document.getElementById('primerApellido').value = '';
+            document.getElementById('segundoApellido').value = '';
+            document.getElementById('correoElectronico').value = '';
+            document.getElementById('telefono').value = '';
+            document.getElementById('direccion').value = '';
+            document.getElementById('estado').value = '';
         }
     });
 </script>
