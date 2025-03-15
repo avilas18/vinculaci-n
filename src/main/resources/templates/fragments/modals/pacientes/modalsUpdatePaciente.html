@@ -1,111 +1,187 @@
 <div th:fragment="modalsUpdatePaciente">
-    <div class="modal fade" id="pacienteModal" tabindex="-1" role="dialog">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <form th:action="@{/pacientes/actualizar}" method="POST">
+    <div class="modal fade" id="pacienteModal" tabindex="-1" role="dialog" aria-labelledby="pacienteModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-custom-width">
+            <div class="modal-content modal-custom-content">
+                <form th:action="@{/pacientes/actualizar}" method="POST" id="ValidacionesActualizar">
                     <input type="hidden" name="_method" value="put"/>
                     <input type="hidden" name="id" id="pacienteId">
 
-                    <div class="modal-header bg-info">
-                        <h5 class="modal-title">Editar Paciente</h5>
-                        <button type="button" class="close" data-dismiss="modal">
-                            <span>&times;</span>
+                    <div class="modal-header bg-info text-white modal-custom-header">
+                        <h5 class="modal-title modal-custom-title" id="pacienteModalLabel">ACTUALIZAR DATOS DEL PACIENTE</h5>
+                        <button type="button" class="close modal-custom-close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">×</span>
                         </button>
                     </div>
-                    <div class="modal-body">
+
+                    <div class="modal-body modal-custom-body">
                         <div class="row">
-                            <div class="col-md-6">
+                            <!-- Persona -->
+                            <div class="col-12 col-sm-6">
                                 <div class="form-group">
-                                    <label>Fecha de Nacimiento</label>
-                                    <div class="input-group date" id="editReservationdate" data-target-input="nearest">
-                                        <div class="input-group-prepend">
-                                            <span class="input-group-text"><i class="fa fa-calendar"></i></span>
-                                        </div>
-                                        <input type="text" class="form-control datetimepicker-input" name="fechaNacimiento" id="pacienteFechaNacimiento" data-target="#editReservationdate" required />
+                                    <label for="pacientePersona" class="form-custom-label">Persona</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-custom-text"><i class="fas fa-user"></i></span>
+                                        <select class="form-control input-custom-field" id="pacientePersona" name="persona" required>
+                                            <option value="">Seleccione una persona</option>
+                                            <option th:each="persona : ${personas}" th:value="${persona.id}"
+                                                    th:text="|${persona.primerNombre} ${persona.segundoNombre} ${persona.primerApellido} ${persona.segundoApellido}|"></option>
+                                        </select>
                                     </div>
                                 </div>
+                            </div>
+
+                            <!-- Usuario -->
+                            <div class="col-12 col-sm-6">
                                 <div class="form-group">
-                                    <label>Lugar de Nacimiento</label>
-                                    <select class="form-control" name="lugarNacimiento" id="pacienteLugarNacimiento">
-                                        <option selected="selected">Azuay</option>
-                                        <option>Bolívar</option>
-                                        <option>Cañar</option>
-                                        <option>Carchi</option>
-                                        <option>Chimborazo</option>
-                                        <option>Cotopaxi</option>
-                                        <option>El Oro</option>
-                                        <option>Esmeraldas</option>
-                                        <option>Galápagos</option>
-                                        <option>Guayas</option>
-                                        <option>Imbabura</option>
-                                        <option>Loja</option>
-                                        <option>Los Ríos</option>
-                                        <option>Manabí</option>
-                                        <option>Morona Santiago</option>
-                                        <option>Napo</option>
-                                        <option>Orellana</option>
-                                        <option>Pastaza</option>
-                                        <option>Pichincha</option>
-                                        <option>Santa Elena</option>
-                                        <option>Santo Domingo de los Tsáchilas</option>
-                                        <option>Sucumbíos</option>
-                                        <option>Tungurahua</option>
-                                        <option>Zamora Chinchipe</option>
-                                    </select>
-                                </div>
-                                <div class="form-group">
-                                    <label>Edad</label>
-                                    <input type="number" class="form-control" name="edad" id="pacienteEdad" required>
-                                </div>
-                                <div class="form-group">
-                                    <label>Calle Principal</label>
-                                    <input type="text" class="form-control" name="callePrincipal" id="pacienteCallePrincipal" required>
-                                </div>
-                                <div class="form-group">
-                                    <label>Calle Secundaria</label>
-                                    <input type="text" class="form-control" name="calleSecundaria" id="pacienteCalleSecundaria">
+                                    <label for="pacienteUsuario" class="form-custom-label">Usuario</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-custom-text"><i class="fas fa-user-circle"></i></span>
+                                        <select class="form-control input-custom-field" id="pacienteUsuario" name="usuario" required>
+                                            <option value="">Seleccione un usuario</option>
+                                            <option th:each="usuario : ${usuarios}" th:value="${usuario.id}"
+                                                    th:text="${usuario.username}"></option>
+                                        </select>
+                                    </div>
                                 </div>
                             </div>
-                            <div class="col-md-6">
+
+                            <!-- Nacionalidad Étnica -->
+                            <div class="col-12 col-sm-6">
                                 <div class="form-group">
-                                    <label>Referencia del Lugar</label>
-                                    <input type="text" class="form-control" name="referenciaLugar" id="pacienteReferenciaLugar">
+                                    <label for="pacienteNacionalidadEtnica" class="form-custom-label">Nacionalidad Étnica</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-custom-text"><i class="fas fa-flag"></i></span>
+                                        <select class="form-control input-custom-field" id="pacienteNacionalidadEtnica" name="nacionalidadEtnica" required>
+                                            <option value="">Seleccione una nacionalidad</option>
+                                            <option th:each="nacionalidad : ${nacionalidadesEtnicas}" th:value="${nacionalidad.id}"
+                                                    th:text="${nacionalidad.nombreNacionalidadEtnica}"></option>
+                                        </select>
+                                    </div>
                                 </div>
+                            </div>
+
+                            <!-- Fecha de Nacimiento -->
+                            <div class="col-12 col-sm-6">
                                 <div class="form-group">
-                                    <label>Usuario</label>
-                                    <select class="form-control" id="pacienteUsuario" name="usuario.id" required>
-                                        <option value="">Seleccione un usuario</option>
-                                        <option th:each="usuario : ${usuarios}" th:value="${usuario.id}" th:text="${usuario.username}"></option>
-                                    </select>
+                                    <label for="pacienteFechaNacimiento" class="form-custom-label">Fecha de Nacimiento</label>
+                                    <div class="input-group date" id="reservationdateUpdate" data-target-input="nearest">
+                                        <div class="input-group-append" data-target="#reservationdateUpdate" data-toggle="datetimepicker">
+                                            <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                                        </div>
+                                        <input type="text" class="form-control datetimepicker-input" id="pacienteFechaNacimiento" name="fechaNacimiento"
+                                               data-target="#reservationdateUpdate" required />
+                                    </div>
                                 </div>
+                            </div>
+
+                            <!-- Lugar de Nacimiento -->
+                            <div class="col-12 col-sm-6">
                                 <div class="form-group">
-                                    <label>Persona</label>
-                                    <select class="form-control" id="pacientePersona" name="persona.id" required>
-                                        <option value="">Seleccione una persona</option>
-                                        <option th:each="persona : ${personas}" th:value="${persona.id}" th:text="|${persona.primerNombre} ${persona.segundoNombre} ${persona.primerApellido} ${persona.segundoApellido}|"></option>
-                                    </select>
+                                    <label for="pacienteLugarNacimiento" class="form-custom-label">Lugar de Nacimiento</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-custom-text"><i class="fas fa-map-marker-alt"></i></span>
+                                        <select class="form-control input-custom-field" id="pacienteLugarNacimiento" name="lugarNacimiento" required>
+                                            <option value="" disabled selected>Seleccione Lugar de Nacimiento</option>
+                                            <option>Azuay</option>
+                                            <option>Bolívar</option>
+                                            <option>Cañar</option>
+                                            <option>Carchi</option>
+                                            <option>Chimborazo</option>
+                                            <option>Cotopaxi</option>
+                                            <option>El Oro</option>
+                                            <option>Esmeraldas</option>
+                                            <option>Galápagos</option>
+                                            <option>Guayaquil</option>
+                                            <option>Imbabura</option>
+                                            <option>Loja</option>
+                                            <option>Los Ríos</option>
+                                            <option>Manabí</option>
+                                            <option>Morona Santiago</option>
+                                            <option>Napo</option>
+                                            <option>Orellana</option>
+                                            <option>Pastaza</option>
+                                            <option>Pichincha</option>
+                                            <option>Santa Elena</option>
+                                            <option>Santo Domingo de los Tsáchilas</option>
+                                            <option>Sucumbíos</option>
+                                            <option>Tungurahua</option>
+                                            <option>Zamora Chinchipe</option>
+                                            <option>Ambato</option>
+                                            <option>Cuenca</option>
+                                            <option>Quito</option>
+                                        </select>
+                                    </div>
                                 </div>
+                            </div>
+
+                            <!-- Edad -->
+                            <div class="col-12 col-sm-6">
                                 <div class="form-group">
-                                    <label>Nacionalidad Étnica</label>
-                                    <select class="form-control" id="pacienteNacionalidadEtnica" name="nacionalidadEtnica.id" required>
-                                        <option value="">Seleccione una nacionalidad</option>
-                                        <option th:each="nacionalidad : ${nacionalidadesEtnicas}" th:value="${nacionalidad.id}" th:text="${nacionalidad.nombreNacionalidadEtnica}"></option>
-                                    </select>
+                                    <label for="pacienteEdad" class="form-custom-label">Edad</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-custom-text"><i class="fas fa-user"></i></span>
+                                        <input type="number" class="form-control input-custom-field" id="pacienteEdad" name="edad" required>
+                                    </div>
                                 </div>
+                            </div>
+
+                            <!-- Calle Principal -->
+                            <div class="col-12 col-sm-6">
                                 <div class="form-group">
-                                    <label>Barrio</label>
-                                    <select class="form-control" id="pacienteBarrio" name="barrio.id" required>
-                                        <option value="">Seleccione un barrio</option>
-                                        <option th:each="barrio : ${barrios}" th:value="${barrio.id}" th:text="${barrio.nombreBarrio}"></option>
-                                    </select>
+                                    <label for="pacienteCallePrincipal" class="form-custom-label">Calle Principal</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-custom-text"><i class="fas fa-road"></i></span>
+                                        <input type="text" class="form-control input-custom-field" id="pacienteCallePrincipal" name="callePrincipal" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Calle Secundaria -->
+                            <div class="col-12 col-sm-6">
+                                <div class="form-group">
+                                    <label for="pacienteCalleSecundaria" class="form-custom-label">Calle Secundaria</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-custom-text"><i class="fas fa-road"></i></span>
+                                        <input type="text" class="form-control input-custom-field" id="pacienteCalleSecundaria" name="calleSecundaria">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Referencia del Lugar -->
+                            <div class="col-12 col-sm-6">
+                                <div class="form-group">
+                                    <label for="pacienteReferenciaLugar" class="form-custom-label">Referencia del Lugar</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-custom-text"><i class="fas fa-map-signs"></i></span>
+                                        <input type="text" class="form-control input-custom-field" id="pacienteReferenciaLugar" name="referenciaLugar">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Barrio -->
+                            <div class="col-12 col-sm-6">
+                                <div class="form-group">
+                                    <label for="pacienteBarrio" class="form-custom-label">Barrio</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-custom-text"><i class="fas fa-home"></i></span>
+                                        <select class="form-control input-custom-field" id="pacienteBarrio" name="barrio" required>
+                                            <option value="">Seleccione un barrio</option>
+                                            <option th:each="barrio : ${barrios}" th:value="${barrio.id}"
+                                                    th:text="${barrio.nombreBarrio}"></option>
+                                        </select>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="modal-footer">
-                        <button type="submit" class="btn btn-info">Actualizar</button>
-                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                    <div class="modal-footer modal-custom-footer">
+                        <button type="submit" class="btn btn-info btn-custom-action" id="actualizarBtn">
+                            <i class="fas fa-save"></i> Actualizar
+                        </button>
+                        <button type="button" class="btn btn-danger btn-custom-action" data-dismiss="modal">
+                            <i class="fas fa-times"></i> Cancelar
+                        </button>
                     </div>
                 </form>
             </div>
