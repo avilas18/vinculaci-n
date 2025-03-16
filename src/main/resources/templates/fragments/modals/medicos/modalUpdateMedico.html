@@ -1,0 +1,99 @@
+<div th:fragment="modalUpdateMedico">
+    <div class="modal fade" id="medicoModal" tabindex="-1" role="dialog" aria-labelledby="medicoModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-custom-width">
+            <div class="modal-content modal-custom-content">
+                <form th:action="@{/medicos/actualizar}" method="POST" id="ValidacionesActualizarMedico">
+                    <input type="hidden" name="_method" value="put"/>
+                    <input type="hidden" name="id" id="medicoId">
+
+                    <div class="modal-header bg-info text-white modal-custom-header">
+                        <h5 class="modal-title modal-custom-title" id="medicoModalLabel">ACTUALIZAR DATOS DEL MÉDICO</h5>
+                        <button type="button" class="close modal-custom-close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">×</span>
+                        </button>
+                    </div>
+
+                    <div class="modal-body modal-custom-body">
+                        <div class="row">
+                            <!-- Persona -->
+                            <div class="col-12 col-sm-6">
+                                <div class="form-group">
+                                    <label for="medicoPersona" class="form-custom-label">Persona</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-custom-text"><i class="fas fa-user"></i></span>
+                                        <select class="form-control input-custom-field" id="medicoPersona" name="persona" required>
+                                            <option value="">Seleccione una persona</option>
+                                            <option th:each="persona : ${personas}" th:value="${persona.id}"
+                                                    th:text="|${persona.primerNombre} ${persona.segundoNombre} ${persona.primerApellido} ${persona.segundoApellido}|"></option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Usuario -->
+                            <div class="col-12 col-sm-6">
+                                <div class="form-group">
+                                    <label for="medicoUsuario" class="form-custom-label">Usuario</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-custom-text"><i class="fas fa-user-circle"></i></span>
+                                        <select class="form-control input-custom-field" id="medicoUsuario" name="usuario" required>
+                                            <option value="">Seleccione un usuario</option>
+                                            <option th:each="usuario : ${usuarios}" th:value="${usuario.id}"
+                                                    th:text="${usuario.username}"></option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Especialidad -->
+                            <div class="col-12 col-sm-12">
+                                <div class="form-group">
+                                    <label for="medicoEspecialidad" class="form-custom-label">Especialidad</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-custom-text"><i class="fas fa-stethoscope"></i></span>
+                                        <input type="text" class="form-control input-custom-field" id="medicoEspecialidad" name="especialidad" placeholder="Especialidad" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Firma -->
+                            <div class="col-12 col-sm-6">
+                                <div class="form-group">
+                                    <label for="medicoFirma" class="form-custom-label">Firma</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-custom-text"><i class="fas fa-signature"></i></span>
+                                        <input type="file" class="form-control input-custom-field" id="medicoFirma" name="firma" accept="image/*">
+                                        <button class="btn btn-outline-secondary" type="button" id="clearFirma">Limpiar</button>
+                                    </div>
+                                    <small class="form-text text-muted">Deje en blanco para mantener la firma actual.</small>
+                                </div>
+                            </div>
+
+                            <!-- Sello -->
+                            <div class="col-12 col-sm-6">
+                                <div class="form-group">
+                                    <label for="medicoSello" class="form-custom-label">Sello</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-custom-text"><i class="fas fa-stamp"></i></span>
+                                        <input type="file" class="form-control input-custom-field" id="medicoSello" name="sello" accept="image/*">
+                                        <button class="btn btn-outline-secondary" type="button" id="clearSello">Limpiar</button>
+                                    </div>
+                                    <small class="form-text text-muted">Deje en blanco para mantener el sello actual.</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer modal-custom-footer">
+                        <button type="submit" class="btn btn-info btn-custom-action" id="actualizarBtn">
+                            <i class="fas fa-save"></i> Actualizar
+                        </button>
+                        <button type="button" class="btn btn-danger btn-custom-action" data-dismiss="modal">
+                            <i class="fas fa-times"></i> Cancelar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
