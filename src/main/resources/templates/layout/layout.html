@@ -1209,6 +1209,32 @@
 </script>
 
 <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // Manejar el clic en el botón "Ver" para médicos
+      const verBotones = document.querySelectorAll('.ver-medico');
+      verBotones.forEach(boton => {
+        boton.addEventListener('click', function () {
+          const id = this.getAttribute('data-id');
+          const cedula = this.getAttribute('data-cedula');
+          const nombre = this.getAttribute('data-nombre');
+          const usuario = this.getAttribute('data-usuario');
+          const especialidad = this.getAttribute('data-especialidad');
+          const firma = this.getAttribute('data-firma');
+          const sello = this.getAttribute('data-sello');
+
+          document.getElementById('ver-medico-id').textContent = id || 'N/A';
+          document.getElementById('ver-medico-cedula').textContent = cedula || 'N/A';
+          document.getElementById('ver-medico-nombre').textContent = nombre || 'N/A';
+          document.getElementById('ver-medico-usuario').textContent = usuario === 'Sin usuario' ? 'Sin usuario' : usuario || 'N/A';
+          document.getElementById('ver-medico-especialidad').textContent = especialidad || 'N/A';
+          document.getElementById('ver-medico-firma').textContent = firma || 'N/A';
+          document.getElementById('ver-medico-sello').textContent = sello || 'N/A';
+        });
+      });
+    });
+</script>
+
+<script>
     $(document).on("click", ".editar-paciente", function () {
         var id = $(this).data("id");
         var fechaNacimiento = $(this).data("fecha-nacimiento");
