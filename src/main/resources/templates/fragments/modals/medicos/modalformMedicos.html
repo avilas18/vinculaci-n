@@ -1,0 +1,119 @@
+<div th:fragment="modalformMedicos">
+  <div class="modal fade" id="medicoformModal" tabindex="-1" role="dialog" aria-labelledby="medicoModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-custom-width">
+      <div class="modal-content modal-custom-content">
+        <form th:action="@{/medicos/guardar}" method="POST" id="Validaciones" class="form-horizontal">
+          <div class="modal-header bg-info text-white modal-custom-header">
+            <h5 class="modal-title modal-custom-title" id="medicoModalLabel">INFORMACIÓN DE LOS MÉDICOS</h5>
+            <button type="button" class="close modal-custom-close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">×</span>
+            </button>
+          </div>
+
+          <div class="modal-body modal-custom-body">
+            <div class="row">
+              <!-- Persona -->
+              <div class="col-12 col-sm-6">
+                <div class="form-group">
+                  <label for="persona" class="form-custom-label">Persona</label>
+                  <div class="input-group">
+                    <span class="input-group-text input-custom-text"><i class="fas fa-user"></i></span>
+                    <select class="form-control input-custom-field" id="persona" name="persona" required>
+                      <option value="">Seleccione una persona</option>
+                      <option th:each="persona : ${personas}" th:value="${persona.id}"
+                              th:text="|${persona.primerNombre} ${persona.segundoNombre} ${persona.primerApellido} ${persona.segundoApellido}|"></option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Usuario -->
+              <div class="col-12 col-sm-6">
+                <div class="form-group">
+                  <label for="usuario" class="form-custom-label">Usuario</label>
+                  <div class="input-group">
+                    <span class="input-group-text input-custom-text"><i class="fas fa-user-circle"></i></span>
+                    <select class="form-control input-custom-field" id="usuario" name="usuario" required>
+                      <option value="">Seleccione un usuario</option>
+                      <option th:each="usuario : ${usuarios}" th:value="${usuario.id}"
+                              th:text="${usuario.username}"></option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Especialidad -->
+              <div class="col-12 col-sm-6">
+                <div class="form-group">
+                  <label for="especialidad" class="form-custom-label">Especialidad</label>
+                  <div class="input-group">
+                    <span class="input-group-text input-custom-text"><i class="fas fa-stethoscope"></i></span>
+                    <input type="text" class="form-control input-custom-field" id="especialidad" name="especialidad" placeholder="Especialidad" required>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Fecha de Creación -->
+              <div class="col-12 col-sm-6">
+                <div class="form-group">
+                  <label for="fechaCreacion" class="form-custom-label">Fecha de Creación</label>
+                  <div class="input-group date" id="fechaCreacion" data-target-input="nearest">
+                    <span class="input-group-text input-custom-text"><i class="fa fa-calendar"></i></span>
+                    <input type="text" class="form-control input-custom-field datetimepicker-input" name="fechaCreacion" data-target="#fechaCreacion" required />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Fecha de Modificación -->
+              <div class="col-12 col-sm-6">
+                <div class="form-group">
+                  <label for="fechaModificacion" class="form-custom-label">Fecha de Modificación</label>
+                  <div class="input-group date" id="fechaModificacion" data-target-input="nearest">
+                    <span class="input-group-text input-custom-text"><i class="fa fa-calendar"></i></span>
+                    <input type="text" class="form-control input-custom-field datetimepicker-input" name="fechaModificacion" data-target="#fechaModificacion" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Firma y Sello en la última fila juntos -->
+              <div class="col-12">
+                <div class="row">
+                  <div class="col-6">
+                    <div class="form-group">
+                      <label for="fileInput3" class="form-custom-label">Firma</label>
+                      <div class="input-group">
+                        <span class="input-group-text input-custom-text"><i class="fas fa-signature"></i></span>
+                        <input type="file" class="form-control input-custom-field" id="fileInput3" name="firma" accept="image/*" multiple>
+                        <button class="btn btn-outline-secondary" type="button" id="clearFiles3">Limpiar</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-6">
+                    <div class="form-group">
+                      <label for="fileInput2" class="form-custom-label">Sello</label>
+                      <div class="input-group">
+                        <span class="input-group-text input-custom-text"><i class="fas fa-stamp"></i></span>
+                        <input type="file" class="form-control input-custom-field" id="fileInput2" name="sello" accept="image/*" multiple>
+                        <button class="btn btn-outline-secondary" type="button" id="clearsellos">Limpiar</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-footer modal-custom-footer">
+            <button type="submit" class="btn btn-info btn-custom-action">
+              <i class="fas fa-save"></i> Guardar
+            </button>
+            <button type="reset" class="btn btn-danger btn-custom-action" data-dismiss="modal">
+              <i class="fas fa-times"></i> Cancelar
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

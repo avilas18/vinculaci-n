@@ -44,31 +44,12 @@
                     <li class="nav-header text-white p-2 fs-5"><strong>PACIENTES</strong></li>
 
                     <li class="nav-item">
-
-                        <a href="#" class="nav-link">
-                            <i class="nav-icon fas fa-user"></i>
-                            <p>
-                                Pacientes
-                                <i class="fas fa-angle-left right"></i>
-                            </p>
+                        <a th:href="@{/pacientes/list}" class="nav-link">
+                            <i class="nav-icon fas fa-users"></i>
+                            <p>Lista De Pacientes</p>
                         </a>
-
-                        <ul class="nav nav-treeview">
-                            <!--<li class="nav-item">
-                                <a th:href="@{/pacientes/formPacientes}" class="nav-link">
-                                    <i class="nav-icon fas fa-user-plus"></i>
-                                    <p>Registro De Paciente</p>
-                                </a>
-                            </li>-->
-
-                            <li class="nav-item">
-                                <a th:href="@{/pacientes/list}" class="nav-link">
-                                    <i class="nav-icon fas fa-users"></i>
-                                    <p>Lista De Pacientes</p>
-                                </a>
-                            </li>
-                        </ul>
                     </li>
+
 
 
                     <!-- MEDICOS -->
@@ -85,12 +66,12 @@
 
                         <ul class="nav nav-treeview">
 
-                            <li class="nav-item">
+                            <!--<li class="nav-item">
                                 <a th:href="@{/medicos/formMedico}" class="nav-link">
                                     <i class="nav-icon fas fa-user-md"></i>
                                     <p>Registro De Médico</p>
                                 </a>
-                            </li>
+                            </li>-->
 
                             <li class="nav-item">
                                 <a th:href="@{/medicos/listMedico}" class="nav-link">

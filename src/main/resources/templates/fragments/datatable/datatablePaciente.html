@@ -45,10 +45,10 @@
                  th:data-calle-principal="${item.callePrincipal}"
                  th:data-calle-secundaria="${item.calleSecundaria}"
                  th:data-referencia-lugar="${item.referenciaLugar}"
-                 th:data-usuario="${item.usuario != null ? item.usuario.id : 'Sin usuario'}"
-                 th:data-persona="${item.persona.id}"
-                 th:data-nacionalidad-etnica="${item.nacionalidadEtnica.id}"
-                 th:data-barrio="${item.barrio.id}"
+                 th:data-usuario="${item.usuario != null ? item.usuario.username : 'Sin usuario'}"
+                 th:data-persona="|${item.persona.primerNombre} ${item.persona.primerApellido} ${item.persona.segundoApellido}|"
+                 th:data-nacionalidad-etnica="${item.nacionalidadEtnica.nombreNacionalidadEtnica}"
+                 th:data-barrio="${item.barrio.nombreBarrio}"
                  data-toggle="modal" data-target="#modalVerPacientes">
                 <i class="fas fa-eye"></i>
               </a>
@@ -84,4 +84,5 @@
   </div>
   <div th:replace="fragments/modals/pacientes/modalformPacientes :: modalformPacientes"></div>
   <div th:replace="fragments/modals/pacientes/modalsUpdatePaciente :: modalsUpdatePaciente"></div>
+  <div th:replace="fragments/modals/pacientes/modalVerPacientes :: modalVerPacientes"></div>
 </div>
