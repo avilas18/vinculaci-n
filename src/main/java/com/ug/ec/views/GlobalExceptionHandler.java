@@ -7,18 +7,20 @@ import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.http.HttpStatus;
+import org.springframework.web.client.HttpClientErrorException;
 
 @ControllerAdvice
 public class GlobalExceptionHandler {
 
     private static final Logger logger = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
-    @ExceptionHandler(RuntimeException.class)
-    @ResponseStatus(HttpStatus.UNAUTHORIZED)  // Status 401
-    public String handleJWTExpirationException(RuntimeException ex, Model model) {
-        logger.error("JWT Expired: " + ex.getMessage());
+    @ExceptionHandler(HttpClientErrorException.Unauthorized.class)
+    @ResponseStatus(HttpStatus.UNAUTHORIZED)
+    public String handleUnauthorizedException(HttpClientErrorException ex, Model model) {
+        logger.error("Token expirado o no autorizado: " + ex.getMessage());
         model.addAttribute("toastMessage", "Tu sesión ha caducado. Por favor, vuelve a iniciar sesión.");
-        return "pages/login-page"; // Redirige al login con mensaje
+        return "pages/login-page";  // Puedes redirigir a la página principal o login
     }
 
 }
+
