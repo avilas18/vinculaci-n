@@ -36,6 +36,7 @@ public class ApiRoutes {
     public static final String REGISTROCAMBIO = "/api/registros-cambios";
     public static final String PERMISOS = "/api/permisos";
     public static final String DETALLE_CATALOGO = "/api/permisos";
+    public static final String ACTIVE_PAGE = "/api/usuario-page";
 
 
 }

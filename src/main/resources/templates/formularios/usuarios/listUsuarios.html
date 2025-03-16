@@ -1,10 +1,14 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
+<div th:fragment="listUsuarios">
 
-</body>
-</html>
+    <div th:insert="fragments/datatable/datatableUsuario :: datatableUsuario(
+                        'Listado de Usuarios',
+                        ${headers},
+                        ${rows})">
+    </div>
+
+</div>
+
+
+
+
+

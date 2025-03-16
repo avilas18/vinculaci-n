@@ -297,6 +297,16 @@
                    <div th:insert="formularios/personas/FormPersonaRegistro :: FormPersonaRegistro"></div>
               </i>
 
+              <i th:case="formusuarios" >
+                   <div th:insert="formularios/usuarios/formUsuarios :: formUsuarios"></div>
+              </i>
+
+              <i th:case="usuariolist">
+                 <div th:insert="formularios/usuarios/listUsuarios:: listUsuarios"></div>
+              </i>
+
+
+
             </span>
             </div>
 
