@@ -54,42 +54,27 @@
 
                     <!-- MEDICOS -->
                     <li class="nav-header text-white p-2 fs-5"><strong>MÉDICOS</strong></li>
+
+<!--                    <li class="nav-item">-->
+<!--                        <a th:href="@{/medicos/formMedico}" class="nav-link">-->
+<!--                            <i class="nav-icon fas fa-user-md"></i>-->
+<!--                            <p>Registro De Médico</p>-->
+<!--                        </a>-->
+<!--                    </li>-->
+
                     <li class="nav-item">
-
-                        <a href="#" class="nav-link">
-                            <i class="nav-icon fas fa-user"></i>
-                            <p>
-                                Medicos
-                                <i class="fas fa-angle-left right"></i>
-                            </p>
+                        <a th:href="@{/medicos/list}" class="nav-link">
+                            <i class="nav-icon fas fa-stethoscope"></i>
+                            <p>Lista De Médicos</p>
                         </a>
-
-                        <ul class="nav nav-treeview">
-
-                            <!--<li class="nav-item">
-                                <a th:href="@{/medicos/formMedico}" class="nav-link">
-                                    <i class="nav-icon fas fa-user-md"></i>
-                                    <p>Registro De Médico</p>
-                                </a>
-                            </li>-->
-
-                            <li class="nav-item">
-                                <a th:href="@{/medicos/list}" class="nav-link">
-                                    <i class="nav-icon fas fa-stethoscope"></i>
-                                    <p>Lista De Médicos</p>
-                                </a>
-                            </li>
-
-                            <li class="nav-item">
-                                <a th:href="@{/medicos/calendarioMedico}" class="nav-link">
-                                    <i class="nav-icon fas fa-calendar-alt"></i>
-                                    <p>Horarios Disponibles</p>
-                                </a>
-                            </li>
-                        </ul>
                     </li>
 
-
+                    <li class="nav-item">
+                        <a th:href="@{/medicos/calendarioMedico}" class="nav-link">
+                            <i class="nav-icon fas fa-calendar-alt"></i>
+                            <p>Horarios Disponibles</p>
+                        </a>
+                    </li>
 
 
                     <!-- CITAS MEDICAS -->

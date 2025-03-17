@@ -1,78 +1,81 @@
 <div th:fragment="modalVerPersonas">
     <div class="modal fade" id="modalVerPersonas" tabindex="-1" role="dialog" aria-labelledby="verPersonaModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">
-            <div class="modal-content shadow-lg border-0">
-                <div class="modal-header bg-info text-white">
-                    <h6 class="modal-title font-weight-bold">
+            <div class="modal-content shadow-lg border-0 rounded-lg">
+                <!-- Encabezado del Modal -->
+                <div class="modal-header bg-gradient-info text-white">
+                    <h5 class="modal-title font-weight-bold">
                         <i class="fas fa-user-circle mr-2"></i>Detalles de la Persona
-                    </h6>
+                    </h5>
                     <button type="button" class="close text-white" data-dismiss="modal" aria-label="Cerrar">
-                        <span aria-hidden="true">×</span>
+                        <span aria-hidden="true">&times;</span>
                     </button>
                 </div>
+                <!-- Cuerpo del Modal -->
                 <div class="modal-body bg-light p-4">
                     <div class="row">
                         <!-- Columna 1 -->
                         <div class="col-md-6">
-                            <!-- ID -->
-                            <div class="form-group">
-                                <label class="font-weight-semibold text-muted"><i class="fas fa-id-badge mr-2"></i>ID:</label>
-                                <p id="ver-id" class="form-control-plaintext border-bottom p-2"></p>
-                            </div>
-                            <!-- Primer Apellido -->
-                            <div class="form-group">
-                                <label class="font-weight-semibold text-muted"><i class="fas fa-user mr-2"></i>Primer Apellido:</label>
-                                <p id="ver-primer-apellido" class="form-control-plaintext border-bottom p-2"></p>
-                            </div>
-                            <!-- Primer Nombre -->
-                            <div class="form-group">
-                                <label class="font-weight-semibold text-muted"><i class="fas fa-user mr-2"></i>Primer Nombre:</label>
-                                <p id="ver-primer-nombre" class="form-control-plaintext border-bottom p-2"></p>
-                            </div>
-                            <!-- Teléfono -->
-                            <div class="form-group">
-                                <label class="font-weight-semibold text-muted"><i class="fas fa-phone mr-2"></i>Teléfono:</label>
-                                <p id="ver-telefono" class="form-control-plaintext border-bottom p-2"></p>
-                            </div>
-                            <!-- Correo Electrónico -->
-                            <div class="form-group">
-                                <label class="font-weight-semibold text-muted"><i class="fas fa-envelope mr-2"></i>Correo Electrónico:</label>
-                                <p id="ver-correo-electronico" class="form-control-plaintext border-bottom p-2"></p>
+                            <div class="card border-0 shadow-sm mb-3">
+                                <div class="card-body border">
+                                    <h6 class="text-info text-uppercase font-weight-bold mb-3">Información Personal</h6>
+                                    <div class="mb-3">
+                                        <strong><i class="fas fa-id-badge mr-2"></i>ID:</strong>
+                                        <span id="ver-id" class="text-muted"></span>
+                                    </div>
+                                    <div class="mb-3">
+                                        <strong><i class="fas fa-user mr-2"></i> Primer Apellido:</strong>
+                                        <span id="ver-primer-apellido" class="text-muted"></span>
+                                    </div>
+                                    <div class="mb-3">
+                                        <strong><i class="fas fa-user-circle mr-2"></i> Primer Nombre:</strong>
+                                        <span id="ver-primer-nombre" class="text-muted"></span>
+                                    </div>
+                                    <div class="mb-3">
+                                        <strong><i class="fas fa-phone mr-2"></i> Teléfono:</strong>
+                                        <span id="ver-telefono" class="text-muted"></span>
+                                    </div>
+                                    <div class="mb-2">
+                                        <strong><i class="fas fa-envelope mr-2"></i> Correo Electrónico:</strong>
+                                        <span id="ver-correo-electronico" class="text-muted"></span>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                         <!-- Columna 2 -->
                         <div class="col-md-6">
-                            <!-- Cédula -->
-                            <div class="form-group">
-                                <label class="font-weight-semibold text-muted"><i class="fas fa-id-card mr-2"></i>Cédula:</label>
-                                <p id="ver-cedula" class="form-control-plaintext border-bottom p-2"></p>
-                            </div>
-                            <!-- Segundo Apellido -->
-                            <div class="form-group">
-                                <label class="font-weight-semibold text-muted"><i class="fas fa-user mr-2"></i>Segundo Apellido:</label>
-                                <p id="ver-segundo-apellido" class="form-control-plaintext border-bottom p-2"></p>
-                            </div>
-                            <!-- Segundo Nombre -->
-                            <div class="form-group">
-                                <label class="font-weight-semibold text-muted"><i class="fas fa-user mr-2"></i>Segundo Nombre:</label>
-                                <p id="ver-segundo-nombre" class="form-control-plaintext border-bottom p-2"></p>
-                            </div>
-                            <!-- Dirección -->
-                            <div class="form-group">
-                                <label class="font-weight-semibold text-muted"><i class="fas fa-map-marker-alt mr-2"></i>Dirección:</label>
-                                <p id="ver-direccion" class="form-control-plaintext border-bottom p-2"></p>
-                            </div>
-                            <!-- Estado -->
-                            <div class="form-group">
-                                <label class="font-weight-semibold text-muted"><i class="fas fa-info-circle mr-2"></i>Estado:</label>
-                                <p id="ver-estado" class="form-control-plaintext border-bottom p-2"></p>
+                            <div class="card border-0 shadow-sm mb-4">
+                                <div class="card-body border">
+                                    <h6 class="text-info text-uppercase font-weight-bold mb-3">Ubicación y Estado</h6>
+                                    <div class="mb-3">
+                                        <strong><i class="fas fa-id-card mr-2"></i>Cédula:</strong>
+                                        <span id="ver-cedula" class="text-muted"></span>
+                                    </div>
+                                    <div class="mb-3">
+                                        <strong><i class="fas fa-user mr-2"></i> Segundo Apellido:</strong>
+                                        <span id="ver-segundo-apellido" class="text-muted"></span>
+                                    </div>
+                                    <div class="mb-3">
+                                        <strong><i class="fas fa-user mr-2"></i> Segundo Nombre:</strong>
+                                        <span id="ver-segundo-nombre" class="text-muted"></span>
+                                    </div>
+                                    <div class="mb-3">
+                                        <strong><i class="fas fa-map-marker-alt mr-2"></i> Dirección:</strong>
+                                        <span id="ver-direccion" class="text-muted"></span>
+                                    </div>
+                                    <div class="mb-3 pb-3">
+                                        <strong><i class="fas fa-info-circle mr-2"></i> Estado:</strong>
+                                        <span id="ver-estado" class="text-muted"></span>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
+                <!-- Pie del Modal -->
                 <div class="modal-footer bg-light">
                     <button type="button" class="btn btn-outline-danger shadow-sm" data-dismiss="modal">
-                        <i class="fas fa-times mr-2"></i>Cerrar
+                        <i class="fas fa-times mr-2"></i> Cerrar
                     </button>
                 </div>
             </div>
