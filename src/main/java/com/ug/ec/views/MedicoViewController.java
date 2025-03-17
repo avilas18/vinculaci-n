@@ -46,13 +46,13 @@ public class MedicoViewController {
         return "layout/layout";
     }
 
-    @GetMapping("/listMedico")
+    @GetMapping("/list")
     public String getAllMedicos(Model model) {
         // Cabeceras de la tabla de Medicos
-        model.addAttribute("tipo", "medicolist");
+        model.addAttribute("tipo", "medicoslist");
         model.addAttribute("title", "Medicos");
         model.addAttribute("headerTitle", "Consultar Medicos");
-        List<String> headers = List.of("Cedula","Médico", "Usuario",  "Especialidad", "Firma", "Sello");
+        List<String> headers = List.of("Cedula","Médico", "Usuario",  "Especialidad");
 
         List<MedicoDTO> medicos = clientService.getAll();
 
@@ -94,7 +94,7 @@ public class MedicoViewController {
         } catch (Exception e) {
             redirectAttributes.addFlashAttribute("mensaje", "Error al actualizar el médico: " + e.getMessage());
         }
-        return "redirect:/medico/list";
+        return "redirect:/medicos/list";
     }
 
     @DeleteMapping("/eliminar/{id}")
@@ -105,7 +105,7 @@ public class MedicoViewController {
         } catch (Exception e) {
             redirectAttributes.addFlashAttribute("mensaje", "Error al eliminar el médico: " + e.getMessage());
         }
-        return "redirect:/medico/list";
+        return "redirect:/medicos/list";
     }
 
 
