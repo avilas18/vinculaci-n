@@ -180,14 +180,14 @@
               </i>
 
                 <i th:case="formmedico" >
-                  <div th:insert="formularios/medico/formMedico :: formmedico"></div>
+                  <div th:insert="formularios/medicos/formMedico :: formmedico"></div>
               </i>
 
-              <i th:case="medicolist" >
-                  <div th:insert="formularios/medico/listmedico:: medicolist"></div>
+              <i th:case="medicoslist" >
+                  <div th:insert="formularios/medicos/listMedicos :: listMedicos"></div>
               </i>
               <i th:case="calendariomedico" >
-                  <div th:insert="formularios/medico/calendarioMedico:: calendariomedico"></div>
+                  <div th:insert="formularios/medicos/calendarioMedico:: calendariomedico"></div>
               </i>
 
               <i th:case="formProveedor" >
@@ -1209,6 +1209,32 @@
 </script>
 
 <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // Manejar el clic en el botón "Ver" para médicos
+      const verBotones = document.querySelectorAll('.ver-medico');
+      verBotones.forEach(boton => {
+        boton.addEventListener('click', function () {
+          const id = this.getAttribute('data-id');
+          const cedula = this.getAttribute('data-cedula');
+          const nombre = this.getAttribute('data-nombre');
+          const usuario = this.getAttribute('data-usuario');
+          const especialidad = this.getAttribute('data-especialidad');
+          const firma = this.getAttribute('data-firma');
+          const sello = this.getAttribute('data-sello');
+
+          document.getElementById('ver-medico-id').textContent = id || 'N/A';
+          document.getElementById('ver-medico-cedula').textContent = cedula || 'N/A';
+          document.getElementById('ver-medico-nombre').textContent = nombre || 'N/A';
+          document.getElementById('ver-medico-usuario').textContent = usuario === 'Sin usuario' ? 'Sin usuario' : usuario || 'N/A';
+          document.getElementById('ver-medico-especialidad').textContent = especialidad || 'N/A';
+          document.getElementById('ver-medico-firma').textContent = firma || 'N/A';
+          document.getElementById('ver-medico-sello').textContent = sello || 'N/A';
+        });
+      });
+    });
+</script>
+
+<script>
     $(document).on("click", ".editar-paciente", function () {
         var id = $(this).data("id");
         var fechaNacimiento = $(this).data("fecha-nacimiento");
@@ -1234,6 +1260,30 @@
         $("#pacientePersona").val(persona);
         $("#pacienteNacionalidadEtnica").val(nacionalidadEtnica);
         $("#pacienteBarrio").val(barrio);
+    });
+</script>
+
+<script>
+    $(document).on("click", ".editar-medico", function () {
+        var id = $(this).data("id");
+        var persona = $(this).data("persona");
+        var usuario = $(this).data("usuario");
+        var especialidad = $(this).data("especialidad");
+        var firma = $(this).data("firma");
+        var sello = $(this).data("sello");
+
+        $("#medicoId").val(id);
+        $("#medicoPersona").val(persona);
+        $("#medicoUsuario").val(usuario === "Sin usuario" ? "" : usuario);
+        $("#medicoEspecialidad").val(especialidad);
+    });
+
+    $("#clearFirma").on("click", function () {
+        $("#medicoFirma").val("");
+    });
+
+    $("#clearSello").on("click", function () {
+        $("#medicoSello").val("");
     });
 </script>
 
