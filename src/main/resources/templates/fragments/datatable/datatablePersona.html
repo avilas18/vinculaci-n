@@ -48,20 +48,20 @@
                                 <i class="fas fa-pencil-alt"></i>
                             </button>
                             <!-- Botón de ver detalles -->
-                            <a href="#" class="btn btn-info btn-sm ver-persona"
-                               th:data-id="${item.id}"
-                               th:data-primer-apellido="${item.primerApellido}"
-                               th:data-segundo-apellido="${item.segundoApellido}"
-                               th:data-primer-nombre="${item.primerNombre}"
-                               th:data-segundo-nombre="${item.segundoNombre}"
-                               th:data-cedula="${item.cedula}"
-                               th:data-telefono="${item.telefono}"
-                               th:data-direccion="${item.direccion}"
-                               th:data-correo-electronico="${item.correoElectronico}"
-                               th:data-estado="${item.estado}"
-                               data-toggle="modal" data-target="#modalVerPersonas">
+                            <button type="button" class="btn btn-info btn-sm ver-persona"
+                                    th:data-id="${item.id}"
+                                    th:data-primer-apellido="${item.primerApellido}"
+                                    th:data-segundo-apellido="${item.segundoApellido}"
+                                    th:data-primer-nombre="${item.primerNombre}"
+                                    th:data-segundo-nombre="${item.segundoNombre}"
+                                    th:data-cedula="${item.cedula}"
+                                    th:data-telefono="${item.telefono}"
+                                    th:data-direccion="${item.direccion}"
+                                    th:data-correo-electronico="${item.correoElectronico}"
+                                    th:data-estado="${item.estado}"
+                                    data-toggle="modal" data-target="#modalVerPersonas">
                                 <i class="fas fa-eye"></i>
-                            </a>
+                            </button>
                             <!-- Botón de eliminar -->
                             <form th:action="@{/personas/eliminar/{id}(id=${item.id})}" method="post" onsubmit="return confirm('¿Estás seguro de eliminar este registro?');">
                                 <input type="hidden" name="_method" value="delete"/>

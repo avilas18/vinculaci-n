@@ -35,38 +35,41 @@
           <td th:text="${#lists.isEmpty(item.expedientes) ? 'Sin expediente' : item.expedientes.iterator().next().observaciones}"></td>
           <td class="text-center">
             <div class="btn-group" role="group" aria-label="Acciones">
-              <!-- Botón Ver -->
-              <a href="#" class="btn btn-info btn-sm ver-paciente"
-                 th:data-id="${item.id}"
-                 th:data-fecha-nacimiento="${item.fechaNacimiento}"
-                 th:data-lugar-nacimiento="${item.lugarNacimiento}"
-                 th:data-edad="${item.edad}"
-                 th:data-calle-principal="${item.callePrincipal}"
-                 th:data-calle-secundaria="${item.calleSecundaria}"
-                 th:data-referencia-lugar="${item.referenciaLugar}"
-                 th:data-usuario="${item.usuario != null ? item.usuario.username : 'Sin usuario'}"
-                 th:data-persona="|${item.persona.primerNombre} ${item.persona.primerApellido} ${item.persona.segundoApellido}|"
-                 th:data-nacionalidad-etnica="${item.nacionalidadEtnica.nombreNacionalidadEtnica}"
-                 th:data-barrio="${item.barrio.nombreBarrio}"
-                 data-toggle="modal" data-target="#modalVerPacientes">
+              <!-- Botón editar -->
+              <button type="button" class="btn btn-warning btn-sm editar-paciente"
+                      th:data-id="${item.id}"
+                      th:data-fecha-nacimiento="${item.fechaNacimiento}"
+                      th:data-lugar-nacimiento="${item.lugarNacimiento}"
+                      th:data-edad="${item.edad}"
+                      th:data-calle-principal="${item.callePrincipal}"
+                      th:data-calle-secundaria="${item.calleSecundaria}"
+                      th:data-referencia-lugar="${item.referenciaLugar}"
+                      th:data-usuario="${item.usuario != null ? item.usuario.id : 'Sin usuario'}"
+                      th:data-persona="${item.persona.id}"
+                      th:data-nacionalidad-etnica="${item.nacionalidadEtnica.id}"
+                      th:data-barrio="${item.barrio.id}"
+                      data-toggle="modal" data-target="#pacienteModal">
+                <i class="fas fa-pencil-alt"></i>
+              </button>
+
+              <!-- Botón de ver detalles -->
+              <button type="button" class="btn btn-info btn-sm ver-paciente"
+                      th:data-id="${item.id}"
+                      th:data-fecha-nacimiento="${item.fechaNacimiento}"
+                      th:data-lugar-nacimiento="${item.lugarNacimiento}"
+                      th:data-edad="${item.edad}"
+                      th:data-calle-principal="${item.callePrincipal}"
+                      th:data-calle-secundaria="${item.calleSecundaria}"
+                      th:data-referencia-lugar="${item.referenciaLugar}"
+                      th:data-usuario="${item.usuario != null ? item.usuario.username : 'Sin usuario'}"
+                      th:data-persona="|${item.persona.primerNombre} ${item.persona.primerApellido} ${item.persona.segundoApellido}|"
+                      th:data-nacionalidad-etnica="${item.nacionalidadEtnica.nombreNacionalidadEtnica}"
+                      th:data-barrio="${item.barrio.nombreBarrio}"
+                      data-toggle="modal" data-target="#modalVerPacientes">
                 <i class="fas fa-eye"></i>
-              </a>
-              <!-- Botón Editar -->
-              <a href="#" class="btn btn-warning btn-sm editar-paciente"
-                 th:data-id="${item.id}"
-                 th:data-fecha-nacimiento="${item.fechaNacimiento}"
-                 th:data-lugar-nacimiento="${item.lugarNacimiento}"
-                 th:data-edad="${item.edad}"
-                 th:data-calle-principal="${item.callePrincipal}"
-                 th:data-calle-secundaria="${item.calleSecundaria}"
-                 th:data-referencia-lugar="${item.referenciaLugar}"
-                 th:data-usuario="${item.usuario != null ? item.usuario.id : 'Sin usuario'}"
-                 th:data-persona="${item.persona.id}"
-                 th:data-nacionalidad-etnica="${item.nacionalidadEtnica.id}"
-                 th:data-barrio="${item.barrio.id}"
-                 data-toggle="modal" data-target="#pacienteModal">
-                <i class="fas fa-edit"></i>
-              </a>
+              </button>
+
+
               <!-- Formulario para eliminar paciente -->
               <form th:action="@{/pacientes/eliminar/{id}(id=${item.id})}" method="post" onsubmit="return confirm('¿Estás seguro de eliminar este registro?');">
                 <input type="hidden" name="_method" value="delete"/>
