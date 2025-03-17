@@ -2,29 +2,66 @@
     <div class="card">
         <div class="card-header">
             <h3 class="card-title" th:text="${title}"></h3>
+            <div class="float-right">
+                <button type="button" class="btn btn-info" data-toggle="modal" data-target="#usuarioTableModal">
+                    <i class="fas fa-plus"></i> Agregar Usuario
+                </button>
+            </div>
         </div>
 
-
         <div class="card-body">
+
+            <!-- Mostrar mensajes de éxito o error -->
+            <div th:if="${mensaje}" class="alert"
+                 th:classappend="${mensaje.contains('Error') ? 'alert-danger' : 'alert-success'}"
+                 role="alert" id="alerta">
+                <span th:text="${mensaje}"></span>
+            </div>
+
             <table id="example" class="table table-bordered table-striped">
                 <thead>
                 <tr>
-                    <!-- Cabeceras dinámicas -->
                     <th th:each="header : ${headers}" th:text="${header}"></th>
+                    <th style="text-align: center;">Acciones</th>
                 </tr>
                 </thead>
                 <tbody>
-                <!-- Filas dinámicas -->
                 <tr th:each="item : ${items}">
-                    <td th:text="${item.id}"></td>
                     <td th:text="${item.username}"></td>
-                    <td th:text="${item.password}"></td>
-                    <td th:text="${item.establecimiento.}"></td>
+                    <td th:text="${item.establecimiento.institucionSistema + ', ' + item.establecimiento.establecimientoSalud}"></td>
+                    <td>
+                        <ul th:if="${item.roles != null and item.roles.size() > 0}">
+                            <li th:each="rol : ${item.roles}" th:text="${rol.name}" style="list-style-type: none;"></li>
+                        </ul>
+                    </td>
+                    <td style="text-align: center; vertical-align: middle;">
+                        <div style="display: flex; justify-content: center; gap: 10px;">
+                            <!-- Botón Editar -->
+                            <a href="#" class="btn btn-warning btn-sm editar-usuario"
+                               th:data-id="${item.username}"
+                               th:data-establecimiento="${item.establecimiento.institucionSistema + ', ' + item.establecimiento.establecimientoSalud}"
+                               th:data-roles="${item.roles != null ? #strings.arrayJoin(item.roles.![name], ', ') : 'Sin roles'}"
+                               data-toggle="modal" data-target="#usuarioModal">
+                                <i class="fas fa-edit"></i>
+                            </a>
 
+                            <!-- Botón Eliminar -->
+                            <form th:action="@{/usuarios/eliminar/{id}(id=${item.id})}" method="post" onsubmit="return confirm('¿Estás seguro de eliminar este registro?');">
+                                <input type="hidden" name="_method" value="delete"/>
+                                <button type="submit" class="btn btn-danger btn-sm">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </td>
                 </tr>
                 </tbody>
             </table>
         </div>
-        </div>
+    </div>
+
+    <!-- Modal para agregar o editar usuario -->
+    <div th:replace="fragments/modals/usuario/modalsUsuario :: modalsUsuario"></div>
+    <div th:replace="fragments/modals/Usuario/modalsUpdateUsuario:: modalsUpdateUsuario"></div>
 
 </div>

@@ -1,5 +1,7 @@
 package com.ug.ec.views;
 
+import com.ug.ec.pojos.canton.CantonDTO;
+import com.ug.ec.pojos.canton.CantonSaveDTO;
 import com.ug.ec.pojos.establecimiento.EstablecimientoSaveDTO;
 import com.ug.ec.pojos.paciente.PacienteSaveDTO;
 import com.ug.ec.pojos.persona.PersonaDTO;
@@ -58,7 +60,7 @@ public class UsuarioViewController {
         model.addAttribute("headerTitle", "Consultar Usuarios");
 
         // Cabeceras de la tabla
-        List<String> headers = List.of("Id", "Nombre", "Contraseña", "Establecimiento");
+        List<String> headers = List.of("Usuario", "Establecimiento", "Rol");
 
 
         List<UsuarioDTO> personas = clientService.getAll();
@@ -67,6 +69,57 @@ public class UsuarioViewController {
         model.addAttribute("rows", personas);
 
         return "layout/layout";
+    }
+
+    @PostMapping("/guardar")
+    public String create(@ModelAttribute UsuarioSaveDTO dto, SessionStatus sessionStatus) {
+        clientService.create(dto);
+
+        sessionStatus.setComplete();
+
+        return "redirect:/usuarios/listusuarios";
+    }
+
+    @GetMapping("/editar/{id}")
+    public String editarUsuario(@PathVariable("id") Long id, Model model) {
+        UsuarioDTO usuario = clientService.getById(id);
+        if (usuario == null) {
+            model.addAttribute("mensaje", "No se encontró el usuario con ID: " + id);
+            return "redirect:/usuarios/listusuarios";
+        }
+        model.addAttribute("usuario", usuario);
+        return "layout/layout";
+    }
+
+    @PutMapping("/actualizar")
+    public String actualizarUsuario(@ModelAttribute UsuarioSaveDTO usuarioSaveDTO, RedirectAttributes redirectAttributes) {
+        try {
+            clientService.update(usuarioSaveDTO);
+            redirectAttributes.addFlashAttribute("mensaje", "Usuario actualizado exitosamente");
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("mensaje", "Error al actualizar el Usuario: " + e.getMessage());
+        }
+        return "redirect:/usuarios/listusuarios";
+    }
+
+    @DeleteMapping("/eliminar/{id}")
+    public String deleteUsuario(@PathVariable("id") Long id, RedirectAttributes redirectAttributes) {
+        try {
+            clientService.delete(id);
+            redirectAttributes.addFlashAttribute("mensaje", "Usuario eliminado exitosamente");
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("mensaje", "Error al eliminar el Usuario: " + e.getMessage());
+        }
+        return "redirect:/usuarios/listusuarios";
+    }
+
+    @PostMapping("/modal/guardar")
+    public String create(@ModelAttribute UsuarioSaveDTO dto, RedirectAttributes redirectAttributes) {
+        UsuarioDTO usuario = clientService.create(dto);
+
+        redirectAttributes.addFlashAttribute("selectedUser", usuario);
+
+        return "redirect:/pacientes/form";
     }
 
 }

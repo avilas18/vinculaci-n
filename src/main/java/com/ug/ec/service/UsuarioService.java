@@ -1,15 +1,13 @@
 package com.ug.ec.service;
 
 import com.ug.ec.config.ApiRoutes;
-import com.ug.ec.pojos.usuario.*;
-
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import com.ug.ec.pojos.usuario.UsuarioDTO;
+import com.ug.ec.pojos.usuario.UsuarioSaveDTO;
+import com.ug.ec.service.api.ApiService;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.http.HttpEntity;
-import org.springframework.http.HttpMethod;
-import org.springframework.http.ResponseEntity;
+import org.springframework.http.*;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
@@ -18,11 +16,12 @@ import java.util.List;
 import java.util.Objects;
 
 @Service
-public class UsuarioService {
+public class UsuarioService implements ApiService {
+    @Autowired
+    private HttpSession session;
+
     @Value("${api.base.url}")
     private String apiBaseUrl;
-
-    private static final Logger logger = LoggerFactory.getLogger(UsuarioService.class);
 
     @Autowired
     private RestTemplate restTemplate;
@@ -32,32 +31,80 @@ public class UsuarioService {
     }
 
     public List<UsuarioDTO> getAll() {
-        ResponseEntity<UsuarioDTO[]> response = restTemplate.getForEntity(GET_URL(), UsuarioDTO[].class);
-        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new UsuarioDTO[0]));
+        ResponseEntity<UsuarioDTO[]> response = executeRequest(
+                HttpMethod.GET,
+                GET_URL(),
+                null,
+                UsuarioDTO[].class
+        );
+        return Arrays.asList(Objects.requireNonNull(response.getBody()));
     }
 
     public UsuarioDTO getById(Long id) {
-        return restTemplate.getForObject(
+        ResponseEntity<UsuarioDTO> response = executeRequest(
+                HttpMethod.GET,
                 GET_URL() + "/{id}",
-                UsuarioDTO.class,
-                id
+                id,
+                UsuarioDTO.class
         );
+        return response.getBody();
     }
 
-
-
     public UsuarioDTO create(UsuarioSaveDTO pojo) {
-        return restTemplate.exchange(GET_URL(), HttpMethod.POST, new HttpEntity<>(pojo), UsuarioDTO.class).getBody();
+        ResponseEntity<UsuarioDTO> response = executeRequest(
+                HttpMethod.POST,
+                GET_URL(), pojo,
+                UsuarioDTO.class
+        );
+        return response.getBody();
     }
 
     public UsuarioDTO update(UsuarioSaveDTO pojo) {
-        return restTemplate.exchange(
-                GET_URL(),
+        ResponseEntity<UsuarioDTO> response = executeRequest(
                 HttpMethod.PUT,
-                new HttpEntity<>(pojo),
+                GET_URL(),
+                pojo,
                 UsuarioDTO.class
-        ).getBody();
+        );
+        return response.getBody();
     }
 
+    public void delete(Long id) {
+        executeRequest(
+                HttpMethod.DELETE,
+                GET_URL() + "/" + id,
+                null,
+                Void.class);
+    }
 
+    private HttpHeaders createHeaders() {
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+
+        String token = (String) session.getAttribute("token");
+        if (token != null) {
+            headers.set("Authorization", "Bearer " + token);
+        }
+
+        return headers;
+    }
+
+    @Override
+    public <T> ResponseEntity<T> executeRequest(
+            HttpMethod method,
+            String url,
+            Object body,
+            Class<T> responseType
+    ) {
+        try {
+            // Crear HttpEntity con los datos (si hay) y encabezados
+            HttpEntity<Object> entity = new HttpEntity<>(body, createHeaders());
+
+            // Realizar la solicitud con RestTemplate
+            return restTemplate.exchange(url, method, entity, responseType);
+        } catch (Exception e) {
+            // Manejar excepciones
+            throw new RuntimeException("Error al realizar la solicitud HTTP: " + e.getMessage(), e);
+        }
+    }
 }

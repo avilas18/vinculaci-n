@@ -1381,6 +1381,57 @@
       }
     });
 </script>
+<script>
+    $('#establecimientoModal form').on('submit', function(e) {
+        e.preventDefault();  // Evita la redirección por defecto
+
+        // Deshabilita el formulario para evitar múltiples envíos
+        $(this).find('input, button, select').prop('disabled', true);
+
+        var formData = $(this).serialize();  // Toma los datos del formulario del modal
+
+        $.ajax({
+            url: '/establecimientos/guardar',
+            method: 'POST',
+            data: formData,
+            success: function(response) {
+                // Cierra el modal después de guardar
+                $('#establecimientoModal').modal('hide');
+
+                // Actualiza el select con el nuevo establecimiento
+                var nuevoEstablecimiento = response.nuevoEstablecimiento;
+
+                // Verifica si ya existe la opción para evitar duplicados
+                if ($('#exampleInputEstablecimiento option[value="' + nuevoEstablecimiento.id + '"]').length === 0) {
+                    var newOption = new Option(nuevoEstablecimiento.establecimientoSalud, nuevoEstablecimiento.id, true, true);
+                    $('#exampleInputEstablecimiento').append(newOption);
+                }
+
+                // Selecciona el nuevo establecimiento
+                $('#exampleInputEstablecimiento').val(nuevoEstablecimiento.id);
+            },
+            complete: function() {
+                // Vuelve a habilitar el formulario después de completar la solicitud
+                $('#establecimientoModal form').find('input, button, select').prop('disabled', false);
+            }
+        });
+    });
+
+    // Asegúrate de que el modal se abre correctamente cuando se selecciona "newEstablecimiento"
+    function handleEstablecimientoChange(selectElement) {
+        if (selectElement.value === "newEstablecimiento") {
+            // Mostrar el modal para agregar un nuevo establecimiento
+            $('#establecimientoModal').modal('show');
+        } else {
+            // El valor seleccionado será un id del establecimiento
+            // (puedes agregar lógica adicional aquí si es necesario)
+        }
+    }
+
+</script>
+
+
+
 
 </body>
 </html>
