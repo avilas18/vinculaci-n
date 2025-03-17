@@ -37,10 +37,11 @@
                         <div class="btn-group" role="group" aria-label="Acciones">
                             <!-- Botón Editar -->
                             <a href="#" class="btn btn-warning btn-sm editar-usuario"
-                               th:data-id="${item.username}"
-                               th:data-establecimiento="${item.establecimiento.institucionSistema + ', ' + item.establecimiento.establecimientoSalud}"
-                               th:data-roles="${item.roles != null ? #strings.arrayJoin(item.roles.![name], ', ') : 'Sin roles'}"
-                               data-toggle="modal" data-target="#usuarioModal">
+                               th:data-id="${item.id}"
+                               th:data-username="${item.username}"
+                               th:data-establecimiento="${item.establecimiento.id}"
+                               th:data-roles="${item.roles != null ? #strings.arrayJoin(item.roles.![id], ',') : ''}"
+                               data-toggle="modal" data-target="#usuarioUpdateModal">
                                 <i class="fas fa-pencil-alt"></i>
                             </a>
 

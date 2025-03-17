@@ -1428,6 +1428,29 @@
         }
     }
 </script>
+<script>
+    $(document).on("click", ".editar-usuario", function () {
+        var id = $(this).data("id");
+        var username = $(this).data("username");
+        var establecimiento = $(this).data("establecimiento");
+        var roles = $(this).data("roles") ? $(this).data("roles").split(",") : [];
 
+        // Rellenar los campos del modal con los datos
+        $("#usuarioId").val(id);
+        $("#usernameUpdate").val(username);
+        $("#establecimientoUpdate").val(establecimiento);
+
+        // Limpiar todos los checkboxes de roles
+        $('input[name="roles"]').prop('checked', false);
+
+        // Marcar los roles correspondientes
+        roles.forEach(function(roleId) {
+            $("#role_" + roleId.trim()).prop('checked', true);
+        });
+
+        // Abrir el modal
+        $('#usuarioUpdateModal').modal('show');
+    });
+</script>
 </body>
 </html>

@@ -1,80 +1,82 @@
 <div th:fragment="modalsUpdateUsuario">
-    <div class="modal fade" id="usuarioModal" tabindex="-1" role="dialog" aria-labelledby="usuarioModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-custom-width">
-            <div class="modal-content modal-custom-content">
-                <form th:action="@{/usuarios/actualizar}" method="POST" id="ValidacionesActualizarUsuario">
+    <div class="modal fade" id="usuarioUpdateModal" tabindex="-1" role="dialog" aria-labelledby="usuarioUpdateModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <form th:action="@{/usuarios/actualizar}" method="POST" onsubmit="return validateForm()">
                     <input type="hidden" name="_method" value="put"/>
                     <input type="hidden" name="id" id="usuarioId">
 
-                    <div class="modal-header bg-info text-white modal-custom-header">
-                        <h5 class="modal-title modal-custom-title" id="usuarioModalLabel">EDITAR USUARIO</h5>
-                        <button type="button" class="close modal-custom-close" data-dismiss="modal" aria-label="Close">
+                    <div class="modal-header bg-info text-white">
+                        <h5 class="modal-title" id="usuarioUpdateModalLabel">Actualizar Datos del Usuario</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">×</span>
                         </button>
                     </div>
 
-                    <div class="modal-body modal-custom-body">
+                    <div class="modal-body">
                         <div class="row">
-                            <!-- Nombre de Usuario -->
-                            <div class="col-12 col-sm-6">
+                            <!-- Primera columna -->
+                            <div class="col-md-6">
+                                <!-- Campo Username -->
                                 <div class="form-group">
-                                    <label for="username" class="form-custom-label">Nombre de Usuario</label>
+                                    <label for="usernameUpdate" class="form-label">Nombre de Usuario</label>
                                     <div class="input-group">
-                                        <span class="input-group-text input-custom-text"><i class="fas fa-user"></i></span>
-                                        <input type="text" class="form-control input-custom-field" id="username" name="username" required>
+                                        <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                        <input type="text" name="username" class="form-control" id="usernameUpdate" placeholder="Ingrese el nombre de usuario" required>
                                     </div>
+                                    <div class="invalid-feedback">Por favor, ingrese un nombre de usuario válido.</div>
+                                </div>
+
+                                <!-- Campo Password -->
+                                <div class="form-group">
+                                    <label for="passwordUpdate" class="form-label">Contraseña</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                        <input type="password" name="password" class="form-control" id="passwordUpdate" placeholder="Ingrese nueva contraseña (opcional)">
+                                    </div>
+                                    <small class="form-text text-muted">Deje en blanco para mantener la contraseña actual</small>
                                 </div>
                             </div>
 
-                            <!-- Contraseña -->
-                            <div class="col-12 col-sm-6">
+                            <!-- Segunda columna -->
+                            <div class="col-md-6">
+                                <!-- Campo Establecimiento -->
                                 <div class="form-group">
-                                    <label for="password" class="form-custom-label">Contraseña</label>
+                                    <label for="establecimientoUpdate" class="form-label">Establecimiento</label>
                                     <div class="input-group">
-                                        <span class="input-group-text input-custom-text"><i class="fas fa-key"></i></span>
-                                        <input type="password" class="form-control input-custom-field" id="password" name="password">
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Establecimiento -->
-                            <div class="col-12 col-sm-6">
-                                <div class="form-group">
-                                    <label for="exampleInputEstablecimiento" class="form-custom-label">Establecimiento</label>
-                                    <div class="input-group">
-                                        <span class="input-group-text input-custom-text"><i class="fas fa-hospital"></i></span>
-                                        <select class="form-control input-custom-field" id="exampleInputEstablecimiento" name="establecimiento" required>
+                                        <span class="input-group-text"><i class="fas fa-building"></i></span>
+                                        <select name="establecimiento" class="form-control" id="establecimientoUpdate" onchange="handleEstablecimientoChange(this)" required>
                                             <option value="">Seleccione un establecimiento</option>
                                             <option th:each="establecimiento : ${establecimientos}"
                                                     th:value="${establecimiento.id}"
-                                                    th:text="${establecimiento.establecimientoSalud}">
-                                            </option>
+                                                    th:text="${establecimiento.establecimientoSalud}"></option>
+                                            <optgroup label="Opción para crear">
+                                                <option value="newEstablecimiento">➕ Agregar nuevo establecimiento</option>
+                                            </optgroup>
                                         </select>
                                     </div>
+                                    <div class="invalid-feedback">Por favor, seleccione un establecimiento.</div>
                                 </div>
-                            </div>
 
-                            <!-- Roles -->
-                            <div class="col-12 col-sm-6">
+                                <!-- Campo Roles (checkbox) -->
                                 <div class="form-group">
-                                    <label class="form-custom-label">Roles</label>
-                                    <div class="input-group">
-                                        <span class="input-group-text input-custom-text"><i class="fas fa-user-tag"></i></span>
-                                        <div class="form-control input-custom-field">
-                                            <div th:each="role : ${roles}" class="form-check">
-                                                <input type="checkbox" class="form-check-input" name="roles" th:value="${role.id}" />
-                                                <label class="form-check-label" th:text="${role.name}"></label>
-                                            </div>
+                                    <label class="form-label">Roles</label>
+                                    <div class="form-check">
+                                        <div th:each="role : ${roles}">
+                                            <label class="form-check-label">
+                                                <input type="checkbox" name="roles" th:value="${role.id}" class="form-check-input" id="role_${role.id}"/>
+                                                <span th:text="${role.name}"></span>
+                                            </label>
                                         </div>
                                     </div>
+                                    <div class="invalid-feedback">Por favor, seleccione al menos un rol.</div>
                                 </div>
                             </div>
-
                         </div>
                     </div>
 
                     <div class="modal-footer modal-custom-footer">
-                        <button type="submit" class="btn btn-info btn-custom-action">
+                        <button type="submit" class="btn btn-info btn-custom-action" id="actualizarBtn">
                             <i class="fas fa-save"></i> Actualizar
                         </button>
                         <button type="button" class="btn btn-danger btn-custom-action" data-dismiss="modal">
@@ -82,6 +84,7 @@
                         </button>
                     </div>
                 </form>
+                <div th:replace="fragments/modals/establecimientos/modalsEstablecimiento :: modalsEstablecimiento"></div>
             </div>
         </div>
     </div>
