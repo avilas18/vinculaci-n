@@ -35,7 +35,7 @@ public class EstablecimientoViewController {
         model.addAttribute("nuevoEstablecimiento", nuevoEstablecimiento);
 
         // Retornar la misma vista
-        return "redirect:/usuarios/listusuarios";
+        return "redirect:/usuarios/formUsuarios";
     }
 
 

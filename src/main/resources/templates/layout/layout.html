@@ -1382,72 +1382,52 @@
     });
 </script>
 <script>
-    $(document).ready(function () {
-        // Evento para manejar el envío del formulario de establecimiento
-        $('#establecimientoModal form').on('submit', function (e) {
-            e.preventDefault(); // Evita la recarga de la página
+    $('#establecimientoModal form').on('submit', function(e) {
+        e.preventDefault();  // Evita la redirección por defecto
 
-            // Deshabilita los campos para evitar múltiples envíos
-            $(this).find('input, button, select').prop('disabled', true);
+        // Deshabilita el formulario para evitar múltiples envíos
+        $(this).find('input, button, select').prop('disabled', true);
 
-            var formData = $(this).serialize(); // Serializa los datos del formulario
+        var formData = $(this).serialize();  // Toma los datos del formulario del modal
 
-            $.ajax({
-                url: '/establecimientos/guardar',
-                method: 'POST',
-                data: formData,
-                success: function (response) {
-                    // Aquí vamos a capturar la respuesta y actualizar el select sin recargar la página
+        $.ajax({
+            url: '/establecimientos/guardar',
+            method: 'POST',
+            data: formData,
+            success: function(response) {
+                // Cierra el modal después de guardar
+                $('#establecimientoModal').modal('hide');
 
-                    // Agrega el nuevo establecimiento al select si no existe
-                    var nuevoEstablecimiento = response.nuevoEstablecimiento;
-                    if ($('#exampleInputEstablecimiento option[value="' + nuevoEstablecimiento.id + '"]').length === 0) {
-                        var newOption = new Option(nuevoEstablecimiento.establecimientoSalud, nuevoEstablecimiento.id, true, true);
-                        $('#exampleInputEstablecimiento').append(newOption);
-                    }
+                // Actualiza el select con el nuevo establecimiento
+                var nuevoEstablecimiento = response.nuevoEstablecimiento;
 
-                    // Selecciona el nuevo establecimiento
-                    $('#exampleInputEstablecimiento').val(nuevoEstablecimiento.id);
-
-                    // Cierra SOLO el modal de establecimiento
-                    $('#establecimientoModal').modal('hide');
-
-                    // Asegura que el modal de usuario permanezca abierto después de guardar
-                    setTimeout(() => {
-                        $('#usuarioTableModal').modal('show');
-                    }, 100);
-                },
-                error: function () {
-                    // Si ocurre un error en la solicitud AJAX
-                    alert('Hubo un problema con la solicitud. Intenta de nuevo.');
-                },
-                complete: function () {
-                    // Habilita nuevamente los campos
-                    $('#establecimientoModal form').find('input, button, select').prop('disabled', false);
+                // Verifica si ya existe la opción para evitar duplicados
+                if ($('#exampleInputEstablecimiento option[value="' + nuevoEstablecimiento.id + '"]').length === 0) {
+                    var newOption = new Option(nuevoEstablecimiento.establecimientoSalud, nuevoEstablecimiento.id, true, true);
+                    $('#exampleInputEstablecimiento').append(newOption);
                 }
-            });
-        });
 
-        // Asegurar que el modal de establecimiento se abre correctamente cuando se selecciona "newEstablecimiento"
-        window.handleEstablecimientoChange = function (selectElement) {
-            if (selectElement.value === "newEstablecimiento") {
-                $('#usuarioTableModal').modal('show'); // Asegura que el modal de usuario esté abierto
-                $('#establecimientoModal').modal({
-                    backdrop: 'static', // Evita que al hacer clic fuera se cierre
-                    keyboard: false // Evita que se cierre con tecla ESC
-                }).modal('show');
+                // Selecciona el nuevo establecimiento
+                $('#exampleInputEstablecimiento').val(nuevoEstablecimiento.id);
+            },
+            complete: function() {
+                // Vuelve a habilitar el formulario después de completar la solicitud
+                $('#establecimientoModal form').find('input, button, select').prop('disabled', false);
             }
-        };
-
-        // Evento para cerrar SOLO el modal de establecimiento al hacer clic en "Cancelar"
-        $('#establecimientoModal').on('hidden.bs.modal', function () {
-            setTimeout(() => {
-                $('#usuarioTableModal').modal('show'); // Asegura que usuarioTableModal permanezca abierto
-            }, 100);
         });
     });
-</script>
 
+    // Asegúrate de que el modal se abre correctamente cuando se selecciona "newEstablecimiento"
+    function handleEstablecimientoChange(selectElement) {
+        if (selectElement.value === "newEstablecimiento") {
+            // Mostrar el modal para agregar un nuevo establecimiento
+            $('#establecimientoModal').modal('show');
+        } else {
+            // El valor seleccionado será un id del establecimiento
+            // (puedes agregar lógica adicional aquí si es necesario)
+        }
+    }
+</script>
 
 </body>
 </html>
