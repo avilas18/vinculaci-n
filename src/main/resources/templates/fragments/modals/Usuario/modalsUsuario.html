@@ -2,8 +2,7 @@
     <div class="modal fade" id="usuarioTableModal" tabindex="-1" role="dialog">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
-                <form th:action="@{/usuarios/guardar}" method="POST" id="Validaciones">
-                    <input type="hidden" name="_method" value="put"/>
+                <form th:action="@{/usuarios/guardar}" method="POST">
                     <input type="hidden" name="id" id="usuarioId">
                     <div class="modal-header bg-info text-white modal-custom-header">
                         <h5 class="modal-title modal-custom-title" id="usuarioModalLabel">Actualización del Usuario</h5>
@@ -74,13 +73,9 @@
                         </div>
                     </div>
 
-                    <div class="modal-footer modal-custom-footer">
-                        <button type="submit" class="btn btn-info btn-custom-action" id="guardarBtn">
-                            <i class="fas fa-save"></i> Guardar
-                        </button>
-                        <button type="reset" class="btn btn-danger btn-custom-action" data-dismiss="modal">
-                            <i class="fas fa-times"></i> Cancelar
-                        </button>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-info">Grabar</button>
                     </div>
                 </form>
                 <div th:replace="fragments/modals/establecimientos/modalsEstablecimiento :: modalsEstablecimiento"></div>
