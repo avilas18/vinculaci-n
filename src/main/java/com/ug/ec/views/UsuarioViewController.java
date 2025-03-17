@@ -68,6 +68,8 @@ public class UsuarioViewController {
         model.addAttribute("headers", headers);
         model.addAttribute("rows", personas);
 
+        model.addAttribute("establecimientos", establecimientoService.getAll());
+
         return "layout/layout";
     }
 
