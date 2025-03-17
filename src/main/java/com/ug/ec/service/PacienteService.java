@@ -1,13 +1,12 @@
 package com.ug.ec.service;
 
-import com.ug.ec.pojos.paciente.*;
 import com.ug.ec.config.ApiRoutes;
+import com.ug.ec.pojos.paciente.PacienteDTO;
+import com.ug.ec.pojos.paciente.PacienteSaveDTO;
 import com.ug.ec.service.api.ApiService;
 import jakarta.servlet.http.HttpSession;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.*;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
@@ -18,17 +17,14 @@ import java.util.Objects;
 
 @Service
 public class PacienteService implements ApiService {
+    @Autowired
+    private HttpSession session;
 
     @Value("${api.base.url}")
     private String apiBaseUrl;
 
-    private static final Logger logger = LoggerFactory.getLogger(PacienteService.class);
-
     @Autowired
     private RestTemplate restTemplate;
-
-    @Autowired
-    private HttpSession session;
 
     public String GET_URL() {
         return this.apiBaseUrl + ApiRoutes.PACIENTES;
@@ -41,7 +37,7 @@ public class PacienteService implements ApiService {
                 null,
                 PacienteDTO[].class
         );
-        return Arrays.asList(Objects.requireNonNullElse(response.getBody(), new PacienteDTO[0]));
+        return Arrays.asList(Objects.requireNonNull(response.getBody()));
     }
 
     public PacienteDTO getById(Long id) {
@@ -54,21 +50,20 @@ public class PacienteService implements ApiService {
         return response.getBody();
     }
 
-    public PacienteDTO create(PacienteSaveDTO dto) {
+    public PacienteDTO create(PacienteSaveDTO pojo) {
         ResponseEntity<PacienteDTO> response = executeRequest(
                 HttpMethod.POST,
-                GET_URL(),
-                dto,
+                GET_URL(), pojo,
                 PacienteDTO.class
         );
         return response.getBody();
     }
 
-    public PacienteDTO update(PacienteSaveDTO dto) {
+    public PacienteDTO update(PacienteSaveDTO pojo) {
         ResponseEntity<PacienteDTO> response = executeRequest(
                 HttpMethod.PUT,
                 GET_URL(),
-                dto,
+                pojo,
                 PacienteDTO.class
         );
         return response.getBody();
@@ -79,15 +74,13 @@ public class PacienteService implements ApiService {
                 HttpMethod.DELETE,
                 GET_URL() + "/" + id,
                 null,
-                Void.class
-        );
+                Void.class);
     }
 
     private HttpHeaders createHeaders() {
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
 
-        // Agregar el token a los encabezados de la solicitud
         String token = (String) session.getAttribute("token");
         if (token != null) {
             headers.set("Authorization", "Bearer " + token);
@@ -111,8 +104,8 @@ public class PacienteService implements ApiService {
             return restTemplate.exchange(url, method, entity, responseType);
         } catch (Exception e) {
             // Manejar excepciones
-            logger.error("Error al realizar la solicitud HTTP", e);
             throw new RuntimeException("Error al realizar la solicitud HTTP: " + e.getMessage(), e);
         }
     }
 }
+

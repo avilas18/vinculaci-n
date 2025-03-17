@@ -27,13 +27,17 @@ public class EstablecimientoViewController {
     }
 
     @PostMapping("/guardar")
-    public String create(@ModelAttribute EstablecimientoSaveDTO establecimientoSaveDTO, RedirectAttributes redirectAttributes) {
+    public String create(@ModelAttribute EstablecimientoSaveDTO establecimientoSaveDTO, Model model) {
+        // Guardar los datos
         EstablecimientoDTO nuevoEstablecimiento = clientService.create(establecimientoSaveDTO);
 
-        redirectAttributes.addFlashAttribute("nuevoEstablecimiento", nuevoEstablecimiento);
+        // Pasar el nuevo establecimiento al modelo (si deseas mostrarlo)
+        model.addAttribute("nuevoEstablecimiento", nuevoEstablecimiento);
 
-        return "redirect:/usuarios/formUsuarios";  // Redirige al formulario de usuario
+        // Retornar la misma vista
+        return "redirect:/usuarios/listusuarios";
     }
+
 
 
     @GetMapping("/listestablecimiento")
