@@ -51,6 +51,7 @@ public class UsuarioViewController {
 
         return "layout/layout";
     }
+
     @GetMapping("/listusuarios")
     public String getAllUsuarios(Model model) {
 
@@ -76,8 +77,11 @@ public class UsuarioViewController {
     }
 
     @PostMapping("/guardar")
-    public String create(@ModelAttribute UsuarioSaveDTO dto, SessionStatus sessionStatus) {
+    public String create(@ModelAttribute UsuarioSaveDTO dto, SessionStatus sessionStatus, RedirectAttributes redirectAttributes) {
+
         clientService.create(dto);
+
+        redirectAttributes.addFlashAttribute("message", "El usuario ha sido creado correctamente.");
 
         sessionStatus.setComplete();
 
