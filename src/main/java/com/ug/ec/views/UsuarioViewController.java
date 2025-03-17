@@ -69,6 +69,8 @@ public class UsuarioViewController {
         model.addAttribute("rows", personas);
 
         model.addAttribute("establecimientos", establecimientoService.getAll());
+        model.addAttribute("roles", rolService.getAll());
+
 
         return "layout/layout";
     }
