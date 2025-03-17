@@ -22,5 +22,14 @@ public class GlobalExceptionHandler {
         return "pages/login-page";  // Puedes redirigir a la página principal o login
     }
 
+//    @ExceptionHandler(HttpClientErrorException.NotFound.class)
+//    @ResponseStatus(HttpStatus.NOT_FOUND)
+//    public String handleNotFoundException(HttpClientErrorException ex, Model model) {
+//        logger.error("Recurso no encontrado: " + ex.getMessage());
+//        model.addAttribute("messagefound", "El usuario ingresado no esta disponible.");
+//        return ""; // Puedes redirigir a la página que prefieras
+//
+//
+//    }
 }
 
