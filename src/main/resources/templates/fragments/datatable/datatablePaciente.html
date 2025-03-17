@@ -23,7 +23,7 @@
         </tr>
         </thead>
         <tbody>
-        <tr th:each="item : ${items}">
+        <tr th:each="item : ${items}" class="text-center">
           <td th:text="${item.persona.cedula}"></td>
           <td th:text="${item.persona.primerNombre + ' ' + item.persona.primerApellido + ' ' + item.persona.segundoApellido}"></td>
           <td th:text="${item.usuario != null ? item.usuario.username : 'Sin usuario'}"></td>

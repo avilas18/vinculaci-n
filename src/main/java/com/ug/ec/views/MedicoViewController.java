@@ -52,7 +52,7 @@ public class MedicoViewController {
         model.addAttribute("tipo", "medicoslist");
         model.addAttribute("title", "Medicos");
         model.addAttribute("headerTitle", "Consultar Medicos");
-        List<String> headers = List.of("Cedula","Médico", "Usuario",  "Especialidad", "Firma", "Sello");
+        List<String> headers = List.of("Cedula","Médico", "Usuario",  "Especialidad");
 
         List<MedicoDTO> medicos = clientService.getAll();
 

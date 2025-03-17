@@ -23,7 +23,7 @@
                 </tr>
                 </thead>
                 <tbody>
-                <tr th:each="item : ${items}">
+                <tr th:each="item : ${items}" class="text-center">
                     <td th:text="${item.primerApellido} + ' ' + ${item.segundoApellido} + ' ' + ${item.primerNombre} + ' ' + ${item.segundoNombre}"></td>
                     <td th:text="${item.cedula}"></td>
                     <td th:text="${item.telefono}"></td>
