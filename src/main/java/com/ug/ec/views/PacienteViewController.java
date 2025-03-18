@@ -1,13 +1,17 @@
 package com.ug.ec.views;
 
 import com.ug.ec.pojos.barrio.BarrioDTO;
+import com.ug.ec.pojos.barrio.BarrioSaveDTO;
 import com.ug.ec.pojos.canton.CantonDTO;
 import com.ug.ec.pojos.nacionalidadetnica.NacionalidadEtnicaDTO;
+import com.ug.ec.pojos.nacionalidadetnica.NacionalidadEtnicaSaveDTO;
 import com.ug.ec.pojos.paciente.*;
 import com.ug.ec.pojos.parroquia.ParroquiaDTO;
 import com.ug.ec.pojos.persona.PersonaDTO;
+import com.ug.ec.pojos.persona.PersonaSaveDTO;
 import com.ug.ec.pojos.provincia.ProvinciaDTO;
 import com.ug.ec.pojos.usuario.UsuarioDTO;
+import com.ug.ec.pojos.usuario.UsuarioSaveDTO;
 import com.ug.ec.service.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -43,6 +47,15 @@ public class PacienteViewController {
     @Autowired
     private BarrioService barrioService;
 
+    @Autowired
+    private EstablecimientoService establecimientoService;
+
+    @Autowired
+    private RolService rolService;
+
+    @Autowired
+    private PuebloService puebloService;
+
     @GetMapping("/formPacientes")
     public String personaPacienteForm(Model model) {
         model.addAttribute("tipo", "formpaciente");
@@ -50,33 +63,22 @@ public class PacienteViewController {
         model.addAttribute("headerTitle", "Gestionar Paciente");
         model.addAttribute("content", "pacientes/formPacientes :: content");
 
-        // Obtener la lista de personas desde el servicio y enviarla al modelo
-        List<PersonaDTO> personas = personaService.getAll();
-        model.addAttribute("personas", personas);
+        model.addAttribute("personas", personaService.getAll());
+        model.addAttribute("barrios", barrioService.getAll());
+        model.addAttribute("etnias", nacionalidadEtnicaService.getAll());
+        model.addAttribute("usuarios", usuarioService.getAll());
+        model.addAttribute("establecimientos", establecimientoService.getAll());
 
-        // 🔹 Obtener la lista de provincias y enviarla a la vista
-        List<ProvinciaDTO> provincias = provinciaService.getAll();
-        model.addAttribute("provincias", provincias);
+        model.addAttribute("roles", rolService.getAll());
+        model.addAttribute("parroquias", parroquiaService.getAll());
+        model.addAttribute("pueblos", puebloService.getAll());
 
-        // 🔹 Obtener la lista de provincias y enviarla a la vista
-        List<CantonDTO> cantones = cantonService.getAll();
-        model.addAttribute("cantones", cantones);
 
-        // 🔹 Obtener la lista de provincias y enviarla a la vista
-        List<ParroquiaDTO> parroquias = parroquiaService.getAll();
-        model.addAttribute("parroquias", parroquias);
-
-        // Obtener la lista de usuarios
-        List<UsuarioDTO> usuarios = usuarioService.getAll();
-        model.addAttribute("usuarios", usuarios);
-
-        // Obtener la lista de nacionalidades étnicas
-        List<NacionalidadEtnicaDTO> nacionalidadesEtnicas = nacionalidadEtnicaService.getAll();
-        model.addAttribute("nacionalidadesEtnicas", nacionalidadesEtnicas);
-
-        List<BarrioDTO> barrios = barrioService.getAll();
-        model.addAttribute("barrios", barrios);
-
+        model.addAttribute("paciente", new PacienteSaveDTO());
+        model.addAttribute("persona", new PersonaSaveDTO());
+        model.addAttribute("barrio", new BarrioSaveDTO());
+        model.addAttribute("etnia", new NacionalidadEtnicaSaveDTO());
+        model.addAttribute("usuario", new UsuarioSaveDTO());
         return "layout/layout";
     }
 

@@ -1439,18 +1439,61 @@
         $("#usuarioId").val(id);
         $("#usernameUpdate").val(username);
         $("#establecimientoUpdate").val(establecimiento);
-
-        // Limpiar todos los checkboxes de roles
-        $('input[name="roles"]').prop('checked', false);
-
-        // Marcar los roles correspondientes
-        roles.forEach(function(roleId) {
-            $("#role_" + roleId.trim()).prop('checked', true);
-        });
-
-        // Abrir el modal
-        $('#usuarioUpdateModal').modal('show');
-    });
 </script>
+
+<!-- Modals -->
+<script>
+    const personInput = document.getElementById("exampleInputPerson");
+    if (personInput) {
+        personInput.addEventListener("change", function () {
+            if (this.value === "newPerson") {
+                this.value = ""; // Restablecer el select para que no quede seleccionada
+                $("#modal-person").modal("show"); // Activar modal con jQuery
+            }
+        });
+    }
+
+    const barrioInput = document.getElementById("exampleInputBarrio");
+    if (barrioInput) {
+        barrioInput.addEventListener("change", function () {
+            if (this.value === "newBarrio") {
+                this.value = ""; // Restablecer el select para que no quede seleccionada
+                $("#modal-barrio").modal("show"); // Activar modal con jQuery
+            }
+        });
+    }
+
+    const etniaInput = document.getElementById("exampleInputEtnia");
+    if (etniaInput) {
+        etniaInput.addEventListener("change", function () {
+            if (this.value === "newEtnia") {
+                this.value = ""; // Restablecer el select para que no quede seleccionada
+                $("#modal-etnia").modal("show"); // Activar modal con jQuery
+            }
+        });
+    }
+
+    const establecimientoInput = document.getElementById("exampleInputEstablecimiento");
+    if (establecimientoInput) {
+        establecimientoInput.addEventListener("change", function () {
+            if (this.value === "newEstablecimiento") {
+                this.value = ""; // Restablecer el select para que no quede seleccionada
+                $("#modal-establecimiento").modal("show"); // Activar modal con jQuery
+            }
+        });
+    }
+
+    const usuarioInput = document.getElementById("exampleInputUser");
+    if (usuarioInput) {
+        usuarioInput.addEventListener("change", function () {
+            if (this.value === "newUser") {
+                this.value = ""; // Restablecer el select para que no quede seleccionada
+                $("#modal-usuario").modal("show"); // Activar modal con jQuery
+            }
+        });
+    }
+</script>
+
+
 </body>
 </html>
