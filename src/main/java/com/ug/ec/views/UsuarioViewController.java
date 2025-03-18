@@ -125,7 +125,7 @@ public class UsuarioViewController {
 
         redirectAttributes.addFlashAttribute("selectedUser", usuario);
 
-        return "redirect:/pacientes/form";
+        return "redirect:/pacientes/formPacientes";
     }
 
 }

@@ -104,5 +104,13 @@ public class PersonaViewController {
         }
         return "redirect:/personas/listpersona";
     }
+    @PostMapping("/modal/guardar")
+    public String create(@ModelAttribute PersonaSaveDTO dto, RedirectAttributes redirectAttributes) {
+        PersonaDTO persona =  clientService.create(dto);
 
+        redirectAttributes.addFlashAttribute("selectedPersona", persona);
+
+        return "redirect:/pacientes/formPacientes";
+
+    }
 }

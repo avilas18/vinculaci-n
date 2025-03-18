@@ -5,7 +5,7 @@
                 <form th:action="@{/usuarios/guardar}" method="POST" onsubmit="return validateForm()">
                     <input type="hidden" name="id" id="usuarioId">
                     <div class="modal-header bg-info text-white">
-                        <h5 class="modal-title" id="usuarioModalLabel">Actualización del Usuario</h5>
+                        <h5 class="modal-title" id="usuarioModalLabel">Creación del Usuario</h5>
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">&times;</span>
                         </button>
@@ -77,13 +77,9 @@
                         </div>
                     </div>
 
-                    <div class="modal-footer modal-custom-footer">
-                        <button type="submit" class="btn btn-info btn-custom-action" id="guardarBtn">
-                            <i class="fas fa-save"></i> Guardar
-                        </button>
-                        <button type="reset" class="btn btn-danger btn-custom-action" data-dismiss="modal">
-                            <i class="fas fa-times"></i> Cancelar
-                        </button>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-info">Grabar</button>
                     </div>
                 </form>
                 <div th:replace="fragments/modals/establecimientos/modalsEstablecimiento :: modalsEstablecimiento"></div>
