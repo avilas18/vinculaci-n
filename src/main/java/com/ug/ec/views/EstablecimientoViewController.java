@@ -26,14 +26,19 @@ public class EstablecimientoViewController {
         return "layout/layout";
     }
 
-    @PostMapping("/guardar")
-    public String create(@ModelAttribute EstablecimientoSaveDTO establecimientoSaveDTO, RedirectAttributes redirectAttributes) {
-        EstablecimientoDTO nuevoEstablecimiento = clientService.create(establecimientoSaveDTO);
-
-        redirectAttributes.addFlashAttribute("nuevoEstablecimiento", nuevoEstablecimiento);
-
-        return "redirect:/usuarios/formUsuarios";  // Redirige al formulario de usuario
-    }
+    //@PostMapping("/guardar")
+    //public String create(@ModelAttribute EstablecimientoSaveDTO establecimientoSaveDTO, RedirectAttributes redirectAttributes) {
+    //    EstablecimientoDTO nuevoEstablecimiento = clientService.create(establecimientoSaveDTO);
+//
+   //      redirectAttributes.addFlashAttribute("nuevoEstablecimiento", nuevoEstablecimiento);
+//
+   //      return "redirect:/usuarios/formUsuarios";  // Redirige al formulario de usuario
+    //}
+    //@PostMapping("/guardar")
+    //public String create(@ModelAttribute EstablecimientoSaveDTO establecimientoSaveDTO)   {
+      //  clientService.create(establecimientoSaveDTO);
+        //return "redirect:/establecimientos/listestablecimiento";
+    //}
 
 
     @GetMapping("/listestablecimiento")
@@ -87,6 +92,15 @@ public class EstablecimientoViewController {
         return "redirect:/establecimientos/listestablecimiento";
     }
 
+
+    @PostMapping("/modal/guardar")
+    public String create(@ModelAttribute EstablecimientoSaveDTO dto, RedirectAttributes redirectAttributes) {
+        EstablecimientoDTO establecimiento =  clientService.create(dto);
+
+        redirectAttributes.addFlashAttribute("selectedEstablecimiento", establecimiento);
+
+        return "redirect:/usuarios/form";
+    }
 
 
 
