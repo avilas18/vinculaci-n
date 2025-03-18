@@ -3,7 +3,7 @@
 
   <div class="card card-info">
     <div class="card-header">
-      <h3 class="card-title">Información de Cita Médica</h3>
+      <h3 class="card-title">Información de Agendamiento</h3>
       <div class="card-tools">
         <button type="button" class="btn btn-tool" data-card-widget="collapse" aria-expanded="false">
           <i class="fas fa-minus"></i>
@@ -14,7 +14,47 @@
     <form class="form-horizontal" id="Validaciones">
       <div class="card-body">
         <div class="row">
-          <!-- Campo para Fecha de Agendamiento -->
+
+          <!--campo de Paciente, selecciona el Paciente-->
+          <div class="col-12 col-sm-6">
+            <div class="form-group">
+              <label class="form-custom-label">Paciente</label>
+              <div class="input-group">
+                <span class="input-group-text input-custom-text"><i class="fas fa-user"></i></span>
+                <select name="paciente" class="form-control select2" id="exampleInputPaciente">
+                  <option value="" disabled selected >Seleccionar paciente</option>
+                  <option th:each="paciente : ${pacientes}"
+                          th:value="${paciente.id}"
+                          th:text="|${paciente.persona.primerApellido} ${paciente.persona.segundoApellido} ${paciente.persona.primerNombre}|"
+                          th:selected="${selectedPaciente != null and paciente.id == selectedPaciente.id}"></option>
+<!--                  <optgroup class="fw-bold" label="Opción para crear">-->
+<!--                    <option value="newPaciente">➕ Agregar nuevo paciente</option>-->
+<!--                  </optgroup>-->
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!--Campo de Médico, selecciona el Médico-->
+          <div class="col-12 col-sm-6">
+            <div class="form-group">
+              <label class="form-custom-label">Paciente</label>
+              <div class="input-group">
+                <span class="input-group-text input-custom-text"><i class="fas fa-user"></i></span>
+                <select name="medico" class="form-control" id="exampleInputMedico">
+                  <option value="" disabled selected>Seleccionar médico </option>
+                  <option th:each="medico : ${medicos}"
+                          th:value="${medico.id}"
+                          th:text="|${medico.persona.primerApellido} ${medico.persona.segundoApellido} ${medico.persona.primerNombre}|"
+                          th:selected="${selectedMedico != null and medico.id == selectedMedico.id}">
+<!--                  <optgroup class="fw-bold" label="Opción para crear">-->
+<!--                    <option value="newMedico">➕ Agregar nuevo médico</option>-->
+<!--                  </optgroup>-->
+                </select>
+              </div>
+            </div>
+          </div>
+
           <div class="col-12 col-md-6">
             <div class="form-group">
               <label>Fecha de Agendamiento:</label>
@@ -27,7 +67,6 @@
             </div>
           </div>
 
-          <!-- Campo para Fecha de la Cita -->
           <div class="col-12 col-md-6">
             <div class="form-group">
               <label>Fecha de Cita:</label>
@@ -39,7 +78,6 @@
               </div>
             </div>
           </div>
-
           <!-- Campo para Hora de la Cita -->
           <div class="col-12 col-md-6">
             <div class="form-group">
@@ -54,43 +92,17 @@
               </div>
             </div>
           </div>
-
-          <!-- Campo para Médico -->
-          <div class="col-12 col-md-6">
-            <div class="form-group">
-              <label>Medico:</label>
-              <select name="medico" class="form-control">
-                <option value="" disabled selected>Seleccione un medico</option>
-                <option th:each="medico : ${medicos}"
-                        th:value="${medico.id}"
-                        th:text="${medico.persona.primerNombre + ' ' + medico.persona.primerApellido + ' ' + medico.persona.segundoApellido}"></option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Campo para Paciente -->
-          <div class="col-12 col-md-6">
-            <div class="form-group">
-              <label>Paciente:</label>
-              <select name="paciente" class="form-control">
-                <option value="" disabled selected>Seleccione un paciente</option>
-                <option th:each="paciente : ${pacientes}"
-                        th:value="${paciente.id}"
-                        th:text="${paciente.persona.primerNombre + ' ' + paciente.persona.primerApellido + ' ' + paciente.persona.segundoApellido}"></option>
-              </select>
-            </div>
-          </div>
-
-<!--          &lt;!&ndash; Campo oculto para Cita Médica &ndash;&gt;-->
-<!--          <input type="hidden" name="citaMedica" th:value="${citaMedica.id}" />-->
-
+        </div>
+        <div class="form-group mb-3">
+          <label for="motivoConsulta">Motivo de consulta</label>
+          <textarea class="form-control" name="motivoConsulta" id="motivoConsulta" rows="4" required
+                    style="height: 250px; width: 100%;"></textarea>
         </div>
       </div>
-
-      <div class="card-footer">
-        <button type="submit" class="btn btn-info">Agendar Cita</button>
-        <button type="reset" class="btn btn-default float-right">Cancelar</button>
-      </div>
+<!--      <div class="card-footer border">-->
+<!--        <button type="submit" class="btn btn-info">Agendar Cita</button>-->
+<!--        <button type="reset" class="btn btn-default float-right">Cancelar</button>-->
+<!--      </div>-->
     </form>
   </div>
 </div>
