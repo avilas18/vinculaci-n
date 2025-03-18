@@ -1,10 +1,7 @@
 package com.ug.ec.views;
 
-import com.ug.ec.pojos.canton.CantonDTO;
-import com.ug.ec.pojos.canton.CantonSaveDTO;
+
 import com.ug.ec.pojos.establecimiento.EstablecimientoSaveDTO;
-import com.ug.ec.pojos.paciente.PacienteSaveDTO;
-import com.ug.ec.pojos.persona.PersonaDTO;
 import com.ug.ec.pojos.usuario.UsuarioDTO;
 import com.ug.ec.pojos.usuario.UsuarioSaveDTO;
 import com.ug.ec.service.EstablecimientoService;
@@ -113,12 +110,13 @@ public class UsuarioViewController {
     @DeleteMapping("/eliminar/{id}")
     public String deleteUsuario(@PathVariable("id") Long id, RedirectAttributes redirectAttributes) {
         try {
-            clientService.delete(id);
+            clientService.delete(id);  // Llamada al servicio
             redirectAttributes.addFlashAttribute("mensaje", "Usuario eliminado exitosamente");
         } catch (Exception e) {
-            redirectAttributes.addFlashAttribute("mensaje", "Error al eliminar el Usuario: " + e.getMessage());
+            // Aquí, solo agregamos el mensaje del servicio sin concatenarlo
+            redirectAttributes.addFlashAttribute("mensaje", e.getMessage());
         }
-        return "redirect:/usuarios/listusuarios";
+        return "redirect:/usuarios/listusuarios";  // Redirige a la lista de usuarios
     }
 
     @PostMapping("/modal/guardar")

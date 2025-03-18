@@ -70,11 +70,20 @@ public class UsuarioService implements ApiService {
     }
 
     public void delete(Long id) {
-        executeRequest(
-                HttpMethod.DELETE,
-                GET_URL() + "/" + id,
-                null,
-                Void.class);
+        try {
+            ResponseEntity<Void> response = executeRequest(
+                    HttpMethod.DELETE,
+                    GET_URL() + "/" + id,
+                    null,
+                    Void.class
+            );
+
+            if (response.getStatusCode() != HttpStatus.NO_CONTENT) {
+                throw new RuntimeException("No se puede eliminar este usuario, ya que está relacionado con un establecimiento.");
+            }
+        } catch (Exception e) {
+            throw new RuntimeException("Error al eliminar el usuario: No se puede eliminar este usuario, ya que está relacionado con un establecimiento.");
+        }
     }
 
     private HttpHeaders createHeaders() {
