@@ -1458,16 +1458,30 @@
     }
 </script>
 <script>
-    $(document).on("click", ".editar-usuario", function () {
-        var id = $(this).data("id");
-        var username = $(this).data("username");
-        var establecimiento = $(this).data("establecimiento");
-        var roles = $(this).data("roles") ? $(this).data("roles").split(",") : [];
+    $(document).ready(function() {
+    // Cuando se hace clic en el botón "Editar"
+    $('.editar-usuario').on('click', function() {
+        // Obtener los datos del usuario desde los atributos data-*
+        const id = $(this).data('id');
+        const username = $(this).data('username');
+        const establecimientoId = $(this).data('establecimiento');
+        const roles = $(this).data('roles') ? $(this).data('roles').split(',') : [];
 
-        // Rellenar los campos del modal con los datos
-        $("#usuarioId").val(id);
-        $("#usernameUpdate").val(username);
-        $("#establecimientoUpdate").val(establecimiento);
+        // Rellenar los campos del modal
+        $('#usuarioId').val(id);
+        $('#usernameUpdate').val(username);
+        $('#establecimientoUpdate').val(establecimientoId);
+
+        // Marcar los checkboxes de roles
+        $('input[name="roles"]').prop('checked', false); // Desmarcar todos primero
+        roles.forEach(function(roleId) {
+            $(`#role_${roleId}`).prop('checked', true);
+        });
+
+        // Mostrar el modal
+        $('#usuarioUpdateModal').modal('show');
+    });
+});
 </script>
 
 <!-- Modals -->

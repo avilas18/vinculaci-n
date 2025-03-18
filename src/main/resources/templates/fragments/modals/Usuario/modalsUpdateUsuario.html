@@ -64,7 +64,7 @@
                                     <div class="form-check">
                                         <div th:each="role : ${roles}">
                                             <label class="form-check-label">
-                                                <input type="checkbox" name="roles" th:value="${role.id}" class="form-check-input" id="role_${role.id}"/>
+                                                <input type="checkbox" name="roles" th:value="${role.id}" class="form-check-input" th:id="'role_' + ${role.id}"/>
                                                 <span th:text="${role.name}"></span>
                                             </label>
                                         </div>
