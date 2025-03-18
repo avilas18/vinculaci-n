@@ -1,97 +1,174 @@
 <div th:fragment="modalVerPacientes">
     <div class="modal fade" id="modalVerPacientes" tabindex="-1" role="dialog" aria-labelledby="verPacienteModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg" role="document">
-            <div class="modal-content shadow-lg border-0 rounded-lg">
-                <!-- Encabezado del Modal -->
-                <div class="modal-header bg-gradient-info text-white">
-                    <h5 class="modal-title font-weight-bold">
-                        <i class="fas fa-user-circle mr-2"></i> Detalles del Paciente
-                    </h5>
-                    <button type="button" class="close text-white" data-dismiss="modal" aria-label="Cerrar">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <!-- Cuerpo del Modal -->
-                <div class="modal-body bg-light p-4">
-                    <div class="row">
-                        <!-- Columna 1 -->
-                        <div class="col-md-6">
-                            <div class="card border-0 shadow-sm mb-3">
-                                <div class="card-body">
-                                    <h6 class="text-info text-uppercase font-weight-bold mb-3">Información Personal</h6>
-                                    <div class="mb-2">
-                                        <strong><i class="fas fa-id-badge mr-2"></i>ID:</strong>
-                                        <span id="ver-paciente-id" class="text-muted"></span>
-                                    </div>
-                                    <div class="mb-2">
-                                        <strong><i class="fas fa-user mr-2"></i> Persona:</strong>
-                                        <span id="ver-paciente-persona" class="text-muted"></span>
-                                    </div>
-                                    <div class="mb-2">
-                                        <strong><i class="fas fa-user-circle mr-2"></i> Usuario:</strong>
-                                        <span id="ver-paciente-usuario" class="text-muted"></span>
-                                    </div>
-                                    <div class="mb-2">
-                                        <strong><i class="fas fa-flag mr-2"></i> Nacionalidad Étnica:</strong>
-                                        <span id="ver-paciente-nacionalidad-etnica" class="text-muted"></span>
+        <div class="modal-dialog modal-lg modal-custom-width">
+            <div class="modal-content modal-custom-content">
+                <form >
+                    <input type="hidden" name="_method" value="put"/>
+                    <input type="hidden" name="id" id="pacienteId">
+
+                    <div class="modal-header bg-info text-white modal-custom-header">
+                        <h5 class="modal-title modal-custom-title" id="pacienteModalLabel">VER DATOS DEL PACIENTE</h5>
+                        <button type="button" class="close modal-custom-close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">×</span>
+                        </button>
+                    </div>
+
+                    <div class="modal-body modal-custom-body">
+                        <div class="row">
+                            <!-- Persona -->
+                            <div class="col-12 col-sm-6">
+                                <div class="form-group">
+                                    <label class="form-custom-label">Persona</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-custom-text"><i class="fas fa-user"></i></span>
+                                        <input type="text" class="form-control datetimepicker-input" id="pacientePersona2" name="fechaNacimiento"
+                                               data-target="#reservationdateUpdate" readonly required />
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                        <!-- Columna 2 -->
-                        <div class="col-md-6">
-                            <div class="card border-0 shadow-sm mb-3">
-                                <div class="card-body">
-                                    <h6 class="text-info text-uppercase font-weight-bold mb-3">Ubicación y Datos de Nacimiento</h6>
-                                    <div class="mb-3">
-                                        <strong><i class="fas fa-calendar mr-2"></i> Fecha de Nacimiento:</strong>
-                                        <span id="ver-paciente-fecha-nacimiento" class="text-muted"></span>
+
+                            <!-- Usuario -->
+                            <div class="col-12 col-sm-6">
+                                <div class="form-group">
+                                    <label class="form-custom-label">Usuario</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-custom-text"><i class="fas fa-user-circle"></i></span>
+                                        <input type="text" class="form-control datetimepicker-input" id="pacienteUsuario2" name="fechaNacimiento"
+                                               data-target="#reservationdateUpdate" readonly required />
                                     </div>
-                                    <div class="mb-3">
-                                        <strong><i class="fas fa-map-marker-alt mr-2"></i> Lugar de Nacimiento:</strong>
-                                        <span id="ver-paciente-lugar-nacimiento" class="text-muted"></span>
+                                </div>
+                            </div>
+
+                            <!-- Nacionalidad Étnica -->
+                            <div class="col-12 col-sm-6">
+                                <div class="form-group">
+                                    <label class="form-custom-label">Nacionalidad Étnica</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-custom-text"><i class="fas fa-flag"></i></span>
+                                        <input type="text" class="form-control datetimepicker-input" id="pacienteNacionalidadEtnica2" name="fechaNacimiento"
+                                               data-target="#reservationdateUpdate" readonly required />
                                     </div>
-                                    <div class="mb-3 pb-1">
-                                        <strong><i class="fas fa-user mr-2"></i> Edad:</strong>
-                                        <span id="ver-paciente-edad" class="text-muted"></span>
+                                </div>
+                            </div>
+
+                            <!-- Fecha de Nacimiento -->
+                            <div class="col-12 col-sm-6">
+                                <div class="form-group">
+                                    <label class="form-custom-label">Fecha de Nacimiento</label>
+                                    <div class="input-group date" id="reservationdateUpdate" data-target-input="nearest">
+                                        <div class="input-group-append" data-target="#reservationdateUpdate" data-toggle="datetimepicker">
+                                            <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                                        </div>
+                                        <input type="text" class="form-control datetimepicker-input" id="pacienteFechaNacimiento2" name="fechaNacimiento"
+                                               data-target="#reservationdateUpdate" readonly required />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Lugar de Nacimiento -->
+                            <div class="col-12 col-sm-6">
+                                <div class="form-group">
+                                    <label class="form-custom-label">Lugar de Nacimiento</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-custom-text"><i class="fas fa-map-marker-alt"></i></span>
+                                        <select class="form-control input-custom-field" id="pacienteLugarNacimiento2" name="lugarNacimiento" disabled selected>
+                                            <option value="" disabled selected>Seleccione Lugar de Nacimiento</option>
+                                            <option>Azuay</option>
+                                            <option>Bolívar</option>
+                                            <option>Cañar</option>
+                                            <option>Carchi</option>
+                                            <option>Chimborazo</option>
+                                            <option>Cotopaxi</option>
+                                            <option>El Oro</option>
+                                            <option>Esmeraldas</option>
+                                            <option>Galápagos</option>
+                                            <option>Guayaquil</option>
+                                            <option>Imbabura</option>
+                                            <option>Loja</option>
+                                            <option>Los Ríos</option>
+                                            <option>Manabí</option>
+                                            <option>Morona Santiago</option>
+                                            <option>Napo</option>
+                                            <option>Orellana</option>
+                                            <option>Pastaza</option>
+                                            <option>Pichincha</option>
+                                            <option>Santa Elena</option>
+                                            <option>Santo Domingo de los Tsáchilas</option>
+                                            <option>Sucumbíos</option>
+                                            <option>Tungurahua</option>
+                                            <option>Zamora Chinchipe</option>
+                                            <option>Ambato</option>
+                                            <option>Cuenca</option>
+                                            <option>Quito</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Edad -->
+                            <div class="col-12 col-sm-6">
+                                <div class="form-group">
+                                    <label class="form-custom-label">Edad</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-custom-text"><i class="fas fa-user"></i></span>
+                                        <input type="number" class="form-control input-custom-field" id="pacienteEdad2" name="edad" readonly required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Calle Principal -->
+                            <div class="col-12 col-sm-6">
+                                <div class="form-group">
+                                    <label class="form-custom-label">Calle Principal</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-custom-text"><i class="fas fa-road"></i></span>
+                                        <input type="text" class="form-control input-custom-field" id="pacienteCallePrincipal2" name="callePrincipal" readonly required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Calle Secundaria -->
+                            <div class="col-12 col-sm-6">
+                                <div class="form-group">
+                                    <label class="form-custom-label">Calle Secundaria</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-custom-text"><i class="fas fa-road"></i></span>
+                                        <input type="text" class="form-control input-custom-field" id="pacienteCalleSecundaria2" name="calleSecundaria" readonly required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Referencia del Lugar -->
+                            <div class="col-12 col-sm-6">
+                                <div class="form-group">
+                                    <label class="form-custom-label">Referencia del Lugar</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-custom-text"><i class="fas fa-map-signs"></i></span>
+                                        <input type="text" class="form-control input-custom-field" id="pacienteReferenciaLugar2" name="referenciaLugar" readonly required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Barrio -->
+                            <div class="col-12 col-sm-6">
+                                <div class="form-group">
+                                    <label class="form-custom-label">Barrio</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-custom-text"><i class="fas fa-home"></i></span>
+                                        <input type="text" class="form-control datetimepicker-input" id="pacienteBarrio2" name="fechaNacimiento"
+                                               data-target="#reservationdateUpdate" readonly required />
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <!-- Segunda Fila de Información -->
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="card border-3 shadow-sm mb-3">
-                                <div class="card-body">
-                                    <h6 class="text-info text-uppercase font-weight-bold mb-3">Domicilio</h6>
-                                    <div class="mb-2">
-                                        <strong><i class="fas fa-home mr-2"></i> Barrio:</strong>
-                                        <span id="ver-paciente-barrio" class="text-muted"></span>
-                                    </div>
-                                    <div class="mb-2">
-                                        <strong><i class="fas fa-map-signs mr-2"></i> Referencia del Lugar:</strong>
-                                        <span id="ver-paciente-referencia-lugar" class="text-muted"></span>
-                                    </div>
-                                    <div class="mb-2">
-                                        <strong><i class="fas fa-road mr-2"></i> Calle Principal:</strong>
-                                        <span id="ver-paciente-calle-principal" class="text-muted"></span>
-                                    </div>
-                                    <div class="mb-2">
-                                        <strong><i class="fas fa-road mr-2"></i> Calle Secundaria:</strong>
-                                        <span id="ver-paciente-calle-secundaria" class="text-muted"></span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+
+                    <div class="modal-footer modal-custom-footer">
+                        <button type="button" class="btn btn-danger btn-custom-action" data-dismiss="modal">
+                            <i class="fas fa-times"></i> Cancelar
+                        </button>
                     </div>
-                </div>
-                <!-- Pie del Modal -->
-                <div class="modal-footer bg-light">
-                    <button type="button" class="btn btn-outline-danger shadow-sm" data-dismiss="modal">
-                        <i class="fas fa-times mr-2"></i> Cerrar
-                    </button>
-                </div>
+                </form>
             </div>
         </div>
     </div>
