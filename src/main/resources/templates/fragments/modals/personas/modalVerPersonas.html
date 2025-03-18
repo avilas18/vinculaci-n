@@ -17,7 +17,7 @@
                             <div class="col-md-6">
                                 <!-- Cédula -->
                                 <div class="form-group">
-                                    <label for="cedula" class="form-custom-label">Cédula</label>
+                                    <label class="form-custom-label">Cédula</label>
                                     <div class="input-group">
                                         <span class="input-group-text input-custom-text"><i class="fas fa-id-card"></i></span>
                                         <input type="text" name="cedula" id="personaCedula2" class="form-control input-custom-field" value="${persona.cedula}" readonly required>
@@ -30,7 +30,7 @@
                             <div class="col-md-6">
                                 <!-- Primer Nombre -->
                                 <div class="form-group">
-                                    <label for="primerNombre" class="form-custom-label">Primer Nombre</label>
+                                    <label class="form-custom-label">Primer Nombre</label>
                                     <div class="input-group">
                                         <span class="input-group-text input-custom-text"><i class="fas fa-user"></i></span>
                                         <input type="text" name="primerNombre" id="personaPrimerNombre2" class="form-control input-custom-field" value="${persona.primerNombre}" readonly required>
@@ -39,28 +39,28 @@
 
                                 <!-- Primer Apellido -->
                                 <div class="form-group">
-                                    <label for="primerApellido" class="form-custom-label">Primer Apellido</label>
+                                    <label class="form-custom-label">Primer Apellido</label>
                                     <div class="input-group">
                                         <span class="input-group-text input-custom-text"><i class="fas fa-user"></i></span>
-                                        <input type="text" name="primerApellido" id="personaPrimerApellido2" class="form-control input-custom-field" required>
+                                        <input type="text" name="primerApellido" id="personaPrimerApellido2" class="form-control input-custom-field" readonly required>
                                     </div>
                                 </div>
 
                                 <!-- Correo Electrónico -->
                                 <div class="form-group">
-                                    <label for="correoElectronico" class="form-custom-label">Correo Electrónico</label>
+                                    <label class="form-custom-label">Correo Electrónico</label>
                                     <div class="input-group">
                                         <span class="input-group-text input-custom-text"><i class="fas fa-envelope"></i></span>
-                                        <input type="email" name="correoElectronico" id="personaCorreoElectronico2" class="form-control input-custom-field">
+                                        <input type="email" name="correoElectronico" id="personaCorreoElectronico2" class="form-control input-custom-field" readonly required>
                                     </div>
                                 </div>
 
                                 <!-- Dirección -->
                                 <div class="form-group">
-                                    <label for="direccion" class="form-custom-label">Dirección</label>
+                                    <label class="form-custom-label">Dirección</label>
                                     <div class="input-group">
                                         <span class="input-group-text input-custom-text"><i class="fas fa-map-marker-alt"></i></span>
-                                        <input type="text" name="direccion" id="personaDireccion2" class="form-control input-custom-field">
+                                        <input type="text" name="direccion" id="personaDireccion2" class="form-control input-custom-field" readonly required>
                                     </div>
                                 </div>
                             </div>
@@ -68,35 +68,35 @@
                             <div class="col-md-6">
                                 <!-- Segundo Nombre -->
                                 <div class="form-group">
-                                    <label for="segundoNombre" class="form-custom-label">Segundo Nombre</label>
+                                    <label class="form-custom-label">Segundo Nombre</label>
                                     <div class="input-group">
                                         <span class="input-group-text input-custom-text"><i class="fas fa-user"></i></span>
-                                        <input type="text" name="segundoNombre" id="personaSegundoNombre2" class="form-control input-custom-field">
+                                        <input type="text" name="segundoNombre" id="personaSegundoNombre2" class="form-control input-custom-field" readonly required>
                                     </div>
                                 </div>
 
                                 <!-- Segundo Apellido -->
                                 <div class="form-group">
-                                    <label for="segundoApellido" class="form-custom-label">Segundo Apellido</label>
+                                    <label  class="form-custom-label">Segundo Apellido</label>
                                     <div class="input-group">
                                         <span class="input-group-text input-custom-text"><i class="fas fa-user"></i></span>
-                                        <input type="text" name="segundoApellido" id="personaSegundoApellido2" class="form-control input-custom-field" required>
+                                        <input type="text" name="segundoApellido" id="personaSegundoApellido2" class="form-control input-custom-field" readonly required>
                                     </div>
                                 </div>
 
                                 <!-- Teléfono -->
                                 <div class="form-group">
-                                    <label for="telefono" class="form-custom-label">Teléfono</label>
+                                    <label class="form-custom-label">Teléfono</label>
                                     <div class="input-group">
                                         <span class="input-group-text input-custom-text"><i class="fas fa-phone"></i></span>
-                                        <input type="text" name="telefono" id="personaTelefono2" class="form-control input-custom-field">
+                                        <input type="text" name="telefono" id="personaTelefono2" class="form-control input-custom-field" readonly required>
                                     </div>
                                 </div>
 
                                 <!-- Estado -->
                                 <div class="form-group">
-                                    <label for="estado" class="form-custom-label">Estado</label>
-                                    <select class="form-control input-custom-field" id="personaEstado2" name="estado">
+                                    <label  class="form-custom-label">Estado</label>
+                                    <select class="form-control input-custom-field" id="personaEstado2" name="estado" disabled required>
                                         <option value="" disabled selected>Seleccione un estado</option>
                                         <option value="C">Casado/a</option>
                                         <option value="V">Viudo/a</option>
@@ -109,9 +109,6 @@
                     </div>
 
                     <div class="modal-footer modal-custom-footer">
-                        <button type="submit" class="btn btn-info btn-custom-action">
-                            <i class="fas fa-save"></i> Actualizar
-                        </button>
                         <button type="button" class="btn btn-secondary btn-custom-action" data-dismiss="modal">
                             <i class="fas fa-times"></i> Cerrar
                         </button>
