@@ -19,7 +19,7 @@
                             <div class="input-group">
                                 <span class="input-group-text input-custom-text"><i class="fas fa-user"></i></span>
                                 <select name="persona" class="form-control" id="exampleInputPerson">
-                                    <option value="">Select a person</option>
+                                    <option value="">Seleccciona una persona</option>
                                     <option th:each="persona : ${personas}"
                                             th:value="${persona.id}"
                                             th:text="${persona.primerNombre + ' ' + persona.primerApellido}"
@@ -39,7 +39,7 @@
                             <div class="input-group">
                                 <span class="input-group-text input-custom-text"><i class="fas fa-user-circle"></i></span>
                                 <select name="usuario" class="form-control" id="exampleInputUser" onchange="handleUserChange(this)">
-                                    <option value="">Select a user</option>
+                                    <option value="">Selecciona un usuario</option>
                                     <option th:each="usuario : ${usuarios}"
                                             th:value="${usuario.id}"
                                             th:text="${usuario.username}"
@@ -60,7 +60,7 @@
                             <div class="input-group">
                                 <span class="input-group-text input-custom-text"><i class="fas fa-flag"></i></span>
                                 <select name="nacionalidadEtnica" class="form-control" id="exampleInputEtnia">
-                                    <option value="">Select a etnia</option>
+                                    <option value="">Selecciona la naccionalidad etnia</option>
                                     <option th:each="etnia : ${etnias}"
                                             th:value="${etnia.id}"
                                             th:text="${etnia.nombreNacionalidadEtnica}"
@@ -154,7 +154,7 @@
                             <div class="input-group">
                                 <span class="input-group-text input-custom-text"><i class="fas fa-home"></i></span>
                                 <select name="barrio" class="form-control" id="exampleInputBarrio">
-                                    <option value="">Select a barrio</option>
+                                    <option value="">Selecciona un barrio</option>
                                     <option th:each="barrio : ${barrios}"
                                             th:value="${barrio.id}"
                                             th:text="${barrio.nombreBarrio}"

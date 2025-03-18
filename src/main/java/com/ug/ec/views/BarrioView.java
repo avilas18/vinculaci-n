@@ -22,7 +22,7 @@ public class BarrioView {
 
         redirectAttributes.addFlashAttribute("selectedBarrio", barrio);
 
-        return "redirect:/pacientes/form";
+        return "redirect:/pacientes/formPacientes";
 
     }
 }

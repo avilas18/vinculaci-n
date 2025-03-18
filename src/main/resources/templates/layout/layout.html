@@ -992,7 +992,7 @@
 </script>
 
 
-
+<!--
 <script>
     document.addEventListener('DOMContentLoaded', function () {
       // Manejar el clic en el botón "Ver"
@@ -1026,6 +1026,32 @@
       });
     });
 </script>
+-->
+<script>
+    $(document).on("click", ".ver-persona", function () {
+        var id = $(this).data("id");
+        var primerApellido = $(this).data("primer-apellido");
+        var segundoApellido = $(this).data("segundo-apellido");
+        var primerNombre = $(this).data("primer-nombre");
+        var segundoNombre = $(this).data("segundo-nombre");
+        var cedula = $(this).data("cedula");
+        var telefono = $(this).data("telefono");
+        var direccion = $(this).data("direccion");
+        var correoElectronico = $(this).data("correo-electronico");
+        var estado = $(this).data("estado");
+
+        $("#personaId2").val(id);
+        $("#personaPrimerApellido2").val(primerApellido);
+        $("#personaSegundoApellido2").val(segundoApellido);
+        $("#personaPrimerNombre2").val(primerNombre);
+        $("#personaSegundoNombre2").val(segundoNombre);
+        $("#personaCedula2").val(cedula);
+        $("#personaTelefono2").val(telefono);
+        $("#personaDireccion2").val(direccion);
+        $("#personaCorreoElectronico2").val(correoElectronico);
+        $("#personaEstado2").val(estado);
+    });
+</script>
 
 <script>
     $(document).on("click", ".editar-persona", function () {
@@ -1050,6 +1076,18 @@
         $("#personaDireccion").val(direccion);
         $("#personaCorreoElectronico").val(correoElectronico);
         $("#personaEstado").val(estado);
+
+        $("#personaId").val(id);
+        $("#personaPrimerApellido").val(primerApellido);
+        $("#personaSegundoApellido").val(segundoApellido);
+        $("#personaPrimerNombre").val(primerNombre);
+        $("#personaSegundoNombre").val(segundoNombre);
+        $("#personaCedula2").val(cedula);
+        $("#personaTelefono").val(telefono);
+        $("#personaDireccion").val(direccion);
+        $("#personaCorreoElectronico").val(correoElectronico);
+        $("#personaEstado").val(estado);
+
     });
 </script>
 

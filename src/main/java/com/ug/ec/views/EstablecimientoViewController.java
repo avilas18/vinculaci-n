@@ -99,7 +99,7 @@ public class EstablecimientoViewController {
 
         redirectAttributes.addFlashAttribute("selectedEstablecimiento", establecimiento);
 
-        return "redirect:/usuarios/form";
+        return "redirect:/usuarios/formUsuarios";
     }
 
 
