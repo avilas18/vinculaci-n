@@ -20,7 +20,7 @@
                                     <label for="cedula" class="form-custom-label">Cédula</label>
                                     <div class="input-group">
                                         <span class="input-group-text input-custom-text"><i class="fas fa-id-card"></i></span>
-                                        <input type="text" name="cedula" id="personaCedula" class="form-control input-custom-field" required>
+                                        <input type="text" name="cedula" id="personaCedula" class="form-control input-custom-field" value="${persona.cedula}" readonly required>
                                     </div>
                                 </div>
                             </div>
@@ -33,9 +33,11 @@
                                     <label for="primerNombre" class="form-custom-label">Primer Nombre</label>
                                     <div class="input-group">
                                         <span class="input-group-text input-custom-text"><i class="fas fa-user"></i></span>
-                                        <input type="text" name="primerNombre" id="personaPrimerNombre" class="form-control input-custom-field" required>
+                                        <input type="text" name="primerNombre" id="personaPrimerNombre" class="form-control input-custom-field" value="${persona.primerNombre}" readonly required>
                                     </div>
                                 </div>
+
+
 
                                 <!-- Primer Apellido -->
                                 <div class="form-group">

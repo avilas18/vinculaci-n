@@ -69,6 +69,62 @@
     </div>
     <!-- /.modal-dialog -->
 </div>
-</body>
+<script>
+    // Configuración predeterminada de validación
+$.validator.setDefaults({
+  submitHandler: function (form) {
+    form.submit();
+  }
+});
 
+// Reglas y mensajes reutilizables
+const reglaTexto = { required: true, minlength: 2, maxlength: 50, lettersonly: true };
+const reglaSeleccion = { required: true };
+const mensajeTexto = { required: "Este campo es obligatorio.", minlength: "Debe tener al menos 2 caracteres.", maxlength: "No puede tener más de 50 caracteres.", lettersonly: "Solo se permiten letras." };
+const mensajeSeleccion = { required: "Campo obligatorio." };
+
+// Reglas de validación
+const reglas = {
+  nombreNacionalidadEtnica: reglaTexto,
+  estado: reglaSeleccion,
+  pueblo: reglaSeleccion
+};
+
+// Mensajes de validación
+const mensajes = {
+  nombreNacionalidadEtnica: mensajeTexto,
+  estado: mensajeSeleccion,
+  pueblo: mensajeSeleccion
+};
+
+// Aplicando las reglas y mensajes de validación al formulario
+$('#validaciones').validate({
+  rules: reglas,
+  messages: mensajes,
+  errorElement: 'span',
+  errorPlacement: (error, element) => error.addClass('invalid-feedback').appendTo(element.closest('.form-group')),
+  highlight: (element) => $(element).addClass("is-invalid").removeClass("is-valid"),
+  unhighlight: (element) => $(element).removeClass("is-invalid").addClass("is-valid")
+});
+
+// Método para validar solo letras
+jQuery.validator.addMethod("lettersonly", function(value, element) {
+  return this.optional(element) || /^[a-zA-ZÀ-ÿ\s]+$/.test(value);
+}, "Solo se permiten letras.");
+
+// Permite ver las validaciones cuando están en foco
+$('#validaciones input, #validaciones select').on('focusin', function () {
+  $(this).valid();
+});
+
+// Botón de prueba para enviar el formulario
+$('#btnSubmit').click(function(e) {
+  e.preventDefault(); // Evita que el formulario se envíe automáticamente
+
+  if ($('#validaciones').valid()) {
+    $('#validaciones')[0].submit(); // Enviar el formulario si es válido
+  }
+})
+</script>
+</body>
 </html>
