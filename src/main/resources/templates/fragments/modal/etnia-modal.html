@@ -8,14 +8,14 @@
 <div th:fragment="modal-etnia" class="modal fade" id="modal-etnia">
     <div class="modal-dialog">
         <div class="modal-content">
-            <div class="modal-header" style="background-color: #007bff; color: white;">
+            <div class="modal-header" style="background-color: #17A2B8; color: white;">
                 <h5 class="modal-title font-weight-medium">Nueva Nacionalidad Étnica</h5>
                 <button type="button" class="close" style="color: white;" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
             <div class="modal-body">
-                <form th:action="@{/nacionalidades_etnicas/modal/guardar}" th:object="${etnia}" th:method="post" id="modalEtniaForm">
+                <form th:action="@{/nacionalidades_etnicas/modal/guardar}" th:object="${etnia}" th:method="post" id="validaciones">
                     <div class="card-body">
                         <div class="form-group">
                             <label for="exampleInputNombreNacionalidadEtnica">Nacionalidad Étnica</label>
