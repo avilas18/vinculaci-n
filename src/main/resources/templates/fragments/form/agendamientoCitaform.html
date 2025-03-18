@@ -21,7 +21,7 @@
               <label class="form-custom-label">Paciente</label>
               <div class="input-group">
                 <span class="input-group-text input-custom-text"><i class="fas fa-user"></i></span>
-                <select name="paciente" class="form-control select2" id="exampleInputPaciente">
+                <select name="paciente" class="form-control" id="exampleInputPaciente">
                   <option value="" disabled selected >Seleccionar paciente</option>
                   <option th:each="paciente : ${pacientes}"
                           th:value="${paciente.id}"
@@ -99,10 +99,10 @@
                     style="height: 250px; width: 100%;"></textarea>
         </div>
       </div>
-<!--      <div class="card-footer border">-->
-<!--        <button type="submit" class="btn btn-info">Agendar Cita</button>-->
-<!--        <button type="reset" class="btn btn-default float-right">Cancelar</button>-->
-<!--      </div>-->
+      <div class="card-footer border">
+        <button type="submit" class="btn btn-info">Agendar Cita</button>
+        <button type="reset" class="btn btn-default float-right">Cancelar</button>
+      </div>
     </form>
   </div>
 </div>
