@@ -1311,12 +1311,22 @@
         var roles = $(this).data("roles-nombres");
         var password = $(this).data("password");
 
-        // Rellenar los campos del modal con los datos
         $("#usuarioIdVer").val(id);
         $("#usernameVer").val(username);
         $("#establecimientoVer").val(establecimiento);
-        $("#usuarioRolesVer").val(roles ? roles.split(',').join('\n') : '');
         $("#passwordVer").val(password);
+
+        $("#usuarioRolesVer input[type='checkbox']").prop("checked", false);
+        if (roles) {
+            var rolesArray = roles.split(',');
+            rolesArray.forEach(function (roleName) {
+                $("#usuarioRolesVer input[type='checkbox']").each(function () {
+                    if ($(this).next("span").text().trim() === roleName.trim()) {
+                        $(this).prop("checked", true);
+                    }
+                });
+            });
+        }
     });
 </script>
 

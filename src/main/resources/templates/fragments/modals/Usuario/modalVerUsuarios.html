@@ -8,15 +8,13 @@
           <div class="modal-header bg-info text-white">
             <h5 class="modal-title" id="verUsuarioModalLabel">Ver Datos del Usuario</h5>
             <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-              <span aria-hidden="true">×</span>
+              <span aria-hidden="true">&times;</span>
             </button>
           </div>
 
           <div class="modal-body">
             <div class="row">
-              <!-- Primera columna -->
               <div class="col-md-6">
-                <!-- Campo Username -->
                 <div class="form-group">
                   <label for="usernameVer" class="form-label">Nombre de Usuario</label>
                   <div class="input-group">
@@ -25,7 +23,6 @@
                   </div>
                 </div>
 
-                <!-- Campo Password -->
                 <div class="form-group">
                   <label for="passwordVer" class="form-label">Contraseña</label>
                   <div class="input-group">
@@ -36,9 +33,7 @@
                 </div>
               </div>
 
-              <!-- Segunda columna -->
               <div class="col-md-6">
-                <!-- Campo Establecimiento -->
                 <div class="form-group">
                   <label for="establecimientoVer" class="form-label">Establecimiento</label>
                   <div class="input-group">
@@ -47,12 +42,15 @@
                   </div>
                 </div>
 
-                <!-- Campo Roles -->
                 <div class="form-group">
-                  <label for="usuarioRolesVer" class="form-label">Roles</label>
-                  <div class="input-group">
-                    <span class="input-group-text"><i class="fas fa-users"></i></span>
-                    <textarea class="form-control" id="usuarioRolesVer" rows="3" readonly></textarea>
+                  <label class="form-label">Roles</label>
+                  <div id="usuarioRolesVer" class="form-check">
+                    <div th:each="role : ${roles}">
+                      <label class="form-check-label">
+                        <input type="checkbox" class="form-check-input" th:value="${role.id}" th:id="'role_' + ${role.id}" disabled>
+                        <span th:text="${role.name}"></span>
+                      </label>
+                    </div>
                   </div>
                 </div>
               </div>
