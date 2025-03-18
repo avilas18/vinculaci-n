@@ -43,6 +43,17 @@
                                 <i class="fas fa-pencil-alt"></i>
                             </a>
 
+                            <!-- Botón Ver -->
+                            <button type="button" class="btn btn-info btn-sm ver-usuario"
+                                    th:data-id="${item.id}"
+                                    th:data-username="${item.username}"
+                                    th:data-establecimiento-nombre="${item.establecimiento.institucionSistema + ', ' + item.establecimiento.establecimientoSalud}"
+                                    th:data-roles-nombres="${item.roles != null ? #strings.arrayJoin(item.roles.![name], ',') : ''}"
+                                    th:data-password="${item.password != null ? '********' : 'Sin contraseña'}"
+                                    data-toggle="modal" data-target="#modalVerUsuarios">
+                                <i class="fas fa-eye"></i>
+                            </button>
+
                             <!-- Botón Eliminar -->
                             <form th:action="@{/usuarios/eliminar/{id}(id=${item.id})}" method="post" onsubmit="return confirm('¿Estás seguro de eliminar este registro?');">
                                 <input type="hidden" name="_method" value="delete"/>
@@ -58,8 +69,8 @@
         </div>
     </div>
 
-    <!-- Modal para agregar o editar usuario -->
-    <div th:replace="fragments/modals/usuario/modalsUsuario :: modalsUsuario"></div>
-    <div th:replace="fragments/modals/Usuario/modalsUpdateUsuario:: modalsUpdateUsuario"></div>
 
+    <div th:replace="fragments/modals/usuario/modalsUsuario :: modalsUsuario"></div>
+    <div th:replace="fragments/modals/Usuario/modalsUpdateUsuario :: modalsUpdateUsuario"></div>
+    <div th:replace="fragments/modals/usuario/modalVerUsuarios :: modalVerUsuarios"></div>
 </div>

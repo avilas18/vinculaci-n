@@ -1304,6 +1304,23 @@
 </script>
 
 <script>
+    $(document).on("click", ".ver-usuario", function () {
+        var id = $(this).data("id");
+        var username = $(this).data("username");
+        var establecimiento = $(this).data("establecimiento-nombre");
+        var roles = $(this).data("roles-nombres");
+        var password = $(this).data("password");
+
+        // Rellenar los campos del modal con los datos
+        $("#usuarioIdVer").val(id);
+        $("#usernameVer").val(username);
+        $("#establecimientoVer").val(establecimiento);
+        $("#usuarioRolesVer").val(roles ? roles.split(',').join('\n') : '');
+        $("#passwordVer").val(password);
+    });
+</script>
+
+<script>
     $(document).on("click", ".editar-paciente", function () {
         var id = $(this).data("id");
         var fechaNacimiento = $(this).data("fecha-nacimiento");
