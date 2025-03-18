@@ -1,83 +1,122 @@
 <div th:fragment="modalVerPersonas">
     <div class="modal fade" id="modalVerPersonas" tabindex="-1" role="dialog" aria-labelledby="verPersonaModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg" role="document">
-            <div class="modal-content shadow-lg border-0 rounded-lg">
-                <!-- Encabezado del Modal -->
-                <div class="modal-header bg-gradient-info text-white">
-                    <h5 class="modal-title font-weight-bold">
-                        <i class="fas fa-user-circle mr-2"></i>Detalles de la Persona
-                    </h5>
-                    <button type="button" class="close text-white" data-dismiss="modal" aria-label="Cerrar">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <!-- Cuerpo del Modal -->
-                <div class="modal-body bg-light p-4">
-                    <div class="row">
-                        <!-- Columna 1 -->
-                        <div class="col-md-6">
-                            <div class="card border-0 shadow-sm mb-3">
-                                <div class="card-body border">
-                                    <h6 class="text-info text-uppercase font-weight-bold mb-3">Información Personal</h6>
-                                    <div class="mb-3">
-                                        <strong><i class="fas fa-id-badge mr-2"></i>ID:</strong>
-                                        <span id="ver-id" class="text-muted"></span>
-                                    </div>
-                                    <div class="mb-3">
-                                        <strong><i class="fas fa-user mr-2"></i> Primer Apellido:</strong>
-                                        <span id="ver-primer-apellido" class="text-muted"></span>
-                                    </div>
-                                    <div class="mb-3">
-                                        <strong><i class="fas fa-user-circle mr-2"></i> Primer Nombre:</strong>
-                                        <span id="ver-primer-nombre" class="text-muted"></span>
-                                    </div>
-                                    <div class="mb-3">
-                                        <strong><i class="fas fa-phone mr-2"></i> Teléfono:</strong>
-                                        <span id="ver-telefono" class="text-muted"></span>
-                                    </div>
-                                    <div class="mb-2">
-                                        <strong><i class="fas fa-envelope mr-2"></i> Correo Electrónico:</strong>
-                                        <span id="ver-correo-electronico" class="text-muted"></span>
+        <div class="modal-dialog modal-lg modal-custom-width">
+            <div class="modal-content modal-custom-content">
+                <form >
+                    <input type="hidden" name="_method" value="put"/>
+                    <input type="hidden" name="id" id="personaId">
+
+                    <div class="modal-header bg-info text-white modal-custom-header">
+                        <h5 class="modal-title modal-custom-title" id="personaModalLabel">Editar Persona</h5>
+                        <button type="button" class="close modal-custom-close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">×</span>
+                        </button>
+                    </div>
+                    <div class="modal-body modal-custom-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <!-- Cédula -->
+                                <div class="form-group">
+                                    <label for="cedula" class="form-custom-label">Cédula</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-custom-text"><i class="fas fa-id-card"></i></span>
+                                        <input type="text" name="cedula" id="personaCedula2" class="form-control input-custom-field" value="${persona.cedula}" readonly required>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <!-- Columna 2 -->
-                        <div class="col-md-6">
-                            <div class="card border-0 shadow-sm mb-4">
-                                <div class="card-body border">
-                                    <h6 class="text-info text-uppercase font-weight-bold mb-3">Ubicación y Estado</h6>
-                                    <div class="mb-3">
-                                        <strong><i class="fas fa-id-card mr-2"></i>Cédula:</strong>
-                                        <span id="ver-cedula" class="text-muted"></span>
+                        <!-- Segunda fila con Primer Nombre y Segundo Nombre -->
+                        <div class="row">
+                            <div class="col-md-6">
+                                <!-- Primer Nombre -->
+                                <div class="form-group">
+                                    <label for="primerNombre" class="form-custom-label">Primer Nombre</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-custom-text"><i class="fas fa-user"></i></span>
+                                        <input type="text" name="primerNombre" id="personaPrimerNombre2" class="form-control input-custom-field" value="${persona.primerNombre}" readonly required>
                                     </div>
-                                    <div class="mb-3">
-                                        <strong><i class="fas fa-user mr-2"></i> Segundo Apellido:</strong>
-                                        <span id="ver-segundo-apellido" class="text-muted"></span>
+                                </div>
+
+                                <!-- Primer Apellido -->
+                                <div class="form-group">
+                                    <label for="primerApellido" class="form-custom-label">Primer Apellido</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-custom-text"><i class="fas fa-user"></i></span>
+                                        <input type="text" name="primerApellido" id="personaPrimerApellido2" class="form-control input-custom-field" required>
                                     </div>
-                                    <div class="mb-3">
-                                        <strong><i class="fas fa-user mr-2"></i> Segundo Nombre:</strong>
-                                        <span id="ver-segundo-nombre" class="text-muted"></span>
+                                </div>
+
+                                <!-- Correo Electrónico -->
+                                <div class="form-group">
+                                    <label for="correoElectronico" class="form-custom-label">Correo Electrónico</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-custom-text"><i class="fas fa-envelope"></i></span>
+                                        <input type="email" name="correoElectronico" id="personaCorreoElectronico2" class="form-control input-custom-field">
                                     </div>
-                                    <div class="mb-3">
-                                        <strong><i class="fas fa-map-marker-alt mr-2"></i> Dirección:</strong>
-                                        <span id="ver-direccion" class="text-muted"></span>
+                                </div>
+
+                                <!-- Dirección -->
+                                <div class="form-group">
+                                    <label for="direccion" class="form-custom-label">Dirección</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-custom-text"><i class="fas fa-map-marker-alt"></i></span>
+                                        <input type="text" name="direccion" id="personaDireccion2" class="form-control input-custom-field">
                                     </div>
-                                    <div class="mb-3 pb-3">
-                                        <strong><i class="fas fa-info-circle mr-2"></i> Estado:</strong>
-                                        <span id="ver-estado" class="text-muted"></span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <!-- Segundo Nombre -->
+                                <div class="form-group">
+                                    <label for="segundoNombre" class="form-custom-label">Segundo Nombre</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-custom-text"><i class="fas fa-user"></i></span>
+                                        <input type="text" name="segundoNombre" id="personaSegundoNombre2" class="form-control input-custom-field">
                                     </div>
+                                </div>
+
+                                <!-- Segundo Apellido -->
+                                <div class="form-group">
+                                    <label for="segundoApellido" class="form-custom-label">Segundo Apellido</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-custom-text"><i class="fas fa-user"></i></span>
+                                        <input type="text" name="segundoApellido" id="personaSegundoApellido2" class="form-control input-custom-field" required>
+                                    </div>
+                                </div>
+
+                                <!-- Teléfono -->
+                                <div class="form-group">
+                                    <label for="telefono" class="form-custom-label">Teléfono</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-custom-text"><i class="fas fa-phone"></i></span>
+                                        <input type="text" name="telefono" id="personaTelefono2" class="form-control input-custom-field">
+                                    </div>
+                                </div>
+
+                                <!-- Estado -->
+                                <div class="form-group">
+                                    <label for="estado" class="form-custom-label">Estado</label>
+                                    <select class="form-control input-custom-field" id="personaEstado2" name="estado">
+                                        <option value="" disabled selected>Seleccione un estado</option>
+                                        <option value="C">Casado/a</option>
+                                        <option value="V">Viudo/a</option>
+                                        <option value="D">Divorciado/a</option>
+                                        <option value="U">Unión Libre</option>
+                                    </select>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
-                <!-- Pie del Modal -->
-                <div class="modal-footer bg-light">
-                    <button type="button" class="btn btn-outline-danger shadow-sm" data-dismiss="modal">
-                        <i class="fas fa-times mr-2"></i> Cerrar
-                    </button>
-                </div>
+
+                    <div class="modal-footer modal-custom-footer">
+                        <button type="submit" class="btn btn-info btn-custom-action">
+                            <i class="fas fa-save"></i> Actualizar
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-custom-action" data-dismiss="modal">
+                            <i class="fas fa-times"></i> Cerrar
+                        </button>
+                    </div>
+                </form>
             </div>
         </div>
     </div>
