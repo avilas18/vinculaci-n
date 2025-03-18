@@ -5,33 +5,47 @@
     <title>Formulario de Usuario</title>
 </head>
 <body>
-    <div th:fragment="modal-usuario" class="modal fade" id="modal-usuario">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header" style="background-color: #007bff; color: white;">
-                    <h5 class="modal-title font-weight-medium">Nuevo Usuario</h5>
-                    <button type="button" class="close" style="color: white;" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <form th:action="@{/usuarios/modal/guardar}" th:object="${usuario}" th:method="post" id="modalUserForm">
-                        <div class="card-body">
-                            <!-- Campo Username -->
-                            <div class="form-group">
-                                <label for="username">Nombre de Usuario</label>
+<div th:fragment="modal-usuario" class="modal fade" id="modal-usuario">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header" style="background-color: #007bff; color: white;">
+                <h5 class="modal-title font-weight-medium">Nuevo Usuario</h5>
+                <button type="button" class="close" style="color: white;" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form th:action="@{/usuarios/modal/guardar}" th:object="${usuario}" th:method="post" id="modalUserForm">
+                    <div class="card-body">
+                        <!-- Campo Username -->
+                        <div class="form-group">
+                            <label for="username">Nombre de Usuario</label>
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                </div>
                                 <input type="text" name="username" class="form-control" id="username" th:value="*{username}" placeholder="Ingrese el nombre de usuario">
                             </div>
+                        </div>
 
-                            <!-- Campo Password -->
-                            <div class="form-group">
-                                <label for="password">Contraseña</label>
+                        <!-- Campo Password -->
+                        <div class="form-group">
+                            <label for="password">Contraseña</label>
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                </div>
                                 <input type="password" name="password" class="form-control" id="password" th:value="*{password}" placeholder="Ingrese la contraseña">
                             </div>
+                        </div>
 
-                                <!-- Campo Establecimiento (combobox) -->
-                            <div class="form-group">
-                                <label for="exampleInputEstablecimiento">Establecimiento</label>
+                        <!-- Campo Establecimiento (combobox) -->
+                        <div class="form-group">
+                            <label for="exampleInputEstablecimiento">Establecimiento</label>
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text"><i class="fas fa-hospital-alt"></i></span>
+                                </div>
                                 <select name="establecimiento" class="form-control" id="exampleInputEstablecimiento">
                                     <option value="">Seleccione un establecimiento</option>
                                     <option th:each="establecimiento : ${establecimientos}"
@@ -39,32 +53,34 @@
                                             th:text="${establecimiento.establecimientoSalud}"></option>
                                 </select>
                             </div>
+                        </div>
 
-                            <!-- Campo Roles (checkbox) -->
-                            <div class="form-group">
-                                <label>Roles</label>
-                                <div>
-                                    <div th:each="role : ${roles}" th:if="${role.name == T(com.ug.ec.utils.RolEnum).PACIENTE}">
-                                        <label>
-                                            <input type="checkbox" name="roles" th:checked="true" th:value="${role.id}" />
-                                            <span th:text="${role.name}"></span>
-                                        </label>
-                                    </div>
+                        <!-- Campo Roles (checkbox) -->
+                        <div class="form-group">
+                            <label>Roles</label>
+                            <div>
+                                <div th:each="role : ${roles}" th:if="${role.name == T(com.ug.ec.utils.RolEnum).PACIENTE}">
+                                    <label>
+                                        <input type="checkbox" name="roles" th:checked="true" th:value="${role.id}" />
+                                        <span th:text="${role.name}"></span>
+                                    </label>
                                 </div>
                             </div>
                         </div>
+                    </div>
 
-                        <!-- /.card-body -->
-                        <div class="modal-footer justify-content-between">
-                            <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-                            <button type="submit" class="btn btn-primary">Submit</button>
-                        </div>
-                    </form>
-                </div>
+                    <!-- /.card-body -->
+                    <div class="modal-footer justify-content-between">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+                        <button type="submit" class="btn btn-primary">Guardar</button>
+                    </div>
+                </form>
             </div>
-            <!-- /.modal-content -->
         </div>
-        <!-- /.modal-dialog -->
+        <!-- /.modal-content -->
     </div>
+    <!-- /.modal-dialog -->
+</div>
+
 </body>
 </html>
