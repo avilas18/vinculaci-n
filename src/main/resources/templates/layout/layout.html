@@ -992,41 +992,42 @@
 </script>
 
 
-<!--
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-      // Manejar el clic en el botón "Ver"
-      const verBotones = document.querySelectorAll('.ver-persona');
-      verBotones.forEach(boton => {
-        boton.addEventListener('click', function () {
-          // Obtener los datos del botón
-          const id = this.getAttribute('data-id');
-          const primerApellido = this.getAttribute('data-primer-apellido');
-          const segundoApellido = this.getAttribute('data-segundo-apellido');
-          const primerNombre = this.getAttribute('data-primer-nombre');
-          const segundoNombre = this.getAttribute('data-segundo-nombre');
-          const cedula = this.getAttribute('data-cedula');
-          const telefono = this.getAttribute('data-telefono');
-          const direccion = this.getAttribute('data-direccion');
-          const correoElectronico = this.getAttribute('data-correo-electronico');
-          const estado = this.getAttribute('data-estado');
 
-          // Rellenar los campos del modal
-          document.getElementById('ver-id').textContent = id || 'N/A';
-          document.getElementById('ver-primer-apellido').textContent = primerApellido || 'N/A';
-          document.getElementById('ver-segundo-apellido').textContent = segundoApellido || 'N/A';
-          document.getElementById('ver-primer-nombre').textContent = primerNombre || 'N/A';
-          document.getElementById('ver-segundo-nombre').textContent = segundoNombre || 'N/A';
-          document.getElementById('ver-cedula').textContent = cedula || 'N/A';
-          document.getElementById('ver-telefono').textContent = telefono || 'N/A';
-          document.getElementById('ver-direccion').textContent = direccion || 'N/A';
-          document.getElementById('ver-correo-electronico').textContent = correoElectronico || 'N/A';
-          document.getElementById('ver-estado').textContent = estado || 'N/A';
-        });
-      });
-    });
-</script>
--->
+<!--<script>-->
+<!--    document.addEventListener('DOMContentLoaded', function () {-->
+<!--      // Manejar el clic en el botón "Ver"-->
+<!--      const verBotones = document.querySelectorAll('.ver-persona');-->
+<!--      verBotones.forEach(boton => {-->
+<!--        boton.addEventListener('click', function () {-->
+<!--          // Obtener los datos del botón-->
+<!--          const id = this.getAttribute('data-id');-->
+<!--          const primerApellido = this.getAttribute('data-primer-apellido');-->
+<!--          const segundoApellido = this.getAttribute('data-segundo-apellido');-->
+<!--          const primerNombre = this.getAttribute('data-primer-nombre');-->
+<!--          const segundoNombre = this.getAttribute('data-segundo-nombre');-->
+<!--          const cedula = this.getAttribute('data-cedula');-->
+<!--          const telefono = this.getAttribute('data-telefono');-->
+<!--          const direccion = this.getAttribute('data-direccion');-->
+<!--          const correoElectronico = this.getAttribute('data-correo-electronico');-->
+<!--          const estado = this.getAttribute('data-estado');-->
+
+<!--          // Rellenar los campos del modal-->
+<!--          document.getElementById('ver-id').textContent = id || 'N/A';-->
+<!--          document.getElementById('ver-primer-apellido').textContent = primerApellido || 'N/A';-->
+<!--          document.getElementById('ver-segundo-apellido').textContent = segundoApellido || 'N/A';-->
+<!--          document.getElementById('ver-primer-nombre').textContent = primerNombre || 'N/A';-->
+<!--          document.getElementById('ver-segundo-nombre').textContent = segundoNombre || 'N/A';-->
+<!--          document.getElementById('ver-cedula').textContent = cedula || 'N/A';-->
+<!--          document.getElementById('ver-telefono').textContent = telefono || 'N/A';-->
+<!--          document.getElementById('ver-direccion').textContent = direccion || 'N/A';-->
+<!--          document.getElementById('ver-correo-electronico').textContent = correoElectronico || 'N/A';-->
+<!--          document.getElementById('ver-estado').textContent = estado || 'N/A';-->
+<!--        });-->
+<!--      });-->
+<!--    });-->
+<!--</script>-->
+
+<!--//script para ver persona-->
 <script>
     $(document).on("click", ".ver-persona", function () {
         var id = $(this).data("id");
@@ -1053,6 +1054,7 @@
     });
 </script>
 
+<!--/script para update persona-->
 <script>
     $(document).on("click", ".editar-persona", function () {
         var id = $(this).data("id");
@@ -1076,18 +1078,6 @@
         $("#personaDireccion").val(direccion);
         $("#personaCorreoElectronico").val(correoElectronico);
         $("#personaEstado").val(estado);
-
-        $("#personaId").val(id);
-        $("#personaPrimerApellido").val(primerApellido);
-        $("#personaSegundoApellido").val(segundoApellido);
-        $("#personaPrimerNombre").val(primerNombre);
-        $("#personaSegundoNombre").val(segundoNombre);
-        $("#personaCedula2").val(cedula);
-        $("#personaTelefono").val(telefono);
-        $("#personaDireccion").val(direccion);
-        $("#personaCorreoElectronico").val(correoElectronico);
-        $("#personaEstado").val(estado);
-
     });
 </script>
 
@@ -1221,41 +1211,41 @@
     });
 </script>
 
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-      // Manejar el clic en el botón "Ver" para pacientes
-      const verBotones = document.querySelectorAll('.ver-paciente');
-      verBotones.forEach(boton => {
-        boton.addEventListener('click', function () {
-          // Obtener los datos del botón
-          const id = this.getAttribute('data-id');
-          const fechaNacimiento = this.getAttribute('data-fecha-nacimiento');
-          const lugarNacimiento = this.getAttribute('data-lugar-nacimiento');
-          const edad = this.getAttribute('data-edad');
-          const callePrincipal = this.getAttribute('data-calle-principal');
-          const calleSecundaria = this.getAttribute('data-calle-secundaria');
-          const referenciaLugar = this.getAttribute('data-referencia-lugar');
-          const usuario = this.getAttribute('data-usuario');
-          const persona = this.getAttribute('data-persona');
-          const nacionalidadEtnica = this.getAttribute('data-nacionalidad-etnica');
-          const barrio = this.getAttribute('data-barrio');
+<!--<script>-->
+<!--    document.addEventListener('DOMContentLoaded', function () {-->
+<!--      // Manejar el clic en el botón "Ver" para pacientes-->
+<!--      const verBotones = document.querySelectorAll('.ver-paciente');-->
+<!--      verBotones.forEach(boton => {-->
+<!--        boton.addEventListener('click', function () {-->
+<!--          // Obtener los datos del botón-->
+<!--          const id = this.getAttribute('data-id');-->
+<!--          const fechaNacimiento = this.getAttribute('data-fecha-nacimiento');-->
+<!--          const lugarNacimiento = this.getAttribute('data-lugar-nacimiento');-->
+<!--          const edad = this.getAttribute('data-edad');-->
+<!--          const callePrincipal = this.getAttribute('data-calle-principal');-->
+<!--          const calleSecundaria = this.getAttribute('data-calle-secundaria');-->
+<!--          const referenciaLugar = this.getAttribute('data-referencia-lugar');-->
+<!--          const usuario = this.getAttribute('data-usuario');-->
+<!--          const persona = this.getAttribute('data-persona');-->
+<!--          const nacionalidadEtnica = this.getAttribute('data-nacionalidad-etnica');-->
+<!--          const barrio = this.getAttribute('data-barrio');-->
 
-          // Rellenar los campos del modal
-          document.getElementById('ver-paciente-id').textContent = id || 'N/A';
-          document.getElementById('ver-paciente-fecha-nacimiento').textContent = fechaNacimiento || 'N/A';
-          document.getElementById('ver-paciente-lugar-nacimiento').textContent = lugarNacimiento || 'N/A';
-          document.getElementById('ver-paciente-edad').textContent = edad || 'N/A';
-          document.getElementById('ver-paciente-calle-principal').textContent = callePrincipal || 'N/A';
-          document.getElementById('ver-paciente-calle-secundaria').textContent = calleSecundaria || 'N/A';
-          document.getElementById('ver-paciente-referencia-lugar').textContent = referenciaLugar || 'N/A';
-          document.getElementById('ver-paciente-usuario').textContent = usuario === 'Sin usuario' ? 'Sin usuario' : usuario || 'N/A';
-          document.getElementById('ver-paciente-persona').textContent = persona || 'N/A';
-          document.getElementById('ver-paciente-nacionalidad-etnica').textContent = nacionalidadEtnica || 'N/A';
-          document.getElementById('ver-paciente-barrio').textContent = barrio || 'N/A';
-        });
-      });
-    });
-</script>
+<!--          // Rellenar los campos del modal-->
+<!--          document.getElementById('ver-paciente-id').textContent = id || 'N/A';-->
+<!--          document.getElementById('ver-paciente-fecha-nacimiento').textContent = fechaNacimiento || 'N/A';-->
+<!--          document.getElementById('ver-paciente-lugar-nacimiento').textContent = lugarNacimiento || 'N/A';-->
+<!--          document.getElementById('ver-paciente-edad').textContent = edad || 'N/A';-->
+<!--          document.getElementById('ver-paciente-calle-principal').textContent = callePrincipal || 'N/A';-->
+<!--          document.getElementById('ver-paciente-calle-secundaria').textContent = calleSecundaria || 'N/A';-->
+<!--          document.getElementById('ver-paciente-referencia-lugar').textContent = referenciaLugar || 'N/A';-->
+<!--          document.getElementById('ver-paciente-usuario').textContent = usuario === 'Sin usuario' ? 'Sin usuario' : usuario || 'N/A';-->
+<!--          document.getElementById('ver-paciente-persona').textContent = persona || 'N/A';-->
+<!--          document.getElementById('ver-paciente-nacionalidad-etnica').textContent = nacionalidadEtnica || 'N/A';-->
+<!--          document.getElementById('ver-paciente-barrio').textContent = barrio || 'N/A';-->
+<!--        });-->
+<!--      });-->
+<!--    });-->
+<!--</script>-->
 
 <script>
     document.addEventListener('DOMContentLoaded', function () {
@@ -1280,6 +1270,63 @@
           document.getElementById('ver-medico-sello').textContent = sello || 'N/A';
         });
       });
+    });
+</script>
+
+<!--para ver datos del paciente-->
+<script>
+    $(document).on("click", ".ver-paciente", function () {
+        var id = $(this).data("id");
+        var fechaNacimiento = $(this).data("fecha-nacimiento");
+        var lugarNacimiento = $(this).data("lugar-nacimiento");
+        var edad = $(this).data("edad");
+        var callePrincipal = $(this).data("calle-principal");
+        var calleSecundaria = $(this).data("calle-secundaria");
+        var referenciaLugar = $(this).data("referencia-lugar");
+        var usuario = $(this).data("usuario");
+        var persona = $(this).data("persona");
+        var nacionalidadEtnica = $(this).data("nacionalidad-etnica");
+        var barrio = $(this).data("barrio");
+
+        // Rellenar los campos del modal con los datos
+        $("#pacienteId2").val(id);
+        $("#pacienteFechaNacimiento2").val(fechaNacimiento);
+        $("#pacienteLugarNacimiento2").val(lugarNacimiento);
+        $("#pacienteEdad2").val(edad);
+        $("#pacienteCallePrincipal2").val(callePrincipal);
+        $("#pacienteCalleSecundaria2").val(calleSecundaria);
+        $("#pacienteReferenciaLugar2").val(referenciaLugar);
+        $("#pacienteUsuario2").val(usuario === "Sin usuario" ? "" : usuario);
+        $("#pacientePersona2").val(persona);
+        $("#pacienteNacionalidadEtnica2").val(nacionalidadEtnica);
+        $("#pacienteBarrio2").val(barrio);
+    });
+</script>
+
+<script>
+    $(document).on("click", ".ver-usuario", function () {
+        var id = $(this).data("id");
+        var username = $(this).data("username");
+        var establecimiento = $(this).data("establecimiento-nombre");
+        var roles = $(this).data("roles-nombres");
+        var password = $(this).data("password");
+
+        $("#usuarioIdVer").val(id);
+        $("#usernameVer").val(username);
+        $("#establecimientoVer").val(establecimiento);
+        $("#passwordVer").val(password);
+
+        $("#usuarioRolesVer input[type='checkbox']").prop("checked", false);
+        if (roles) {
+            var rolesArray = roles.split(',');
+            rolesArray.forEach(function (roleName) {
+                $("#usuarioRolesVer input[type='checkbox']").each(function () {
+                    if ($(this).next("span").text().trim() === roleName.trim()) {
+                        $(this).prop("checked", true);
+                    }
+                });
+            });
+        }
     });
 </script>
 
@@ -1468,16 +1515,25 @@
     }
 </script>
 <script>
-    $(document).on("click", ".editar-usuario", function () {
-        var id = $(this).data("id");
-        var username = $(this).data("username");
-        var establecimiento = $(this).data("establecimiento");
-        var roles = $(this).data("roles") ? $(this).data("roles").split(",") : [];
+    $('.editar-usuario').click(function () {
+        let userId = $(this).data('id');
+        let username = $(this).data('username');
+        let establecimientoId = $(this).data('establecimiento');
+        let rolesIds = $(this).data('roles') ? $(this).data('roles').toString().split(',') : [];
 
-        // Rellenar los campos del modal con los datos
-        $("#usuarioId").val(id);
-        $("#usernameUpdate").val(username);
-        $("#establecimientoUpdate").val(establecimiento);
+        // Asignar valores a los campos del modal
+        $('#usuarioId').val(userId);
+        $('#usernameUpdate').val(username);
+        $('#establecimientoUpdate').val(establecimientoId);
+
+        // Deseleccionar todos los checkboxes de roles
+        $('input[name="roles"]').prop('checked', false);
+
+        // Marcar los roles que tiene el usuario
+        rolesIds.forEach(function (roleId) {
+            $('#role_' + roleId).prop('checked', true);
+        });
+    });
 </script>
 
 <!-- Modals -->

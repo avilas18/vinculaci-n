@@ -1,0 +1,105 @@
+<div th:fragment="agendamientoCitaform">
+  <section class="content-header"></section>
+
+  <div class="card card-info">
+    <div class="card-header">
+      <h3 class="card-title">Información de Cita Médica</h3>
+      <div class="card-tools">
+        <button type="button" class="btn btn-tool" data-card-widget="collapse" aria-expanded="false">
+          <i class="fas fa-minus"></i>
+        </button>
+      </div>
+    </div>
+
+    <form class="form-horizontal" id="Validaciones">
+      <div class="card-body">
+        <div class="row">
+          <!-- Campo para Fecha de Agendamiento -->
+          <div class="col-12 col-md-6">
+            <div class="form-group">
+              <label>Fecha de Agendamiento:</label>
+              <div class="input-group date" id="fechaAgendamiento" data-target-input="nearest">
+                <input type="text" name="fechaAgendamiento" class="form-control datetimepicker-input" data-target="#fechaAgendamiento" placeholder="Seleccionar fecha" />
+                <div class="input-group-append" data-target="#fechaAgendamiento" data-toggle="datetimepicker">
+                  <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Campo para Fecha de la Cita -->
+          <div class="col-12 col-md-6">
+            <div class="form-group">
+              <label>Fecha de Cita:</label>
+              <div class="input-group date" id="fechaCita" data-target-input="nearest">
+                <input type="text" name="fechaCita" class="form-control datetimepicker-input" data-target="#fechaCita" placeholder="Seleccionar fecha" />
+                <div class="input-group-append" data-target="#fechaCita" data-toggle="datetimepicker">
+                  <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6">
+            <div class="form-group">
+              <label class="form-custom-label">Paciente</label>
+              <div class="input-group">
+                <span class="input-group-text input-custom-text"><i class="fas fa-user"></i></span>
+                <select name="paciente" class="form-control" id="exampleInputPaciente">
+                  <option value="" disabled selected >Seleccionar paciente</option>
+                  <option th:each="paciente : ${pacientes}"
+                          th:value="${paciente.id}"
+                          th:text="|${paciente.persona.primerApellido} ${paciente.persona.segundoApellido} ${paciente.persona.primerNombre}|"
+                          th:selected="${selectedPaciente != null and paciente.id == selectedPaciente.id}"></option>
+<!--                  <optgroup class="fw-bold" label="Opción para crear">-->
+<!--                    <option value="newPaciente">➕ Agregar nuevo paciente</option>-->
+<!--                  </optgroup>-->
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6">
+            <div class="form-group">
+              <label class="form-custom-label">Paciente</label>
+              <div class="input-group">
+                <span class="input-group-text input-custom-text"><i class="fas fa-user"></i></span>
+                <select name="medico" class="form-control" id="exampleInputMedico">
+                  <option value="" disabled selected>Seleccionar médico </option>
+                  <option th:each="medico : ${medicos}"
+                          th:value="${medico.id}"
+                          th:text="|${medico.persona.primerApellido} ${medico.persona.segundoApellido} ${medico.persona.primerNombre}|"
+                          th:selected="${selectedMedico != null and medico.id == selectedMedico.id}">
+<!--                  <optgroup class="fw-bold" label="Opción para crear">-->
+<!--                    <option value="newMedico">➕ Agregar nuevo médico</option>-->
+<!--                  </optgroup>-->
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Campo para Hora de la Cita -->
+          <div class="col-12 col-md-6">
+            <div class="form-group">
+              <label>Hora de la Cita:</label>
+              <div class="bootstrap-timepicker">
+                <div class="input-group date" id="timepicker" data-target-input="nearest">
+                  <input type="text" name="hora" class="form-control datetimepicker-input" data-target="#timepicker" placeholder="Seleccionar hora" />
+                  <div class="input-group-append" data-target="#timepicker" data-toggle="datetimepicker">
+                    <div class="input-group-text"><i class="far fa-clock"></i></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <button type="submit" class="btn btn-info">Agendar Cita</button>
+        <button type="reset" class="btn btn-default float-right">Cancelar</button>
+      </div>
+    </form>
+  </div>
+</div>

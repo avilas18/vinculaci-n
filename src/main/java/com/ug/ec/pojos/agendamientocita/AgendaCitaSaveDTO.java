@@ -2,6 +2,7 @@ package com.ug.ec.pojos.agendamientocita;
 
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import java.io.Serializable;
 import java.time.LocalDate;
@@ -13,7 +14,7 @@ public class AgendaCitaSaveDTO implements Serializable {
     private Long id;
 
     @NotNull(message = "es obligatorio")
-    private LocalDateTime fechaAgendamiento;
+    private LocalDate fechaAgendamiento;
 
     @NotNull(message = "es obligatorio")
     private LocalDate fechaCita;
