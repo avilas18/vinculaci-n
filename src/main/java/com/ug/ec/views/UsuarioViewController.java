@@ -85,6 +85,17 @@ public class UsuarioViewController {
         return "redirect:/usuarios/listusuarios";
     }
 
+    @PostMapping("/modal/guardar")
+    public String create(@ModelAttribute UsuarioSaveDTO dto, RedirectAttributes redirectAttributes) {
+        UsuarioDTO usuario = clientService.create(dto);
+
+        redirectAttributes.addFlashAttribute("selectedUser", usuario);
+
+        return "redirect:/pacientes/formPacientes";
+    }
+
+
+
     @GetMapping("/editar/{id}")
     public String editarUsuario(@PathVariable("id") Long id, Model model) {
         UsuarioDTO usuario = clientService.getById(id);
@@ -119,13 +130,6 @@ public class UsuarioViewController {
         return "redirect:/usuarios/listusuarios";  // Redirige a la lista de usuarios
     }
 
-    @PostMapping("/modal/guardar")
-    public String create(@ModelAttribute UsuarioSaveDTO dto, RedirectAttributes redirectAttributes) {
-        UsuarioDTO usuario = clientService.create(dto);
 
-        redirectAttributes.addFlashAttribute("selectedUser", usuario);
-
-        return "redirect:/pacientes/formPacientes";
-    }
 
 }
