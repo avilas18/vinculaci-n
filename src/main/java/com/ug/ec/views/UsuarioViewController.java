@@ -151,11 +151,17 @@ public class UsuarioViewController {
     @DeleteMapping("/eliminar/{id}")
     public String deleteUsuario(@PathVariable("id") Long id, RedirectAttributes redirectAttributes) {
         try {
+            if (id == null || id <= 0) {
+                redirectAttributes.addFlashAttribute("mensaje", "ID de usuario inválido");
+                return "redirect:/usuarios/listusuarios";
+            }
+
             clientService.delete(id);  // Llamada al servicio
             redirectAttributes.addFlashAttribute("mensaje", "Usuario eliminado exitosamente");
-        } catch (Exception e) {
-            // Aquí, solo agregamos el mensaje del servicio sin concatenarlo
+        } catch (RuntimeException e) {
             redirectAttributes.addFlashAttribute("mensaje", e.getMessage());
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("mensaje", "Error inesperado al eliminar el usuario.");
         }
         return "redirect:/usuarios/listusuarios";  // Redirige a la lista de usuarios
     }

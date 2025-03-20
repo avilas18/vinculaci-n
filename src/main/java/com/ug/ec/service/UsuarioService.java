@@ -84,7 +84,7 @@ public class UsuarioService implements ApiService {
                 throw new RuntimeException("No se puede eliminar este usuario, ya que está relacionado con un establecimiento.");
             }
         } catch (Exception e) {
-            throw new RuntimeException("Error al eliminar el usuario: No se puede eliminar este usuario, ya que está relacionado con un establecimiento.");
+            throw new RuntimeException("Error al eliminar el usuario, ya que está relacionado con un establecimiento.");
         }
     }
 
