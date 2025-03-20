@@ -124,19 +124,6 @@ public class UsuarioViewController {
         return "redirect:/pacientes/formPacientes";
     }
 
-
-
-    @GetMapping("/editar/{id}")
-    public String editarUsuario(@PathVariable("id") Long id, Model model) {
-        UsuarioDTO usuario = clientService.getById(id);
-        if (usuario == null) {
-            model.addAttribute("mensaje", "No se encontró el usuario con ID: " + id);
-            return "redirect:/usuarios/listusuarios";
-        }
-        model.addAttribute("usuario", usuario);
-        return "layout/layout";
-    }
-
     @PutMapping("/actualizar")
     public String actualizarUsuario(@ModelAttribute UsuarioSaveDTO usuarioSaveDTO, RedirectAttributes redirectAttributes) {
         try {
