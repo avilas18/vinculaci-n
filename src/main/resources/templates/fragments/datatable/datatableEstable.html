@@ -25,11 +25,11 @@
         </tr>
         </thead>
         <tbody>
-        <tr th:each="item : ${items}">
+        <tr th:each="item : ${items}" class="text-center">
           <td th:text="${item.id}"></td>
           <td th:text="${item.institucionSistema}"></td>
           <td th:text="${item.establecimientoSalud}"></td>
-          <td th:text="${item.fechaCreacion}"></td>
+          <td th:text="${#temporals.format(item.fechaCreacion, 'yyyy-MM-dd')}"></td>
           <td th:text="${item.unicodigo}"></td>
           <td th:text="${item.estado}"></td>
           <td class="text-center">

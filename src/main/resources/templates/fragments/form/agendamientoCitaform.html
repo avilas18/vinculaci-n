@@ -1,91 +1,100 @@
 <div th:fragment="agendamientoCitaform">
-  <section class="content-header"></section>
+    <section class="content-header"></section>
 
-  <div class="card card-info">
-    <div class="card-header">
-      <h3 class="card-title">Información de Agendamiento</h3>
-      <div class="card-tools">
-        <button type="button" class="btn btn-tool" data-card-widget="collapse" aria-expanded="false">
-          <i class="fas fa-minus"></i>
-        </button>
-      </div>
+    <div class="card card-primary">
+        <div class="card-header">
+            <h3 class="card-title">Agendamiento de Cita Médica</h3>
+        </div>
+
+        <form class="form-horizontal" th:action="@{/agendamiento_citas/guardar}" th:object="${agendamiento_cita}" method="POST">
+            <div class="card-body">
+                <div class="row">
+                    <!-- Paciente -->
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Paciente</label>
+                            <select name="paciente" class="form-control" required>
+                                <option value="" disabled selected>Seleccionar paciente</option>
+                                <option th:each="paciente : ${pacientes}"
+                                        th:value="${paciente.id}"
+                                        th:text="|${paciente.persona.primerApellido} ${paciente.persona.segundoApellido} ${paciente.persona.primerNombre}|"
+                                        th:selected="${selectedPaciente != null and paciente.id == selectedPaciente.id}"></option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Médico -->
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Médico</label>
+                            <select name="medico" class="form-control" required>
+                                <option value="" disabled selected>Seleccionar médico</option>
+                                <option th:each="medico : ${medicos}"
+                                        th:value="${medico.id}"
+                                        th:text="|${medico.persona.primerApellido} ${medico.persona.segundoApellido} ${medico.persona.primerNombre}|"
+                                        th:selected="${selectedMedico != null and medico.id == selectedMedico.id}"></option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <!-- Fecha de Agendamiento -->
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label>Fecha de Agendamiento</label>
+                            <input type="date" name="fechaAgendamiento" class="form-control" required />
+                        </div>
+                    </div>
+
+                    <!-- Fecha de Cita -->
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label>Fecha de Cita</label>
+                            <input type="date" name="fechaCita" class="form-control" required />
+                        </div>
+                    </div>
+
+                    <!-- Hora de Cita -->
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label>Hora de la Cita</label>
+                            <input type="time" name="hora" class="form-control" required />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <!-- Motivo de Consulta -->
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label>Motivo de Consulta</label>
+                            <textarea class="form-control" name="motivoConsulta" rows="3" required></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Estado -->
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label>Estado</label>
+                            <select name="estado" class="form-control" required>
+                                <option value="" disabled selected>Seleccionar estado</option>
+                                <option value="A">Activo</option>
+                                <option value="I">Inactivo</option>
+                                <option value="P">Pendiente</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="card-footer d-flex justify-content-between">
+                <button type="submit" class="btn btn-primary">Agendar Cita</button>
+                <button type="reset" class="btn btn-secondary">Cancelar</button>
+            </div>
+        </form>
     </div>
-
-    <form class="form-horizontal" th:action="@{/agendamiento_citas/guardar}" th:object="${agendamiento_cita}" method="POST">
-      <div class="card-body">
-        <div class="row">
-
-          <!--campo de Paciente, selecciona el Paciente-->
-          <div class="col-12 col-sm-6">
-            <div class="form-group">
-              <label class="form-custom-label">Paciente</label>
-              <div class="input-group">
-                <span class="input-group-text input-custom-text"><i class="fas fa-user"></i></span>
-                <select name="paciente" class="form-control" id="exampleInputPaciente">
-                  <option value="" disabled selected >Seleccionar paciente</option>
-                  <option th:each="paciente : ${pacientes}"
-                          th:value="${paciente.id}"
-                          th:text="|${paciente.persona.primerApellido} ${paciente.persona.segundoApellido} ${paciente.persona.primerNombre}|"
-                          th:selected="${selectedPaciente != null and paciente.id == selectedPaciente.id}"></option>
-<!--                  <optgroup class="fw-bold" label="Opción para crear">-->
-<!--                    <option value="newPaciente">➕ Agregar nuevo paciente</option>-->
-<!--                  </optgroup>-->
-                </select>
-              </div>
-            </div>
-          </div>
-
-          <!--Campo de Médico, selecciona el Médico-->
-          <div class="col-12 col-sm-6">
-            <div class="form-group">
-              <label class="form-custom-label">Paciente</label>
-              <div class="input-group">
-                <span class="input-group-text input-custom-text"><i class="fas fa-user"></i></span>
-                <select name="medico" class="form-control" id="exampleInputMedico">
-                  <option value="" disabled selected>Seleccionar médico </option>
-                  <option th:each="medico : ${medicos}"
-                          th:value="${medico.id}"
-                          th:text="|${medico.persona.primerApellido} ${medico.persona.segundoApellido} ${medico.persona.primerNombre}|"
-                          th:selected="${selectedMedico != null and medico.id == selectedMedico.id}">
-<!--                  <optgroup class="fw-bold" label="Opción para crear">-->
-<!--                    <option value="newMedico">➕ Agregar nuevo médico</option>-->
-<!--                  </optgroup>-->
-                </select>
-              </div>
-            </div>
-          </div>
-
-            <div class="col-12 col-md-6">
-                <div class="form-group">
-                    <label>Fecha de Agendamiento:</label>
-                    <input type="date" name="fechaAgendamiento" class="form-control" placeholder="Seleccionar fecha" />
-                </div>
-            </div>
-
-            <div class="col-12 col-md-6">
-                <div class="form-group">
-                    <label>Fecha de Cita:</label>
-                    <input type="date" name="fechaCita" class="form-control" placeholder="Seleccionar fecha" />
-                </div>
-            </div>
-          <!-- Campo para Hora de la Cita -->
-            <div class="col-12 col-md-6">
-                <div class="form-group">
-                    <label>Hora de la Cita:</label>
-                    <input type="time" name="hora" class="form-control" placeholder="Seleccionar hora" />
-                </div>
-            </div>
-        </div>
-        <div class="form-group mb-3">
-          <label for="motivoConsulta">Motivo de consulta</label>
-          <textarea class="form-control" name="motivoConsulta" id="motivoConsulta" rows="4" required
-                    style="height: 250px; width: 100%;"></textarea>
-        </div>
-      </div>
-      <div class="card-footer border">
-        <button type="submit" class="btn btn-info">Agendar Cita</button>
-        <button type="reset" class="btn btn-default float-right">Cancelar</button>
-      </div>
-    </form>
-  </div>
 </div>

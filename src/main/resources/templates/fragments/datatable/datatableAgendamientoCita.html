@@ -9,6 +9,12 @@
       </a>
     </div>
     <div class="card-body">
+      <div th:if="${message != null}" class="alert alert-success">
+        <p th:text="${message}"></p>
+      </div>
+      <div th:if="${error != null}" class="alert alert-danger">
+        <p th:text="${error}"></p>
+      </div>
       <table id="example" class="table table-bordered table-striped">
         <thead>
         <tr>

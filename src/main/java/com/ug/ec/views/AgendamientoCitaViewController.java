@@ -3,11 +3,6 @@ package com.ug.ec.views;
 import com.ug.ec.pojos.agendamientocita.*;
 import com.ug.ec.pojos.citamedica.CitaMedicaDTO;
 import com.ug.ec.pojos.citamedica.CitaMedicaSaveDTO;
-import com.ug.ec.pojos.establecimiento.EstablecimientoSaveDTO;
-import com.ug.ec.pojos.medico.MedicoDTO;
-import com.ug.ec.pojos.paciente.PacienteDTO;
-import com.ug.ec.pojos.paciente.PacienteSaveDTO;
-import com.ug.ec.pojos.usuario.UsuarioSaveDTO;
 import com.ug.ec.service.AgendamientoCitaService;
 import com.ug.ec.service.CitaMedicaService;
 import com.ug.ec.service.MedicoService;
@@ -22,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.support.SessionStatus;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Controller
@@ -55,25 +51,7 @@ public class AgendamientoCitaViewController {
         // Crear un nuevo objeto de tipo CitaMedicaSaveDTO
         model.addAttribute("Citamedicas", new CitaMedicaSaveDTO()); // Este objeto se usa para el formulario
 
-        // Retornar la vista correspondiente
         return "layout/layout";
-    }
-
-//    @PostMapping("/guardar")
-//    public String createcita(@ModelAttribute AgendaCitaSaveDTO dto, SessionStatus sessionStatus, RedirectAttributes redirectAttributes) {
-//
-//        clientService.create(dto);
-//
-//        redirectAttributes.addFlashAttribute("message", "Guardado correctamente.");
-//
-//        sessionStatus.setComplete();
-//
-//        return "redirect:/agendamiento_citas/listagendamientocita";
-//    }
-    @PostMapping("/guardar")
-    public String createPaciente(@ModelAttribute AgendaCitaSaveDTO agendaCitaSaveDTO) {
-        clientService.create(agendaCitaSaveDTO);
-        return "redirect:/agendamiento_citas/listagendamientocita";
     }
 
     @GetMapping("/listagendamientocita")
@@ -99,5 +77,29 @@ public class AgendamientoCitaViewController {
 
         return "layout/layout";
     }
+
+//    return "redirect:/agendamiento_citas/listagendamientocita";
+
+    @PostMapping("/guardar")
+    public String crearCita(@ModelAttribute CitaMedicaSaveDTO dto, SessionStatus sessionStatus, RedirectAttributes redirectAttributes) {
+        try {
+            CitaMedicaDTO citaGuardada = citaMedicaService.create(dto);
+
+            if (citaGuardada == null) {
+                redirectAttributes.addFlashAttribute("error", "Error al crear la cita médica.");
+                return "redirect:/agendamiento_citas/listagendamientocita";
+            }
+
+            redirectAttributes.addFlashAttribute("message", "La cita médica ha sido creada correctamente.");
+            sessionStatus.setComplete();
+            return "redirect:/agendamiento_citas/listagendamientocita";
+
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("error", "Error inesperado: " + e.getMessage());
+            return "redirect:/agendamiento_citas/listagendamientocita";
+        }
+    }
+
+
 
 }
