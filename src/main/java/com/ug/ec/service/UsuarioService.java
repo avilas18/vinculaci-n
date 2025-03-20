@@ -13,6 +13,7 @@ import org.springframework.web.client.RestTemplate;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 @Service
@@ -44,8 +45,9 @@ public class UsuarioService implements ApiService {
         ResponseEntity<UsuarioDTO> response = executeRequest(
                 HttpMethod.GET,
                 GET_URL() + "/{id}",
-                id,
-                UsuarioDTO.class
+                null,
+                UsuarioDTO.class,
+                Map.of("id", id)
         );
         return response.getBody();
     }
@@ -106,13 +108,25 @@ public class UsuarioService implements ApiService {
             Class<T> responseType
     ) {
         try {
-            // Crear HttpEntity con los datos (si hay) y encabezados
             HttpEntity<Object> entity = new HttpEntity<>(body, createHeaders());
-
-            // Realizar la solicitud con RestTemplate
             return restTemplate.exchange(url, method, entity, responseType);
         } catch (Exception e) {
-            // Manejar excepciones
+            throw new RuntimeException("Error al realizar la solicitud HTTP: " + e.getMessage(), e);
+        }
+    }
+
+
+    public <T> ResponseEntity<T> executeRequest(
+            HttpMethod method,
+            String url,
+            Object body,
+            Class<T> responseType,
+            Map<String, Object> uriVariables
+    ) {
+        try {
+            HttpEntity<Object> entity = new HttpEntity<>(body, createHeaders());
+            return restTemplate.exchange(url, method, entity, responseType, uriVariables);
+        } catch (Exception e) {
             throw new RuntimeException("Error al realizar la solicitud HTTP: " + e.getMessage(), e);
         }
     }

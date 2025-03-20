@@ -85,6 +85,36 @@ public class UsuarioViewController {
         return "redirect:/usuarios/listusuarios";
     }
 
+    @GetMapping("/formUpdateUsuario")
+    public String showUpdateForm(@RequestParam(value = "id", required = false) Long id, Model model) {
+        if (id == null) {
+            model.addAttribute("mensaje", "ID de usuario no proporcionado.");
+            return "redirect:/usuarios/listusuarios";
+        }
+
+        UsuarioDTO usuario;
+        try {
+            usuario = clientService.getById(id);
+            if (usuario == null) {
+                model.addAttribute("mensaje", "No se encontró el usuario con ID: " + id);
+                return "redirect:/usuarios/listusuarios";
+            }
+        } catch (Exception e) {
+            model.addAttribute("mensaje", "Error al obtener el usuario con ID: " + id + ". " + e.getMessage());
+            return "redirect:/usuarios/listusuarios";
+        }
+
+        model.addAttribute("tipo", "formUpdateUsuario");
+        model.addAttribute("title", "Actualizar Usuario");
+        model.addAttribute("content", "usuarios/formUpdateUsuario :: formUpdateUsuario");
+
+        model.addAttribute("usuario", usuario);
+        model.addAttribute("establecimientos", establecimientoService.getAll());
+        model.addAttribute("roles", rolService.getAll());
+
+        return "layout/layout";
+    }
+
     @PostMapping("/modal/guardar")
     public String create(@ModelAttribute UsuarioSaveDTO dto, RedirectAttributes redirectAttributes) {
         UsuarioDTO usuario = clientService.create(dto);

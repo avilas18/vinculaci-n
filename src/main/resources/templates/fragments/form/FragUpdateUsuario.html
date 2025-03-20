@@ -1,0 +1,83 @@
+<div th:fragment="FragUpdateUsuario">
+  <form th:action="@{/usuarios/actualizar}" method="POST" onsubmit="return validateForm()" id="usuarioUpdateForm">
+    <input type="hidden" name="_method" value="put"/>
+    <input type="hidden" name="id" id="usuarioId" th:value="${usuario?.id}"/>
+
+    <div class="card card-warning">
+      <div class="card-header bg-info text-white">
+        <h3 class="card-title">Actualización del Usuario</h3>
+      </div>
+
+      <div class="card-body p-3">
+        <div class="row">
+          <!-- Primera columna -->
+          <div class="col-md-6">
+            <!-- Campo Username -->
+            <div class="form-group">
+              <label for="username" class="form-label">Nombre de Usuario</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="fas fa-user"></i></span>
+                <input type="text" name="username" class="form-control" id="username" th:value="${usuario?.username}" placeholder="Ingrese el nombre de usuario" required>
+              </div>
+              <div class="invalid-feedback">Por favor, ingrese un nombre de usuario válido.</div>
+            </div>
+
+            <!-- Campo Password -->
+            <div class="form-group">
+              <label for="password" class="form-label">Contraseña</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                <input type="password" name="password" class="form-control" id="password" placeholder="Ingrese la nueva contraseña (opcional)">
+              </div>
+              <small class="form-text text-muted">Deje en blanco para mantener la contraseña actual.</small>
+              <div class="invalid-feedback">Por favor, ingrese una contraseña válida (mínimo 6 caracteres).</div>
+            </div>
+          </div>
+
+          <!-- Segunda columna -->
+          <div class="col-md-6">
+            <!-- Campo Establecimiento -->
+            <div class="form-group">
+              <label for="exampleInputEstablecimiento" class="form-label">Establecimiento</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="fas fa-building"></i></span>
+                <select name="establecimiento" class="form-control" id="exampleInputEstablecimiento" onchange="handleEstablecimientoChange(this)" required>
+                  <option value="">Seleccione un establecimiento</option>
+                  <option th:each="establecimiento : ${establecimientos}"
+                          th:value="${establecimiento.id}"
+                          th:text="${establecimiento.establecimientoSalud}"
+                          th:selected="${usuario?.establecimiento?.id == establecimiento.id}"></option>
+                  <optgroup label="Opción para crear">
+                    <option value="newEstablecimiento">➕ Agregar nuevo establecimiento</option>
+                  </optgroup>
+                </select>
+              </div>
+              <div class="invalid-feedback">Por favor, seleccione un establecimiento.</div>
+            </div>
+
+            <!-- Campo Roles (checkbox) -->
+            <div class="form-group">
+              <label class="form-label">Roles</label>
+              <div class="form-check">
+                <div th:each="role : ${roles}">
+                  <label class="form-check-label">
+                    <input type="checkbox" name="roles" th:value="${role.id}" class="form-check-input"
+                           th:checked="${usuario?.roles != null and #lists.contains(usuario.roles.![id], role.id)}"/>
+                    <span th:text="${role.name}"></span>
+                  </label>
+                </div>
+              </div>
+              <div class="invalid-feedback">Por favor, seleccione al menos un rol.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <a th:href="@{/usuarios/listusuarios}" class="btn btn-secondary">Cancelar</a>
+        <button type="submit" class="btn btn-info">Actualizar</button>
+      </div>
+    </div>
+  </form>
+</div>
+
