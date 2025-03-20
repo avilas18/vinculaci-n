@@ -2,7 +2,9 @@ package com.ug.ec.views;
 
 import com.ug.ec.pojos.medico.*;
 import com.ug.ec.pojos.persona.PersonaDTO;
+import com.ug.ec.pojos.persona.PersonaSaveDTO;
 import com.ug.ec.pojos.usuario.UsuarioDTO;
+import com.ug.ec.pojos.usuario.UsuarioSaveDTO;
 import com.ug.ec.service.MedicoService;
 import com.ug.ec.service.PersonaService;
 import com.ug.ec.service.UsuarioService;
@@ -35,15 +37,20 @@ public class MedicoViewController {
         model.addAttribute("headerTitle", "Gestionar Medicos");
         model.addAttribute("content", "medico/formMedico :: content");
 
-        // Obtener la lista de personas desde el servicio y enviarla al modelo
-        List<PersonaDTO> personas = personaService.getAll();
-        model.addAttribute("personas", personas);
+        model.addAttribute("personas", personaService.getAll());
+        model.addAttribute("usuarios", usuarioService.getAll());
 
-        // Obtener la lista de usuarios
-        List<UsuarioDTO> usuarios = usuarioService.getAll();
-        model.addAttribute("usuarios", usuarios);
+        model.addAttribute("medico", new MedicoSaveDTO());
+        model.addAttribute("persona", new PersonaSaveDTO());
+        model.addAttribute("usuario", new UsuarioSaveDTO());
 
         return "layout/layout";
+    }
+
+    @PostMapping("/guardar")
+    public String createMedico(@ModelAttribute MedicoSaveDTO medicoSaveDTO) {
+        clientService.create(medicoSaveDTO);
+        return "redirect:/medicos/list";
     }
 
     @GetMapping("/list")

@@ -47,9 +47,6 @@
                           th:value="${establecimiento.id}"
                           th:text="${establecimiento.establecimientoSalud}"
                           th:selected="${usuario?.establecimiento?.id == establecimiento.id}"></option>
-                  <optgroup label="Opción para crear">
-                    <option value="newEstablecimiento">➕ Agregar nuevo establecimiento</option>
-                  </optgroup>
                 </select>
               </div>
               <div class="invalid-feedback">Por favor, seleccione un establecimiento.</div>
