@@ -1639,5 +1639,90 @@
 </script>
 
 
+<script th:inline="javascript">
+    $(document).ready(function() {
+        // Fecha de Agendamiento
+        $('#fechaAgendamiento').datetimepicker({
+            format: 'YYYY-MM-DD HH:mm:ss', // Forzar formato correcto
+            useCurrent: false,
+            defaultDate: moment(), // Fecha actual como default
+            icons: {
+                time: 'fas fa-clock',
+                date: 'fas fa-calendar',
+                up: 'fas fa-arrow-up',
+                down: 'fas fa-arrow-down',
+                previous: 'fas fa-chevron-left',
+                next: 'fas fa-chevron-right',
+                today: 'fas fa-calendar-check',
+                clear: 'fas fa-trash',
+                close: 'fas fa-times'
+            }
+        });
+
+        // Fecha de Cita
+        $('#fechaCita').datetimepicker({
+            format: 'YYYY-MM-DD', // Forzar formato correcto
+            useCurrent: false,
+            defaultDate: moment().add(1, 'days'), // Día siguiente como default
+            icons: {
+                time: 'fas fa-clock',
+                date: 'fas fa-calendar',
+                up: 'fas fa-arrow-up',
+                down: 'fas fa-arrow-down',
+                previous: 'fas fa-chevron-left',
+                next: 'fas fa-chevron-right',
+                today: 'fas fa-calendar-check',
+                clear: 'fas fa-trash',
+                close: 'fas fa-times'
+            }
+        });
+
+        // Hora
+        $('#hora').datetimepicker({
+            format: 'HH:mm', // Forzar formato correcto
+            stepping: 15,
+            useCurrent: false,
+            defaultDate: moment().startOf('hour'), // Hora actual como default
+            icons: {
+                time: 'fas fa-clock',
+                date: 'fas fa-calendar',
+                up: 'fas fa-arrow-up',
+                down: 'fas fa-arrow-down',
+                previous: 'fas fa-chevron-left',
+                next: 'fas fa-chevron-right',
+                today: 'fas fa-calendar-check',
+                clear: 'fas fa-trash',
+                close: 'fas fa-times'
+            }
+        });
+
+        // Asegurar que fechaCita no sea anterior a fechaAgendamiento
+        $('#fechaAgendamiento').on('change.datetimepicker', function(e) {
+            $('#fechaCita').datetimepicker('minDate', e.date);
+        });
+
+        // Depurar: Mostrar valores antes de enviar el formulario
+        $('#ValidacionesAgendamiento').on('submit', function(e) {
+            var fechaAgendamiento = $('#fechaAgendamientoInput').val();
+            var fechaCita = $('#fechaCitaInput').val();
+            var hora = $('#horaInput').val();
+            console.log('Fecha Agendamiento enviada: ' + fechaAgendamiento);
+            console.log('Fecha Cita enviada: ' + fechaCita);
+            console.log('Hora enviada: ' + hora);
+
+
+            if (fechaAgendamiento && !fechaAgendamiento.match(/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/)) {
+                var formatted = moment(fechaAgendamiento, 'MM/DD/YYYY').format('YYYY-MM-DD HH:mm:ss');
+                $('#fechaAgendamientoInput').val(formatted);
+                console.log('Fecha Agendamiento corregida: ' + formatted);
+            }
+            if (fechaCita && !fechaCita.match(/^\d{4}-\d{2}-\d{2}$/)) {
+                var formattedCita = moment(fechaCita, 'MM/DD/YYYY').format('YYYY-MM-DD');
+                $('#fechaCitaInput').val(formattedCita);
+                console.log('Fecha Cita corregida: ' + formattedCita);
+            }
+        });
+    });
+</script>
 </body>
 </html>
