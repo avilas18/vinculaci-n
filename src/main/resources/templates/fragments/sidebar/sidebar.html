@@ -107,47 +107,26 @@
                     <li class="nav-header text-white p-2 fs-5"><strong>MANEJO CITAS MÉDICAS</strong></li>
 
                     <li class="nav-item">
-
-                        <a href="#" class="nav-link">
-                            <i class="nav-icon fas fa-user"></i>
-                            <p>
-                                Control de Citas
-                                <i class="fas fa-angle-left right"></i>
-                            </p>
+                        <a th:href="@{/agendamiento_citas/formAgendamientoCita}" class="nav-link">
+                            <i class="nav-icon fas fa-calendar-plus"></i>
+                            <p>Agendar Nueva Cita</p>
                         </a>
-
-                        <ul class="nav nav-treeview">
-
-                            <!--<li class="nav-item">
-                                <a th:href="@{/citas_medicas/formCitaMedica}" class="nav-link">
-                                    <i class="nav-icon fas fa-calendar-check"></i>
-                                    <p>Registrar Citas Médicas</p>
-                                </a>
-                            </li>-->
-
-                            <li class="nav-item">
-                                <a th:href="@{/agendamiento_citas/formAgendamientoCita}" class="nav-link">
-                                    <i class="nav-icon fas fa-calendar-plus"></i>
-                                    <p>Agendar Nueva Cita</p>
-                                </a>
-                            </li>
-
-                            <li class="nav-item">
-                                <a th:href="@{/agendamiento_citas/listagendamientocita}" class="nav-link">
-                                    <i class="nav-icon fas fa-clipboard-list"></i>
-                                    <p>Citas Agendadas</p>
-                                </a>
-                            </li>
-
-                            <li class="nav-item">
-                                <a th:href="@{/citas_medicas/listcitamedica}" class="nav-link">
-                                    <i class="nav-icon fas fa-file-alt"></i>
-                                    <p>Listado de Citas</p>
-                                </a>
-                            </li>
-
-                        </ul>
                     </li>
+
+                    <li class="nav-item">
+                        <a th:href="@{/agendamiento_citas/listagendamientocita}" class="nav-link">
+                            <i class="nav-icon fas fa-clipboard-list"></i>
+                            <p>Citas Agendadas</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a th:href="@{/citas_medicas/listcitamedica}" class="nav-link">
+                            <i class="nav-icon fas fa-file-alt"></i>
+                            <p>Listado de Citas</p>
+                        </a>
+                    </li>
+
 
                     <!-- ESTABLECIMIENTO -->
                     <li class="nav-header text-white p-2 fs-5"><strong>ESTABLECIMIENTOS</strong></li>
@@ -167,49 +146,49 @@
                     </li>
 
                     <!-- EXPEDIENTES -->
-                    <li class="nav-header text-white p-2 fs-5"><strong>EXPEDIENTES CLÍNICOS</strong></li>
+<!--                    <li class="nav-header text-white p-2 fs-5"><strong>EXPEDIENTES CLÍNICOS</strong></li>-->
 
-                    <li class="nav-item">
+<!--                    <li class="nav-item">-->
 
-                        <a href="#" class="nav-link">
-                            <i class="nav-icon fas fa-user"></i>
-                            <p>
-                                Historiales Médicos
-                                <i class="fas fa-angle-left right"></i>
-                            </p>
-                        </a>
+<!--                        <a href="#" class="nav-link">-->
+<!--                            <i class="nav-icon fas fa-user"></i>-->
+<!--                            <p>-->
+<!--                                Historiales Médicos-->
+<!--                                <i class="fas fa-angle-left right"></i>-->
+<!--                            </p>-->
+<!--                        </a>-->
 
-                        <ul class="nav nav-treeview">
+<!--                        <ul class="nav nav-treeview">-->
 
-                            <li class="nav-item">
-                                <a th:href="@{/expedientes/formExpedientes}" class="nav-link">
-                                    <i class="nav-icon fas fa-file-medical"></i>
-                                    <p>Registro Expedientes</p>
-                                </a>
-                            </li>
+<!--                            <li class="nav-item">-->
+<!--                                <a th:href="@{/expedientes/formExpedientes}" class="nav-link">-->
+<!--                                    <i class="nav-icon fas fa-file-medical"></i>-->
+<!--                                    <p>Registro Expedientes</p>-->
+<!--                                </a>-->
+<!--                            </li>-->
 
-                            <li class="nav-item">
-                                <a th:href="@{/expedientes/listexpediente}" class="nav-link">
-                                    <i class="nav-icon fas fa-folder-open"></i>
-                                    <p>Lista De Expedientes</p>
-                                </a>
-                            </li>
+<!--                            <li class="nav-item">-->
+<!--                                <a th:href="@{/expedientes/listexpediente}" class="nav-link">-->
+<!--                                    <i class="nav-icon fas fa-folder-open"></i>-->
+<!--                                    <p>Lista De Expedientes</p>-->
+<!--                                </a>-->
+<!--                            </li>-->
 
-                            <li class="nav-item">
-                                <a th:href="@{/expedientes_diagnosticos/formExpedienteDiagnostico}" class="nav-link">
-                                    <i class="nav-icon fas fa-plus-square"></i>
-                                    <p>Registro Diagnósticos</p>
-                                </a>
-                            </li>
+<!--                            <li class="nav-item">-->
+<!--                                <a th:href="@{/expedientes_diagnosticos/formExpedienteDiagnostico}" class="nav-link">-->
+<!--                                    <i class="nav-icon fas fa-plus-square"></i>-->
+<!--                                    <p>Registro Diagnósticos</p>-->
+<!--                                </a>-->
+<!--                            </li>-->
 
-                            <li class="nav-item">
-                                <a th:href="@{/expedientes_diagnosticos/listexpedientediagnostico}" class="nav-link">
-                                    <i class="nav-icon fas fa-file-medical-alt"></i>
-                                    <p>Historial de Diagnósticos</p>
-                                </a>
-                            </li>
-                        </ul>
-                    </li>
+<!--                            <li class="nav-item">-->
+<!--                                <a th:href="@{/expedientes_diagnosticos/listexpedientediagnostico}" class="nav-link">-->
+<!--                                    <i class="nav-icon fas fa-file-medical-alt"></i>-->
+<!--                                    <p>Historial de Diagnósticos</p>-->
+<!--                                </a>-->
+<!--                            </li>-->
+<!--                        </ul>-->
+<!--                    </li>-->
 
                     <!-- RECETAS -->
 <!--                    <li class="nav-header text-white p-2 fs-5"><strong>RECETAS MÉDICAS</strong></li>-->

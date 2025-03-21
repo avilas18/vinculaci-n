@@ -66,7 +66,7 @@ public class AgendamientoCitaViewController {
         model.addAttribute("headerTitle", "Consultar Agendamientos de Citas");
         model.addAttribute("content", "fragments/datatable :: datatableAgendamientoCita(title = 'Agendamientos de Citas', headers = ${headers}, items = ${rows})");
 
-        List<String> headers = List.of("ID", "Fecha Agendamiento", "Fecha Cita", "Hora", "Cita Médica", "Médico", "Paciente", "Acciones");
+        List<String> headers = List.of("Médico", "Paciente", "Motivo Consulta","Fecha Agendamiento", "Fecha Cita", "Hora" , "Acciones");
         List<AgendaCitaDTO> agendamientoCitas = clientService.getAll();
 
         model.addAttribute("headers", headers);

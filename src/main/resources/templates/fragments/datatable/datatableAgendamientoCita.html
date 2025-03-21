@@ -21,14 +21,12 @@
         </thead>
         <tbody>
         <tr th:each="item : ${items}" class="text-center">
-          <td th:text="${item.id}"></td>
-          <td th:text="${#temporals.format(item.fechaAgendamiento, 'yyyy-MM-dd')}"></td>
-<!--          <td th:text="${item.fechaAgendamiento}"></td>-->
-          <td th:text="${item.fechaCita}"></td>
-          <td th:text="${item.hora}"></td>
-          <td th:text="${item.citaMedica.motivoConsulta}"></td>
           <td th:text="${item.medico.persona.primerNombre + ' ' + item.medico.persona.primerApellido + ' ' + item.medico.persona.segundoApellido}"></td>
           <td th:text="${item.paciente.persona.primerNombre + ' ' + item.paciente.persona.primerApellido + ' ' + item.paciente.persona.segundoApellido}"></td>
+          <td th:text="${item.citaMedica.motivoConsulta}"></td>
+          <td th:text="${#temporals.format(item.fechaAgendamiento, 'yyyy-MM-dd')}"></td>
+          <td th:text="${item.fechaCita}"></td>
+          <td th:text="${item.hora}"></td>
           <td class="text-center">
             <div class="btn-group" role="group" aria-label="Acciones">
 
