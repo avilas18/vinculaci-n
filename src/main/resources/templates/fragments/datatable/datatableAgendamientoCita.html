@@ -1,4 +1,3 @@
-<!-- src/main/resources/templates/fragments/datatable.html -->
 <div th:fragment="datatableAgendamientoCita(title, headers, items)">
   <div class="card">
     <div class="card-header">
@@ -31,9 +30,7 @@
           <td th:text="${item.paciente.persona.primerNombre + ' ' + item.paciente.persona.primerApellido + ' ' + item.paciente.persona.segundoApellido}"></td>
           <td class="text-center">
             <div class="btn-group" role="group" aria-label="Acciones">
-              <a th:href="@{/agendamiento_citas/editar/{id}(id=${item.id})}" class="btn btn-warning btn-sm">
-                <i class="fas fa-pencil-alt"></i>
-              </a>
+
               <form th:action="@{/agendamiento_citas/eliminar/{id}(id=${item.id})}" method="post"
                     onsubmit="return confirm('¿Estás seguro de eliminar este agendamiento?');">
                 <input type="hidden" name="_method" value="delete"/>
