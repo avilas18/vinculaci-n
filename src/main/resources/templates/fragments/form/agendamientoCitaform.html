@@ -118,20 +118,6 @@
             </div>
         </div>
     </form>
-    <script>
-        function handleCitaMedicaChange(selectElement) {
-            var selectedOption = selectElement.options[selectElement.selectedIndex];
 
-            // Obtener la fecha de la cita médica desde el atributo 'data-fecha'
-            var fechaCita = selectedOption.getAttribute('data-fecha');
-
-            // Si no se seleccionó "Agregar nueva cita", asignar la fecha al input de fecha de cita
-            if (fechaCita && fechaCita !== "") {
-                document.getElementById('fechaCitaInput').value = fechaCita;
-            } else {
-                // Si se selecciona "Agregar nueva cita", limpiar el campo de fecha de cita
-                document.getElementById('fechaCitaInput').value = '';
-            }
-        }
-    </script>
+    <div th:replace="~{ fragments/modals/citasMedicas/modalsCitaMedica :: modalsCitaMedica }"></div>
 </div>
