@@ -8,12 +8,18 @@ import com.ug.ec.pojos.usuario.UsuarioSaveDTO;
 import com.ug.ec.service.MedicoService;
 import com.ug.ec.service.PersonaService;
 import com.ug.ec.service.UsuarioService;
+import io.jsonwebtoken.io.IOException;
+import org.apache.tomcat.util.codec.binary.Base64;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import javax.sql.rowset.serial.SerialBlob;
+import java.sql.Blob;
+import java.sql.SQLException;
 import java.util.List;
 import java.util.Arrays;
 
@@ -48,11 +54,40 @@ public class MedicoViewController {
     }
 
     @PostMapping("/guardar")
-    public String createMedico(@ModelAttribute MedicoSaveDTO medicoSaveDTO) {
-        clientService.create(medicoSaveDTO);
+    public String createMedico(
+            @RequestParam("especialidad") String especialidad,
+            @RequestParam("persona") Long persona,
+            @RequestParam("usuario") Long usuario,
+            @RequestParam(value = "firmaBase64", required = false) String firmaBase64,
+            @RequestParam(value = "selloBase64", required = false) String selloBase64,
+            RedirectAttributes redirectAttributes) {
+
+        try {
+            MedicoSaveDTO medicoSaveDTO = new MedicoSaveDTO();
+            medicoSaveDTO.setEspecialidad(especialidad);
+            medicoSaveDTO.setPersona(persona);
+            medicoSaveDTO.setUsuario(usuario);
+
+            // Convertir Base64 a Blob
+            if (firmaBase64 != null && !firmaBase64.isEmpty()) {
+                byte[] firmaBytes = Base64.decodeBase64(firmaBase64);
+                medicoSaveDTO.setFirma(new SerialBlob(firmaBytes));
+            }
+
+            if (selloBase64 != null && !selloBase64.isEmpty()) {
+                byte[] selloBytes = Base64.decodeBase64(selloBase64);
+                medicoSaveDTO.setSello(new SerialBlob(selloBytes));
+            }
+
+            clientService.create(medicoSaveDTO);
+            redirectAttributes.addFlashAttribute("mensaje", "Médico guardado exitosamente");
+
+        } catch (IOException | SQLException e) {
+            redirectAttributes.addFlashAttribute("mensaje", "Error al guardar el médico: " + e.getMessage());
+        }
+
         return "redirect:/medicos/list";
     }
-
     @GetMapping("/list")
     public String getAllMedicos(Model model) {
         // Cabeceras de la tabla de Medicos

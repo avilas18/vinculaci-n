@@ -1,5 +1,6 @@
 package com.ug.ec.pojos.medico;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
@@ -13,8 +14,10 @@ public class MedicoSaveDTO implements Serializable {
     @NotNull(message = "es obligatorio")
     private String especialidad;
 
+    @JsonIgnore // Evita que Jackson intente serializar Blob
     private Blob firma;
 
+    @JsonIgnore // Evita problemas de serialización
     private Blob sello;
 
     @NotNull(message = "es obligatorio")

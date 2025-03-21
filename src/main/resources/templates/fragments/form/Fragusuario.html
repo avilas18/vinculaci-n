@@ -1,4 +1,4 @@
-<div th:fragment="Fragusuario">
+<div th:fragment="Fragusuario" xmlns:th="http://www.w3.org/1999/xhtml">
     <form th:action="@{/usuarios/guardar}" th:object="${usuario}" method="POST" id="Validaciones; usuarioForm">
 
         <div class="card card-info">
@@ -78,6 +78,6 @@
             </div>
         </div>
     </form>
-    <div th:replace="fragments/modals/establecimientos/modalsEstablecimiento :: modalsEstablecimiento"></div>
+    <div th:replace="fragments/modals/establecimientos/establecimiento-modal :: modal-establecimiento"></div>
 </div>
 

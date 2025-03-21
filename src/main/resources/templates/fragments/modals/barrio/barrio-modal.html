@@ -1,0 +1,66 @@
+<div th:fragment="modal-barrio" xmlns:th="http://www.w3.org/1999/xhtml">
+    <div class="modal fade" id="modal-barrio" tabindex="-1" role="dialog" aria-labelledby="modalBarrioLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <form th:action="@{/barrios/modal/guardar}"  method="POST" id="validaciones">
+                    <div class="modal-header bg-info">
+                        <h5 class="modal-title" id="modalBarrioLabel">Información del Barrio</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true"></span>
+                        </button>
+                    </div>
+
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label for="nombreBarrio">Nombre del Barrio</label>
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text"><i class="fas fa-home"></i></span>
+                                </div>
+                                <input type="text" name="nombreBarrio" class="form-control" id="nombreBarrio" placeholder="Ingrese el barrio" required>
+                            </div>
+                        </div>
+
+                        <!-- Fila con Estado y Parroquia -->
+                        <div class="row">
+                            <div class="form-group col-md-6">
+                                <label for="estado">Estado</label>
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fas fa-toggle-on"></i></span>
+                                    </div>
+                                    <select name="estado" class="form-control" id="estado">
+                                        <option value="" disabled selected>Seleccione un estado</option>
+                                        <option value="A">Activo</option>
+                                        <option value="I">Inactivo</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group col-md-6">
+                                <label for="parroquia">Parroquia</label>
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fas fa-map-marker-alt"></i></span>
+                                    </div>
+                                    <select name="parroquia" class="form-control" id="parroquia">
+                                        <option value="" disabled selected>Seleccione una parroquia</option>
+                                        <option th:each="parroquia : ${parroquias}"
+                                                th:value="${parroquia.id}"
+                                                th:text="${parroquia.nombreParroquia}">
+                                        </option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-info">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

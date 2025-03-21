@@ -1,4 +1,4 @@
-<div th:fragment="FragPaciente">
+<div th:fragment="FragPaciente" xmlns:th="http://www.w3.org/1999/xhtml">
     <form th:action="@{/pacientes/guardar}" method="POST" id="Validaciones">
         <div class="card card-info">
             <div class="card-header">
@@ -20,13 +20,14 @@
                                 <span class="input-group-text input-custom-text"><i class="fas fa-user"></i></span>
                                 <select name="persona" class="form-control" id="exampleInputPerson">
                                     <option value="">Seleccciona una persona</option>
+                                    <optgroup class="fw-bold" label="Opción para crear">
+                                        <option value="newPerson">➕ Agregar nueva persona</option>
+                                    </optgroup>
                                     <option th:each="persona : ${personas}"
                                             th:value="${persona.id}"
                                             th:text="${persona.primerNombre + ' ' + persona.primerApellido}"
                                             th:selected="${selectedPersona != null and persona.id == selectedPersona.id}"></option>
-                                    <optgroup class="fw-bold" label="Opción para crear">
-                                        <option value="newPerson">➕ Agregar nueva persona</option>
-                                    </optgroup>
+
                                 </select>
                             </div>
                         </div>
@@ -40,13 +41,14 @@
                                 <span class="input-group-text input-custom-text"><i class="fas fa-user-circle"></i></span>
                                 <select name="usuario" class="form-control" id="exampleInputUser" onchange="handleUserChange(this)">
                                     <option value="">Selecciona un usuario</option>
+                                    <optgroup class="fw-bold" label="Opción para crear">
+                                        <option value="newUser">➕ Agregar nuevo usuario</option>
+                                    </optgroup>
                                     <option th:each="usuario : ${usuarios}"
                                             th:value="${usuario.id}"
                                             th:text="${usuario.username}"
                                             th:selected="${selectedUser != null and usuario.id == selectedUser.id}"></option>
-                                    <optgroup class="fw-bold" label="Opción para crear">
-                                        <option value="newUser">➕ Agregar nuevo usuario</option>
-                                    </optgroup>
+
                                 </select>
                             </div>
                         </div>
@@ -61,13 +63,14 @@
                                 <span class="input-group-text input-custom-text"><i class="fas fa-flag"></i></span>
                                 <select name="nacionalidadEtnica" class="form-control" id="exampleInputEtnia">
                                     <option value="">Selecciona la naccionalidad etnia</option>
+                                    <optgroup class="fw-bold" label="Opción para crear">
+                                        <option value="newEtnia">➕ Agregar nueva etnia</option>
+                                    </optgroup>
                                     <option th:each="etnia : ${etnias}"
                                             th:value="${etnia.id}"
                                             th:text="${etnia.nombreNacionalidadEtnica}"
                                             th:selected="${selectedEtnia != null and etnia.id == selectedEtnia.id}"></option>
-                                    <optgroup class="fw-bold" label="Opción para crear">
-                                        <option value="newEtnia">➕ Agregar nueva etnia</option>
-                                    </optgroup>
+
                                 </select>
                             </div>
                         </div>
@@ -155,13 +158,14 @@
                                 <span class="input-group-text input-custom-text"><i class="fas fa-home"></i></span>
                                 <select name="barrio" class="form-control" id="exampleInputBarrio">
                                     <option value="">Selecciona un barrio</option>
+                                    <optgroup class="fw-bold" label="Opción para crear">
+                                        <option value="newBarrio">➕ Agregar nuevo barrio</option>
+                                    </optgroup>
                                     <option th:each="barrio : ${barrios}"
                                             th:value="${barrio.id}"
                                             th:text="${barrio.nombreBarrio}"
                                             th:selected="${selectedBarrio != null and barrio.id == selectedBarrio.id}"></option>
-                                    <optgroup class="fw-bold" label="Opción para crear">
-                                        <option value="newBarrio">➕ Agregar nuevo barrio</option>
-                                    </optgroup>
+
                                 </select>
                             </div>
                         </div>
@@ -179,9 +183,9 @@
         </div>
     </form>
 
-    <div th:replace="~{ fragments/modal/persona-modal :: modal-person }"></div>
-    <div th:replace="~{ fragments/modal/barrio-modal :: modal-barrio }"></div>
-    <div th:replace="~{ fragments/modal/etnia-modal :: modal-etnia }"></div>
+    <div th:replace="~{ fragments/modals/personas/persona-modal :: modal-person }"></div>
+    <div th:replace="~{ fragments/modals/barrio/barrio-modal :: modal-barrio }"></div>
+    <div th:replace="~{ fragments/modals/nacionalidadetnica/etnia-modal :: modal-etnia }"></div>
     <div th:replace="~{ fragments/modals/Usuario/usuario-modal :: modal-usuario }"></div>
 
 

@@ -1,5 +1,5 @@
-<div th:fragment="medicoform">
-  <form th:action="@{/medicos/guardar}" method="POST" id="Validaciones">
+<div th:fragment="medicoform" xmlns:th="http://www.w3.org/1999/xhtml">
+  <form th:action="@{/medicos/guardar}" method="POST" id="Validaciones" enctype="multipart/form-data">
     <div class="card card-info">
       <div class="card-header">
         <h3 class="card-title">Información de Médicos</h3>
@@ -71,7 +71,7 @@
                   <label for="fileInput3" class="form-custom-label">Firma</label>
                   <div class="input-group">
                     <span class="input-group-text input-custom-text"><i class="fas fa-signature"></i></span>
-                    <input type="file" class="form-control input-custom-field" id="fileInput3" name="firma" accept="image/*" multiple>
+                    <input type="file" id="fileInput3" name="firma" accept="image/*" multiple onchange="convertFileToBase64('fileInput3', 'firmaBase64')" />
                     <button class="btn btn-outline-secondary" type="button" id="clearFiles3">Limpiar</button>
                   </div>
                 </div>
@@ -82,7 +82,7 @@
                   <label for="fileInput2" class="form-custom-label">Sello</label>
                   <div class="input-group">
                     <span class="input-group-text input-custom-text"><i class="fas fa-stamp"></i></span>
-                    <input type="file" class="form-control input-custom-field" id="fileInput2" name="sello" accept="image/*" multiple>
+                    <input type="file" id="fileInput2" name="sello" accept="image/*" multiple onchange="convertFileToBase64('fileInput2', 'selloBase64')" />
                     <button class="btn btn-outline-secondary" type="button" id="clearsellos">Limpiar</button>
                   </div>
                 </div>
