@@ -1663,11 +1663,11 @@
 </script>
 <script th:inline="javascript">
     $(document).ready(function() {
-        // Fecha de Agendamiento
+        // 1. Configuración del DateTimePicker para Fecha de Agendamiento
         $('#fechaAgendamiento').datetimepicker({
-            format: 'YYYY-MM-DD HH:mm:ss', // Forzar formato correcto
+            format: 'YYYY-MM-DD HH:mm:ss',
             useCurrent: false,
-            defaultDate: moment(), // Fecha actual como default
+            defaultDate: moment(),
             icons: {
                 time: 'fas fa-clock',
                 date: 'fas fa-calendar',
@@ -1681,11 +1681,11 @@
             }
         });
 
-        // Fecha de Cita
+        // 2. Configuración del DateTimePicker para Fecha de Cita
         $('#fechaCita').datetimepicker({
-            format: 'YYYY-MM-DD', // Forzar formato correcto
+            format: 'YYYY-MM-DD',
             useCurrent: false,
-            defaultDate: moment().add(1, 'days'), // Día siguiente como default
+            defaultDate: moment().add(1, 'days'),
             icons: {
                 time: 'fas fa-clock',
                 date: 'fas fa-calendar',
@@ -1699,12 +1699,12 @@
             }
         });
 
-        // Hora
+        // 3. Configuración del DateTimePicker para Hora
         $('#hora').datetimepicker({
-            format: 'HH:mm', // Forzar formato correcto
+            format: 'HH:mm',
             stepping: 15,
             useCurrent: false,
-            defaultDate: moment().startOf('hour'), // Hora actual como default
+            defaultDate: moment().startOf('hour'),
             icons: {
                 time: 'fas fa-clock',
                 date: 'fas fa-calendar',
@@ -1718,26 +1718,26 @@
             }
         });
 
-        // Asegurar que fechaCita no sea anterior a fechaAgendamiento
-        $('#fechaAgendamiento').on('change.datetimepicker', function(e) {
-            $('#fechaCita').datetimepicker('minDate', e.date);
-        });
-
-        // Depurar: Mostrar valores antes de enviar el formulario
+        // 4. Validación y formateo antes de enviar el formulario
         $('#ValidacionesAgendamiento').on('submit', function(e) {
+            // Obtener valores
             var fechaAgendamiento = $('#fechaAgendamientoInput').val();
             var fechaCita = $('#fechaCitaInput').val();
             var hora = $('#horaInput').val();
+
+            // Depuración
             console.log('Fecha Agendamiento enviada: ' + fechaAgendamiento);
             console.log('Fecha Cita enviada: ' + fechaCita);
             console.log('Hora enviada: ' + hora);
 
-
+            // Corrección de formato para fechaAgendamiento
             if (fechaAgendamiento && !fechaAgendamiento.match(/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/)) {
                 var formatted = moment(fechaAgendamiento, 'MM/DD/YYYY').format('YYYY-MM-DD HH:mm:ss');
                 $('#fechaAgendamientoInput').val(formatted);
                 console.log('Fecha Agendamiento corregida: ' + formatted);
             }
+
+            // Corrección de formato para fechaCita
             if (fechaCita && !fechaCita.match(/^\d{4}-\d{2}-\d{2}$/)) {
                 var formattedCita = moment(fechaCita, 'MM/DD/YYYY').format('YYYY-MM-DD');
                 $('#fechaCitaInput').val(formattedCita);
