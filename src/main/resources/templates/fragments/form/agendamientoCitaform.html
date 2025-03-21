@@ -1,4 +1,3 @@
-<!-- src/main/resources/templates/fragments/agendamientoCitaform.html -->
 <div th:fragment="agendamientoCitaform">
     <form th:action="@{/agendamiento_citas/guardar}" method="POST" th:object="${agendamientoCita}" id="ValidacionesAgendamiento">
         <div class="card card-info">
@@ -46,25 +45,11 @@
                             </div>
                         </div>
                     </div>
+                </div>
 
-                    <!-- Cita Médica -->
-                    <div class="col-12 col-sm-6">
-                        <div class="form-group">
-                            <label for="exampleInputCitaMedica" class="form-custom-label">Cita Médica</label>
-                            <div class="input-group">
-                                <span class="input-group-text input-custom-text"><i class="fas fa-calendar-check"></i></span>
-                                <select name="citaMedica" class="form-control" id="exampleInputCitaMedica" th:field="*{citaMedica}" required>
-                                    <option value="">Selecciona una cita médica</option>
-                                    <option th:each="cita : ${Citamedicas}"
-                                            th:value="${cita.id}"
-                                            th:text="${cita.motivoConsulta + ' - ' + cita.fechaCita}"></option>
-                                </select>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Fecha de Agendamiento -->
-                    <div class="col-12 col-sm-6">
+                <!-- Fecha de Agendamiento, Fecha de Cita y Hora en la misma fila -->
+                <div class="row">
+                    <div class="col-md-4">
                         <div class="form-group">
                             <label for="fechaAgendamiento" class="form-custom-label">Fecha de Agendamiento</label>
                             <div class="input-group date" id="fechaAgendamiento" data-target-input="nearest">
@@ -77,8 +62,7 @@
                         </div>
                     </div>
 
-                    <!-- Fecha de Cita -->
-                    <div class="col-12 col-sm-6">
+                    <div class="col-md-4">
                         <div class="form-group">
                             <label for="fechaCita" class="form-custom-label">Fecha de Cita</label>
                             <div class="input-group date" id="fechaCita" data-target-input="nearest">
@@ -91,8 +75,7 @@
                         </div>
                     </div>
 
-                    <!-- Hora -->
-                    <div class="col-12 col-sm-6">
+                    <div class="col-md-4">
                         <div class="form-group">
                             <label for="hora" class="form-custom-label">Hora</label>
                             <div class="input-group date" id="hora" data-target-input="nearest">
@@ -102,6 +85,36 @@
                                     <div class="input-group-text"><i class="fas fa-clock"></i></div>
                                 </div>
                             </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 ">
+                    <div class="form-group">
+                        <label for="exampleInputCitaMedica" class="form-custom-label">Motivo de consulta</label>
+                        <div class="input-group">
+                            <span class="input-group-text input-custom-text"><i class="fas fa-calendar-check"></i></span>
+                            <select name="citaMedica" class="form-control" id="exampleInputCitaMedica" th:field="*{citaMedica}" required>
+                                <option value="">Selecciona una cita médica</option>
+                                <option th:each="cita : ${Citamedicas}"
+                                        th:value="${cita.id}"
+                                        th:text="${cita.motivoConsulta + ' - ' + cita.fechaCita}"></option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Estado -->
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label>Estado</label>
+                            <select name="estado" class="form-control" required>
+                                <option value="" disabled selected>Seleccionar estado</option>
+                                <option value="A">Activo</option>
+                                <option value="I">Inactivo</option>
+                                <option value="P">Pendiente</option>
+                            </select>
                         </div>
                     </div>
                 </div>
