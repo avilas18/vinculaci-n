@@ -1,7 +1,6 @@
 
 package com.ug.ec.service;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.ug.ec.config.ApiRoutes;
 import com.ug.ec.pojos.agendamientocita.AgendaCitaDTO;
 import com.ug.ec.pojos.agendamientocita.AgendaCitaSaveDTO;
@@ -53,21 +52,12 @@ public class AgendamientoCitaService implements ApiService {
     }
 
     public AgendaCitaDTO create(AgendaCitaSaveDTO pojo) {
-        try {
-            // Convertir el DTO a JSON para ver qué se está enviando
-            ObjectMapper objectMapper = new ObjectMapper();
-            String json = objectMapper.writeValueAsString(pojo);
-            System.out.println("JSON enviado: " + json);  // O usa un logger aquí
-
-            ResponseEntity<AgendaCitaDTO> response = executeRequest(
-                    HttpMethod.POST,
-                    GET_URL(), pojo,
-                    AgendaCitaDTO.class
-            );
-            return response.getBody();
-        } catch (Exception e) {
-            throw new RuntimeException("Error al convertir el DTO a JSON: " + e.getMessage(), e);
-        }
+        ResponseEntity<AgendaCitaDTO> response = executeRequest(
+                HttpMethod.POST,
+                GET_URL(), pojo,
+                AgendaCitaDTO.class
+        );
+        return response.getBody();
     }
 
     public AgendaCitaDTO update(AgendaCitaSaveDTO pojo) {
