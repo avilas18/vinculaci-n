@@ -15,7 +15,7 @@
                 <div th:if="${message}" class="alert alert-success" th:text="${message}"></div>
                 <div class="row">
                     <!-- Paciente -->
-                    <div class="col-12 col-sm-6 mb-4">
+                    <div class="col-12 col-sm-6">
                         <div class="form-group">
                             <label for="exampleInputPaciente" class="form-custom-label">Paciente</label>
                             <div class="input-group">
@@ -24,26 +24,14 @@
                                     <option value="">Selecciona un paciente</option>
                                     <option th:each="paciente : ${pacientes}"
                                             th:value="${paciente.id}"
-                                            th:text="${paciente.persona.primerNombre + ' ' + paciente.persona.primerApellido
-                                            + ' ' + paciente.persona.segundoApellido}"
-                                            th:data-cedula="${paciente.persona.cedula}"></option>
+                                            th:text="${paciente.persona.primerNombre + ' ' + paciente.persona.primerApellido + ' ' + paciente.persona.segundoApellido}"></option>
                                 </select>
                             </div>
                         </div>
                     </div>
 
-                    <div class="col-12 col-sm-6">
-                        <div class="form-group">
-                            <label for="cedulaPaciente" class="form-custom-label">Cédula del paciente</label>
-                            <div class="input-group">
-                                <span class="input-group-text input-custom-text"><i class="fas fa-id-card"></i></span>
-                                <input type="text" class="form-control" id="cedulaPaciente" readonly>
-                            </div>
-                        </div>
-                    </div>
-
                     <!-- Médico -->
-                    <div class="col-12 col-sm-6 mb-4">
+                    <div class="col-12 col-sm-6">
                         <div class="form-group">
                             <label for="exampleInputMedico" class="form-custom-label">Médico</label>
                             <div class="input-group">
@@ -52,21 +40,8 @@
                                     <option value="">Selecciona un médico</option>
                                     <option th:each="medico : ${medicos}"
                                             th:value="${medico.id}"
-                                            th:text="${medico.persona.primerNombre + ' '
-                                            + medico.persona.primerApellido + ' '
-                                            + medico.persona.segundoApellido}"
-                                            th:data-especialidad="${medico.especialidad}">></option>
+                                            th:text="${medico.persona.primerNombre + ' ' + medico.persona.primerApellido + ' ' + medico.persona.segundoApellido}"></option>
                                 </select>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-12 col-sm-6">
-                        <div class="form-group">
-                            <label for="especialidadMedico" class="form-custom-label">Especialidad</label>
-                            <div class="input-group">
-                                <span class="input-group-text input-custom-text"><i class="fas fa-stethoscope"></i></span>
-                                <input type="text" class="form-control" id="especialidadMedico" readonly>
                             </div>
                         </div>
                     </div>
@@ -92,7 +67,7 @@
                             <label for="fechaCita" class="form-custom-label">Fecha de Cita</label>
                             <div class="input-group date" id="fechaCita" data-target-input="nearest">
                                 <input type="text" class="form-control datetimepicker-input" name="fechaCita"
-                                       id="fechaCitaInput" data-target="#fechaCita" th:field="*{fechaCita}" required/>
+                                       id="fechaCitaInput" data-target="#fechaCita" th:field="*{fechaCita}" required />
                                 <div class="input-group-append" data-target="#fechaCita" data-toggle="datetimepicker">
                                     <div class="input-group-text"><i class="fa fa-calendar"></i></div>
                                 </div>
@@ -114,8 +89,8 @@
                     </div>
                 </div>
 
-                <div class="col-12 ">
-                    <div class="form-group mt-4">
+                <div class="col-12">
+                    <div class="form-group">
                         <label for="exampleInputCitaMedica" class="form-custom-label">Cita Médica</label>
                         <div class="input-group">
                             <span class="input-group-text input-custom-text"><i class="fas fa-calendar-check"></i></span>
@@ -143,40 +118,6 @@
             </div>
         </div>
     </form>
-    <script>
-        function handleCitaMedicaChange(selectElement) {
-            var selectedOption = selectElement.options[selectElement.selectedIndex];
-
-            // Obtener la fecha de la cita médica desde el atributo 'data-fecha'
-            var fechaCita = selectedOption.getAttribute('data-fecha');
-
-            // Si no se seleccionó "Agregar nueva cita", asignar la fecha al input de fecha de cita
-            if (fechaCita && fechaCita !== "") {
-                document.getElementById('fechaCitaInput').value = fechaCita;
-            } else {
-                // Si se selecciona "Agregar nueva cita", limpiar el campo de fecha de cita
-                document.getElementById('fechaCitaInput').value = '';
-            }
-        }
-
-        //script para obtener cedula y especialidad
-        document.addEventListener("DOMContentLoaded", function () {
-            // Manejar cambio de paciente
-            document.getElementById("exampleInputPaciente").addEventListener("change", function () {
-                var selectedOption = this.options[this.selectedIndex];
-                var cedula = selectedOption.getAttribute("data-cedula") || "";
-                document.getElementById("cedulaPaciente").value = cedula;
-            });
-
-            // Manejar cambio de médico
-            document.getElementById("exampleInputMedico").addEventListener("change", function () {
-                var selectedOption = this.options[this.selectedIndex];
-                var especialidad = selectedOption.getAttribute("data-especialidad") || "";
-                document.getElementById("especialidadMedico").value = especialidad;
-            });
-        });
-    </script>
 
     <div th:replace="~{ fragments/modals/citasMedicas/modalsCitaMedica :: modalsCitaMedica }"></div>
-
 </div>
