@@ -1,0 +1,46 @@
+<div th:fragment="modalsCitaMedica" xmlns:th="http://www.w3.org/1999/xhtml">
+  <div class="modal fade" id="citaMedicaModal" tabindex="-1" role="dialog"
+       aria-labelledby="citaMedicaModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <form th:action="@{/citas_medicas/guardar}" method="POST" id="ValidacionesCitaMedica">
+          <div class="modal-header bg-info">
+            <h5 class="modal-title" id="citaMedicaModalLabel">Información de Cita Médica</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">×</span>
+            </button>
+          </div>
+
+          <div class="modal-body">
+            <!-- Motivo de Consulta -->
+            <div class="form-group">
+              <label for="motivoConsultaModal">Motivo de Consulta</label>
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <span class="input-group-text"><i class="fas fa-comment-medical"></i></span>
+                </div>
+                <textarea name="motivoConsulta" class="form-control" id="motivoConsultaModal" required></textarea>
+              </div>
+            </div>
+
+            <!-- Estado -->
+            <div class="form-group">
+              <label for="estadoModal">Estado</label>
+              <select class="form-control" id="estadoModal" name="estado" required>
+                <option value="" disabled selected>Seleccione un estado</option>
+                <option value="A">Activo</option>
+                <option value="P">Pendiente</option>
+                <option value="C">Culminado</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn btn-info">Grabar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
