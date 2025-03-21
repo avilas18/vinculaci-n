@@ -143,39 +143,6 @@
             </div>
         </div>
     </form>
-    <script>
-        function handleCitaMedicaChange(selectElement) {
-            var selectedOption = selectElement.options[selectElement.selectedIndex];
-
-            // Obtener la fecha de la cita médica desde el atributo 'data-fecha'
-            var fechaCita = selectedOption.getAttribute('data-fecha');
-
-            // Si no se seleccionó "Agregar nueva cita", asignar la fecha al input de fecha de cita
-            if (fechaCita && fechaCita !== "") {
-                document.getElementById('fechaCitaInput').value = fechaCita;
-            } else {
-                // Si se selecciona "Agregar nueva cita", limpiar el campo de fecha de cita
-                document.getElementById('fechaCitaInput').value = '';
-            }
-        }
-
-        //script para obtener cedula y especialidad
-        document.addEventListener("DOMContentLoaded", function () {
-            // Manejar cambio de paciente
-            document.getElementById("exampleInputPaciente").addEventListener("change", function () {
-                var selectedOption = this.options[this.selectedIndex];
-                var cedula = selectedOption.getAttribute("data-cedula") || "";
-                document.getElementById("cedulaPaciente").value = cedula;
-            });
-
-            // Manejar cambio de médico
-            document.getElementById("exampleInputMedico").addEventListener("change", function () {
-                var selectedOption = this.options[this.selectedIndex];
-                var especialidad = selectedOption.getAttribute("data-especialidad") || "";
-                document.getElementById("especialidadMedico").value = especialidad;
-            });
-        });
-    </script>
 
     <div th:replace="~{ fragments/modals/citasMedicas/modalsCitaMedica :: modalsCitaMedica }"></div>
 

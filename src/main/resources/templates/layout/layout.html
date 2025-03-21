@@ -1762,6 +1762,23 @@
             document.getElementById('fechaCitaInput').value = '';
         }
     }
+
+<!--    //script para obtener cedula y especialidad-->
+    document.addEventListener("DOMContentLoaded", function () {
+        // Manejar cambio de paciente
+        document.getElementById("exampleInputPaciente").addEventListener("change", function () {
+            var selectedOption = this.options[this.selectedIndex];
+            var cedula = selectedOption.getAttribute("data-cedula") || "";
+            document.getElementById("cedulaPaciente").value = cedula;
+        });
+
+        // Manejar cambio de médico
+        document.getElementById("exampleInputMedico").addEventListener("change", function () {
+            var selectedOption = this.options[this.selectedIndex];
+            var especialidad = selectedOption.getAttribute("data-especialidad") || "";
+            document.getElementById("especialidadMedico").value = especialidad;
+        });
+    });
 </script>
 
 <script th:inline="javascript">
