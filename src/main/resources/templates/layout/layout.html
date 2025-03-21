@@ -657,7 +657,13 @@
       edad: { required: true, digits: true, min: 0, max: 120, validateAgeWithDOB: true },
       callePrincipal: { required: true, maxlength: 100 },
       calleSecundaria:{ required: true, maxlength: 100 },
-      referenciaLugar:{ required: true, maxlength: 100 }
+      referenciaLugar:{ required: true, maxlength: 100 },
+
+      <!--validaciones de Usuario-->
+      username: { required: true, minlength: 3 },
+      password: { required: true, minlength: 6 },
+      establecimiento: reglaSeleccion,
+      roles: { required: true, minlength: 1 }
     };
     // Mensajes de validación
     const mensajes = {
@@ -706,7 +712,14 @@
       edad: { required: "Ingrese la edad.", digits: "Solo se permiten números.", min: "Debe ser un número positivo.", max: "Ingrese una edad válida (0-120).", validateAgeWithDOB: "La edad no coincide con la fecha de nacimiento." },
       callePrincipal: { required: "Ingrese Calle principal", maxlength: "No puede exceder los 100 caracteres" },
       calleSecundaria: { required: "Ingrese Calle secundaria", maxlength: "No puede exceder los 100 caracteres" },
-      referenciaLugar: { required: "Ingrese referencia", maxlength: "No puede exceder los 100 caracteres" }
+      referenciaLugar: { required: "Ingrese referencia", maxlength: "No puede exceder los 100 caracteres" },
+
+      <!--mensajes de validación de usuario-->
+      username: { required: "Ingrese el nombre de usuario", minlength: "Debe tener al menos 3 caracteres" },
+      password: { required: "Ingrese una contraseña.", minlength: "La contraseña debe tener al menos 6 caracteres." },
+      establecimiento: mensajeSeleccion,
+      roles: { required: "Seleccione al menos un rol." }
+
     };
 
     $('#Validaciones').validate({
