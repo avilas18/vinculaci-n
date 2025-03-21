@@ -91,7 +91,7 @@
 
                 <div class="col-12 ">
                     <div class="form-group">
-                        <label for="exampleInputCitaMedica" class="form-custom-label">Motivo de consulta</label>
+                        <label for="exampleInputCitaMedica" class="form-custom-label">Cita Médica</label>
                         <div class="input-group">
                             <span class="input-group-text input-custom-text"><i class="fas fa-calendar-check"></i></span>
                             <select name="citaMedica" class="form-control" id="exampleInputCitaMedica" th:field="*{citaMedica}" required>
@@ -104,20 +104,6 @@
                     </div>
                 </div>
 
-                <!-- Estado -->
-                <div class="row">
-                    <div class="col-md-12">
-                        <div class="form-group">
-                            <label>Estado</label>
-                            <select name="estado" class="form-control" required>
-                                <option value="" disabled selected>Seleccionar estado</option>
-                                <option value="A">Activo</option>
-                                <option value="I">Inactivo</option>
-                                <option value="P">Pendiente</option>
-                            </select>
-                        </div>
-                    </div>
-                </div>
 
                 <div class="card-footer modal-footer modal-custom-footer">
                     <button type="submit" class="btn btn-primary">Grabar</button>
