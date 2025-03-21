@@ -102,7 +102,8 @@
                                 </optgroup>
                                 <option th:each="cita : ${Citamedicas}"
                                         th:value="${cita.id}"
-                                        th:text="${cita.motivoConsulta + ' - ' + cita.fechaCita}"></option>
+                                        th:text="${cita.motivoConsulta + ' - ' + cita.fechaCita}"
+                                        th:data-fecha="${cita.fechaCita}"></option>
                             </select>
                         </div>
                     </div>
@@ -117,6 +118,20 @@
             </div>
         </div>
     </form>
+    <script>
+        function handleCitaMedicaChange(selectElement) {
+            var selectedOption = selectElement.options[selectElement.selectedIndex];
 
-    <div th:replace="~{ fragments/modals/citasMedicas/modalsCitaMedica :: modalsCitaMedica }"></div>
+            // Obtener la fecha de la cita médica desde el atributo 'data-fecha'
+            var fechaCita = selectedOption.getAttribute('data-fecha');
+
+            // Si no se seleccionó "Agregar nueva cita", asignar la fecha al input de fecha de cita
+            if (fechaCita && fechaCita !== "") {
+                document.getElementById('fechaCitaInput').value = fechaCita;
+            } else {
+                // Si se selecciona "Agregar nueva cita", limpiar el campo de fecha de cita
+                document.getElementById('fechaCitaInput').value = '';
+            }
+        }
+    </script>
 </div>
