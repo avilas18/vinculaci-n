@@ -1591,6 +1591,16 @@
             }
         });
     }
+
+    const citaMedicaInput = document.getElementById("exampleInputCitaMedica");
+    if (citaMedicaInput) {
+        citaMedicaInput.addEventListener("change", function () {
+            if (this.value === "newCitaMedica") {
+                this.value = ""; // Restablecer el select para que no quede seleccionada
+                $("#citaMedicaModal").modal("show"); // Activar modal con jQuery
+            }
+        });
+    }
 </script>
 
 <script>
@@ -1724,14 +1734,6 @@
     });
 </script>
 
-<script th:inline="javascript">
-    function handleCitaMedicaChange(select) {
-        if (select.value === 'newCitaMedica') {
-            console.log('Opción seleccionada: Agregar nueva cita médica');
-            $('#citaMedicaModal').modal('show');
-        }
-    }
-</script>
 
 </body>
 </html>
