@@ -89,13 +89,17 @@
                     </div>
                 </div>
 
-                <div class="col-12 ">
+                <div class="col-12">
                     <div class="form-group">
                         <label for="exampleInputCitaMedica" class="form-custom-label">Cita Médica</label>
                         <div class="input-group">
                             <span class="input-group-text input-custom-text"><i class="fas fa-calendar-check"></i></span>
-                            <select name="citaMedica" class="form-control" id="exampleInputCitaMedica" th:field="*{citaMedica}" required>
+                            <select name="citaMedica" class="form-control" id="exampleInputCitaMedica" th:field="*{citaMedica}"
+                                    onchange="handleCitaMedicaChange(this)" required>
                                 <option value="">Selecciona una cita médica</option>
+                                <optgroup class="fw-bold" label="Opción para crear">
+                                    <option value="newCitaMedica">➕ Agregar nueva cita</option>
+                                </optgroup>
                                 <option th:each="cita : ${Citamedicas}"
                                         th:value="${cita.id}"
                                         th:text="${cita.motivoConsulta + ' - ' + cita.fechaCita}"></option>
@@ -103,7 +107,6 @@
                         </div>
                     </div>
                 </div>
-
 
                 <div class="card-footer modal-footer modal-custom-footer">
                     <button type="submit" class="btn btn-primary">Grabar</button>
@@ -114,4 +117,6 @@
             </div>
         </div>
     </form>
+
+    <div th:replace="~{ fragments/modals/citasMedicas/modalsCitaMedica :: modalsCitaMedica }"></div>
 </div>

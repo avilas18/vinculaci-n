@@ -1724,6 +1724,14 @@
     });
 </script>
 
+<script th:inline="javascript">
+    function handleCitaMedicaChange(select) {
+        if (select.value === 'newCitaMedica') {
+            console.log('Opción seleccionada: Agregar nueva cita médica');
+            $('#citaMedicaModal').modal('show');
+        }
+    }
+</script>
 
 </body>
 </html>
