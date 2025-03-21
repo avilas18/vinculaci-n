@@ -12,6 +12,17 @@
           </div>
 
           <div class="modal-body">
+            <!-- Fecha de Creación -->
+            <div class="form-group col-md-12">
+              <label for="fechaCita">Fecha Cita</label>
+              <div class="input-group date" id="fechaCita" data-target-input="nearest">
+                <div class="input-group-prepend" data-target="#fechaCita" data-toggle="datetimepicker">
+                  <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                </div>
+                <input type="text" name="fechaCita" class="form-control datetimepicker-input" data-target="#fechaCita" required />
+              </div>
+            </div>
+
             <!-- Motivo de Consulta -->
             <div class="form-group">
               <label for="motivoConsultaModal">Motivo de Consulta</label>
