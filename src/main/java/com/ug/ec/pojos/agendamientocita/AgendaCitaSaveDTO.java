@@ -13,13 +13,13 @@ import java.time.LocalTime;
 public class AgendaCitaSaveDTO implements Serializable {
     private Long id;
 
-    @NotNull(message = "es obligatorio")
-    private LocalDate fechaAgendamiento;
+    @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss") // Matches datetimepicker output
+    private LocalDateTime fechaAgendamiento;
 
-    @NotNull(message = "es obligatorio")
+    @DateTimeFormat(pattern = "yyyy-MM-dd") // Matches datetimepicker output
     private LocalDate fechaCita;
 
-    @NotNull(message = "es obligatorio")
+    @DateTimeFormat(pattern = "HH:mm") // Matches datetimepicker output
     private LocalTime hora;
 
     @NotNull(message = "es obligatorio")
