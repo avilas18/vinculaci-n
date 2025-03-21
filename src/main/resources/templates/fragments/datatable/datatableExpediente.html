@@ -3,29 +3,67 @@
   <div class="card">
     <div class="card-header">
       <h3 class="card-title" th:text="${title}"></h3>
+      <button type="button" class="btn btn-info float-right" data-toggle="modal" data-target="#expedienteformModal">
+        <i class="fas fa-plus"></i> Nuevo
+      </button>
     </div>
     <div class="card-body">
-      <table id="example" class="table table-bordered table-striped">
-        <thead>
+      <!-- Mostrar mensajes de éxito o error -->
+      <div th:if="${mensaje}" class="alert"
+           th:classappend="${mensaje.contains('Error') ? 'alert-danger' : 'alert-success'}"
+           role="alert" id="alerta">
+        <span th:text="${mensaje}"></span>
+      </div>
+
+      <table id="example" class="table table-striped table-hover table-bordered">
+        <thead class="thead-light">
         <tr>
-          <!-- Cabeceras dinámicas -->
-          <th th:each="header : ${headers}" th:text="${header}"></th>
+          <th th:each="header : ${headers}" th:text="${header}" class="text-center"></th>
+          <th class="text-center">Acciones</th>
         </tr>
         </thead>
         <tbody>
-        <!-- Filas dinámicas -->
-        <tr th:each="item : ${items}">
-          <td th:text="${item.id}"></td>
+        <tr th:each="item : ${items}" class="text-center">
           <td th:text="${item.observaciones}"></td>
-          <td th:text="${item.paciente.persona.primerNombre}
-                        + ' ' + ${item.paciente.persona.primerApellido}
-                        + ' ' + ${item.paciente.persona.segundoApellido}"></td>
+          <td th:text="${item.paciente.persona.primerNombre} + ' ' + ${item.paciente.persona.primerApellido} + ' ' + ${item.paciente.persona.segundoApellido}"></td>
           <td th:text="${item.estado}"></td>
-<!--          <td th:text="${item.fechaModificacion}"></td>-->
-<!--          <td th:text="${item.idPaciente}"></td>-->
+          <td class="text-center">
+            <div class="btn-group" role="group" aria-label="Acciones">
+              <!-- Botón de editar -->
+              <button type="button" class="btn btn-warning btn-sm editar-expediente"
+                      th:data-id="${item.id}"
+                      th:data-observaciones="${item.observaciones}"
+                      th:data-paciente="${item.paciente.id}"
+                      th:data-estado="${item.estado}"
+                      data-toggle="modal" data-target="#expedienteModal">
+                <i class="fas fa-pencil-alt"></i>
+              </button>
+              <!-- Botón de ver detalles -->
+              <button type="button" class="btn btn-info btn-sm ver-expediente"
+                      th:data-id="${item.id}"
+                      th:data-observaciones="${item.observaciones}"
+                      th:data-paciente="${item.paciente.id}"
+                      th:data-estado="${item.estado}"
+                      data-toggle="modal" data-target="#modalVerExpedientes">
+                <i class="fas fa-eye"></i>
+              </button>
+              <!-- Botón de eliminar -->
+              <form th:action="@{/expedientes/eliminar/{id}(id=${item.id})}" method="post" onsubmit="return confirm('¿Estás seguro de eliminar este registro?');">
+                <input type="hidden" name="_method" value="delete"/>
+                <button type="submit" class="btn btn-danger btn-sm" title="Eliminar">
+                  <i class="fas fa-trash-alt"></i>
+                </button>
+              </form>
+            </div>
+          </td>
         </tr>
         </tbody>
       </table>
     </div>
   </div>
+
+<!--  &lt;!&ndash; Modales para acciones &ndash;&gt;-->
+<!--  <div th:replace="fragments/modals/expedientes/modalformExpedientes :: modalformExpedientes"></div>-->
+<!--  <div th:replace="fragments/modals/expedientes/modalVerExpedientes :: modalVerExpedientes"></div>-->
+<!--  <div th:replace="fragments/modals/expedientes/modalsUpdateExpediente :: modalsUpdateExpediente"></div>-->
 </div>

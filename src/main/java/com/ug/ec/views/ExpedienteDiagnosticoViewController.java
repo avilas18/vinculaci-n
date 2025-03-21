@@ -44,7 +44,7 @@ public class ExpedienteDiagnosticoViewController {
         model.addAttribute("headerTitle", "Consultar Expedientes Diagnósticos");
 
         // Cabeceras de la tabla
-        List<String> headers = List.of("ID Expediente", "Edad", "Peso", "Altura", "Presión Arterial","medico", "expediente");
+        List<String> headers = List.of("Médico", "Edad", "Peso", "Altura", "Presión Arterial", "Observaciones");
 
         // Obtener datos del API
         List<ExpedienteDiagnosticoDTO> expedientes_diagnosticos = clientService.getAll();

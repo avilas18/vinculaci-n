@@ -43,7 +43,7 @@ public class ExpedienteViewController {
         model.addAttribute("headerTitle", "Consultar Expedientes");
 
         // Cabeceras de la tabla
-        List<String> headers = List.of("ID Expediente", "Observaciones", "paciente", "Estado");
+        List<String> headers = List.of("Observaciones", "Paciente", "Estado");
 
         // Obtener datos del API de provincias
         List<ExpedienteDTO> expedientesValue = clientService.getAll();
