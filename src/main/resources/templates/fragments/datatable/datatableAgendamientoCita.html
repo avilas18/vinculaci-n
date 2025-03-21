@@ -22,7 +22,8 @@
         <tbody>
         <tr th:each="item : ${items}" class="text-center">
           <td th:text="${item.id}"></td>
-          <td th:text="${item.fechaAgendamiento}"></td>
+          <td th:text="${#temporals.format(item.fechaAgendamiento, 'yyyy-MM-dd')}"></td>
+<!--          <td th:text="${item.fechaAgendamiento}"></td>-->
           <td th:text="${item.fechaCita}"></td>
           <td th:text="${item.hora}"></td>
           <td th:text="${item.citaMedica.motivoConsulta}"></td>
