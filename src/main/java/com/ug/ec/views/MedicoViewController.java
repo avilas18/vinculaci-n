@@ -53,6 +53,7 @@ public class MedicoViewController {
         return "layout/layout";
     }
 
+
     @PostMapping("/guardar")
     public String createMedico(
             @RequestParam("especialidad") String especialidad,
@@ -79,15 +80,26 @@ public class MedicoViewController {
                 medicoSaveDTO.setSello(new SerialBlob(selloBytes));
             }
 
+            // Intentar guardar en la base de datos
             clientService.create(medicoSaveDTO);
             redirectAttributes.addFlashAttribute("mensaje", "Médico guardado exitosamente");
 
-        } catch (IOException | SQLException e) {
-            redirectAttributes.addFlashAttribute("mensaje", "Error al guardar el médico: " + e.getMessage());
+        } catch (Exception e) {
+            String errorMessage = e.getMessage();
+
+            // Verificar si el error es por clave duplicada
+            if (errorMessage.contains("Duplicate entry") && errorMessage.contains("medicos")) {
+                redirectAttributes.addFlashAttribute("mensaje",
+                        "Error: No es posible ingresar este médico porque ya existe un médico con la misma persona o usuario.");
+            } else {
+                redirectAttributes.addFlashAttribute("mensaje", "Error al guardar el médico: " + errorMessage);
+            }
         }
 
         return "redirect:/medicos/list";
     }
+
+
     @GetMapping("/list")
     public String getAllMedicos(Model model) {
         // Cabeceras de la tabla de Medicos
