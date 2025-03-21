@@ -33,7 +33,7 @@ public class CitamedicaViewController {
     public String createCitamedica(@ModelAttribute CitaMedicaSaveDTO citaMedicaSaveDTO)  {
         clientService.create(citaMedicaSaveDTO);
 
-        return "redirect:/citas_medicas/listcitamedica";
+        return "redirect:/agendamiento_citas/formAgendamientoCita";
     }
 
     @GetMapping("/listcitamedica")
