@@ -12,6 +12,19 @@
           </div>
 
           <div class="modal-body">
+            <!-- Fecha de Creación -->
+            <div class="form-group col-md-12">
+              <label for="fechaCita">Fecha Cita</label>
+              <div class="input-group date" id="fechaCitaPicker" data-target-input="nearest">
+                <input type="text" name="fechaCita" class="form-control datetimepicker-input"
+                       data-target="#fechaCitaPicker" required />
+                <div class="input-group-append" data-target="#fechaCitaPicker"
+                     data-toggle="datetimepicker">
+                  <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                </div>
+              </div>
+            </div>
+
             <!-- Motivo de Consulta -->
             <div class="form-group">
               <label for="motivoConsultaModal">Motivo de Consulta</label>
@@ -19,7 +32,8 @@
                 <div class="input-group-prepend">
                   <span class="input-group-text"><i class="fas fa-comment-medical"></i></span>
                 </div>
-                <textarea name="motivoConsulta" class="form-control" id="motivoConsultaModal" required></textarea>
+                <textarea name="motivoConsulta" class="form-control"
+                          id="motivoConsultaModal" required></textarea>
               </div>
             </div>
 
