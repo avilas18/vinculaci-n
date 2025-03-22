@@ -1278,13 +1278,12 @@
           const firma = this.getAttribute('data-firma');
           const sello = this.getAttribute('data-sello');
 
-          document.getElementById('ver-medico-id').textContent = id || 'N/A';
-          document.getElementById('ver-medico-cedula').textContent = cedula || 'N/A';
-          document.getElementById('ver-medico-nombre').textContent = nombre || 'N/A';
-          document.getElementById('ver-medico-usuario').textContent = usuario === 'Sin usuario' ? 'Sin usuario' : usuario || 'N/A';
-          document.getElementById('ver-medico-especialidad').textContent = especialidad || 'N/A';
-          document.getElementById('ver-medico-firma').textContent = firma || 'N/A';
-          document.getElementById('ver-medico-sello').textContent = sello || 'N/A';
+          // Asignar los valores a los campos <input> usando 'value'
+          document.getElementById('verMedicoPersona').value = nombre || 'N/A';
+          document.getElementById('verMedicoUsuario').value = usuario === 'Sin usuario' ? 'Sin usuario' : usuario || 'N/A';
+          document.getElementById('verMedicoEspecialidad').value = especialidad || 'N/A';
+          document.getElementById('verMedicoFirma').value = firma || 'N/A';
+          document.getElementById('verMedicoSello').value = sello || 'N/A';
         });
       });
     });
