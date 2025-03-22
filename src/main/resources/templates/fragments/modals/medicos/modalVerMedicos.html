@@ -1,66 +1,77 @@
 <div th:fragment="modalVerMedicos">
   <div class="modal fade" id="modalVerMedicos" tabindex="-1" role="dialog" aria-labelledby="verMedicoModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-custom-width" role="document">
-      <div class="modal-content shadow-lg border-0 modal-custom-content">
+    <div class="modal-dialog modal-lg modal-custom-width">
+      <div class="modal-content modal-custom-content">
         <div class="modal-header bg-info text-white modal-custom-header">
-          <h6 class="modal-title font-weight-bold modal-custom-title">
-            <i class="fas fa-user-md mr-2"></i>Detalles del Médico
-          </h6>
-          <button type="button" class="close text-white modal-custom-close" data-dismiss="modal" aria-label="Cerrar">
+          <h5 class="modal-title modal-custom-title" id="verMedicoModalLabel">DETALLES DEL MÉDICO</h5>
+          <button type="button" class="close modal-custom-close" data-dismiss="modal" aria-label="Close">
             <span aria-hidden="true">×</span>
           </button>
         </div>
-        <div class="modal-body bg-light p-4 modal-custom-body">
+        <div class="modal-body modal-custom-body">
           <div class="row">
-            <!-- Columna 1 -->
-            <div class="col-md-6">
-              <!-- ID -->
+            <!-- Persona -->
+            <div class="col-12 col-sm-6">
               <div class="form-group">
-                <label class="font-weight-semibold text-muted"><i class="fas fa-id-badge mr-2"></i>ID:</label>
-                <p id="ver-medico-id" class="form-control-plaintext border-bottom p-2"></p>
-              </div>
-              <!-- Cédula -->
-              <div class="form-group">
-                <label class="font-weight-semibold text-muted"><i class="fas fa-id-card mr-2"></i>Cédula:</label>
-                <p id="ver-medico-cedula" class="form-control-plaintext border-bottom p-2"></p>
-              </div>
-              <!-- Nombre -->
-              <div class="form-group">
-                <label class="font-weight-semibold text-muted"><i class="fas fa-user mr-2"></i>Nombre:</label>
-                <p id="ver-medico-nombre" class="form-control-plaintext border-bottom p-2"></p>
+                <label for="verMedicoPersona" class="form-custom-label">Persona</label>
+                <div class="input-group">
+                  <span class="input-group-text input-custom-text"><i class="fas fa-user"></i></span>
+                  <input type="text" class="form-control input-custom-field" id="verMedicoPersona" readonly value="Juan Carlos Pérez Rodríguez">
+                </div>
               </div>
             </div>
-            <!-- Columna 2 -->
-            <div class="col-md-6">
-              <!-- Usuario -->
+            <!-- Usuario -->
+            <div class="col-12 col-sm-6">
               <div class="form-group">
-                <label class="font-weight-semibold text-muted"><i class="fas fa-user-circle mr-2"></i>Usuario:</label>
-                <p id="ver-medico-usuario" class="form-control-plaintext border-bottom p-2"></p>
+                <label for="verMedicoUsuario" class="form-custom-label">Usuario</label>
+                <div class="input-group">
+                  <span class="input-group-text input-custom-text"><i class="fas fa-user-circle"></i></span>
+                  <input type="text" class="form-control input-custom-field" id="verMedicoUsuario" readonly value="juan.perez">
+                </div>
               </div>
-              <!-- Especialidad -->
+            </div>
+            <!-- Especialidad -->
+            <div class="col-12 col-sm-12">
               <div class="form-group">
-                <label class="font-weight-semibold text-muted"><i class="fas fa-stethoscope mr-2"></i>Especialidad:</label>
-                <p id="ver-medico-especialidad" class="form-control-plaintext border-bottom p-2"></p>
+                <label for="verMedicoEspecialidad" class="form-custom-label">Especialidad</label>
+                <div class="input-group">
+                  <span class="input-group-text input-custom-text"><i class="fas fa-stethoscope"></i></span>
+                  <input type="text" class="form-control input-custom-field" id="verMedicoEspecialidad" readonly value="Cardiología">
+                </div>
               </div>
-              <!-- Firma -->
+            </div>
+            <!-- Firma -->
+            <div class="col-12 col-sm-6">
               <div class="form-group">
-                <label class="font-weight-semibold text-muted"><i class="fas fa-signature mr-2"></i>Firma:</label>
-                <p id="ver-medico-firma" class="form-control-plaintext border-bottom p-2"></p>
+                <label for="verMedicoFirma" class="form-custom-label">Firma</label>
+                <div class="input-group">
+                  <span class="input-group-text input-custom-text"><i class="fas fa-signature"></i></span>
+                  <input type="text" class="form-control input-custom-field" id="verMedicoFirma" readonly value="Examinar... No se ha... archivo">
+                  <button class="btn btn-outline-secondary" type="button" disabled>Limpiar</button>
+                </div>
+                <small class="form-text text-muted">Deje en blanco para mantener la firma actual.</small>
               </div>
-              <!-- Sello -->
+            </div>
+            <!-- Sello -->
+            <div class="col-12 col-sm-6">
               <div class="form-group">
-                <label class="font-weight-semibold text-muted"><i class="fas fa-stamp mr-2"></i>Sello:</label>
-                <p id="ver-medico-sello" class="form-control-plaintext border-bottom p-2"></p>
+                <label for="verMedicoSello" class="form-custom-label">Sello</label>
+                <div class="input-group">
+                  <span class="input-group-text input-custom-text"><i class="fas fa-stamp"></i></span>
+                  <input type="text" class="form-control input-custom-field" id="verMedicoSello" readonly value="Examinar... No se ha... archivo">
+                  <button class="btn btn-outline-secondary" type="button" disabled>Limpiar</button>
+                </div>
+                <small class="form-text text-muted">Deje en blanco para mantener el sello actual.</small>
               </div>
             </div>
           </div>
         </div>
-        <div class="modal-footer bg-light modal-custom-footer">
-          <button type="button" class="btn btn-outline-danger shadow-sm btn-custom-action" data-dismiss="modal">
-            <i class="fas fa-times mr-2"></i>Cerrar
+        <div class="modal-footer modal-custom-footer">
+          <button type="button" class="btn btn-danger btn-custom-action" data-dismiss="modal">
+            <i class="fas fa-times"></i> Cerrar
           </button>
         </div>
       </div>
     </div>
-  </div>
+      </div>
 </div>
