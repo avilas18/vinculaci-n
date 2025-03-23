@@ -24,7 +24,7 @@
           <td th:text="${item.medico.persona.primerNombre + ' ' + item.medico.persona.primerApellido + ' ' + item.medico.persona.segundoApellido}"></td>
           <td th:text="${item.paciente.persona.primerNombre + ' ' + item.paciente.persona.primerApellido + ' ' + item.paciente.persona.segundoApellido}"></td>
           <td th:text="${item.citaMedica.motivoConsulta}"></td>
-          <td th:text="${#temporals.format(item.fechaAgendamiento, 'YYYY-MM-DD // HH:mm:ss')}"></td>
+          <td th:text="${#temporals.format(item.fechaAgendamiento, 'YYYY-MM-dd // HH:mm:ss')}"></td>
           <td th:text="${item.fechaCita}"></td>
           <td th:text="${item.hora}"></td>
           <td class="text-center">

@@ -1718,24 +1718,21 @@
                 close: 'fas fa-times'
             }
         });
+    // 3. Hacer el campo readonly para evitar la edición manual
+    $('#fechaAgendamientoInput').prop('readonly', true); // Esto hace que el campo no pueda ser editado
 
-    // 4. Validación y formateo antes de enviar el formulario
-    $('#ValidacionesAgendamiento').on('submit', function(e) {
-        // Obtener el valor de la fecha de agendamiento
-        var fechaAgendamiento = $('#fechaAgendamientoInput').val();
+        // 2. Validación y formateo antes de enviar el formulario
+        $('#ValidacionesAgendamiento').on('submit', function(e) {
+            // Obtener el valor de la fecha de agendamiento
+            var fechaAgendamiento = $('#fechaAgendamientoInput').val();
 
-        // Depuración
-        console.log('Fecha Agendamiento enviada: ' + fechaAgendamiento);
-
-        // Corrección de formato para fechaAgendamiento:
-        // Transformamos la fecha para que se guarde en el formato "YYYY-MM-DD // HH:mm:ss"
-        if (fechaAgendamiento) {
-            var formattedAgendamiento = moment(fechaAgendamiento).format('YYYY-MM-DD // HH:mm:ss');
-            $('#fechaAgendamientoInput').val(formattedAgendamiento); // Asignamos el valor formateado
-            console.log('Fecha Agendamiento corregida: ' + formattedAgendamiento);
-        }
+            // Asegurarse de que el valor se pase correctamente
+            if (fechaAgendamiento) {
+                var formattedAgendamiento = moment(fechaAgendamiento).format('YYYY-MM-DD // HH:mm:ss');
+                $('#fechaAgendamientoInput').val(formattedAgendamiento); // Asignamos el valor formateado
+            }
+        });
     });
-});
 
 </script>
 
