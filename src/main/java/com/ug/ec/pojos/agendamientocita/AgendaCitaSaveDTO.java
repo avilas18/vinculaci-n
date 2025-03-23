@@ -13,8 +13,8 @@ import java.time.LocalTime;
 public class AgendaCitaSaveDTO implements Serializable {
     private Long id;
 
-    @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-    private LocalDateTime fechaAgendamiento;
+    private String fechaAgendamiento;  // Recibimos como String en el formato "YYYY-MM-DD // HH:mm:ss"
+
 
     @DateTimeFormat(pattern = "yyyy-MM-dd")
     private LocalDate fechaCita;

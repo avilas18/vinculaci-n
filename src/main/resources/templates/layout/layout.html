@@ -19,7 +19,6 @@
 
     <link rel="stylesheet" th:href="@{/css/sidebar.css}">
 
-    <div th:replace="~{fragments/script/scripts :: scripts}"></div>
 
 
     <!-- CSS Dependencies -->
@@ -500,29 +499,6 @@
 
 
 
-
-
-      // Date picker para fechaAgendamiento
-        $('#fechaAgendamiento').datetimepicker({
-            format: 'L' // Solo fecha (formato largo)
-        });
-
-        // Date and time picker para fechaAgendamiento
-        $('#fechaAgendamientoDatetime').datetimepicker({
-            icons: { time: 'far fa-clock' } // Íconos de reloj para la selección de hora
-        });
-
-        // Date range picker para fechaAgendamiento
-        $('#fechaAgendamientoRange').daterangepicker();
-
-        // Date range picker con tiempo para fechaAgendamiento
-        $('#fechaAgendamientoRangeTime').daterangepicker({
-            timePicker: true,
-            timePickerIncrement: 30,
-            locale: {
-                format: 'MM/DD/YYYY hh:mm A' // Formato con hora y minutos
-            }
-        });
 
         // Date picker para fechaCita
         $('#fechaCita').datetimepicker({
@@ -1690,7 +1666,7 @@
     $(document).ready(function() {
         // 1. Configuración del DateTimePicker para Fecha de Agendamiento
         $('#fechaAgendamiento').datetimepicker({
-            format: 'YYYY-MM-DD HH:mm:ss',
+            format: 'YYYY-MM-DD // HH:mm:ss',
             useCurrent: false,
             defaultDate: moment(),
             icons: {
@@ -1743,33 +1719,24 @@
             }
         });
 
-        // 4. Validación y formateo antes de enviar el formulario
-        $('#ValidacionesAgendamiento').on('submit', function(e) {
-            // Obtener valores
-            var fechaAgendamiento = $('#fechaAgendamientoInput').val();
-            var fechaCita = $('#fechaCitaInput').val();
-            var hora = $('#horaInput').val();
+    // 4. Validación y formateo antes de enviar el formulario
+    $('#ValidacionesAgendamiento').on('submit', function(e) {
+        // Obtener el valor de la fecha de agendamiento
+        var fechaAgendamiento = $('#fechaAgendamientoInput').val();
 
-            // Depuración
-            console.log('Fecha Agendamiento enviada: ' + fechaAgendamiento);
-            console.log('Fecha Cita enviada: ' + fechaCita);
-            console.log('Hora enviada: ' + hora);
+        // Depuración
+        console.log('Fecha Agendamiento enviada: ' + fechaAgendamiento);
 
-            // Corrección de formato para fechaAgendamiento
-            if (fechaAgendamiento && !fechaAgendamiento.match(/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/)) {
-                var formatted = moment(fechaAgendamiento, 'MM/DD/YYYY').format('YYYY-MM-DD HH:mm:ss');
-                $('#fechaAgendamientoInput').val(formatted);
-                console.log('Fecha Agendamiento corregida: ' + formatted);
-            }
-
-            // Corrección de formato para fechaCita
-            if (fechaCita && !fechaCita.match(/^\d{4}-\d{2}-\d{2}$/)) {
-                var formattedCita = moment(fechaCita, 'MM/DD/YYYY').format('YYYY-MM-DD');
-                $('#fechaCitaInput').val(formattedCita);
-                console.log('Fecha Cita corregida: ' + formattedCita);
-            }
-        });
+        // Corrección de formato para fechaAgendamiento:
+        // Transformamos la fecha para que se guarde en el formato "YYYY-MM-DD // HH:mm:ss"
+        if (fechaAgendamiento) {
+            var formattedAgendamiento = moment(fechaAgendamiento).format('YYYY-MM-DD // HH:mm:ss');
+            $('#fechaAgendamientoInput').val(formattedAgendamiento); // Asignamos el valor formateado
+            console.log('Fecha Agendamiento corregida: ' + formattedAgendamiento);
+        }
     });
+});
+
 </script>
 
 <script>
@@ -1824,6 +1791,176 @@
           close: 'fas fa-times'
         }
       });
+    });
+</script>
+
+<script>
+    $(function () {
+        // Aplicar validación a todos los formularios en la página
+        $('form').each(function () {
+            $(this).validate({
+                rules: getValidationRules($(this)),
+                messages: getValidationMessages(),
+                errorElement: 'span',
+                errorPlacement: function (error, element) {
+                    error.addClass('invalid-feedback');
+                    element.closest('.form-group').append(error);
+                },
+                highlight: function (element) {
+                    $(element).addClass('is-invalid').removeClass('is-valid');
+                },
+                unhighlight: function (element) {
+                    $(element).removeClass('is-invalid').addClass('is-valid');
+                }
+            });
+        });
+
+        // Validar cuando se seleccione una fecha en un campo date
+        $('input[type="date"]').on('change', function () {
+            $(this).valid(); // Llamar a valid() para activar la validación del campo de fecha
+        });
+
+        // Función para obtener reglas dinámicas
+        function getValidationRules(form) {
+            let rules = {};
+            form.find('input').each(function () {
+                let name = $(this).attr('name');
+                if (name) {
+                    rules[name] = {};
+                    if ($(this).attr('type') === 'email') {
+                        rules[name].required = true;
+                        rules[name].email = true;
+                    }
+                    if ($(this).attr('type') === 'date') {
+                        rules[name].required = true;
+                        rules[name].date = true;
+                    }
+                    if ($(this).attr('type') === 'tel') {
+                        rules[name].required = true;
+                        rules[name].digits = true;
+                        rules[name].minlength = 10;
+                    }
+                    if ($(this).attr('type') === 'text') {
+                        rules[name].required = true;
+                        if (name === "cedula") {  // Si el campo es la cédula
+                            rules[name].required = true;
+                            rules[name].digits = true;  // Solo dígitos
+                            rules[name].maxlength = 10;  // Longitud exacta de 10 dígitos
+                            rules[name].minlength = 10;  // Longitud mínima de 10 dígitos
+                        }
+                    }
+                    if ($(this).attr('type') === 'number') {
+                        rules[name].required = true;
+                        rules[name].min = 1;  // Edad mínima
+                        rules[name].max = 100; // Edad máxima
+                    }
+                    if ($(this).attr('type') === 'checkbox') {
+                        rules[name].required = true;
+                    }
+                }
+            });
+
+            // Validar el select de persona
+            ['persona', 'barrio', 'nacionalidadEtnica', 'parroquia', 'pueblo'].forEach(function (field) {
+                form.find(`select[name="${field}"]`).each(function () {
+                    rules[field] = {
+                        required: true // Asegura que se seleccione una opción válida
+                    };
+                });
+            });
+
+            return rules;
+        }
+
+        // Función para obtener mensajes dinámicos
+        function getValidationMessages() {
+            return {
+                // Datos paciente
+
+                fechaNacimiento: {
+                    required: "Por favor ingrese la fecha de nacimiento",
+                },
+                lugarNacimiento: {
+                    required: "Por favor ingrese el lugar de nacimiendo"
+                },
+                edad: {
+                    required: "Por favor ingrese la edad",
+                    min: "La edad tiene que ser mayor o igual a 1",
+                    max: "La edad tiene que ser menor o igual a 100"
+                },
+                callePrincipal: {
+                    required: "Por favor ingrese la calle principal"
+                },
+                calleSecundaria: {
+                    required: "Por favor ingrese la calle secundaria"
+                },
+                referenciaLugar: {
+                    required: "Por favor ingrese el lugar de referencia"
+                },
+                persona: {
+                    required: "Por favor seleccione la persona"
+                },
+                barrio: {
+                    required: "Por favor seleccione el barrio"
+                },
+                nacionalidadEtnica: {
+                    required: "Por favor seleccione la nacionalidad étnica"
+                },
+
+                // Datos persona
+                primerNombre: {
+                    required: "Por favor ingrese el primer nombre"
+                },
+                segundoNombre: {
+                    required: "Por favor ingrese el primer nombre"
+                },
+                primerApellido: {
+                    required: "Por favor ingrese el primer apellido"
+                },
+                segundoApellido: {
+                    required: "Por favor ingrese el segundo apellido"
+                },
+                cedula: {
+                    required: "Por favor ingrese la cédula",
+                    digits: "Por favor ingrese solo dígitos",
+                    maxlength: "La cédula debe tener 10 dígitos",
+                    minlength: "La cédula debe tener 10 dígitos"
+                },
+                telefono: {
+                    required: "Por favor ingrese el telefono",
+                    digits: "Por favor ingrese solo digitos",
+                    minlength: "Por favor ingrese un minimo de 10 digitos"
+                },
+                correoElectronico: {
+                    required: "Por favor ingrese el email",
+                    email: "Por favor ingrese un email valido"
+                },
+                direccion: {
+                    required: "Por favor ingrese la direccion"
+                },
+                estado: {
+                    required: "Por favor ingrese el estado"
+                },
+
+
+                nombreNacionalidadEtnica: {
+                    required: "Por favor ingrese la nacionalidad etnica"
+                },
+                pueblo: {
+                    required: "Por favor seleccione el pueblo"
+                },
+
+
+                nombreBarrio: {
+                    required: "Por favor ingrese el barrio"
+                },
+                parroquia: {
+                    required: "Por favor seleccione la parroquia"
+                }
+
+            };
+        }
+
     });
 </script>
 </body>

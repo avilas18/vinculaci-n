@@ -14,6 +14,8 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 @Controller
@@ -51,6 +53,15 @@ public class AgendamientoCitaViewController {
     public String createAgendamientoCita(@ModelAttribute AgendaCitaSaveDTO agendamientoCitaSaveDTO,
                                          RedirectAttributes redirectAttributes) {
         try {
+            // Convertimos el String 'fechaAgendamiento' a LocalDateTime
+            String fechaAgendamientoStr = agendamientoCitaSaveDTO.getFechaAgendamiento();
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd // HH:mm:ss");
+            LocalDateTime fechaAgendamiento = LocalDateTime.parse(fechaAgendamientoStr, formatter);
+
+            // Actualizamos el DTO con la fecha convertida
+            agendamientoCitaSaveDTO.setFechaAgendamiento(fechaAgendamiento.toString());
+
+            // Guardamos el objeto
             clientService.create(agendamientoCitaSaveDTO);
             redirectAttributes.addFlashAttribute("message", "Agendamiento de cita creado exitosamente");
         } catch (Exception e) {
@@ -58,6 +69,7 @@ public class AgendamientoCitaViewController {
         }
         return "redirect:/agendamiento_citas/listagendamientocita";
     }
+
 
     @GetMapping("/listagendamientocita")
     public String getAllAgendamientos(Model model) {
