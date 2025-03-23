@@ -1,4 +1,11 @@
 <div th:fragment="medicoform" xmlns:th="http://www.w3.org/1999/xhtml">
+
+  <div th:if="${mensaje}" class="alert"
+       th:classappend="${mensaje.contains('Error') ? 'alert-danger' : 'alert-success'}"
+       role="alert" id="alerta">
+    <span th:text="${mensaje}"></span>
+  </div>
+
   <form th:action="@{/medicos/guardar}" method="POST" id="Validaciones" enctype="multipart/form-data">
     <div class="card card-info">
       <div class="card-header">

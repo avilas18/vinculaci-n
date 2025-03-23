@@ -62,7 +62,6 @@ public class MedicoViewController {
             @RequestParam(value = "firmaBase64", required = false) String firmaBase64,
             @RequestParam(value = "selloBase64", required = false) String selloBase64,
             RedirectAttributes redirectAttributes) {
-
         try {
             MedicoSaveDTO medicoSaveDTO = new MedicoSaveDTO();
             medicoSaveDTO.setEspecialidad(especialidad);
@@ -80,10 +79,9 @@ public class MedicoViewController {
                 medicoSaveDTO.setSello(new SerialBlob(selloBytes));
             }
 
-            // Intentar guardar en la base de datos
             clientService.create(medicoSaveDTO);
-            redirectAttributes.addFlashAttribute("mensaje", "Médico guardado exitosamente");
-
+            redirectAttributes.addFlashAttribute("mensaje", "Médico guardado exitosamente.");
+            return "redirect:/medicos/list"; // Redirige si todo está bien
         } catch (Exception e) {
             String errorMessage = e.getMessage();
 
@@ -94,10 +92,11 @@ public class MedicoViewController {
             } else {
                 redirectAttributes.addFlashAttribute("mensaje", "Error al guardar el médico: " + errorMessage);
             }
-        }
 
-        return "redirect:/medicos/list";
+            return "redirect:/medicos/formMedico"; // Redirige con el error
+        }
     }
+
 
 
     @GetMapping("/list")

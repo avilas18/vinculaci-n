@@ -1,5 +1,14 @@
 <div th:fragment="FragPaciente" xmlns:th="http://www.w3.org/1999/xhtml">
+
+
+    <div th:if="${mensaje}" class="alert"
+         th:classappend="${mensaje.contains('Error') ? 'alert-danger' : 'alert-success'}"
+         role="alert" id="alerta">
+        <span th:text="${mensaje}"></span>
+    </div>
+
     <form th:action="@{/pacientes/guardar}" method="POST" id="Validaciones">
+
         <div class="card card-info">
             <div class="card-header">
                 <h3 class="card-title">Información de Pacientes</h3>
@@ -14,6 +23,8 @@
                 <div class="row">
                     <!-- Persona -->
                     <div class="col-12 col-sm-6">
+
+
                         <div class="form-group">
                             <label for="exampleInputPerson" class="form-custom-label">Persona</label>
                             <div class="input-group">
@@ -190,4 +201,6 @@
 
 
 </div>
+
+
 
