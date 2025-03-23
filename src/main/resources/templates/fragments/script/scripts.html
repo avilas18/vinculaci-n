@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <div th:fragment="scripts">
+        <!-- jQuery -->
+        <script th:src="@{/plugins/jquery/jquery.min.js}"></script>
+        <!-- jquery-validation -->
+        <script th:src="@{/plugins/jquery-validation/jquery.validate.min.js}"></script>
+        <script th:src="@{/plugins/jquery-validation/additional-methods.min.js}"></script>
+        <!-- jQuery UI 1.11.4 -->
+        <script th:src="@{/plugins/jquery-ui/jquery-ui.min.js}"></script>
+        <!-- SweetAlert2 -->
+        <script th:src="@{/plugins/sweetalert2/sweetalert2.min.js}"></script>
+        <!-- Toastr -->
+        <script th:src="@{/plugins/toastr/toastr.min.js}"></script>
+        <!-- Resolve conflict in jQuery UI tooltip with Bootstrap tooltip -->
+        <script>
+            $.widget.bridge('uibutton', $.ui.button)
+        </script>
+        <!-- Bootstrap 4 -->
+        <script th:src="@{/plugins/bootstrap/js/bootstrap.bundle.min.js}"></script>
+        <!-- ChartJS -->
+        <script th:src="@{/plugins/chart.js/Chart.min.js}"></script>
+        <!-- Sparkline -->
+        <script th:src="@{/plugins/sparklines/sparkline.js}"></script>
+        <!-- JQVMap -->
+        <script th:src="@{/plugins/jqvmap/jquery.vmap.min.js}"></script>
+        <script th:src="@{/plugins/jqvmap/maps/jquery.vmap.usa.js}"></script>
+        <!-- jQuery Knob Chart -->
+        <script th:src="@{/plugins/jquery-knob/jquery.knob.min.js}"></script>
+        <!-- daterangepicker -->
+        <script th:src="@{/plugins/moment/moment.min.js}"></script>
+        <script th:src="@{/plugins/daterangepicker/daterangepicker.js}"></script>
+        <!-- Tempusdominus Bootstrap 4 -->
+        <script th:src="@{/plugins/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js}"></script>
+        <!-- Summernote -->
+        <script th:src="@{/plugins/summernote/summernote-bs4.min.js}"></script>
+        <!-- overlayScrollbars -->
+        <script th:src="@{/plugins/overlayScrollbars/js/jquery.overlayScrollbars.min.js}"></script>
+        <!-- AdminLTE App -->
+        <script th:src="@{/dist/js/adminlte.js}"></script>
+        <!-- AdminLTE for demo purposes -->
+        <script th:src="@{/dist/js/demo.js}"></script>
+        <!-- AdminLTE dashboard demo (This is only for demo purposes) -->
+<!--        <script th:src="@{/dist/js/pages/dashboard.js}"></script>-->
+
+        <!-- DataTables  & Plugins -->
+        <script th:src="@{/plugins/datatables/jquery.dataTables.min.js}"></script>
+        <script th:src="@{/plugins/datatables-bs4/js/dataTables.bootstrap4.min.js}"></script>
+        <script th:src="@{/plugins/datatables-responsive/js/dataTables.responsive.min.js}"></script>
+        <script th:src="@{/plugins/datatables-responsive/js/responsive.bootstrap4.min.js}"></script>
+        <script th:src="@{/plugins/datatables-buttons/js/dataTables.buttons.min.js}"></script>
+        <script th:src="@{/plugins/datatables-buttons/js/buttons.bootstrap4.min.js}"></script>
+        <script th:src="@{/plugins/jszip/jszip.min.js}"></script>
+        <script th:src="@{/plugins/pdfmake/pdfmake.min.js}"></script>
+        <script th:src="@{/plugins/pdfmake/vfs_fonts.js}"></script>
+        <script th:src="@{/plugins/datatables-buttons/js/buttons.html5.min.js}"></script>
+        <script th:src="@{/plugins/datatables-buttons/js/buttons.print.min.js}"></script>
+        <script th:src="@{/plugins/datatables-buttons/js/buttons.colVis.min.js}"></script>
+
+        <script>
+            $(function () {
+              $("#example1").DataTable({
+                "responsive": true, "lengthChange": false, "autoWidth": false,
+                "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"]
+              }).buttons().container().appendTo('#example1_wrapper .col-md-6:eq(0)');
+            });
+        </script>
+
+        <script>
+            $(function () {
+                // Aplicar validación a todos los formularios en la página
+                $('form').each(function () {
+                    $(this).validate({
+                        rules: getValidationRules($(this)),
+                        messages: getValidationMessages(),
+                        errorElement: 'span',
+                        errorPlacement: function (error, element) {
+                            error.addClass('invalid-feedback');
+                            element.closest('.form-group').append(error);
+                        },
+                        highlight: function (element) {
+                            $(element).addClass('is-invalid').removeClass('is-valid');
+                        },
+                        unhighlight: function (element) {
+                            $(element).removeClass('is-invalid').addClass('is-valid');
+                        }
+                    });
+                });
+
+                // Validar cuando se seleccione una fecha en un campo date
+                $('input[type="date"]').on('change', function () {
+                    $(this).valid(); // Llamar a valid() para activar la validación del campo de fecha
+                });
+
+                // Función para obtener reglas dinámicas
+                function getValidationRules(form) {
+                    let rules = {};
+                    form.find('input').each(function () {
+                        let name = $(this).attr('name');
+                        if (name) {
+                            rules[name] = {};
+                            if ($(this).attr('type') === 'email') {
+                                rules[name].required = true;
+                                rules[name].email = true;
+                            }
+                            if ($(this).attr('type') === 'date') {
+                                rules[name].required = true;
+                                rules[name].date = true;
+                            }
+                            if ($(this).attr('type') === 'tel') {
+                                rules[name].required = true;
+                                rules[name].digits = true;
+                                rules[name].minlength = 10;
+                            }
+                            if ($(this).attr('type') === 'text') {
+                                rules[name].required = true;
+                                if (name === "cedula") {  // Si el campo es la cédula
+                                    rules[name].required = true;
+                                    rules[name].digits = true;  // Solo dígitos
+                                    rules[name].maxlength = 10;  // Longitud exacta de 10 dígitos
+                                    rules[name].minlength = 10;  // Longitud mínima de 10 dígitos
+                                }
+                            }
+                            if ($(this).attr('type') === 'number') {
+                                rules[name].required = true;
+                                rules[name].min = 1;  // Edad mínima
+                                rules[name].max = 100; // Edad máxima
+                            }
+                            if ($(this).attr('type') === 'checkbox') {
+                                rules[name].required = true;
+                            }
+                        }
+                    });
+
+                    // Validar el select de persona
+                    ['persona', 'barrio', 'nacionalidadEtnica', 'parroquia', 'pueblo'].forEach(function (field) {
+                        form.find(`select[name="${field}"]`).each(function () {
+                            rules[field] = {
+                                required: true // Asegura que se seleccione una opción válida
+                            };
+                        });
+                    });
+
+                    return rules;
+                }
+
+                // Función para obtener mensajes dinámicos
+                function getValidationMessages() {
+                    return {
+                        // Datos paciente
+
+                        fechaNacimiento: {
+                            required: "Por favor ingrese la fecha de nacimiento",
+                        },
+                        lugarNacimiento: {
+                            required: "Por favor ingrese el lugar de nacimiendo"
+                        },
+                        edad: {
+                            required: "Por favor ingrese la edad",
+                            min: "La edad tiene que ser mayor o igual a 1",
+                            max: "La edad tiene que ser menor o igual a 100"
+                        },
+                        callePrincipal: {
+                            required: "Por favor ingrese la calle principal"
+                        },
+                        calleSecundaria: {
+                            required: "Por favor ingrese la calle secundaria"
+                        },
+                        referenciaLugar: {
+                            required: "Por favor ingrese el lugar de referencia"
+                        },
+                        persona: {
+                            required: "Por favor seleccione la persona"
+                        },
+                        barrio: {
+                            required: "Por favor seleccione el barrio"
+                        },
+                        nacionalidadEtnica: {
+                            required: "Por favor seleccione la nacionalidad étnica"
+                        },
+
+                        // Datos persona
+                        primerNombre: {
+                            required: "Por favor ingrese el primer nombre"
+                        },
+                        segundoNombre: {
+                            required: "Por favor ingrese el primer nombre"
+                        },
+                        primerApellido: {
+                            required: "Por favor ingrese el primer apellido"
+                        },
+                        segundoApellido: {
+                            required: "Por favor ingrese el segundo apellido"
+                        },
+                        cedula: {
+                            required: "Por favor ingrese la cédula",
+                            digits: "Por favor ingrese solo dígitos",
+                            maxlength: "La cédula debe tener 10 dígitos",
+                            minlength: "La cédula debe tener 10 dígitos"
+                        },
+                        telefono: {
+                            required: "Por favor ingrese el telefono",
+                            digits: "Por favor ingrese solo digitos",
+                            minlength: "Por favor ingrese un minimo de 10 digitos"
+                        },
+                        correoElectronico: {
+                            required: "Por favor ingrese el email",
+                            email: "Por favor ingrese un email valido"
+                        },
+                        direccion: {
+                            required: "Por favor ingrese la direccion"
+                        },
+                        estado: {
+                            required: "Por favor ingrese el estado"
+                        },
+
+
+                        nombreNacionalidadEtnica: {
+                            required: "Por favor ingrese la nacionalidad etnica"
+                        },
+                        pueblo: {
+                            required: "Por favor seleccione el pueblo"
+                        },
+
+
+                        nombreBarrio: {
+                            required: "Por favor ingrese el barrio"
+                        },
+                        parroquia: {
+                            required: "Por favor seleccione la parroquia"
+                        }
+
+                    };
+                }
+
+            });
+        </script>
+
+        <!-- Modals -->
+        <script>
+            const personInput = document.getElementById("exampleInputPerson");
+            if (personInput) {
+                personInput.addEventListener("change", function () {
+                    if (this.value === "newPerson") {
+                        this.value = ""; // Restablecer el select para que no quede seleccionada
+                        $("#modal-person").modal("show"); // Activar modal con jQuery
+                    }
+                });
+            }
+
+            const barrioInput = document.getElementById("exampleInputBarrio");
+            if (barrioInput) {
+                barrioInput.addEventListener("change", function () {
+                    if (this.value === "newBarrio") {
+                        this.value = ""; // Restablecer el select para que no quede seleccionada
+                        $("#modal-barrio").modal("show"); // Activar modal con jQuery
+                    }
+                });
+            }
+
+            const etniaInput = document.getElementById("exampleInputEtnia");
+            if (etniaInput) {
+                etniaInput.addEventListener("change", function () {
+                    if (this.value === "newEtnia") {
+                        this.value = ""; // Restablecer el select para que no quede seleccionada
+                        $("#modal-etnia").modal("show"); // Activar modal con jQuery
+                    }
+                });
+            }
+
+            const establecimientoInput = document.getElementById("exampleInputEstablecimiento");
+            if (establecimientoInput) {
+                establecimientoInput.addEventListener("change", function () {
+                    if (this.value === "newEstablecimiento") {
+                        this.value = ""; // Restablecer el select para que no quede seleccionada
+                        $("#modal-establecimiento").modal("show"); // Activar modal con jQuery
+                    }
+                });
+            }
+
+            const usuarioInput = document.getElementById("exampleInputUser");
+            if (usuarioInput) {
+                usuarioInput.addEventListener("change", function () {
+                    if (this.value === "newUser") {
+                        this.value = ""; // Restablecer el select para que no quede seleccionada
+                        $("#modal-usuario").modal("show"); // Activar modal con jQuery
+                    }
+                });
+            }
+        </script>
+
+    </div>
+</body>
+</html>
