@@ -41,4 +41,8 @@ public class PacienteSaveDTO implements Serializable {
     @NotNull(message = "es obligatorio")
     private Long barrio;
 
+    @NotNull(message = "es obligatorio")
+    private Long contacto;
+
+
 }

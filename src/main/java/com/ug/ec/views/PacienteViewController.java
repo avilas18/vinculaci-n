@@ -3,6 +3,7 @@ package com.ug.ec.views;
 import com.ug.ec.pojos.barrio.BarrioDTO;
 import com.ug.ec.pojos.barrio.BarrioSaveDTO;
 import com.ug.ec.pojos.canton.CantonDTO;
+import com.ug.ec.pojos.contacto.ContactoSaveDTO;
 import com.ug.ec.pojos.nacionalidadetnica.NacionalidadEtnicaDTO;
 import com.ug.ec.pojos.nacionalidadetnica.NacionalidadEtnicaSaveDTO;
 import com.ug.ec.pojos.paciente.*;
@@ -55,6 +56,8 @@ public class PacienteViewController {
 
     @Autowired
     private PuebloService puebloService;
+    @Autowired
+    private ContactoService contactoService;
 
     @GetMapping("/formPacientes")
     public String personaPacienteForm(Model model) {
@@ -72,6 +75,8 @@ public class PacienteViewController {
         model.addAttribute("roles", rolService.getAll());
         model.addAttribute("parroquias", parroquiaService.getAll());
         model.addAttribute("pueblos", puebloService.getAll());
+        model.addAttribute("contactos_paciente", contactoService.getAll());
+
 
 
         model.addAttribute("paciente", new PacienteSaveDTO());
@@ -79,6 +84,7 @@ public class PacienteViewController {
         model.addAttribute("barrio", new BarrioSaveDTO());
         model.addAttribute("etnia", new NacionalidadEtnicaSaveDTO());
         model.addAttribute("usuario", new UsuarioSaveDTO());
+        model.addAttribute("contacto", new ContactoSaveDTO());
         return "layout/layout";
     }
 
@@ -132,6 +138,8 @@ public class PacienteViewController {
         model.addAttribute("provincias", provinciaService.getAll());
         model.addAttribute("cantones", cantonService.getAll());
         model.addAttribute("parroquias", parroquiaService.getAll());
+        model.addAttribute("contactos_paciente", contactoService.getAll());
+
 
         return "layout/layout";
     }
@@ -159,16 +167,24 @@ public class PacienteViewController {
         }
         return "redirect:/pacientes/list";
     }
-
-    // Eliminar paciente
     @DeleteMapping("/eliminar/{id}")
     public String deletePaciente(@PathVariable("id") Long id, RedirectAttributes redirectAttributes) {
         try {
+            // Intentamos eliminar el paciente
             clientService.delete(id);
-            redirectAttributes.addFlashAttribute("mensaje", "Paciente eliminado exitosamente");
+
+            // Si todo va bien, mostrar el mensaje como éxito, pero en rojo (alerta de error)
+            redirectAttributes.addFlashAttribute("mensaje1", "No se puede eliminar el paciente, ya que está relacionado con otras tablas, como la tabla 'pacientes'.");
         } catch (Exception e) {
-            redirectAttributes.addFlashAttribute("mensaje", "Error al eliminar el paciente: " + e.getMessage());
+            // En caso de error, mostramos el mensaje de error
+            redirectAttributes.addFlashAttribute("mensaje1",
+                    "No se puede eliminar el paciente, ya que está relacionado con otras tablas, como la tabla 'pacientes'.");
         }
         return "redirect:/pacientes/list";
     }
+
+
+
+
+
 }

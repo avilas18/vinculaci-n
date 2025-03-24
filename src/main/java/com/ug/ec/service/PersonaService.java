@@ -88,13 +88,23 @@ public class PersonaService implements ApiService {
     }
 
     public void delete(Long id) {
-        executeRequest(
-                HttpMethod.DELETE,
-                GET_URL() + "/" + id,
-                null,
-                Void.class
-        );
+        try {
+            ResponseEntity<Void> response = executeRequest(
+                    HttpMethod.DELETE,
+                    GET_URL() + "/" + id,
+                    null,
+                    Void.class
+            );
+
+            if (response.getStatusCode() != HttpStatus.NO_CONTENT) {
+                throw new RuntimeException("No se puede eliminar este persona, ya que está relacionada con la tabla pacientes.");
+            }
+        } catch (Exception e) {
+            throw new RuntimeException("Error al eliminar la persona, ya que está relacionada con la tabla pacientes.", e);
+        }
     }
+
+
 
     private HttpHeaders createHeaders() {
         HttpHeaders headers = new HttpHeaders();

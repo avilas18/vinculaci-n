@@ -23,14 +23,12 @@
                 <div class="row">
                     <!-- Persona -->
                     <div class="col-12 col-sm-6">
-
-
                         <div class="form-group">
                             <label for="exampleInputPerson" class="form-custom-label">Persona</label>
                             <div class="input-group">
                                 <span class="input-group-text input-custom-text"><i class="fas fa-user"></i></span>
                                 <select name="persona" class="form-control" id="exampleInputPerson">
-                                    <option value="">Seleccciona una persona</option>
+                                    <option value="">Selecciona una persona</option>
                                     <optgroup class="fw-bold" label="Opción para crear">
                                         <option value="newPerson">➕ Agregar nueva persona</option>
                                     </optgroup>
@@ -38,7 +36,6 @@
                                             th:value="${persona.id}"
                                             th:text="${persona.primerNombre + ' ' + persona.primerApellido}"
                                             th:selected="${selectedPersona != null and persona.id == selectedPersona.id}"></option>
-
                                 </select>
                             </div>
                         </div>
@@ -58,13 +55,13 @@
                                     <option th:each="usuario : ${usuarios}"
                                             th:value="${usuario.id}"
                                             th:text="${usuario.username}"
-                                            th:selected="${selectedUser != null and usuario.id == selectedUser.id}"></option>
-
+                                            th:selected="${selectedUser != null and usuario.id == selectedUser.id}"
+                                            th:data-persona="${usuario.paciente != null ? usuario.paciente.persona.primerNombre + ' ' + usuario.paciente.persona.primerApellido : ''}">
+                                    </option>
                                 </select>
                             </div>
                         </div>
                     </div>
-
 
                     <!-- Nacionalidad Étnica -->
                     <div class="col-12 col-sm-6">
@@ -137,14 +134,24 @@
                         </div>
                     </div>
 
-                    <!-- Calle Secundaria -->
+                    <!-- Contacto -->
                     <div class="col-12 col-sm-6">
                         <div class="form-group">
-                            <label for="calleSecundaria" class="form-custom-label">Calle Secundaria</label>
+                            <label for="exampleInputContacto" class="form-custom-label">Contacto</label>
                             <div class="input-group">
-                                <span class="input-group-text input-custom-text"><i class="fas fa-road"></i></span>
-                                <input type="text" class="form-control input-custom-field" id="calleSecundaria" name="calleSecundaria"
-                                       th:value="*{calleSecundaria}" placeholder="Ingrese la calle secundaria">
+                                <span class="input-group-text input-custom-text"><i class="fas fa-user"></i></span>
+                                <select name="contacto" class="form-control" id="exampleInputContacto">
+                                    <option value="">Selecciona un contacto</option>
+                                    <optgroup class="fw-bold" label="Opción para crear">
+                                        <option value="newContacto">➕ Agregar nuevo Contacto</option>
+                                    </optgroup>
+                                    <option th:each="contacto : ${contactos_paciente}"
+                                            th:value="${contacto.id}"
+                                            th:text="${contacto.parentezco}"
+                                            th:selected="${selectedContacto != null and contacto.id == selectedContacto.id}">
+                                    </option>
+
+                                </select>
                             </div>
                         </div>
                     </div>
@@ -157,6 +164,18 @@
                                 <span class="input-group-text input-custom-text"><i class="fas fa-map-signs"></i></span>
                                 <input type="text" class="form-control input-custom-field" id="referenciaLugar" name="referenciaLugar"
                                        th:value="*{referenciaLugar}" placeholder="Ingrese la referencia del lugar">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Calle Secundaria -->
+                    <div class="col-12 col-sm-6">
+                        <div class="form-group">
+                            <label for="calleSecundaria" class="form-custom-label">Calle Secundaria</label>
+                            <div class="input-group">
+                                <span class="input-group-text input-custom-text"><i class="fas fa-road"></i></span>
+                                <input type="text" class="form-control input-custom-field" id="calleSecundaria" name="calleSecundaria"
+                                       th:value="*{calleSecundaria}" placeholder="Ingrese la calle secundaria">
                             </div>
                         </div>
                     </div>
@@ -181,6 +200,7 @@
                             </div>
                         </div>
                     </div>
+
                 </div>
 
                 <div class=" card-footer modal-footer modal-custom-footer">

@@ -70,11 +70,20 @@ public class PacienteService implements ApiService {
     }
 
     public void delete(Long id) {
-        executeRequest(
-                HttpMethod.DELETE,
-                GET_URL() + "/" + id,
-                null,
-                Void.class);
+        try {
+            ResponseEntity<Void> response = executeRequest(
+                    HttpMethod.DELETE,
+                    GET_URL() + "/" + id,
+                    null,
+                    Void.class
+            );
+
+            if (response.getStatusCode() != HttpStatus.NO_CONTENT) {
+                throw new RuntimeException("No se puede eliminar persona, ya que está relacionada con las siguientes tablas: pacientes, establecimientos, contactos.");
+            }
+        } catch (Exception e) {
+            throw new RuntimeException("Error al eliminar la persona, ya que está relacionada con las siguientes tablas: pacientes, establecimientos, contactos.", e);
+        }
     }
 
     private HttpHeaders createHeaders() {

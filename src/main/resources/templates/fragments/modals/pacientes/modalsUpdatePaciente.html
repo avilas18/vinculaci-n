@@ -166,12 +166,33 @@
                                         <span class="input-group-text input-custom-text"><i class="fas fa-home"></i></span>
                                         <select class="form-control input-custom-field" id="pacienteBarrio" name="barrio" required>
                                             <option value="">Seleccione un barrio</option>
-                                            <option th:each="barrio : ${barrios}" th:value="${barrio.id}"
+                                            <option th:each="barrio : ${barrios}"
+                                                    th:value="${barrio.id}"
                                                     th:text="${barrio.nombreBarrio}"></option>
                                         </select>
                                     </div>
                                 </div>
                             </div>
+
+                            <!-- Contacto -->
+                            <div class="col-12 col-sm-6">
+                                <div class="form-group">
+                                    <label for="pacienteContacto" class="form-custom-label">Contacto</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-custom-text"><i class="fas fa-user"></i></span>
+                                        <select name="contacto" class="form-control" id="pacienteContacto" required>
+                                            <option value="">Selecciona un contacto</option>
+                                            <optgroup class="fw-bold" label="Opción para crear">
+                                                <option value="newContacto">➕ Agregar nuevo Contacto</option>
+                                            </optgroup>
+                                            <option th:each="contacto : ${contactos_paciente}"
+                                                    th:value="${contacto.id}"
+                                                    th:text="${contacto.parentezco}"></option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
                         </div>
                     </div>
 

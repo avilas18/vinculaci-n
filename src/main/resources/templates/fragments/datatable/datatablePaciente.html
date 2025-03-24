@@ -15,6 +15,10 @@
         <span th:text="${mensaje}"></span>
       </div>
 
+      <div th:if="${mensaje1}" class="alert alert-danger">
+        <span th:text="${mensaje1}"></span>
+      </div>
+
       <table id="example" class="table table-striped table-hover table-bordered">
         <thead class="thead-light">
         <tr>
@@ -31,8 +35,9 @@
           <td th:text="${item.nacionalidadEtnica.nombreNacionalidadEtnica}"></td>
           <td th:text="${item.fechaNacimiento}"></td>
           <td th:text="${item.lugarNacimiento}"></td>
-          <td th:text="${#lists.isEmpty(item.contactos) ? 'Sin contacto' : item.contactos.iterator().next().parentezco}"></td>
+          <td th:text="${item.contactos != null && !#lists.isEmpty(item.contactos) ? item.contactos.iterator().next().parentezco : 'Sin contacto'}"></td>
           <td th:text="${#lists.isEmpty(item.expedientes) ? 'Sin expediente' : item.expedientes.iterator().next().observaciones}"></td>
+
           <td class="text-center">
             <div class="btn-group" role="group" aria-label="Acciones">
               <!-- Botón editar -->
@@ -48,6 +53,7 @@
                       th:data-persona="${item.persona.id}"
                       th:data-nacionalidad-etnica="${item.nacionalidadEtnica.id}"
                       th:data-barrio="${item.barrio.id}"
+                      th:data-contacto="${#lists.isEmpty(item.contactos) ? 'Sin contacto' : item.contactos.iterator().next().id}"
                       data-toggle="modal" data-target="#pacienteModal">
                 <i class="fas fa-pencil-alt"></i>
               </button>
@@ -65,6 +71,7 @@
                       th:data-persona="|${item.persona.primerNombre} ${item.persona.primerApellido} ${item.persona.segundoApellido}|"
                       th:data-nacionalidad-etnica="${item.nacionalidadEtnica.nombreNacionalidadEtnica}"
                       th:data-barrio="${item.barrio.nombreBarrio}"
+                      th:data-contacto="${#lists.isEmpty(item.contactos) ? 'Sin contacto' : item.contactos.iterator().next().parentezco}"
                       data-toggle="modal" data-target="#modalVerPacientes">
                 <i class="fas fa-eye"></i>
               </button>

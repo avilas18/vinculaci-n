@@ -1281,6 +1281,8 @@
         var persona = $(this).data("persona");
         var nacionalidadEtnica = $(this).data("nacionalidad-etnica");
         var barrio = $(this).data("barrio");
+        var contacto = $(this).data("contacto");
+
 
         // Rellenar los campos del modal con los datos
         $("#pacienteId2").val(id);
@@ -1294,6 +1296,8 @@
         $("#pacientePersona2").val(persona);
         $("#pacienteNacionalidadEtnica2").val(nacionalidadEtnica);
         $("#pacienteBarrio2").val(barrio);
+        $("#pacienteContacto2").val(contacto);
+
     });
 </script>
 
@@ -1337,6 +1341,7 @@
         var persona = $(this).data("persona");
         var nacionalidadEtnica = $(this).data("nacionalidad-etnica");
         var barrio = $(this).data("barrio");
+        var contacto = $(this).data("contacto");
 
         // Rellenar los campos del modal con los datos
         $("#pacienteId").val(id);
@@ -1350,6 +1355,8 @@
         $("#pacientePersona").val(persona);
         $("#pacienteNacionalidadEtnica").val(nacionalidadEtnica);
         $("#pacienteBarrio").val(barrio);
+        $("#pacienteContacto").val(contacto);
+
     });
 </script>
 
@@ -1576,6 +1583,17 @@
         });
     }
 
+    const contactoInput = document.getElementById("exampleInputContacto");
+    if (contactoInput) {
+        contactoInput.addEventListener("change", function () {
+            if (this.value === "newContacto") {
+                this.value = ""; // Restablecer el select para que no quede seleccionada
+                $("#modal-barrio").modal("show"); // Activar modal con jQuery
+            }
+        });
+    }
+
+
     const etniaInput = document.getElementById("exampleInputEtnia");
     if (etniaInput) {
         etniaInput.addEventListener("change", function () {
@@ -1769,6 +1787,10 @@
         });
     });
 </script>
+
+
+
+
 
 <script th:inline="javascript">
     $(document).ready(function() {

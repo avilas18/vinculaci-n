@@ -1,6 +1,7 @@
 package com.ug.ec.pojos.paciente;
 
 import com.ug.ec.pojos.barrio.BarrioSimpleDTO;
+import com.ug.ec.pojos.contacto.ContactoSimpleDTO;
 import com.ug.ec.pojos.nacionalidadetnica.NacionalidadEtnicaSimpleDTO;
 import com.ug.ec.pojos.persona.PersonaSimpleDTO;
 import com.ug.ec.pojos.usuario.UsuarioSimpleDTO;
@@ -32,5 +33,7 @@ public class PacienteSimpleDTO implements Serializable {
     private BarrioSimpleDTO barrio;
 
     private NacionalidadEtnicaSimpleDTO nacionalidadEtnica;
+
+    private ContactoSimpleDTO contacto;  // Agrega el campo de contacto
 
 }
