@@ -1,8 +1,14 @@
 <!-- src/main/resources/templates/fragments/datatable.html -->
-<div th:fragment="datatablenacionalidades(title, headers, items)">
+<div th:fragment="datatablenacionalidades(title, headers, items)" xmlns:th="http://www.w3.org/1999/xhtml">
   <div class="card">
     <div class="card-header">
       <h3 class="card-title" th:text="${title}"></h3>
+      <div class="float-right">
+        <!-- Botón para abrir el modal de agregar nueva nacionalidad -->
+        <button type="button" class="btn btn-info" data-toggle="modal" data-target="#nacionalidadModal">
+          <i class="fas fa-plus"></i> Agregar Nacionalidad
+        </button>
+      </div>
     </div>
     <div class="card-body">
       <table id="example" class="table table-bordered table-striped">
@@ -24,4 +30,7 @@
       </table>
     </div>
   </div>
+  <div th:replace="fragments/modals/nacionalidadetnica/modalsNacionalidad :: modalsNacionalidad"></div>
+
+
 </div>

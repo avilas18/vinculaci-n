@@ -1,0 +1,69 @@
+<div th:fragment="modalsNacionalidad" xmlns:th="http://www.w3.org/1999/xhtml">
+    <div class="modal fade" id="nacionalidadModal" tabindex="-1" role="dialog" aria-labelledby="nacionalidadModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <form th:action="@{/nacionalidades_etnicas/guardar}" method="POST" id="Validaciones">
+                    <div class="modal-header bg-info">
+                        <h5 class="modal-title" id="nacionalidadModalLabel">Añadir nueva Nacionaldiad Étnica</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+
+                    <div class="modal-body">
+
+                        <div class="form-group">
+                            <label for="nombreNacionalidadEtnica">Nombre de la Nacionalidad Étnica</label>
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text"><i class="fas fa-flag"></i></span>
+                                </div>
+                                <input type="text" id="nombreNacionalidadEtnica" name="nombreNacionalidadEtnica" class="form-control" placeholder="Ingrese la Nacionalidad" required>
+                            </div>
+                        </div>
+
+                        <!-- Campo: Pueblo -->
+
+
+                        <div class="form-group">
+                            <label for="pueblo" class="form-label">Pueblo</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-building"></i></span>
+                                <select name="pueblo" class="form-control" id="pueblo"  required>
+                                    <option value="">Seleccione un Pueblo</option>
+                                    <option th:each="pueblo : ${pueblos}"
+                                            th:value="${pueblo.id}"
+                                            th:text="${pueblo.nombrePueblo}" ></option>
+                                    </optgroup>
+
+                                </select>
+                            </div>
+                            <div class="invalid-feedback">Por favor, seleccione un establecimiento.</div>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="estadoNacionalidad">Estado</label>
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text"><i class="fas fa-check-circle"></i></span>
+                                </div>
+                                <select class="form-control" id="estadoNacionalidad" name="estado" required>
+                                    <option value="" disabled selected>Seleccione un estado</option>
+                                    <option value="A">Activo</option>
+                                    <option value="P">Pendiente</option>
+                                    <option value="C">Culminado</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-info">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

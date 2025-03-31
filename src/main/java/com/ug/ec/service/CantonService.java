@@ -4,6 +4,8 @@ import com.ug.ec.config.ApiRoutes;
 import com.ug.ec.pojos.canton.*;
 import com.ug.ec.service.api.ApiService;
 import jakarta.servlet.http.HttpSession;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.*;
@@ -16,14 +18,18 @@ import java.util.Objects;
 
 @Service
 public class CantonService implements ApiService {
-    @Autowired
-    private HttpSession session;
 
     @Value("${api.base.url}")
     private String apiBaseUrl;
 
+    private static final Logger logger = LoggerFactory.getLogger(EstablecimientoService.class);
+
+
     @Autowired
     private RestTemplate restTemplate;
+
+    @Autowired
+    private HttpSession session;
 
     public String GET_URL() {
         return this.apiBaseUrl + ApiRoutes.CANTONES;
@@ -105,6 +111,7 @@ public class CantonService implements ApiService {
             return restTemplate.exchange(url, method, entity, responseType);
         } catch (Exception e) {
             // Manejar excepciones
+            logger.error("Error al realizar la solicitud HTTP", e);
             throw new RuntimeException("Error al realizar la solicitud HTTP: " + e.getMessage(), e);
         }
     }

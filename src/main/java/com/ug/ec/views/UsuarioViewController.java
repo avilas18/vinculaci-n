@@ -123,6 +123,12 @@ public class UsuarioViewController {
 
         return "redirect:/pacientes/formPacientes";
     }
+    @PostMapping("/medico/guardar")
+    public String create(@ModelAttribute UsuarioSaveDTO usuarioSaveDTO)   {
+        clientService.create(usuarioSaveDTO);
+        return "redirect:/medicos/formMedico";
+    }
+
 
     @PutMapping("/actualizar")
     public String actualizarUsuario(@ModelAttribute UsuarioSaveDTO usuarioSaveDTO, RedirectAttributes redirectAttributes) {

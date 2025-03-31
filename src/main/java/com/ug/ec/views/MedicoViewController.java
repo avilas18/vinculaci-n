@@ -1,27 +1,20 @@
 package com.ug.ec.views;
 
+import com.ug.ec.pojos.establecimiento.EstablecimientoSaveDTO;
 import com.ug.ec.pojos.medico.*;
 import com.ug.ec.pojos.persona.PersonaDTO;
 import com.ug.ec.pojos.persona.PersonaSaveDTO;
 import com.ug.ec.pojos.usuario.UsuarioDTO;
 import com.ug.ec.pojos.usuario.UsuarioSaveDTO;
-import com.ug.ec.service.MedicoService;
-import com.ug.ec.service.PersonaService;
-import com.ug.ec.service.UsuarioService;
-import io.jsonwebtoken.io.IOException;
-import org.apache.tomcat.util.codec.binary.Base64;
+import com.ug.ec.service.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import javax.sql.rowset.serial.SerialBlob;
-import java.sql.Blob;
-import java.sql.SQLException;
 import java.util.List;
-import java.util.Arrays;
+import java.util.stream.Collectors;
 
 @Controller
 @RequestMapping("/medicos")
@@ -36,6 +29,12 @@ public class MedicoViewController {
     @Autowired
     private UsuarioService usuarioService;
 
+    @Autowired
+    private EstablecimientoService establecimientoService;
+
+    @Autowired
+    private RolService rolService;
+
     @GetMapping("/formMedico")
     public String formMedico(Model model) {
         model.addAttribute("tipo", "formmedico");
@@ -43,15 +42,36 @@ public class MedicoViewController {
         model.addAttribute("headerTitle", "Gestionar Medicos");
         model.addAttribute("content", "medico/formMedico :: content");
 
-        model.addAttribute("personas", personaService.getAll());
+        // Obtener todas las personas
+        List<PersonaDTO> personas = personaService.getAll();
+
+        // Obtener todos los médicos
+        List<MedicoDTO> medicos = clientService.getAll();
+
+        // Obtener todos los pacientes
+        List<UsuarioDTO> usuarios = usuarioService.getAll();
+
+        // Filtrar las personas que no están asociadas ni a un médico ni a un paciente
+        List<PersonaDTO> personasFiltradas = personas.stream()
+                .filter(persona -> medicos.stream().noneMatch(medico -> medico.getPersona().getId().equals(persona.getId())))
+                .filter(persona -> usuarios.stream().noneMatch(usuario -> usuario.getPaciente() != null && usuario.getPaciente().getPersona().getId().equals(persona.getId())))
+                .collect(Collectors.toList());
+
+        model.addAttribute("personas", personasFiltradas);
         model.addAttribute("usuarios", usuarioService.getAll());
+        model.addAttribute("establecimientos", establecimientoService.getAll());
+        model.addAttribute("roles", rolService.getAll());
 
         model.addAttribute("medico", new MedicoSaveDTO());
         model.addAttribute("persona", new PersonaSaveDTO());
         model.addAttribute("usuario", new UsuarioSaveDTO());
+        model.addAttribute("establecimiento", new EstablecimientoSaveDTO());
 
         return "layout/layout";
     }
+
+
+
 
 
     @PostMapping("/guardar")
@@ -59,25 +79,12 @@ public class MedicoViewController {
             @RequestParam("especialidad") String especialidad,
             @RequestParam("persona") Long persona,
             @RequestParam("usuario") Long usuario,
-            @RequestParam(value = "firmaBase64", required = false) String firmaBase64,
-            @RequestParam(value = "selloBase64", required = false) String selloBase64,
             RedirectAttributes redirectAttributes) {
         try {
             MedicoSaveDTO medicoSaveDTO = new MedicoSaveDTO();
             medicoSaveDTO.setEspecialidad(especialidad);
             medicoSaveDTO.setPersona(persona);
             medicoSaveDTO.setUsuario(usuario);
-
-            // Convertir Base64 a Blob
-            if (firmaBase64 != null && !firmaBase64.isEmpty()) {
-                byte[] firmaBytes = Base64.decodeBase64(firmaBase64);
-                medicoSaveDTO.setFirma(new SerialBlob(firmaBytes));
-            }
-
-            if (selloBase64 != null && !selloBase64.isEmpty()) {
-                byte[] selloBytes = Base64.decodeBase64(selloBase64);
-                medicoSaveDTO.setSello(new SerialBlob(selloBytes));
-            }
 
             clientService.create(medicoSaveDTO);
             redirectAttributes.addFlashAttribute("mensaje", "Médico guardado exitosamente.");
@@ -98,7 +105,6 @@ public class MedicoViewController {
     }
 
 
-
     @GetMapping("/list")
     public String getAllMedicos(Model model) {
         // Cabeceras de la tabla de Medicos
@@ -114,6 +120,8 @@ public class MedicoViewController {
 
         model.addAttribute("personas", personaService.getAll());
         model.addAttribute("usuarios", usuarioService.getAll());
+        model.addAttribute("establecimientos", establecimientoService.getAll());
+        model.addAttribute("roles", rolService.getAll());
 
         return "layout/layout";
     }
@@ -142,6 +150,10 @@ public class MedicoViewController {
     @PutMapping("/actualizar")
     public String actualizarMedico(@ModelAttribute MedicoSaveDTO medicoSaveDTO, RedirectAttributes redirectAttributes) {
         try {
+            System.out.println("Especialidad recibida: " + medicoSaveDTO.getEspecialidad());
+            if (medicoSaveDTO.getEspecialidad() == null || medicoSaveDTO.getEspecialidad().isEmpty()) {
+                throw new Exception("La especialidad no puede estar vacía");
+            }
             clientService.update(medicoSaveDTO);
             redirectAttributes.addFlashAttribute("mensaje", "Médico actualizado exitosamente");
         } catch (Exception e) {
@@ -149,6 +161,8 @@ public class MedicoViewController {
         }
         return "redirect:/medicos/list";
     }
+
+
 
     @DeleteMapping("/eliminar/{id}")
     public String deleteMedico(@PathVariable("id") Long id, RedirectAttributes redirectAttributes) {

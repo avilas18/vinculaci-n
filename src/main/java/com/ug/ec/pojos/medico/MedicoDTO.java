@@ -1,5 +1,6 @@
 package com.ug.ec.pojos.medico;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.ug.ec.pojos.agendamientocita.AgendaCitaSimpleDTO;
 import com.ug.ec.pojos.expedientediagnostico.ExpedienteDiagnosticoSimpleDTO;
@@ -18,8 +19,10 @@ public class MedicoDTO implements Serializable {
 
     private String especialidad;
 
+    @JsonIgnore
     private Blob firma;
 
+    @JsonIgnore
     private Blob sello;
 
     private PersonaSimpleDTO persona;

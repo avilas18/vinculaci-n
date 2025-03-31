@@ -1431,21 +1431,6 @@
     });
 </script>
 
-<script>
-    $(document).on("click", ".editar-canton", function () {
-        var id = $(this).data("id");
-        var provincia = $(this).data("provincia");
-        var canton = $(this).data("canton");
-        var estado = $(this).data("estado");
-
-        // Asignar valores al modal
-        $("#cantonId").val(id);
-        $("#nombreProvincia").val(provincia);
-        $("#nombreCanton").val(canton);
-        $("#estado").val(estado);
-    });
-</script>
-
 
 <script>
     $(document).on("click", ".editar-canton", function () {
@@ -1583,6 +1568,8 @@
         });
     }
 
+
+
     const contactoInput = document.getElementById("exampleInputContacto");
     if (contactoInput) {
         contactoInput.addEventListener("change", function () {
@@ -1623,6 +1610,19 @@
             }
         });
     }
+
+const usuarioMedicoInput = document.getElementById("exampleInputUserMedico");
+if (usuarioMedicoInput) {
+    usuarioMedicoInput.addEventListener("change", function () {
+        if (this.value === "newUser") {
+            this.value = ""; // Restablecer el select para que no quede seleccionado
+            $("#UsuariomodalMedico").modal("show"); // Activar modal con jQuery
+        }
+    });
+}
+
+
+
 
     const citaMedicaInput = document.getElementById("exampleInputCitaMedica");
     if (citaMedicaInput) {
@@ -1785,11 +1785,77 @@
             var especialidad = selectedOption.getAttribute("data-especialidad") || "";
             document.getElementById("especialidadMedico").value = especialidad;
         });
+
     });
 </script>
 
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        // Manejar el cambio de usuario
+        document.getElementById("exampleInputUserMedico").addEventListener("change", function () {
+            var selectedOption = this.options[this.selectedIndex];
+            var personaNombre = selectedOption.getAttribute("data-persona") || "";
 
+            // Actualizar el campo de la persona con el nombre de la persona asociada
+            var personaInput = document.getElementById("exampleInputPersona");
 
+            if (personaNombre) {
+                personaInput.value = personaNombre;  // Mostrar el nombre de la persona
+                personaInput.disabled = true;  // Habilitar el input de persona
+            } else {
+                personaInput.value = "";  // Limpiar el input si no hay persona asociada
+                personaInput.disabled = true;  // Deshabilitar el input de persona
+            }
+        });
+    });
+
+</script>
+
+<script>
+
+    document.addEventListener("DOMContentLoaded", function () {
+    // Manejar el cambio de usuario
+    document.getElementById("exampleInputUserMedico").addEventListener("change", function () {
+        var selectedOption = this.options[this.selectedIndex];
+        var personaNombre = selectedOption.getAttribute("data-persona") || "";
+
+        // Actualizar el campo de la persona con el nombre de la persona asociada
+        var personaInput = document.getElementById("exampleInputPersona");
+
+        if (personaNombre) {
+            personaInput.value = personaNombre;  // Mostrar el nombre de la persona
+            personaInput.disabled = true;  // Habilitar el input de persona
+        } else {
+            personaInput.value = "";  // Limpiar el input si no hay persona asociada
+            personaInput.disabled = true;  // Deshabilitar el input de persona
+        }
+    });
+});
+
+</script>
+
+<script>
+
+    document.addEventListener("DOMContentLoaded", function () {
+        // Manejar el cambio de persona
+        document.getElementById("exampleInputUsario").addEventListener("change", function () {
+            var selectedOption = this.options[this.selectedIndex];
+            var username = selectedOption.getAttribute("data-username") || "";
+
+            // Actualizar el campo de username con el username del usuario asociado
+            var usernameInput = document.getElementById("InputUsernamee");
+
+            if (username) {
+                usernameInput.value = username;  // Mostrar el username
+                usernameInput.disabled = true;  // Deshabilitar el input de username
+            } else {
+                usernameInput.value = "";  // Limpiar el input si no hay username asociado
+                usernameInput.disabled = true;  // Deshabilitar el input de username
+            }
+       });
+    });
+
+</script>
 
 
 <script th:inline="javascript">

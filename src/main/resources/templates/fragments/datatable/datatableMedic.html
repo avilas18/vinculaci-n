@@ -1,4 +1,4 @@
-<div th:fragment="datatableMedic(title, headers, items)">
+<div th:fragment="datatableMedic(title, headers, items)" xmlns:th="http://www.w3.org/1999/xhtml">
   <div class="card">
     <div class="card-header">
       <h3 class="card-title" th:text="${title}"></h3>
@@ -45,8 +45,8 @@
               <!-- Botón Ver -->
               <button type="button" class="btn btn-info btn-sm ver-medico"
                       th:data-id="${item.id}"
-                      th:data-persona="${item.persona.id}"
-                      th:data-usuario="${item.usuario != null ? item.usuario.id : 'Sin usuario'}"
+                      th:data-persona="|${item.persona.primerNombre} ${item.persona.primerApellido} ${item.persona.segundoApellido}|"
+                      th:data-usuario="${item.usuario != null ? item.usuario.username : 'Sin usuario'}"
                       th:data-especialidad="${item.especialidad}"
                       th:data-firma="${item.firma}"
                       th:data-sello="${item.sello}"

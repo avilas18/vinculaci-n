@@ -1,8 +1,12 @@
 package com.ug.ec.views;
 
+import com.ug.ec.pojos.establecimiento.EstablecimientoSaveDTO;
 import com.ug.ec.pojos.nacionalidadetnica.NacionalidadEtnicaDTO;
 import com.ug.ec.pojos.nacionalidadetnica.NacionalidadEtnicaSaveDTO;
+import com.ug.ec.service.CantonService;
 import com.ug.ec.service.NacionalidadEtnicaService;
+import com.ug.ec.service.PuebloService;
+import com.ug.ec.service.RolService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -20,12 +24,21 @@ public class NacionalidadEtnicaViewController {
     @Autowired
     private NacionalidadEtnicaService clientService;
 
+    @Autowired
+    private CantonService cantonService;
+
+    @Autowired
+    private PuebloService puebloService;
+
     @GetMapping("/formNacionalidades")
     public String NacionalidadesForm(Model model) {
         model.addAttribute("tipo", "formnacionalidades");
         model.addAttribute("title", "Formulario Nacionalidades etnicas");
         model.addAttribute("headerTitle", "Gestionar Nacionalidades etnicas");
         model.addAttribute("content", "Nacionalidades/formNacionalidades :: content");
+        model.addAttribute("cantones", cantonService.getAll());
+
+
         return "layout/layout";
     }
 
@@ -35,12 +48,17 @@ public class NacionalidadEtnicaViewController {
         model.addAttribute("tipo", "nacionalidadeslist");
         model.addAttribute("title", "Nacionalidades");
         model.addAttribute("headerTitle", "Consultar Nacionalidades Etnicas");
+
         List<String> headers = List.of("ID", "nombreNacionalidadEtnica", "Estado","pueblo");
 
         List<NacionalidadEtnicaDTO> nacionalidades_etnicas = clientService.getAll();
 
         model.addAttribute("headers", headers);
         model.addAttribute("rows", nacionalidades_etnicas);
+
+
+        model.addAttribute("pueblos", puebloService.getAll());
+
 
         return "layout/layout";
 
@@ -65,5 +83,11 @@ public class NacionalidadEtnicaViewController {
         redirectAttributes.addFlashAttribute("selectedEtnia", etnia);
 
         return "redirect:/pacientes/formPacientes";
+    }
+
+    @PostMapping("/guardar")
+    public String create(@ModelAttribute NacionalidadEtnicaSaveDTO nacionalidadEtnicaSaveDTO)   {
+        clientService.create(nacionalidadEtnicaSaveDTO);
+        return "redirect:/nacionalidades_etnicas/listnacionalidades";
     }
 }
