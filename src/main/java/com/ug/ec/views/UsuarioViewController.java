@@ -75,15 +75,25 @@ public class UsuarioViewController {
 
     @PostMapping("/guardar")
     public String create(@ModelAttribute UsuarioSaveDTO dto, SessionStatus sessionStatus, RedirectAttributes redirectAttributes) {
+        try {
+            clientService.create(dto);
+            redirectAttributes.addFlashAttribute("message", "El usuario ha sido creado correctamente.");
+            sessionStatus.setComplete();
+            return "redirect:/usuarios/listusuarios"; // Redirige si todo está bien
+        } catch (Exception e) {
+            String errorMessage = e.getMessage();
 
-        clientService.create(dto);
+            // Verificar si el error es por clave duplicada
+            if (errorMessage.contains("Duplicate entry") && errorMessage.contains("usuarios")) {
+                redirectAttributes.addFlashAttribute("message", "Error: No es posible ingresar este usuario porque ya existe un usuario con el mismo username o email.");
+            } else {
+                redirectAttributes.addFlashAttribute("message", "Error al guardar el usuario: " + errorMessage);
+            }
 
-        redirectAttributes.addFlashAttribute("message", "El usuario ha sido creado correctamente.");
-
-        sessionStatus.setComplete();
-
-        return "redirect:/usuarios/listusuarios";
+            return "redirect:/usuarios/formUsuarios"; // Redirige con el error
+        }
     }
+
 
     @GetMapping("/formUpdateUsuario")
     public String showUpdateForm(@RequestParam(value = "id", required = false) Long id, Model model) {
