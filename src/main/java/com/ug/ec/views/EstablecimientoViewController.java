@@ -1,4 +1,5 @@
 package com.ug.ec.views;
+import com.ug.ec.service.UsuarioService;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
@@ -16,6 +17,9 @@ import java.util.List;
 public class EstablecimientoViewController {
     @Autowired
     private EstablecimientoService clientService;
+
+    @Autowired
+    private UsuarioService usuarioService;
 
     @GetMapping("/formEstablecimiento")
     public String formEstablecimiento(Model model) {
@@ -65,17 +69,22 @@ public class EstablecimientoViewController {
         return "redirect:/establecimientos/listestablecimiento";
     }
 
-
     @DeleteMapping("/eliminar/{id}")
     public String deleteEstablecimiento(@PathVariable("id") Long id, RedirectAttributes redirectAttributes) {
         try {
-            clientService.delete(id);
-            redirectAttributes.addFlashAttribute("mensaje", "Establecimiento eliminado exitosamente");
+            if (usuarioService.tieneUsuariosAsociados(id)) {
+                redirectAttributes.addFlashAttribute("mensaje", "Error: No se puede eliminar el establecimiento porque tiene usuarios asociados.");
+            } else {
+                clientService.delete(id);
+                redirectAttributes.addFlashAttribute("mensaje", "Establecimiento eliminado exitosamente");
+            }
         } catch (Exception e) {
             redirectAttributes.addFlashAttribute("mensaje", "Error al eliminar el establecimiento: " + e.getMessage());
         }
         return "redirect:/establecimientos/listestablecimiento";
     }
+
+
 
 
     @PostMapping("/modal/guardar")

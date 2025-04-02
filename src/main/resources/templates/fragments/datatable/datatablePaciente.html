@@ -12,7 +12,6 @@
       <div th:if="${mensaje}" class="alert"
            th:classappend="${mensaje.contains('Error') ? 'alert-danger' : 'alert-success'}"
            role="alert" id="alerta">
-        <span th:text="${mensaje}"></span>
       </div>
 
       <div th:if="${mensaje1}" class="alert alert-danger">

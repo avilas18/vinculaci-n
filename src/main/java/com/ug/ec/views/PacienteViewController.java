@@ -4,6 +4,7 @@ import com.ug.ec.pojos.barrio.BarrioDTO;
 import com.ug.ec.pojos.barrio.BarrioSaveDTO;
 import com.ug.ec.pojos.canton.CantonDTO;
 import com.ug.ec.pojos.contacto.ContactoSaveDTO;
+import com.ug.ec.pojos.medico.MedicoDTO;
 import com.ug.ec.pojos.nacionalidadetnica.NacionalidadEtnicaDTO;
 import com.ug.ec.pojos.nacionalidadetnica.NacionalidadEtnicaSaveDTO;
 import com.ug.ec.pojos.paciente.*;
@@ -11,6 +12,7 @@ import com.ug.ec.pojos.parroquia.ParroquiaDTO;
 import com.ug.ec.pojos.persona.PersonaDTO;
 import com.ug.ec.pojos.persona.PersonaSaveDTO;
 import com.ug.ec.pojos.provincia.ProvinciaDTO;
+import com.ug.ec.pojos.persona.*;
 import com.ug.ec.pojos.usuario.UsuarioDTO;
 import com.ug.ec.pojos.usuario.UsuarioSaveDTO;
 import com.ug.ec.service.*;
@@ -21,6 +23,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Controller
 @RequestMapping("/pacientes")
@@ -34,8 +37,10 @@ public class PacienteViewController {
 
     @Autowired
     private ProvinciaService provinciaService;
+
     @Autowired
     private CantonService cantonService;
+
     @Autowired
     private ParroquiaService parroquiaService;
 
@@ -59,6 +64,10 @@ public class PacienteViewController {
     @Autowired
     private ContactoService contactoService;
 
+    @Autowired
+    private MedicoService medicoService;
+
+
     @GetMapping("/formPacientes")
     public String personaPacienteForm(Model model) {
         model.addAttribute("tipo", "formpaciente");
@@ -76,6 +85,22 @@ public class PacienteViewController {
         model.addAttribute("parroquias", parroquiaService.getAll());
         model.addAttribute("pueblos", puebloService.getAll());
         model.addAttribute("contactos_paciente", contactoService.getAll());
+
+        // Obtener todas las personas
+        List<PersonaDTO> personas = personaService.getAll();
+
+        // Obtener todos los médicos
+        List<MedicoDTO> medicos = medicoService.getAll();
+
+        // Obtener todos los pacientes
+        List<UsuarioDTO> usuarios = usuarioService.getAll();
+
+
+        // Filtrar las personas que no están asociadas ni a un médico ni a un paciente
+        List<PersonaDTO> personasFiltradas = personas.stream()
+                .filter(persona -> medicos.stream().noneMatch(medico -> medico.getPersona().getId().equals(persona.getId())))
+                .filter(persona -> usuarios.stream().noneMatch(usuario -> usuario.getPaciente() != null && usuario.getPaciente().getPersona().getId().equals(persona.getId())))
+                .collect(Collectors.toList());
 
 
 

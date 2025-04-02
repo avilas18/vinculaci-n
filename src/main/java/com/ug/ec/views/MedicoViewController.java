@@ -157,7 +157,7 @@ public class MedicoViewController {
             clientService.update(medicoSaveDTO);
             redirectAttributes.addFlashAttribute("mensaje", "Médico actualizado exitosamente");
         } catch (Exception e) {
-            redirectAttributes.addFlashAttribute("mensaje", "Error al actualizar el médico: " + e.getMessage());
+            redirectAttributes.addFlashAttribute("mensaje", "Error: No se puede completar la actualización porque ya existe un médico registrado con esa persona.");
         }
         return "redirect:/medicos/list";
     }

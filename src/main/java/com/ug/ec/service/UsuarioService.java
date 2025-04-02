@@ -87,6 +87,15 @@ public class UsuarioService implements ApiService {
             throw new RuntimeException("Error al eliminar el usuario, ya que está relacionado con un establecimiento.");
         }
     }
+    public boolean tieneUsuariosAsociados(Long idEstablecimiento) {
+        List<UsuarioDTO> usuarios = getAll(); // Obtener todos los usuarios
+
+        // Verificar si algún usuario está asociado al establecimiento
+        return usuarios.stream()
+                .anyMatch(usuario -> usuario.getEstablecimiento() != null
+                        && usuario.getEstablecimiento().getId().equals(idEstablecimiento));
+    }
+
 
     private HttpHeaders createHeaders() {
         HttpHeaders headers = new HttpHeaders();

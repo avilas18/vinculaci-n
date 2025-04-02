@@ -53,6 +53,7 @@
                                         <option value="newUser">➕ Agregar nuevo usuario</option>
                                     </optgroup>
                                     <option th:each="usuario : ${usuarios}"
+                                            th:if="${usuario.medico == null}"
                                             th:value="${usuario.id}"
                                             th:text="${usuario.username}"
                                             th:selected="${selectedUser != null and usuario.id == selectedUser.id}"
