@@ -115,23 +115,11 @@ public class PacienteViewController {
 
     @PostMapping("/guardar")
     public String createPaciente(@ModelAttribute PacienteSaveDTO pacienteSaveDTO, RedirectAttributes redirectAttributes) {
-        try {
-            clientService.create(pacienteSaveDTO);
-            redirectAttributes.addFlashAttribute("mensaje", "Paciente registrado correctamente.");
-            return "redirect:/pacientes/list"; // Redirige a la lista si todo está bien
-        } catch (Exception e) {
-            String errorMessage = e.getMessage();
-
-            // Verificar si el error es por clave duplicada
-            if (errorMessage.contains("Duplicate entry") && errorMessage.contains("pacientes")) {
-                redirectAttributes.addFlashAttribute("mensaje", "Error: No es posible ingresar este paciente porque ya existe un paciente con la misma persona o usuario.");
-            } else {
-                redirectAttributes.addFlashAttribute("mensaje", "Error al guardar el paciente: " + errorMessage);
-            }
-
-            return "redirect:/pacientes/formPacientes"; // Redirige con el error
-        }
+        clientService.create(pacienteSaveDTO);
+        redirectAttributes.addFlashAttribute("mensaje", "Paciente registrado correctamente.");
+        return "redirect:/pacientes/list";
     }
+
 
 
 

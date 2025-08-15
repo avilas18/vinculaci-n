@@ -1,0 +1,117 @@
+<div th:fragment="modalUpdateAgendamiento" xmlns:th="http://www.w3.org/1999/xhtml">
+
+    <div class="modal fade" id="agendamientoModal" tabindex="-1" role="dialog" aria-labelledby="agendamientoModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-custom-width">
+            <div class="modal-content modal-custom-content">
+                <form th:action="@{/agendamiento_citas/actualizar}" method="POST" id="ValidacionesActualizarAgendamiento">
+                    <input type="hidden" name="_method" value="put"/>
+                    <input type="hidden" name="id" id="agendamientoId">
+                    <input type="hidden" name="fechaAgendamiento" id="agendamientoFechaAgendamientoHidden">
+
+                    <div class="modal-header bg-info text-white modal-custom-header">
+                        <h5 class="modal-title modal-custom-title" id="agendamientoModalLabel">ACTUALIZAR AGENDAMIENTO DE CITA</h5>
+                        <button type="button" class="close modal-custom-close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">×</span>
+                        </button>
+                    </div>
+
+                    <div class="modal-body modal-custom-body">
+                        <div class="row">
+                            <!-- Médico -->
+                            <div class="col-12 col-sm-6">
+                                <div class="form-group">
+                                    <label for="agendamientoMedico" class="form-custom-label">Médico</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-custom-text"><i class="fas fa-user-md"></i></span>
+                                        <select class="form-control input-custom-field" id="agendamientoMedico" name="medico" required>
+                                            <option value="">Seleccione un médico</option>
+                                            <option th:each="medico : ${medicos}" th:value="${medico.id}"
+                                                    th:text="|${medico.persona.primerNombre} ${medico.persona.primerApellido} ${medico.persona.segundoApellido} - ${medico.especialidad}|"></option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Paciente -->
+                            <div class="col-12 col-sm-6">
+                                <div class="form-group">
+                                    <label for="agendamientoPaciente" class="form-custom-label">Paciente</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-custom-text"><i class="fas fa-user"></i></span>
+                                        <select class="form-control input-custom-field" id="agendamientoPaciente" name="paciente" required>
+                                            <option value="">Seleccione un paciente</option>
+                                            <option th:each="paciente : ${pacientes}" th:value="${paciente.id}"
+                                                    th:text="|${paciente.persona.primerNombre} ${paciente.persona.primerApellido} ${paciente.persona.segundoApellido} - ${paciente.persona.cedula}|"></option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Cita Médica -->
+                            <div class="col-12 col-sm-6">
+                                <div class="form-group">
+                                    <label for="agendamientoCitaMedica" class="form-custom-label">Cita Médica</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-custom-text"><i class="fas fa-notes-medical"></i></span>
+                                        <select class="form-control input-custom-field" id="agendamientoCitaMedica" name="citaMedica" required>
+                                            <option value="">Seleccione una cita médica</option>
+                                            <option th:each="cita : ${Citamedicas}"
+                                                    th:value="${cita.id}"
+                                                    th:text="${cita.motivoConsulta + ' - ' + cita.fechaCita}"
+                                                    th:data-fecha="${cita.fechaCita}"></option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Fecha de Cita -->
+                            <div class="col-12 col-sm-6">
+                                <div class="form-group">
+                                    <label for="agendamientoFechaCita" class="form-custom-label">Fecha de Cita</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-custom-text"><i class="fas fa-calendar-alt"></i></span>
+                                        <input type="date" class="form-control input-custom-field" id="agendamientoFechaCita" name="fechaCita" required>
+                                        <button class="btn btn-outline-secondary" type="button" id="clearFechaCita">Limpiar</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Hora de Cita -->
+                            <div class="col-12 col-sm-6">
+                                <div class="form-group">
+                                    <label for="agendamientoHora" class="form-custom-label">Hora de Cita</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-custom-text"><i class="fas fa-clock"></i></span>
+                                        <input type="time" class="form-control input-custom-field" id="agendamientoHora" name="hora" required>
+                                        <button class="btn btn-outline-secondary" type="button" id="clearHora">Limpiar</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Fecha de Agendamiento (Solo lectura) -->
+                            <div class="col-12 col-sm-12">
+                                <div class="form-group">
+                                    <label for="agendamientoFechaAgendamientoInput" class="form-custom-label">Fecha de Agendamiento (Solo información)</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-custom-text"><i class="fas fa-calendar"></i></span>
+                                        <input type="text" class="form-control input-custom-field" id="agendamientoFechaAgendamientoInput" readonly>
+                                    </div>
+                                    <small class="form-text text-muted">Esta fecha no puede modificarse, representa cuándo se creó el agendamiento.</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer modal-custom-footer">
+                        <button type="submit" class="btn btn-info btn-custom-action" id="actualizarAgendamientoBtn">
+                            <i class="fas fa-save"></i> Actualizar
+                        </button>
+                        <button type="button" class="btn btn-danger btn-custom-action" data-dismiss="modal">
+                            <i class="fas fa-times"></i> Cancelar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

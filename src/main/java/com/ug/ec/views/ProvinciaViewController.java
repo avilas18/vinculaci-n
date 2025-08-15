@@ -5,24 +5,25 @@ import com.ug.ec.service.ProvinciaService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.*;
-import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 import java.util.List;
 
 @Controller
 @RequestMapping("/provincias")
 public class ProvinciaViewController {
-
     @Autowired
-    private ProvinciaService clientService;  // Inyectas el servicio que ahora maneja las provincias
+    private ProvinciaService clientService;
 
     @GetMapping("/formProvincia")
     public String formProvincia(Model model) {
         model.addAttribute("tipo", "formprovincia");
-        model.addAttribute("title", "Formulario Provincia");
-        model.addAttribute("headerTitle", "Gestionar Localidad");
-        model.addAttribute("content", "provincia/formProvincia :: content");
+        model.addAttribute("title", "Provincia");
+        model.addAttribute("headerTitle", "Formulario Provincias");
+
         return "layout/layout";
     }
 
@@ -34,13 +35,13 @@ public class ProvinciaViewController {
     }
 
     @GetMapping("/listprovincia")
-    public String getAllProvincias(Model model) {
+    public String getAllProveedores(Model model) {
+        // Cabeceras de la tabla establecimiento
         model.addAttribute("tipo", "provinciaslist");
-        model.addAttribute("title", "Provincias");
-        model.addAttribute("headerTitle", "Consultar Provincias");
+        model.addAttribute("title", "Provincia");
+        model.addAttribute("headerTitle", "Consultar Provincia");
+        List<String> headers = List.of("ID", "Estado", "Estado");
 
-        // Cabeceras de la tabla
-        List<String> headers = List.of("ID", "Nombre de la Provincia", "Estado");
 
         // Llamada al servicio para obtener la lista de provincias
         List<ProvinciaDTO> provincias = clientService.getAll();  // Usamos el servicio para obtener la lista de provincias
@@ -49,38 +50,5 @@ public class ProvinciaViewController {
         model.addAttribute("rows", provincias);
 
         return "layout/layout";
-    }
-
-    @GetMapping("/editar/{id}")
-    public String editarProvincia(@PathVariable("id") Long id, Model model) {
-        ProvinciaDTO provincia = clientService.getById(id);
-        if (provincia == null) {
-            model.addAttribute("mensaje", "No se encontró la provincia con ID: " + id);
-            return "redirect:/provincias/listprovincia";
-        }
-        model.addAttribute("provincia", provincia);
-        return "layout/layout";
-    }
-
-    @PutMapping("/actualizar")
-    public String actualizarProvincia(@ModelAttribute ProvinciaSaveDTO provinciaSaveDTO, RedirectAttributes redirectAttributes) {
-        try {
-            clientService.update(provinciaSaveDTO);
-            redirectAttributes.addFlashAttribute("mensaje", "Provincia actualizada exitosamente");
-        } catch (Exception e) {
-            redirectAttributes.addFlashAttribute("mensaje", "Error al actualizar la provincia: " + e.getMessage());
-        }
-        return "redirect:/provincias/listprovincia";
-    }
-
-    @DeleteMapping("/eliminar/{id}")
-    public String eliminarProvincia(@PathVariable("id") Long id, RedirectAttributes redirectAttributes) {
-        try {
-            clientService.delete(id);
-            redirectAttributes.addFlashAttribute("mensaje", "Provincia eliminada exitosamente");
-        } catch (Exception e) {
-            redirectAttributes.addFlashAttribute("mensaje", "Error al eliminar la provincia: " + e.getMessage());
-        }
-        return "redirect:/provincias/listprovincia";
     }
 }

@@ -7,10 +7,6 @@
             <span class="brand-text font-weight-light">Caminando Juntos</span>
         </a>
 
-
-
-
-
         <!-- Sidebar -->
         <div class="sidebar overflow-auto p-1">
             <!-- Sidebar user panel (optional) -->
@@ -107,9 +103,16 @@
                     <li class="nav-header text-white p-2 fs-5"><strong>MANEJO CITAS MÉDICAS</strong></li>
 
                     <li class="nav-item">
+                        <a th:href="@{/citas_medicas/formCitaMedica}" class="nav-link">
+                            <i class="nav-icon fas fa-calendar-plus"></i>
+                            <p>Agendar motivo de Cita</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
                         <a th:href="@{/agendamiento_citas/formAgendamientoCita}" class="nav-link">
                             <i class="nav-icon fas fa-calendar-plus"></i>
-                            <p>Agendar Nueva Cita</p>
+                            <p>Agendar Cita con el Doctor</p>
                         </a>
                     </li>
 
@@ -146,49 +149,49 @@
                     </li>
 
                     <!-- EXPEDIENTES -->
-<!--                    <li class="nav-header text-white p-2 fs-5"><strong>EXPEDIENTES CLÍNICOS</strong></li>-->
+                    <li class="nav-header text-white p-2 fs-5"><strong>EXPEDIENTES CLÍNICOS</strong></li>
 
-<!--                    <li class="nav-item">-->
+                    <li class="nav-item">
 
-<!--                        <a href="#" class="nav-link">-->
-<!--                            <i class="nav-icon fas fa-user"></i>-->
-<!--                            <p>-->
-<!--                                Historiales Médicos-->
-<!--                                <i class="fas fa-angle-left right"></i>-->
-<!--                            </p>-->
-<!--                        </a>-->
+                        <a href="#" class="nav-link">
+                            <i class="nav-icon fas fa-user"></i>
+                            <p>
+                                Historiales Médicos
+                                <i class="fas fa-angle-left right"></i>
+                            </p>
+                        </a>
 
-<!--                        <ul class="nav nav-treeview">-->
+                        <ul class="nav nav-treeview">
 
-<!--                            <li class="nav-item">-->
-<!--                                <a th:href="@{/expedientes/formExpedientes}" class="nav-link">-->
-<!--                                    <i class="nav-icon fas fa-file-medical"></i>-->
-<!--                                    <p>Registro Expedientes</p>-->
-<!--                                </a>-->
-<!--                            </li>-->
+                            <li class="nav-item">
+                                <a th:href="@{/expedientes/formExpedientes}" class="nav-link">
+                                    <i class="nav-icon fas fa-file-medical"></i>
+                                    <p>Registro Expedientes</p>
+                                </a>
+                            </li>
 
-<!--                            <li class="nav-item">-->
-<!--                                <a th:href="@{/expedientes/listexpediente}" class="nav-link">-->
-<!--                                    <i class="nav-icon fas fa-folder-open"></i>-->
-<!--                                    <p>Lista De Expedientes</p>-->
-<!--                                </a>-->
-<!--                            </li>-->
+                            <li class="nav-item">
+                                <a th:href="@{/expedientes/listexpediente}" class="nav-link">
+                                    <i class="nav-icon fas fa-folder-open"></i>
+                                    <p>Lista De Expedientes</p>
+                                </a>
+                            </li>
 
-<!--                            <li class="nav-item">-->
-<!--                                <a th:href="@{/expedientes_diagnosticos/formExpedienteDiagnostico}" class="nav-link">-->
-<!--                                    <i class="nav-icon fas fa-plus-square"></i>-->
-<!--                                    <p>Registro Diagnósticos</p>-->
-<!--                                </a>-->
-<!--                            </li>-->
+                            <li class="nav-item">
+                                <a th:href="@{/expedientes_diagnosticos/formExpedienteDiagnostico}" class="nav-link">
+                                    <i class="nav-icon fas fa-plus-square"></i>
+                                    <p>Registro Diagnósticos</p>
+                                </a>
+                            </li>
 
-<!--                            <li class="nav-item">-->
-<!--                                <a th:href="@{/expedientes_diagnosticos/listexpedientediagnostico}" class="nav-link">-->
-<!--                                    <i class="nav-icon fas fa-file-medical-alt"></i>-->
-<!--                                    <p>Historial de Diagnósticos</p>-->
-<!--                                </a>-->
-<!--                            </li>-->
-<!--                        </ul>-->
-<!--                    </li>-->
+                            <li class="nav-item">
+                                <a th:href="@{/expedientes_diagnosticos/listexpedientediagnostico}" class="nav-link">
+                                    <i class="nav-icon fas fa-file-medical-alt"></i>
+                                    <p>Historial de Diagnósticos</p>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
 
                     <!-- RECETAS -->
 <!--                    <li class="nav-header text-white p-2 fs-5"><strong>RECETAS MÉDICAS</strong></li>-->
@@ -223,49 +226,49 @@
 
 
                     <!-- MEDICAMENTOS -->
-<!--                    <li class="nav-header text-white p-2 fs-5"><strong>CONTROL DE MEDICAMENTOS</strong></li>-->
+                    <li class="nav-header text-white p-2 fs-5"><strong>CONTROL DE MEDICAMENTOS</strong></li>
 
-<!--                    <li class="nav-item">-->
+                    <li class="nav-item">
 
-<!--                        <a href="#" class="nav-link">-->
-<!--                            <i class="nav-icon fas fa-user"></i>-->
-<!--                            <p>-->
-<!--                                Medicamentos-->
-<!--                                <i class="fas fa-angle-left right"></i>-->
-<!--                            </p>-->
-<!--                        </a>-->
+                        <a href="#" class="nav-link">
+                            <i class="nav-icon fas fa-user"></i>
+                           <p>
+                                Medicamentos
+                                <i class="fas fa-angle-left right"></i>-->
+                            </p>
+                        </a>
 
-<!--                        <ul class="nav nav-treeview">-->
+                        <ul class="nav nav-treeview">
 
-<!--                            <li class="nav-item">-->
-<!--                                <a th:href="@{/medicamentos/formMedicamento}" class="nav-link">-->
-<!--                                    <i class="nav-icon fas fa-pills"></i>-->
-<!--                                    <p>Registro Medicamentos</p>-->
-<!--                                </a>-->
-<!--                            </li>-->
+                            <li class="nav-item">
+                                <a th:href="@{/medicamentos/formMedicamento}" class="nav-link">
+                                    <i class="nav-icon fas fa-pills"></i>
+                                    <p>Registro Medicamentos</p>
+                                </a>
+                            </li>
 
-<!--                            <li class="nav-item">-->
-<!--                                <a th:href="@{/medicamentos/listmedicamento}" class="nav-link">-->
-<!--                                    <i class="nav-icon fas fa-list-alt"></i>-->
-<!--                                    <p>Lista De Medicamentos</p>-->
-<!--                                </a>-->
-<!--                            </li>-->
+                            <li class="nav-item">
+                                <a th:href="@{/medicamentos/listmedicamento}" class="nav-link">
+                                    <i class="nav-icon fas fa-list-alt"></i>
+                                    <p>Lista De Medicamentos</p>
+                                </a>
+                            </li>
 
-<!--                            <li class="nav-item">-->
-<!--                                <a th:href="@{/medicamentos_stock/formStockMedicamento}" class="nav-link">-->
-<!--                                    <i class="nav-icon fas fa-box-open"></i>-->
-<!--                                    <p>Registro Medicamentos Stock</p>-->
-<!--                                </a>-->
-<!--                            </li>-->
+                            <li class="nav-item">
+                                <a th:href="@{/medicamentos_stock/formStockMedicamento}" class="nav-link">
+                                    <i class="nav-icon fas fa-box-open"></i>
+                                    <p>Registro Medicamentos Stock</p>
+                                </a>
+                            </li>
 
-<!--                            <li class="nav-item">-->
-<!--                                <a th:href="@{/medicamentos_stock/listmedicamentostock}" class="nav-link">-->
-<!--                                    <i class="nav-icon fas fa-cogs"></i>-->
-<!--                                    <p>Stock de Medicamentos</p>-->
-<!--                                </a>-->
-<!--                            </li>-->
-<!--                        </ul>-->
-<!--                    </li>-->
+                            <li class="nav-item">
+                                <a th:href="@{/medicamentos_stock/listmedicamentostock}" class="nav-link">
+                                    <i class="nav-icon fas fa-cogs"></i>
+                                    <p>Stock de Medicamentos</p>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
 
                     <!-- PROVEEEDOR-->
 <!--                    <li class="nav-header text-white p-2 fs-5"><strong>PROVEEDORES</strong></li>-->
@@ -300,18 +303,18 @@
                     <!-- LOCALIDADES-->
                     <li class="nav-header text-white p-2 fs-5"><strong>DATOS DE LOCALIZACIÓN</strong></li>
 
-<!--                    <li class="nav-item">-->
-<!--                        <a th:href="@{/localidades/formLocalidad}" class="nav-link">-->
-<!--                            <i class="nav-icon fas fa-location-arrow"></i>-->
-<!--                            <p>Registro De Provincias y Cantones</p>-->
-<!--                        </a>-->
-<!--                    </li>-->
-<!--                    <li class="nav-item">-->
-<!--                        <a th:href="@{/provincias/formProvincia}" class="nav-link">-->
-<!--                            <i class="nav-icon fas fa-location-arrow"></i>-->
-<!--                            <p>Registro De Provincias y Pueblos</p>-->
-<!--                        </a>-->
-<!--                    </li>-->
+                    <li class="nav-item">
+                        <a th:href="@{/localidades/formLocalidad}" class="nav-link">
+                            <i class="nav-icon fas fa-location-arrow"></i>
+                            <p>Registro De Provincias y Cantones</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a th:href="@{/provincias/formProvincia}" class="nav-link">
+                            <i class="nav-icon fas fa-location-arrow"></i>
+                            <p>Registro De Provincias y Pueblos</p>
+                        </a>
+                    </li>
 
                     <!--                    <li class="nav-item">-->
                     <!--                        <a th:href="@{/parroquias/formParroquia}" class="nav-link">-->

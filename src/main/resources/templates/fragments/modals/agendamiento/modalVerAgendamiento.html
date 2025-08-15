@@ -1,0 +1,91 @@
+<div th:fragment="modalVerAgendamiento">
+    <div class="modal fade" id="modalVerAgendamiento" tabindex="-1" role="dialog" aria-labelledby="verAgendamientoModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-custom-width">
+            <div class="modal-content modal-custom-content">
+                <div class="modal-header bg-info text-white modal-custom-header">
+                    <h5 class="modal-title modal-custom-title" id="verAgendamientoModalLabel">DETALLES DEL AGENDAMIENTO</h5>
+                    <button type="button" class="close modal-custom-close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body modal-custom-body">
+                    <div class="row">
+                        <!-- ID del Agendamiento (oculto) -->
+                        <input type="hidden" id="agendamientoId2">
+
+                        <!-- Médico -->
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label for="agendamientoMedicoNombre2" class="form-custom-label">Médico</label>
+                                <div class="input-group">
+                                    <span class="input-group-text input-custom-text"><i class="fas fa-user-md"></i></span>
+                                    <input type="text" class="form-control input-custom-field" id="agendamientoMedicoNombre2" readonly>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Paciente -->
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label for="agendamientoPacienteNombre2" class="form-custom-label">Paciente</label>
+                                <div class="input-group">
+                                    <span class="input-group-text input-custom-text"><i class="fas fa-user"></i></span>
+                                    <input type="text" class="form-control input-custom-field" id="agendamientoPacienteNombre2" readonly>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Motivo de Consulta -->
+                        <div class="col-12 col-sm-12">
+                            <div class="form-group">
+                                <label for="agendamientoMotivoConsulta2" class="form-custom-label">Motivo de Consulta</label>
+                                <div class="input-group">
+                                    <span class="input-group-text input-custom-text"><i class="fas fa-clipboard-list"></i></span>
+                                    <textarea class="form-control input-custom-field" id="agendamientoMotivoConsulta2" rows="3" readonly></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Fecha de Agendamiento -->
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label for="agendamientoFechaAgendamiento2" class="form-custom-label">Fecha de Agendamiento</label>
+                                <div class="input-group">
+                                    <span class="input-group-text input-custom-text"><i class="fas fa-calendar"></i></span>
+                                    <input type="text" class="form-control input-custom-field" id="agendamientoFechaAgendamiento2" readonly>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Fecha de Cita -->
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label for="agendamientoFechaCita2" class="form-custom-label">Fecha de Cita</label>
+                                <div class="input-group">
+                                    <span class="input-group-text input-custom-text"><i class="fas fa-calendar-alt"></i></span>
+                                    <input type="text" class="form-control input-custom-field" id="agendamientoFechaCita2" readonly>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hora de Cita -->
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label for="agendamientoHora2" class="form-custom-label">Hora de Cita</label>
+                                <div class="input-group">
+                                    <span class="input-group-text input-custom-text"><i class="fas fa-clock"></i></span>
+                                    <input type="text" class="form-control input-custom-field" id="agendamientoHora2" readonly>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer modal-custom-footer">
+                    <button type="button" class="btn btn-danger btn-custom-action" data-dismiss="modal">
+                        <i class="fas fa-times"></i> Cerrar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

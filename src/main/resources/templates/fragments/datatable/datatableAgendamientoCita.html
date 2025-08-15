@@ -29,11 +29,38 @@
           <td th:text="${item.hora}"></td>
           <td class="text-center">
             <div class="btn-group" role="group" aria-label="Acciones">
-
+              <!-- Botón Editar -->
+              <button type="button" class="btn btn-warning btn-sm editar-agendamiento"
+                      th:data-id="${item.id}"
+                      th:data-medico="${item.medico.id}"
+                      th:data-medico-nombre="|${item.medico.persona.primerNombre} ${item.medico.persona.primerApellido} ${item.medico.persona.segundoApellido}|"
+                      th:data-paciente="${item.paciente.id}"
+                      th:data-paciente-nombre="|${item.paciente.persona.primerNombre} ${item.paciente.persona.primerApellido} ${item.paciente.persona.segundoApellido}|"
+                      th:data-cita-medica="${item.citaMedica.id}"
+                      th:data-motivo-consulta="${item.citaMedica.motivoConsulta}"
+                      th:data-fecha-agendamiento="${#temporals.format(item.fechaAgendamiento, 'yyyy-MM-dd HH:mm:ss')}"
+                      th:data-fecha-cita="${item.fechaCita}"
+                      th:data-hora="${item.hora}"
+                      data-toggle="modal" data-target="#agendamientoModal">
+                <i class="fas fa-pencil-alt"></i>
+              </button>
+              <!-- Botón Ver -->
+              <button type="button" class="btn btn-info btn-sm ver-agendamiento"
+                      th:data-id="${item.id}"
+                      th:data-medico-nombre="|${item.medico.persona.primerNombre} ${item.medico.persona.primerApellido} ${item.medico.persona.segundoApellido}|"
+                      th:data-paciente-nombre="|${item.paciente.persona.primerNombre} ${item.paciente.persona.primerApellido} ${item.paciente.persona.segundoApellido}|"
+                      th:data-motivo-consulta="${item.citaMedica.motivoConsulta}"
+                      th:data-fecha-agendamiento="${#temporals.format(item.fechaAgendamiento, 'YYYY-MM-dd // HH:mm:ss')}"
+                      th:data-fecha-cita="${item.fechaCita}"
+                      th:data-hora="${item.hora}"
+                      data-toggle="modal" data-target="#modalVerAgendamiento">
+                <i class="fas fa-eye"></i>
+              </button>
+              <!-- Botón Eliminar -->
               <form th:action="@{/agendamiento_citas/eliminar/{id}(id=${item.id})}" method="post"
                     onsubmit="return confirm('¿Estás seguro de eliminar este agendamiento?');">
                 <input type="hidden" name="_method" value="delete"/>
-                <button type="submit" class="btn btn-danger btn-sm">
+                <button type="submit" class="btn btn-danger btn-sm" title="Eliminar">
                   <i class="fas fa-trash-alt"></i>
                 </button>
               </form>
@@ -44,4 +71,7 @@
       </table>
     </div>
   </div>
+
+  <div th:replace="fragments/modals/agendamiento/modalUpdateAgendamiento :: modalUpdateAgendamiento"></div>
+  <div th:replace="fragments/modals/agendamiento/modalVerAgendamiento :: modalVerAgendamiento"></div>
 </div>

@@ -1,0 +1,66 @@
+<div th:fragment="modalVerCitaMedica" xmlns:th="http://www.w3.org/1999/xhtml">
+    <div class="modal fade" id="modalVerCitaMedica" tabindex="-1" role="dialog" aria-labelledby="verCitaMedicaModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-custom-width">
+            <div class="modal-content modal-custom-content">
+                <div class="modal-header bg-info text-white modal-custom-header">
+                    <h5 class="modal-title modal-custom-title" id="verCitaMedicaModalLabel">DETALLES DE LA CITA MÉDICA</h5>
+                    <button type="button" class="close modal-custom-close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </div>
+
+                <div class="modal-body modal-custom-body">
+                    <div class="row">
+
+
+                        <!-- Fecha de Cita -->
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label for="citaMedicaFecha2" class="form-custom-label">Fecha de Cita</label>
+                                <div class="input-group">
+                                    <span class="input-group-text input-custom-text"><i class="fas fa-calendar-alt"></i></span>
+                                    <input type="text" class="form-control input-custom-field" id="citaMedicaFecha2" readonly>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Estado -->
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label for="citaMedicaEstado2" class="form-custom-label">Estado</label>
+                                <div class="input-group">
+                                    <span class="input-group-text input-custom-text"><i class="fas fa-check-circle"></i></span>
+                                    <input type="text" class="form-control input-custom-field" id="citaMedicaEstado2" readonly>
+                                </div>
+                                <!-- Campo adicional para mostrar el estado como texto -->
+                                <small class="form-text text-muted">
+                                    <strong>Estado: </strong><span id="citaMedicaEstadoTexto2" class="badge badge-info"></span>
+                                </small>
+                            </div>
+                        </div>
+
+                        <!-- Motivo de Consulta -->
+                        <div class="col-12">
+                            <div class="form-group">
+                                <label for="citaMedicaMotivo2" class="form-custom-label">Motivo de Consulta</label>
+                                <div class="input-group">
+                                    <span class="input-group-text input-custom-text"><i class="fas fa-notes-medical"></i></span>
+                                    <textarea class="form-control input-custom-field" id="citaMedicaMotivo2"
+                                              rows="4" readonly></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+
+                <div class="modal-footer modal-custom-footer">
+                    <button type="button" class="btn btn-danger btn-custom-action" data-dismiss="modal">
+                        <i class="fas fa-times"></i> Cerrar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

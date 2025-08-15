@@ -1,0 +1,72 @@
+<div th:fragment="modalUpdateCitaMedica" xmlns:th="http://www.w3.org/1999/xhtml">
+    <div class="modal fade" id="citaMedicaModal" tabindex="-1" role="dialog" aria-labelledby="citaMedicaModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-custom-width">
+            <div class="modal-content modal-custom-content">
+                <form th:action="@{/citas_medicas/actualizar}" method="POST" id="ValidacionesActualizarCitaMedica">
+                    <input type="hidden" name="_method" value="put"/>
+                    <input type="hidden" name="id" id="citaMedicaId">
+
+                    <div class="modal-header bg-info text-white modal-custom-header">
+                        <h5 class="modal-title modal-custom-title" id="citaMedicaModalLabel">ACTUALIZAR DATOS DE LA CITA MÉDICA</h5>
+                        <button type="button" class="close modal-custom-close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">×</span>
+                        </button>
+                    </div>
+
+                    <div class="modal-body modal-custom-body">
+                        <div class="row">
+                            <!-- Fecha de Cita -->
+                            <div class="col-12 col-sm-6">
+                                <div class="form-group">
+                                    <label for="citaMedicaFecha" class="form-custom-label">Fecha de Cita</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-custom-text"><i class="fas fa-calendar-alt"></i></span>
+                                        <input type="date" class="form-control input-custom-field" id="citaMedicaFecha" name="fechaCita" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Estado -->
+                            <div class="col-12 col-sm-6">
+                                <div class="form-group">
+                                    <label for="citaMedicaEstado" class="form-custom-label">Estado</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-custom-text"><i class="fas fa-check-circle"></i></span>
+                                        <select class="form-control input-custom-field" id="citaMedicaEstado" name="estado" required>
+                                            <option value="">Seleccione un estado</option>
+                                            <option value="A">Activo</option>
+                                            <option value="P">Pendiente</option>
+                                            <option value="C">Completado</option>
+                                            <option value="I">Inactivo</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Motivo de Consulta -->
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="citaMedicaMotivo" class="form-custom-label">Motivo de Consulta</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-custom-text"><i class="fas fa-notes-medical"></i></span>
+                                        <textarea class="form-control input-custom-field" id="citaMedicaMotivo" name="motivoConsulta"
+                                                  rows="3" placeholder="Describe el motivo de la consulta..." required></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer modal-custom-footer">
+                        <button type="submit" class="btn btn-info btn-custom-action" id="actualizarBtn">
+                            <i class="fas fa-save"></i> Actualizar
+                        </button>
+                        <button type="button" class="btn btn-danger btn-custom-action" data-dismiss="modal">
+                            <i class="fas fa-times"></i> Cancelar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

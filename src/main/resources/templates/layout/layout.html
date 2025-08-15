@@ -430,19 +430,8 @@
           format: 'L'
       });
 
-      //Date and time picker
-      $('#reservationdatetime').datetimepicker({ icons: { time: 'far fa-clock' } });
 
-      //Date range picker
-      $('#reservation').daterangepicker()
-      //Date range picker with time picker
-      $('#reservationtime').daterangepicker({
-        timePicker: true,
-        timePickerIncrement: 30,
-        locale: {
-          format: 'MM/DD/YYYY hh:mm A'
-        }
-      })
+
 
     $('#fechaCreacion').datetimepicker({
     format: 'MM/DD/YYYY', // Formato compatible con LocalDate
@@ -469,10 +458,7 @@
         }
       })
 
-      $('#fechaCita').datetimepicker({
-    format: 'MM/DD/YYYY', // Formato compatible con LocalDate
-    icons: { time: 'far fa-clock' }
-    })
+
 
       //Date picker
       $('#fechaModificacion').datetimepicker({
@@ -498,29 +484,6 @@
 
 
 
-
-
-        // Date picker para fechaCita
-        $('#fechaCita').datetimepicker({
-            format: 'L' // Solo fecha (formato largo)
-        });
-
-        // Date and time picker para fechaCita
-        $('#fechaCitaDatetime').datetimepicker({
-            icons: { time: 'far fa-clock' } // Íconos de reloj para la selección de hora
-        });
-
-        // Date range picker para fechaCita
-        $('#fechaCitaRange').daterangepicker();
-
-        // Date range picker con tiempo para fechaCita
-        $('#fechaCitaRangeTime').daterangepicker({
-            timePicker: true,
-            timePickerIncrement: 30,
-            locale: {
-                format: 'MM/DD/YYYY hh:mm A' // Formato con hora y minutos
-            }
-        });
 
 
 
@@ -1409,6 +1372,120 @@
 </script>
 
 <script>
+    $(document).on("click", ".editar-agendamiento", function () {
+        var id = $(this).data("id");
+        var medicoId = $(this).data("medico");
+        var medicoNombre = $(this).data("medico-nombre");
+        var pacienteId = $(this).data("paciente");
+        var pacienteNombre = $(this).data("paciente-nombre");
+        var citaMedicaId = $(this).data("cita-medica");
+        var motivoConsulta = $(this).data("motivo-consulta");
+        var fechaAgendamiento = $(this).data("fecha-agendamiento");
+        var fechaCita = $(this).data("fecha-cita");
+        var hora = $(this).data("hora");
+
+        // Llenar los campos del modal de edición
+        $("#agendamientoId").val(id);
+        $("#agendamientoMedico").val(medicoId);
+        $("#agendamientoPaciente").val(pacienteId);
+        $("#agendamientoCitaMedica").val(citaMedicaId);
+        $("#agendamientoMotivoConsulta").val(motivoConsulta);
+        $("#agendamientoFechaCita").val(fechaCita);
+        $("#agendamientoHora").val(hora);
+
+        if (fechaAgendamiento) {
+            // Campo visible
+            var fechaFormateada = new Date(fechaAgendamiento).toLocaleString();
+            $("#agendamientoFechaAgendamientoInput").val(fechaFormateada);
+
+            // Campo hidden - USAR FORMATO LOCAL SIN CONVERSIÓN UTC
+            var fechaLocal = moment(fechaAgendamiento).format('YYYY-MM-DDTHH:mm:ss');
+            $("#agendamientoFechaAgendamientoHidden").val(fechaLocal);
+        }
+    });
+
+    $(document).ready(function() {
+        $('#ValidacionesActualizarAgendamiento').on('submit', function(e) {
+            var fechaAgendamiento = $('#agendamientoFechaAgendamientoHidden').val();
+
+            if (fechaAgendamiento && !fechaAgendamiento.includes('T')) {
+                // Convertir a formato ISO local (sin UTC)
+                var fechaLocal = moment(fechaAgendamiento).format('YYYY-MM-DDTHH:mm:ss');
+                $('#agendamientoFechaAgendamientoHidden').val(fechaLocal);
+            }
+        });
+    });
+
+    // Botones de limpiar
+    $("#clearMotivoConsulta").on("click", function () {
+        $("#agendamientoMotivoConsulta").val("");
+    });
+
+    $("#clearFechaCita").on("click", function () {
+        $("#agendamientoFechaCita").val("");
+    });
+
+    $("#clearHora").on("click", function () {
+        $("#agendamientoHora").val("");
+    });
+</script>
+
+<script>
+    $(document).on("click", ".ver-agendamiento", function () {
+        var id = $(this).data("id");
+        var medicoNombre = $(this).data("medico-nombre");
+        var pacienteNombre = $(this).data("paciente-nombre");
+        var motivoConsulta = $(this).data("motivo-consulta");
+        var fechaAgendamiento = $(this).data("fecha-agendamiento");
+        var fechaCita = $(this).data("fecha-cita");
+        var hora = $(this).data("hora");
+
+        // Llenar los campos del modal de visualización (solo lectura)
+        $("#agendamientoId2").val(id);
+        $("#agendamientoMedicoNombre2").val(medicoNombre);
+        $("#agendamientoPacienteNombre2").val(pacienteNombre);
+        $("#agendamientoMotivoConsulta2").val(motivoConsulta);
+        $("#agendamientoFechaAgendamiento2").val(fechaAgendamiento);
+        $("#agendamientoFechaCita2").val(fechaCita);
+        $("#agendamientoHora2").val(hora);
+    });
+</script>
+
+// Script para el botón Editar Cita Médica
+<script>
+    $(document).on("click", ".editar-cita-medica", function () {
+        var id = $(this).data("id");
+        var fecha = $(this).data("fecha");
+        var motivo = $(this).data("motivo");
+        var estado = $(this).data("estado");
+
+        $("#citaMedicaId").val(id);
+        $("#citaMedicaFecha").val(fecha);
+        $("#citaMedicaMotivo").val(motivo);
+        $("#citaMedicaEstado").val(estado);
+    });
+</script>
+
+// Script para el botón Ver Cita Médica
+<script>
+    $(document).on("click", ".ver-cita-medica", function () {
+        var id = $(this).data("id");
+        var fecha = $(this).data("fecha");
+        var motivo = $(this).data("motivo");
+        var estado = $(this).data("estado");
+
+        $("#citaMedicaId2").val(id);
+        $("#citaMedicaFecha2").val(fecha);
+        $("#citaMedicaMotivo2").val(motivo);
+        $("#citaMedicaEstado2").val(estado);
+    });
+</script>
+
+
+
+
+
+<script>
     $(document).on("click", ".editar-establecimiento", function () {
         var id = $(this).data("id");
         var institucionSistema = $(this).data("institucion-sistema");
@@ -1700,23 +1777,7 @@ if (usuarioMedicoInput) {
             }
         });
 
-        // 2. Configuración del DateTimePicker para Fecha de Cita
-        $('#fechaCita').datetimepicker({
-            format: 'YYYY-MM-DD',
-            useCurrent: false,
-            defaultDate: moment().add(1, 'days'),
-            icons: {
-                time: 'fas fa-clock',
-                date: 'fas fa-calendar',
-                up: 'fas fa-arrow-up',
-                down: 'fas fa-arrow-down',
-                previous: 'fas fa-chevron-left',
-                next: 'fas fa-chevron-right',
-                today: 'fas fa-calendar-check',
-                clear: 'fas fa-trash',
-                close: 'fas fa-times'
-            }
-        });
+
 
         // 3. Configuración del DateTimePicker para Hora
         $('#hora').datetimepicker({
@@ -1736,6 +1797,17 @@ if (usuarioMedicoInput) {
                 close: 'fas fa-times'
             }
         });
+
+
+// SOLO esta configuración para fechaCita (elimina todas las otras)
+$('#fechaCita').datetimepicker({
+    format: 'YYYY-MM-DD', // Formato compatible con LocalDate
+    icons: { time: 'far fa-clock' }
+});
+
+
+
+
     // 3. Hacer el campo readonly para evitar la edición manual
     $('#fechaAgendamientoInput').prop('readonly', true); // Esto hace que el campo no pueda ser editado
 
@@ -1755,20 +1827,7 @@ if (usuarioMedicoInput) {
 </script>
 
 <script>
-    function handleCitaMedicaChange(selectElement) {
-        var selectedOption = selectElement.options[selectElement.selectedIndex];
 
-        // Obtener la fecha de la cita médica desde el atributo 'data-fecha'
-        var fechaCita = selectedOption.getAttribute('data-fecha');
-
-        // Si no se seleccionó "Agregar nueva cita", asignar la fecha al input de fecha de cita
-        if (fechaCita && fechaCita !== "") {
-            document.getElementById('fechaCitaInput').value = fechaCita;
-        } else {
-            // Si se selecciona "Agregar nueva cita", limpiar el campo de fecha de cita
-            document.getElementById('fechaCitaInput').value = '';
-        }
-    }
 
 <!--    //script para obtener cedula y especialidad-->
     document.addEventListener("DOMContentLoaded", function () {
@@ -1860,24 +1919,46 @@ if (usuarioMedicoInput) {
 
 <script th:inline="javascript">
     $(document).ready(function() {
-      $('#fechaCitaPicker').datetimepicker({
-        format: 'YYYY-MM-DD', // Cambiado a formato ISO
-        minDate: new Date(),
-        useCurrent: false,
-        icons: {
-          time: 'far fa-clock',
-          date: 'far fa-calendar',
-          up: 'fas fa-arrow-up',
-          down: 'fas fa-arrow-down',
-          previous: 'fas fa-chevron-left',
-          next: 'fas fa-chevron-right',
-          today: 'fas fa-calendar-check',
-          clear: 'fas fa-trash',
-          close: 'fas fa-times'
-        }
-      });
+
+
+        $('#fechaCitaPicker').datetimepicker({
+    format: 'YYYY-MM-DD', // Formato compatible con LocalDate
+    icons: { time: 'far fa-clock' }
+});
+
+
+
     });
 </script>
+
+<script th:inline="javascript">
+    $(document).ready(function() {
+        // Configuración del datetimepicker
+        $('#fechaCita').datetimepicker({
+            format: 'YYYY-MM-DD',
+            icons: { time: 'far fa-clock' }
+        });
+
+        // Vincular el evento change al select de cita médica
+        $('#exampleInputCitaMedica').on('change', function() {
+            var selectedOption = this.options[this.selectedIndex];
+            var fechaCita = selectedOption.getAttribute('data-fecha');
+
+            console.log('Fecha obtenida:', fechaCita);
+
+            if (this.value === 'newCitaMedica') {
+                $('#fechaCita').datetimepicker('clear');
+            } else if (fechaCita && fechaCita !== "") {
+                // Crear la fecha como local en lugar de UTC
+                var fechaLocal = moment(fechaCita + ' 12:00:00'); // Agregamos hora para evitar problemas de zona horaria
+                $('#fechaCita').datetimepicker('date', fechaLocal);
+            } else {
+                $('#fechaCita').datetimepicker('clear');
+            }
+        });
+    });
+</script>
+
 
 <script>
     $(function () {
